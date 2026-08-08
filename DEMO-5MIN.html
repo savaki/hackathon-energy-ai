@@ -1,0 +1,416 @@
+<title>Candid Origination — 5-minute demo script</title>
+<style>
+  :root {
+    --ground: #f0eee9; --surface: #ffffff; --surface-2: #f7f5f2;
+    --ink: #2c2825; --ink-soft: #56504a; --muted: #7a7268;
+    --line: rgba(44,40,37,0.12); --line-soft: rgba(44,40,37,0.07);
+    --action: #a87a58; --action-bright: #c4916a;
+    --cue: #5289a0; --cue-soft: rgba(82,137,160,0.10);
+    --warn: #c45a4a; --warn-soft: rgba(196,90,74,0.10);
+    --ok: #4a9c6e;
+    --chip-bg: rgba(44,40,37,0.055);
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #1a1917; --surface: #232120; --surface-2: #2b2827;
+      --ink: #ece8e1; --ink-soft: #c9c2b8; --muted: #9a938a;
+      --line: rgba(236,232,225,0.14); --line-soft: rgba(236,232,225,0.08);
+      --action: #d3a077; --action-bright: #e0b189;
+      --cue: #7fb3c8; --cue-soft: rgba(127,179,200,0.13);
+      --warn: #e0836f; --warn-soft: rgba(224,131,111,0.14);
+      --ok: #6fbb8e;
+      --chip-bg: rgba(236,232,225,0.08);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #1a1917; --surface: #232120; --surface-2: #2b2827;
+    --ink: #ece8e1; --ink-soft: #c9c2b8; --muted: #9a938a;
+    --line: rgba(236,232,225,0.14); --line-soft: rgba(236,232,225,0.08);
+    --action: #d3a077; --action-bright: #e0b189;
+    --cue: #7fb3c8; --cue-soft: rgba(127,179,200,0.13);
+    --warn: #e0836f; --warn-soft: rgba(224,131,111,0.14);
+    --ok: #6fbb8e;
+    --chip-bg: rgba(236,232,225,0.08);
+  }
+  body {
+    background: var(--ground); color: var(--ink);
+    font-family: var(--font-sans); line-height: 1.55;
+    margin: 0; padding: 0 20px 90px; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  a { color: var(--action); }
+  a:focus-visible { outline: 2px solid var(--action-bright); outline-offset: 2px; border-radius: 4px; }
+
+  .masthead { padding: 50px 0 26px; border-bottom: 2px solid var(--ink); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 13px;
+  }
+  h1 {
+    font-size: clamp(28px, 4.6vw, 40px); line-height: 1.09; letter-spacing: -0.022em;
+    font-weight: 700; margin: 0 0 13px; text-wrap: balance;
+  }
+  .standfirst { font-size: 16.5px; color: var(--ink-soft); max-width: 60ch; margin: 0 0 22px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .meta a { font-weight: 600; }
+
+  .howto {
+    margin: 26px 0 0; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .howto h2 { font-size: 12px; margin: 0 0 9px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+  .howto p { margin: 0 0 8px; font-size: 14.5px; color: var(--ink-soft); }
+  .howto p:last-child { margin: 0; }
+  .key { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; background: var(--chip-bg); color: var(--ink-soft); }
+
+  .seg { display: grid; grid-template-columns: 76px 1fr; gap: 20px; padding: 30px 0; border-bottom: 1px solid var(--line-soft); }
+  .rail { padding-top: 4px; }
+  .tc {
+    font-family: var(--font-mono); font-size: 15px; font-weight: 600;
+    color: var(--action); font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .dur { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+  .seg h2 { font-size: 20px; letter-spacing: -0.012em; margin: 0 0 3px; text-wrap: balance; }
+  .seg-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
+
+  .cuebox {
+    background: var(--cue-soft); border-left: 3px solid var(--cue);
+    border-radius: 0 8px 8px 0; padding: 11px 14px; margin: 0 0 16px;
+  }
+  .cuebox .lbl {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--cue); display: block; margin-bottom: 5px;
+  }
+  .cuebox p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .cuebox p + p { margin-top: 6px; }
+  .cuebox a { font-family: var(--font-mono); font-size: 13px; font-weight: 600; word-break: break-all; }
+
+  .say {
+    font-size: 18.5px; line-height: 1.62; color: var(--ink);
+    max-width: 56ch; margin: 0 0 14px;
+  }
+  .say + .say { margin-top: 14px; }
+  .say strong { font-weight: 700; }
+
+  .note {
+    font-size: 13.5px; color: var(--muted); margin: 14px 0 0;
+    max-width: 62ch; padding-left: 13px; border-left: 2px solid var(--line);
+  }
+  .note strong { color: var(--ink-soft); }
+
+  .totals {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+    gap: 1px; background: var(--line); border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden; margin: 28px 0 0;
+  }
+  .tot { background: var(--surface); padding: 13px 15px; }
+  .tot b { display:block; font-family: var(--font-mono); font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .tot span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+
+  .closer { margin: 38px 0 0; padding: 24px 0 0; border-top: 2px solid var(--ink); }
+  .closer h2 { font-size: 18px; margin: 0 0 12px; }
+  .closer p { font-size: 15px; color: var(--ink-soft); max-width: 64ch; margin: 0 0 11px; }
+  .dont { border: 1px solid var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 15px 17px; margin: 0 0 18px; }
+  .dont h3 { font-size: 12px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warn); }
+  .dont ul { margin: 0; padding-left: 19px; }
+  .dont li { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 6px; }
+  .dont li:last-child { margin-bottom: 0; }
+  code { font-family: var(--font-mono); font-size: 0.88em; background: var(--chip-bg); padding: 1.5px 5px; border-radius: 4px; }
+  @media (max-width: 620px) {
+    .seg { grid-template-columns: 1fr; gap: 9px; }
+    .rail { display: flex; align-items: baseline; gap: 11px; }
+    .dur { margin-top: 0; }
+    .say { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Candid Intelligence · recorded demo</p>
+    <h1>Five-minute script</h1>
+    <p class="standfirst">
+      Everything in the grey blocks is meant to be read out loud. The blue blocks are what to
+      have on screen while you read them. Recorded against the live site.
+    </p>
+    <div class="meta">
+      <a href="https://candid-hackathon.mattho.dev/">candid-hackathon.mattho.dev&nbsp;↗</a>
+      <span>8 segments · ~5:15 · 795 words</span>
+    </div>
+
+    <div class="totals">
+      <div class="tot"><b>923,039</b><span>records pulled</span></div>
+      <div class="tot"><b>12</b><span>source systems</span></div>
+      <div class="tot"><b>662</b><span>projects</span></div>
+      <div class="tot"><b>111.1</b><span>GW</span></div>
+      <div class="tot"><b>1,313</b><span>speakers</span></div>
+      <div class="tot"><b>137,577</b><span>connections</span></div>
+    </div>
+  </header>
+
+  <section class="howto">
+    <h2>Before you hit record</h2>
+    <p>
+      Open four tabs in this order so you're never waiting on a page load:
+      <span class="key">/</span> <span class="key">/radar/project/cedar-bayou-5</span>
+      <span class="key">/signal</span> <span class="key">/meet</span>.
+      Full-screen the browser and hide the bookmarks bar.
+    </p>
+    <p>
+      Numbers are read as words in the script (“nine hundred and twenty-three thousand”) because
+      that's how they should sound. The figures in the strip above are the ones to get right.
+    </p>
+  </section>
+
+  <!-- 1 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">0:00</div><div class="dur">23 sec</div></div>
+    <div>
+      <h2>Open on the radar</h2>
+      <p class="seg-sub">Say what you built before you show it</p>
+      <div class="cuebox">
+        <span class="lbl">On screen</span>
+        <p><a href="https://candid-hackathon.mattho.dev/">candid-hackathon.mattho.dev</a> — the map, no filters, let the dots settle before you start talking.</p>
+      </div>
+      <p class="say">
+        Candid's brief asks two things. Which energy projects are real and early, and who's
+        actually driving them. We built both halves, and then we connected them to each other.
+      </p>
+      <p class="say">
+        This is the radar. Six hundred and sixty-two Texas projects, a hundred and eleven
+        gigawatts, pulled out of seventeen public datasets and stitched into one view.
+      </p>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">0:23</div><div class="dur">30 sec</div></div>
+    <div>
+      <h2>Filtering</h2>
+      <p class="seg-sub">Three filters, all on live data</p>
+      <div class="cuebox">
+        <span class="lbl">Do</span>
+        <p>Click <strong>Gas-to-power</strong>, then <strong>Data center</strong>, then back to <strong>All</strong>. Click the <strong>FEED</strong> stage in the bottom bar, then clear it. Type a few letters into the name box.</p>
+      </div>
+      <p class="say">
+        These lenses are the two the brief calls out. Gas-to-power, and behind-the-meter power for
+        data centres. Both of them were empty before this weekend.
+      </p>
+      <p class="say">
+        The bar along the bottom is the development funnel, concept through to commercial
+        operation, and the width is how many projects sit at each stage. Click one and everything
+        filters with it. You can also search by project name or by the LLC that filed, which
+        turns out to matter.
+      </p>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">0:53</div><div class="dur">38 sec</div></div>
+    <div>
+      <h2>One project, four names</h2>
+      <p class="seg-sub">The hard part, and the best thirty seconds of the demo</p>
+      <div class="cuebox">
+        <span class="lbl">On screen</span>
+        <p><a href="https://candid-hackathon.mattho.dev/radar/project/cedar-bayou-5">/radar/project/cedar-bayou-5</a></p>
+        <p>Point at the four name chips as you say them. Then click a reference in the timeline so the real PUCT document opens.</p>
+      </div>
+      <p class="say">
+        Here's why that matters. This is a single project. The EIA files it as Cedar Bayou 5 LLC.
+        The public utility commission has it as NRG Cedar Bayou 5. The air permit is under NRG
+        Texas Power. And in the county tax paperwork it's just called Project Moonshot.
+      </p>
+      <p class="say">
+        We tie those together on site coordinates six hundred metres apart, on a tax filing that
+        happens to name both the company and the codename, and on the NRG family running through
+        all four of them.
+      </p>
+      <p class="say">
+        And every line on this timeline opens the filing it came from.
+      </p>
+      <p class="note">
+        <strong>Timing:</strong> let the document actually load on camera. Two seconds of silence
+        here is worth more than another sentence.
+      </p>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">1:31</div><div class="dur">60 sec</div></div>
+    <div>
+      <h2>The data and the plumbing</h2>
+      <p class="seg-sub">Where the credibility comes from</p>
+      <div class="cuebox">
+        <span class="lbl">On screen</span>
+        <p>Whatever shows scale best: the CloudFormation template, the CI run that just went green, or a terminal with the record counts. Keep it moving — this is the one segment with no UI.</p>
+      </div>
+      <p class="say">
+        Underneath all of this, we wrote scrapers for twelve source systems and pulled nine
+        hundred and twenty-three thousand records over the weekend. ERCOT's interconnection queue and its
+        resource adequacy reports, utility commission filings, TCEQ air permits, FERC ownership
+        records, the EIA generator file, county tax agreements and building permits, and half a
+        dozen more.
+      </p>
+      <p class="say">
+        It all runs on AWS as CloudFormation — S3, DynamoDB, Lambda, API Gateway, the
+        certificate and the DNS in one template. Push to main and CI builds it, runs the tests,
+        and updates the stack.
+      </p>
+      <p class="say">
+        And it rebuilds itself. A Fargate task runs every hour, pulls the corpus, re-runs the
+        entity resolution and republishes straight to S3, with no deploy in the loop. It won't
+        publish if the inputs arrived incomplete, or if a rebuilt file lost more than twenty
+        percent of its records against what's live. A stale site you can recover from; one
+        overwritten by a half-finished fetch you can't.
+      </p>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">2:31</div><div class="dur">47 sec</div></div>
+    <div>
+      <h2>The conference calendar</h2>
+      <p class="seg-sub">Track two, and it's honest about what it doesn't have</p>
+      <div class="cuebox">
+        <span class="lbl">On screen</span>
+        <p><a href="https://candid-hackathon.mattho.dev/signal">/signal</a> — scroll slowly through the month groups so the status badges are readable.</p>
+      </div>
+      <p class="say">
+        That's track one. Track two is the people. This is the conference calendar — nine events,
+        grouped by month, and it's honest about where each one stands. Two agendas are published and
+        fully parsed, two only partly, two we're watching because they aren't out yet, and three
+        are prior editions we keep on purpose — these events recur, so last year's tells you who's
+        on stage next time.
+      </p>
+      <p class="say">
+        Out of the agendas we could parse: thirteen hundred speakers, seven hundred sessions,
+        eight hundred and eighteen companies. Every one gets scored against Candid's ideal
+        customer profile, and we keep what they're speaking about — someone on behind-the-meter
+        power for data centres is a warmer lead than someone on a sustainability panel.
+      </p>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">3:18</div><div class="dur">65 sec</div></div>
+    <div>
+      <h2>Where the two halves meet</h2>
+      <p class="seg-sub">The bonus track — give it the most time</p>
+      <div class="cuebox">
+        <span class="lbl">On screen</span>
+        <p><a href="https://candid-hackathon.mattho.dev/meet">/meet</a> — hover the Jacob Meins row while you talk about it, so the ownership path under it is visible.</p>
+      </div>
+      <p class="say">
+        And this is where the two halves meet. Every row is somebody who's speaking soon, sitting
+        next to a live Texas project their company owns, with their ICP score, the session they're
+        in, and why they're worth talking to now. It runs both ways — filter by conference to plan
+        a trip, or start from a project and find who to go and meet.
+      </p>
+      <p class="say">
+        Take this one. Jacob Meins runs origination for RWE's trading arm, and he's on stage at
+        Gastech in September. The project is a two hundred and seventy megawatt wind farm under
+        construction in Navarro County, and it belongs to RWE Clean Energy. Different subsidiary,
+        same parent company.
+      </p>
+      <p class="say">
+        Getting that link is the whole trick. Matching company names straight across found us nine
+        people. We loaded a hundred and nineteen thousand FERC ownership records to resolve project
+        companies up to their parents, and that took it to the hundred and forty-one rows on
+        screen. Across the whole graph, a hundred and thirty-seven thousand connections.
+      </p>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">4:23</div><div class="dur">12 sec</div></div>
+    <div>
+      <h2>Watching</h2>
+      <p class="seg-sub">Short beat — don't oversell it</p>
+      <div class="cuebox">
+        <span class="lbl">Do</span>
+        <p>Click the star on a project detail page, then open <a href="https://candid-hackathon.mattho.dev/watching">/watching</a> so the saved project appears.</p>
+      </div>
+      <p class="say">
+        If a project matters to you, star it. The watchlist holds onto it, and marks the ones that
+        have had new filings since you started watching.
+      </p>
+      <p class="note">
+        <strong>Say “watchlist”, not “alerts”.</strong> It saves and flags what moved. Nothing
+        emails you, so don't imply it does — that's the one claim a judge could pull apart.
+      </p>
+    </div>
+  </article>
+
+  <!-- 8 -->
+  <article class="seg">
+    <div class="rail"><div class="tc">4:35</div><div class="dur">40 sec</div></div>
+    <div>
+      <h2>Quality controls, then close</h2>
+      <p class="seg-sub">Land the precision point and get out</p>
+      <div class="cuebox">
+        <span class="lbl">On screen</span>
+        <p>Back to the map, zoomed out wide. Or the validation output if you have it up.</p>
+      </div>
+      <p class="say">
+        One last thing, because it's the part we'd defend hardest. Everything the extractor pulls
+        out has to trace back to the source record, so a name or a number that isn't in the filing
+        gets caught before it reaches the map. And where the evidence was thin, we didn't merge.
+        Two thousand two hundred candidate pairs are still sitting there, deliberately unresolved.
+      </p>
+      <p class="say">
+        Another week and we'd pull interconnection codes out of the filing text and match permits
+        on coordinates, which takes most projects from two sources to four or five. Then earnings
+        calls, where the real investment decisions show up first.
+      </p>
+    </div>
+  </article>
+
+  <section class="closer">
+    <h2>Guardrails for the recording</h2>
+    <div class="dont">
+      <h3>Three things not to say</h3>
+      <ul>
+        <li><strong>“Alerts” or “notifications.”</strong> The watchlist saves projects and flags new filings when you look. There's no email or push anywhere in the system.</li>
+        <li><strong>“Eval suite.”</strong> What exists is a validation harness over the extraction output — shape, enum and grounding checks. Call it validation, or describe what it does.</li>
+        <li><strong>“Live scrapers running in production.”</strong> The scheduled fetch pipeline was built and tested, then taken out of the stack. The corpus was pulled by the crawler and the site serves it from S3. “We pulled it this weekend” is true and is enough.</li>
+      </ul>
+    </div>
+    <p>
+      <strong>If you fall behind:</strong> read at a normal pace and this lands at about 5:15.
+      Dropping the watching segment takes twelve seconds off and puts you at 5:03; trimming the
+      filtering talk to one sentence buys another ten. Keep Cedar Bayou and keep the join —
+      between them those two cover most of what's being judged.
+    </p>
+    <p>
+      <strong>If they ask about outreach sequences or the funnel:</strong> the brief's second
+      Track 2 job — timed campaigns anchored to the conference date, and a funnel showing drop-off
+      — isn't built. Say so plainly, then say what is there: every row already carries the two
+      things a sequence needs, which is the days until you're in the same room as them and a
+      specific reason to open with. The screen designs for the sequence and funnel views are in
+      the repo. That's an honest answer that still shows you understood the job.
+    </p>
+    <p>
+      <strong>If they push on liveness:</strong> the hourly Fargate task is deployed and has run
+      cleanly — the timestamp on the data you're showing was written by it, not by a deploy. The
+      honest boundary is that the hourly job <em>rebuilds</em> rather than <em>re-crawls</em>: it
+      regenerates everything from the corpus in S3, while fetching new records from ERCOT and the
+      rest is still kicked off by hand. Say that boundary out loud before they find it. Same for
+      the LLM adjudication — merge verdicts and the “why this matters” lines are produced offline
+      and synced in, so new records flow through the deterministic path on their own.
+    </p>
+    <p>
+      <strong>If a project page looks thin:</strong> six projects have full hand-built dossiers —
+      <code>cedar-bayou-5</code>, <code>aurelius-2</code>, <code>fermi-matador</code>,
+      <code>kilby-bess</code>, <code>thunder-bird-1</code>, <code>tolivar-phase-2</code>. The rest
+      generate a page from the radar data, which is fine but much plainer. Click a named one on camera.
+    </p>
+  </section>
+</div>

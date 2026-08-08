@@ -160,6 +160,8 @@
     border-radius: 10px;
     padding: 16px 18px;
   }
+  .preflight.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .preflight.ok h2 { color: var(--ok); }
   .preflight h2 {
     font-size: 13px;
     margin: 0 0 8px;
@@ -417,17 +419,17 @@
     </div>
   </header>
 
-  <section class="preflight">
+  <section class="preflight ok">
     <h2>Before you present</h2>
     <p>
-      The live site is still running an earlier build. Four of the six links below work right now.
-      <strong>Myrtle Solar and Armadillo Solar Center will 404</strong> because they only exist
-      after the entity-resolution fix. Push the branch and CI will ship the current build, or skip
-      beats 5a and 5d and run the demo on what's already up.
+      <strong>All six links below are live and checked.</strong> The current build shipped, so the
+      site is serving 662 projects, the conference calendar at <code>/signal</code>, and the
+      watchlist at <code>/watching</code>.
     </p>
     <p>
-      If the network gives you trouble, run <code>cd web &amp;&amp; npm run dev</code> and swap
-      <code>localhost:5173</code> in for the domain in every link.
+      Open the tabs ahead of time so nothing loads on camera. If the network gives you trouble,
+      run <code>cd web &amp;&amp; npm run dev</code> and swap <code>localhost:5173</code> in for
+      the domain in every link.
     </p>
   </section>
 
@@ -445,8 +447,8 @@
 
       <p class="say">
         “To work out what's moving through the Texas power pipeline today, you'd normally have to
-        check a dozen different websites. We pulled seventeen of those sources into one map, and it
-        refreshes itself.”
+        check a dozen different websites. We pulled seventeen of those sources into one map, and
+        the data behind it refreshes without redeploying anything.”
       </p>
 
       <p class="label">Do</p>
@@ -462,7 +464,7 @@
         <dl>
           <dt>Header</dt><dd><span class="mono">662 projects · 111.1 GW · 236 pre-FEED</span></dd>
           <dt>Sources</dt><dd>ERCOT GIS and MORA, PUCT, TCEQ, FERC, EIA-860M, Texas Comptroller, county agendas, municipal permits, RRC, OEM press</dd>
-          <dt>Refresh</dt><dd>One command rebuilds the graph and republishes the site data, start to finish, in about a minute</dd>
+          <dt>Refresh</dt><dd>An hourly Fargate task rebuilds the graph and republishes to S3, with gates that refuse to publish incomplete inputs or a payload that lost 20% of its records</dd>
         </dl>
       </div>
     </div>
@@ -533,7 +535,7 @@
         <dl>
           <dt>Project</dt><dd>Project Matador Gas Plant (PMG) · <span class="mono">11,679 MW</span> · Carson County <span class="stage s-fid">FID</span></dd>
           <dt>Evidence</dt><dd><span class="mono">157</span> EIA-860M generator rows folded into one project, with the unit capacities summed</dd>
-          <dt>Sibling</dt><dd><a href="https://candid-hackathon.mattho.dev/radar/project/prj_fef61ae8">Project Matador Nuclear</a> · <span class="mono">1,117 MW</span> — same campus, kept separate because the technology is different</dd>
+          <dt>Sibling</dt><dd><a href="https://candid-hackathon.mattho.dev/radar/project/prj_fef61ae8">Project Matador Nuclear</a> · <span class="mono">4,468 MW</span> across 4 reactor rows — same campus, kept separate because the technology is different</dd>
           <dt>Cross-check</dt><dd>TCEQ air-permit applications filed under “Fermi America Project Matador”</dd>
         </dl>
       </div>
@@ -577,7 +579,8 @@
       <p>
         The numbers are worth saying out loud here. Matching company names directly got us nine
         people. Once we resolved parent companies through the FERC ownership records, it went to
-        <strong>148</strong>.
+        <strong>141</strong> — which is the row count on <code>/meet</code>, so it matches what's
+        on screen if anyone counts.
       </p>
     </div>
   </article>
@@ -592,8 +595,8 @@
       <h2>Four conversations worth having</h2>
       <p class="beat-sub">Each one joins up a different way — pick two if you're running short</p>
 
-      <p class="label">5a · richest evidence · three source systems <span class="flag">needs deploy</span></p>
-      <a class="go pending" href="https://candid-hackathon.mattho.dev/radar/project/prj_d31198df">/radar/project/prj_d31198df <span class="arrow">↗</span></a>
+      <p class="label">5a · richest evidence · three source systems</p>
+      <a class="go" href="https://candid-hackathon.mattho.dev/radar/project/prj_d31198df">/radar/project/prj_d31198df <span class="arrow">↗</span></a>
       <div class="evidence">
         <dl>
           <dt>Project</dt><dd>Myrtle Solar · <span class="mono">313 MW</span> · Brazoria County <span class="stage s-cod">COD</span></dd>
@@ -644,8 +647,8 @@
       </div>
       <p>Say: “He runs origination for RWE's trading arm, and the wind project belongs to RWE Clean Energy. Two subsidiaries, connected through the parent company.”</p>
 
-      <p class="label">5d · two people, same account <span class="flag">needs deploy</span></p>
-      <a class="go pending" href="https://candid-hackathon.mattho.dev/radar/project/prj_1504fbc9">/radar/project/prj_1504fbc9 <span class="arrow">↗</span></a>
+      <p class="label">5d · two people, same account</p>
+      <a class="go" href="https://candid-hackathon.mattho.dev/radar/project/prj_1504fbc9">/radar/project/prj_1504fbc9 <span class="arrow">↗</span></a>
       <div class="evidence">
         <dl>
           <dt>Project</dt><dd>Armadillo Solar Center · <span class="mono">175 MW</span> · Navarro County <span class="stage s-constr">Construction</span></dd>
@@ -708,9 +711,16 @@
     <details>
       <summary>Is it actually live, or a one-time scrape?</summary>
       <p>
-        One command rebuilds the graph from the crawler corpus and republishes both data files,
-        and it takes about a minute. The crawler runs against the source systems on a schedule,
-        and the site reads static JSON, so refreshing it means running the build again.
+        A Fargate task runs every hour on an EventBridge schedule. It pulls the corpus, re-runs
+        entity resolution, and republishes the payloads to S3, which the Lambda serves on the
+        next request — no deploy in the loop. The timestamp on the data in this demo was written
+        by that task. It also won't publish if the inputs synced down incomplete, or if a rebuilt
+        payload dropped below 80% of the live record count.
+      </p>
+      <p>
+        The boundary worth stating before anyone asks: the hourly job rebuilds from the corpus
+        rather than re-crawling the source systems, and the LLM adjudications are generated
+        offline and synced in.
       </p>
     </details>
 
@@ -747,8 +757,7 @@
 
   <footer>
     Numbers reflect the current build: 662 projects · 1,214 filings · 137,577 connections ·
-    112 ranked conversations. The two links marked “needs deploy” start working once the branch
-    is pushed.
+    112 ranked conversations. Every link on this page was checked against the live site.
   </footer>
 
 </div>

@@ -19,10 +19,12 @@ mkdir -p "${app}/pipeline/out" "${app}/web/public/data"
 # build_pagedata tolerates a missing reasons.json by silently dropping every
 # "why this matters" line, so losing this sync degrades the site without failing.
 aws s3 sync "${b}/crawler-input/adjudications" "${app}/pipeline/out" --only-show-errors
-for required in reasons.json alias_pairs.json; do
-  [ -s "${app}/pipeline/out/${required}" ] ||
-    echo "WARNING: ${required} missing from crawler-input/adjudications — LLM-derived copy will be absent" >&2
-done
+
+# GATE 1 — never rebuild from an incomplete fetch. A partial sync does not fail
+# the commands above (missing objects are not an error), so verify the tree is
+# actually complete before anything downstream can overwrite live data.
+echo "== gate 1: inputs complete"
+python3 "${app}/pipeline/guard.py" inputs
 
 echo "== build"
 cd "${app}/pipeline"
@@ -38,6 +40,17 @@ for step in build_*.py; do
   case " ${core[*]} " in *" ${step} "*) continue ;; esac
   python3 "$step" || echo "WARNING: ${step} failed — its payload will be stale" >&2
 done
+
+# GATE 2 — compare what we just built against what is already live. A payload
+# that lost most of its records means a source went dark or a build degraded;
+# publishing it would replace a good site with the hole. Stale beats wrong.
+echo "== gate 2: rebuilt payloads sane vs live"
+prev="${app}/live-prev"
+mkdir -p "${prev}/data"
+aws s3 cp "${b}/site/page-data.json" "${prev}/page-data.json" --only-show-errors || true
+aws s3 cp "${b}/site/origination-data.json" "${prev}/origination-data.json" --only-show-errors || true
+aws s3 cp "${b}/site/data/meet.json" "${prev}/data/meet.json" --only-show-errors || true
+python3 "${app}/pipeline/guard.py" payloads "${prev}"
 
 echo "== publish site payloads to ${b}/site/"
 # Sync rather than an enumerated list so newly added payloads publish on their
