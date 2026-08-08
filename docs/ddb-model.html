@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candid Origination Engine — DynamoDB Data Model</title>
+<style>
+  :root {
+    --paper: #f5f5f1;
+    --surface: #fcfcfa;
+    --surface-2: #ecece6;
+    --ink: #23282c;
+    --ink-soft: #545c61;
+    --ink-faint: #878f94;
+    --rule: #d9d9d0;
+    --copper: #a06a40;
+    --copper-ink: #8a5730;
+    --copper-wash: #f1e6da;
+    --steel: #3f7f9e;
+    --steel-ink: #2f6a86;
+    --steel-wash: #dfeaf0;
+    --moss: #3e8a60;
+    --moss-ink: #2f7350;
+    --moss-wash: #ddece3;
+    --slate-ink: #6b5f8a;
+    --slate-wash: #e6e1ef;
+    --code-bg: #22272b;
+    --code-ink: #d9dde0;
+    --code-comment: #7d868c;
+    --code-keyword: #c78f5e;
+    --code-type: #7fb3cc;
+    --code-enum: #cbb078;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #191d20;
+      --surface: #21262a;
+      --surface-2: #2a3035;
+      --ink: #e6e4de;
+      --ink-soft: #aab1b6;
+      --ink-faint: #7d858b;
+      --rule: #363d42;
+      --copper: #c98f5e;
+      --copper-ink: #d6a375;
+      --copper-wash: #33291f;
+      --steel: #6ba7c4;
+      --steel-ink: #85b8d1;
+      --steel-wash: #1f2b33;
+      --moss: #63a983;
+      --moss-ink: #7cba97;
+      --moss-wash: #1f2e26;
+      --slate-ink: #a89bc9;
+      --slate-wash: #292434;
+      --code-bg: #14181b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #191d20;
+    --surface: #21262a;
+    --surface-2: #2a3035;
+    --ink: #e6e4de;
+    --ink-soft: #aab1b6;
+    --ink-faint: #7d858b;
+    --rule: #363d42;
+    --copper: #c98f5e;
+    --copper-ink: #d6a375;
+    --copper-wash: #33291f;
+    --steel: #6ba7c4;
+    --steel-ink: #85b8d1;
+    --steel-wash: #1f2b33;
+    --moss: #63a983;
+    --moss-ink: #7cba97;
+    --moss-wash: #1f2e26;
+    --slate-ink: #a89bc9;
+    --slate-wash: #292434;
+    --code-bg: #14181b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px 96px; }
+  header.masthead { padding: 56px 0 8px; border-bottom: 3px solid var(--ink); }
+  .eyebrow {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  h1 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: clamp(26px, 4.5vw, 40px);
+    line-height: 1.12; margin: 10px 0 14px; letter-spacing: -0.01em;
+    text-wrap: balance; font-weight: 700;
+  }
+  .lede { max-width: 62ch; font-size: 17px; color: var(--ink-soft); margin: 0 0 28px; }
+  section { margin-top: 64px; }
+  h2 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 21px; font-weight: 700; margin: 0 0 6px;
+    padding-top: 14px; border-top: 2px solid var(--ink); text-wrap: balance;
+  }
+  .sec-note { color: var(--ink-soft); max-width: 68ch; margin: 4px 0 22px; }
+  h3 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+    margin: 34px 0 10px;
+  }
+  h3 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  thead th {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-align: left; color: var(--ink-faint);
+    padding: 10px 14px; border-bottom: 2px solid var(--rule);
+    background: var(--surface-2);
+  }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.op, code.op {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 13px; white-space: nowrap; font-weight: 600;
+  }
+  td.desc { color: var(--ink-soft); min-width: 240px; }
+  td code, p code, li code, .sec-note code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.86em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px;
+  }
+  .typ {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 10px; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 3px;
+    white-space: nowrap;
+  }
+  .typ-s  { background: var(--steel-wash);  color: var(--steel-ink); }
+  .typ-n  { background: var(--copper-wash); color: var(--copper-ink); }
+  .typ-b  { background: var(--moss-wash);   color: var(--moss-ink); }
+  .typ-m  { background: var(--slate-wash);  color: var(--slate-ink); }
+  .tbl-card {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+    margin: 18px 0; overflow: hidden;
+  }
+  .tbl-head { padding: 14px 18px 12px; border-bottom: 1px solid var(--rule); }
+  .tbl-name {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 15px; font-weight: 700;
+  }
+  .tbl-name .env { color: var(--ink-faint); font-weight: 400; }
+  .tbl-keys {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12.5px; color: var(--ink-soft); margin-top: 4px;
+  }
+  .tbl-keys b { color: var(--ink); }
+  .tbl-card table { font-size: 13.5px; }
+  .tbl-card thead th { background: transparent; }
+  .searchrow {
+    padding: 10px 18px 12px; border-top: 1px solid var(--rule);
+    font-size: 13.5px; color: var(--ink-soft); background: var(--surface-2);
+  }
+  .searchrow b {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
+    margin-right: 6px;
+  }
+  pre.code {
+    background: var(--code-bg); color: var(--code-ink);
+    border-radius: 8px; padding: 20px 22px; overflow-x: auto;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.5; margin: 14px 0;
+  }
+  pre.code .c { color: var(--code-comment); font-style: italic; }
+  pre.code .k { color: var(--code-keyword); }
+  pre.code .t { color: var(--code-type); }
+  pre.code .e { color: var(--code-enum); }
+  ul.conv { padding-left: 20px; max-width: 72ch; }
+  ul.conv li { margin-bottom: 10px; color: var(--ink-soft); }
+  ul.conv li strong { color: var(--ink); }
+  ol.proto { padding-left: 22px; max-width: 74ch; }
+  ol.proto li { margin-bottom: 12px; color: var(--ink-soft); }
+  ol.proto li strong { color: var(--ink); }
+  nav.toc {
+    margin: 26px 0 0; padding: 14px 18px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px;
+  }
+  nav.toc a { color: var(--ink-soft); text-decoration: none; margin-right: 18px; display: inline-block; padding: 2px 0; }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
+  td, th { font-variant-numeric: tabular-nums; }
+  .diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; overflow-x: auto; }
+</style>
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow">Candid Hackathon · Data Model · Aug 2026 · companion to the Unified API spec</div>
+  <h1>DynamoDB Data Model<br>&amp; Materialization Plan</h1>
+  <p class="lede">Table-per-entity DynamoDB design implied by the unified GraphQL API. DynamoDB is the system of record; Algolia (fed by streams) is the search plane; every aggregate the API serves is a materialized snapshot produced by a version-checked debounce pipeline.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#conventions">1 · Conventions</a>
+  <a href="#prefixes">2 · Prefix registry</a>
+  <a href="#radar">3 · Radar tables</a>
+  <a href="#signal">4 · Signal tables</a>
+  <a href="#join">5 · Join tables</a>
+  <a href="#infra">6 · Snapshot &amp; debounce tables</a>
+  <a href="#algolia">7 · Algolia indexes</a>
+  <a href="#pipeline">8 · Materialization pipeline</a>
+</nav>
+
+<section id="conventions">
+  <h2>1 · Conventions</h2>
+  <ul class="conv">
+    <li><strong>Table naming.</strong> Every table is <code>{env}-{repo}--{table}</code>, where <code>env</code> comes from the <code>ENV</code> environment variable — e.g. <code>dev-hackathon-energy-ai--projects</code>. Docs below show the bare <code>--{table}</code> suffix.</li>
+    <li><strong>Key attributes are always <code>pk</code> and <code>sk</code>.</strong> GraphQL <code>ID</code> is derived, never stored: for single-key items <code>id = pk</code>; when both keys exist, <code>id = "{pk}:{sk}"</code>. Resolvers split on the first <code>:</code> to route reads.</li>
+    <li><strong>ID format.</strong> Every entity key is <code>{3-letter prefix}_{ksuid}</code> using segmentio KSUIDs — so keys are globally unique, type-tagged, and roughly time-ordered (KSUIDs sort by creation time, which makes <code>sk</code> ranges chronological for free).</li>
+    <li><strong>Envelope fields on every item.</strong> <code>version</code> (N — optimistic lock, starts at 1, every write does <code>SET version = version + 1</code> with a condition on the read version), <code>created_at</code> (N — epoch <em>seconds</em>), <code>updated_at</code> (N — epoch seconds). Item tables below omit these three for brevity; they are always present.</li>
+    <li><strong>snake_case</strong> for every attribute name.</li>
+    <li><strong>Search lives in Algolia, not GSIs.</strong> Each table card lists its "search by" fields — those become searchable attributes / facets on the corresponding Algolia index (§7). DynamoDB GSIs exist only where a resolver needs an authoritative ordered list (feeds, rosters, funnel membership).</li>
+    <li><strong>TTL.</strong> High-churn tables (<code>feed-events</code>, <code>agent-activity</code>, <code>debounce</code>) carry a <code>ttl</code> (N, epoch seconds) attribute with DynamoDB TTL enabled — 30 days for feeds, 7 days for debounce.</li>
+    <li><strong>Types shown</strong> as DynamoDB types: <span class="typ typ-s">S</span> string · <span class="typ typ-n">N</span> number · <span class="typ typ-b">BOOL</span> · <span class="typ typ-m">M / L</span> map / list.</li>
+  </ul>
+</section>
+
+<section id="prefixes">
+  <h2>2 · Prefix registry</h2>
+  <p class="sec-note">One prefix per entity type. The prefix alone tells any resolver (and any human reading a log line) which table an id lives in.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Prefix</th><th>Entity</th><th>Table</th><th>Key shape</th></tr></thead>
+    <tbody>
+      <tr><td class="op">prj_</td><td class="desc">Project</td><td class="op">--projects</td><td class="desc">pk</td></tr>
+      <tr><td class="op">evt_</td><td class="desc">Source event (filing)</td><td class="op">--source-events</td><td class="desc">pk = prj_, sk = evt_</td></tr>
+      <tr><td class="op">idn_</td><td class="desc">Resolved identity (alias)</td><td class="op">--identities</td><td class="desc">pk = prj_, sk = idn_</td></tr>
+      <tr><td class="op">fev_</td><td class="desc">Feed event (live ticker row)</td><td class="op">--feed-events</td><td class="desc">pk</td></tr>
+      <tr><td class="op">com_</td><td class="desc">Company (the join key)</td><td class="op">--companies</td><td class="desc">pk</td></tr>
+      <tr><td class="op">cnf_</td><td class="desc">Conference</td><td class="op">--conferences</td><td class="desc">pk</td></tr>
+      <tr><td class="op">spk_</td><td class="desc">Speaker fit (person @ conference, scored)</td><td class="op">--speaker-fits</td><td class="desc">pk = cnf_, sk = spk_</td></tr>
+      <tr><td class="op">per_</td><td class="desc">Person / contact</td><td class="op">--people</td><td class="desc">pk</td></tr>
+      <tr><td class="op">seq_</td><td class="desc">Outreach sequence</td><td class="op">--sequences</td><td class="desc">pk</td></tr>
+      <tr><td class="op">enr_</td><td class="desc">Enrollment (person in sequence)</td><td class="op">--enrollments</td><td class="desc">pk = seq_, sk = enr_</td></tr>
+      <tr><td class="op">drf_</td><td class="desc">Email draft</td><td class="op">--email-drafts</td><td class="desc">pk = seq_, sk = drf_</td></tr>
+      <tr><td class="op">eml_</td><td class="desc">Email event (sent/open/reply/bounce)</td><td class="op">--email-events</td><td class="desc">pk = enr_, sk = eml_</td></tr>
+      <tr><td class="op">act_</td><td class="desc">Agent activity row</td><td class="op">--agent-activity</td><td class="desc">pk</td></tr>
+      <tr><td class="op">opp_</td><td class="desc">Opportunity (person × project × slot)</td><td class="op">--opportunities</td><td class="desc">pk</td></tr>
+      <tr><td class="op">svw_</td><td class="desc">Saved view</td><td class="op">--saved-views</td><td class="desc">pk</td></tr>
+      <tr><td class="op">snp_</td><td class="desc">Materialized snapshot (natural key, no KSUID — see §6)</td><td class="op">--snapshots</td><td class="desc">pk = snp_{type}, sk = scope</td></tr>
+      <tr><td class="op">dbn_</td><td class="desc">Debounce marker (natural key — see §6)</td><td class="op">--debounce</td><td class="desc">pk</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="radar">
+  <h2>3 · Track 1 · Project Radar tables</h2>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--projects</div>
+      <div class="tbl-keys"><b>pk</b> prj_{ksuid} · no sk · id = pk · stream → algolia-sync, debounce-writer</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">name</td><td><span class="typ typ-s">S</span></td><td class="desc">"Ranger Creek Energy Center"</td></tr>
+        <tr><td class="op">county / state / region</td><td><span class="typ typ-s">S</span></td><td class="desc">"Bosque" / "TX" / "ERCOT"</td></tr>
+        <tr><td class="op">lat / lng</td><td><span class="typ typ-n">N</span></td><td class="desc">map pin coordinates</td></tr>
+        <tr><td class="op">project_type</td><td><span class="typ typ-s">S</span></td><td class="desc">GAS_TO_POWER | BTM_DATA_CENTER | STORAGE | SOLAR</td></tr>
+        <tr><td class="op">capacity_mw</td><td><span class="typ typ-n">N</span></td><td class="desc">620</td></tr>
+        <tr><td class="op">capacity_is_estimated</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">"est. 550"</td></tr>
+        <tr><td class="op">technology</td><td><span class="typ typ-s">S</span></td><td class="desc">"Natural gas 2×1 combined cycle"</td></tr>
+        <tr><td class="op">queue_id</td><td><span class="typ typ-s">S</span></td><td class="desc">"25INR0482" (ERCOT)</td></tr>
+        <tr><td class="op">stage</td><td><span class="typ typ-s">S</span></td><td class="desc">CONCEPT … COD (8-step enum)</td></tr>
+        <tr><td class="op">stage_confidence</td><td><span class="typ typ-s">S</span></td><td class="desc">HIGH | MED | LOW</td></tr>
+        <tr><td class="op">stage_rationale</td><td><span class="typ typ-s">S</span></td><td class="desc">"Medium because the FEED trigger is press-sourced"</td></tr>
+        <tr><td class="op">stage_assessment</td><td><span class="typ typ-m">M</span></td><td class="desc">{stage, confidence, evidence: [{polarity, title, evt_id, date, is_primary_trigger}]}</td></tr>
+        <tr><td class="op">stage_history</td><td><span class="typ typ-m">L</span></td><td class="desc">full ladder: [{stage, effective_date, trigger, evt_id, is_current}]</td></tr>
+        <tr><td class="op">next_expected_stage</td><td><span class="typ typ-m">M</span></td><td class="desc">{stage, watch_note, typical_lag_months}</td></tr>
+        <tr><td class="op">key_facts</td><td><span class="typ typ-m">L</span></td><td class="desc">[{label, value, provenance, confidence, note, evt_ids}]</td></tr>
+        <tr><td class="op">target_cod / est_fid</td><td><span class="typ typ-s">S</span></td><td class="desc">"2028-Q4" / "2028-Q1"</td></tr>
+        <tr><td class="op">is_core_focus</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">thesis-lens match, computed by scoring job</td></tr>
+        <tr><td class="op">watched</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">"☆ Watch" toggle</td></tr>
+        <tr><td class="op">company_id</td><td><span class="typ typ-s">S</span></td><td class="desc">com_… developer link (the join)</td></tr>
+        <tr><td class="op">sources_refreshed_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s — "sources refreshed 07:42 CT"</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> name + alias names, queue_id, county (Algolia searchable) · stage, project_type, stage_confidence, is_core_focus (facets) · capacity_mw (numeric filter) — <b>GSI</b> <code>by_state</code>: gsi_pk = state, gsi_sk = pk (authoritative map/list query without Scan)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--source-events</div>
+      <div class="tbl-keys"><b>pk</b> prj_{ksuid} · <b>sk</b> evt_{ksuid} · id = {pk}:{sk} · KSUID sk ⇒ Query returns chronological timeline · stream → algolia-sync, debounce-writer</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">occurred_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s of the filing (may differ from ingest time)</td></tr>
+        <tr><td class="op">source_system</td><td><span class="typ typ-s">S</span></td><td class="desc">ERCOT | PUCT | TCEQ | FERC | COUNTY | PRESS | EARNINGS</td></tr>
+        <tr><td class="op">doc_ref</td><td><span class="typ typ-s">S</span></td><td class="desc">"Docket 57214", "Permit 176482"</td></tr>
+        <tr><td class="op">title / summary</td><td><span class="typ typ-s">S</span></td><td class="desc">"Queue entry 25INR0482 accepted"</td></tr>
+        <tr><td class="op">external_url</td><td><span class="typ typ-s">S</span></td><td class="desc">deep link to filing / article</td></tr>
+        <tr><td class="op">identity_id</td><td><span class="typ typ-s">S</span></td><td class="desc">idn_… — which alias filed it ("as RC Energy Holdings LLC")</td></tr>
+        <tr><td class="op">stage_trigger</td><td><span class="typ typ-s">S</span></td><td class="desc">stage enum when this event triggered a stage call, else absent</td></tr>
+        <tr><td class="op">confidence</td><td><span class="typ typ-s">S</span></td><td class="desc">HIGH | MED | LOW extraction confidence</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> doc_ref, title (Algolia searchable) · source_system, stage_trigger (facets) — timeline reads are a plain <code>Query(pk)</code>, filters applied on <code>source_system</code></div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--identities</div>
+      <div class="tbl-keys"><b>pk</b> prj_{ksuid} · <b>sk</b> idn_{ksuid} · id = {pk}:{sk}</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">name</td><td><span class="typ typ-s">S</span></td><td class="desc">"Ranger Creek Power Partners LLC"</td></tr>
+        <tr><td class="op">source_systems</td><td><span class="typ typ-m">L</span></td><td class="desc">["ERCOT","PUCT"] — where this alias appears</td></tr>
+        <tr><td class="op">match_basis</td><td><span class="typ typ-s">S</span></td><td class="desc">"registered agent + site coords"</td></tr>
+        <tr><td class="op">match_score</td><td><span class="typ typ-n">N</span></td><td class="desc">0.99</td></tr>
+        <tr><td class="op">match_signals</td><td><span class="typ typ-m">L</span></td><td class="desc">["shared registered agent (CT Corporation)", "site coords within 0.4 mi"]</td></tr>
+        <tr><td class="op">merged_automatically</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">false once an analyst confirms via confirmEntityMatch</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> name (Algolia searchable on idx_projects as nested alias names — omnibox finds a project by any alias)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--feed-events</div>
+      <div class="tbl-keys"><b>pk</b> fev_{ksuid} · no sk · ttl 30d · stream → debounce-writer, event-bus publisher (WSS)</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">source</td><td><span class="typ typ-s">S</span></td><td class="desc">ERCOT | PUCT | TCEQ | FERC | COUNTY | PRESS | SYS</td></tr>
+        <tr><td class="op">headline</td><td><span class="typ typ-s">S</span></td><td class="desc">"Air permit application filed"</td></tr>
+        <tr><td class="op">project_id / project_name</td><td><span class="typ typ-s">S</span></td><td class="desc">prj_… + denormalized name</td></tr>
+        <tr><td class="op">county</td><td><span class="typ typ-s">S</span></td><td class="desc"></td></tr>
+        <tr><td class="op">stage_from / stage_to</td><td><span class="typ typ-s">S</span></td><td class="desc">present on SYS stage-change rows</td></tr>
+        <tr><td class="op">confidence</td><td><span class="typ typ-s">S</span></td><td class="desc">HIGH | MED | LOW</td></tr>
+        <tr><td class="op">occurred_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s</td></tr>
+        <tr><td class="op">doc_ref</td><td><span class="typ typ-s">S</span></td><td class="desc">docket / queue number</td></tr>
+        <tr><td class="op">day</td><td><span class="typ typ-s">S</span></td><td class="desc">"2026-08-08" — GSI partition for time-ordered reads</td></tr>
+        <tr><td class="op">ttl</td><td><span class="typ typ-n">N</span></td><td class="desc">occurred_at + 30d</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> — not indexed in Algolia (ephemeral) — <b>GSI</b> <code>by_day</code>: gsi_pk = day, gsi_sk = pk (KSUID ⇒ time-ordered; <code>feedEvents</code> queries today + yesterday, newest first, cursor = last pk)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--companies</div>
+      <div class="tbl-keys"><b>pk</b> com_{ksuid} · no sk · stream → algolia-sync</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">name</td><td><span class="typ typ-s">S</span></td><td class="desc">"Lonestar Digital Infrastructure"</td></tr>
+        <tr><td class="op">company_type</td><td><span class="typ typ-s">S</span></td><td class="desc">OWNER_OPERATOR | DEVELOPER | UTILITY | VENDOR | END_USER</td></tr>
+        <tr><td class="op">fte_estimate</td><td><span class="typ typ-n">N</span></td><td class="desc">"~40 FTE" fit-reason input</td></tr>
+        <tr><td class="op">project_ids / person_ids</td><td><span class="typ typ-m">L</span></td><td class="desc">adjacency lists for the join (small cardinality; maintained by ingestion)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> name (Algolia searchable) · company_type (facet)</div>
+  </div>
+</section>
+<section id="signal">
+  <h2>4 · Track 2 · Speaker Signal tables</h2>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--conferences</div>
+      <div class="tbl-keys"><b>pk</b> cnf_{ksuid} · no sk · stream → algolia-sync, debounce-writer</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">name / venue / city / region</td><td><span class="typ typ-s">S</span></td><td class="desc">"DTECH Data Centers &amp; AI" · "Kay Bailey Hutchison Center" · "Dallas, TX"</td></tr>
+        <tr><td class="op">start_date / end_date</td><td><span class="typ typ-s">S</span></td><td class="desc">"2026-10-13" ISO dates (calendar math), days_until derived client-side</td></tr>
+        <tr><td class="op">is_new / detected_at / detection_source</td><td><span class="typ typ-m">M</span></td><td class="desc">NEW badge provenance</td></tr>
+        <tr><td class="op">first_edition</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">no roster history</td></tr>
+        <tr><td class="op">agenda_status</td><td><span class="typ typ-s">S</span></td><td class="desc">AGENDA_LIVE | PARSING | NOT_PUBLISHED</td></tr>
+        <tr><td class="op">agenda_version</td><td><span class="typ typ-n">N</span></td><td class="desc">"AGENDA v6"</td></tr>
+        <tr><td class="op">last_crawl_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s</td></tr>
+        <tr><td class="op">expected_agenda_month / watch_cadence</td><td><span class="typ typ-s">S</span></td><td class="desc">"2026-09" · DAILY | WEEKLY</td></tr>
+        <tr><td class="op">heat_score / heat_basis</td><td><span class="typ typ-n">N</span> <span class="typ typ-s">S</span></td><td class="desc">0–100 · CONFIRMED | PROJECTED | BUILDING | NONE — written by scoring job, not computed at read</td></tr>
+        <tr><td class="op">stats</td><td><span class="typ typ-m">M</span></td><td class="desc">{speakers_parsed, icp_fit_count, exec_level_fit_count, enriched_count, in_sequence_count} — maintained by crawler + mutations</td></tr>
+        <tr><td class="op">parse_job</td><td><span class="typ typ-m">M</span></td><td class="desc">{started_at, speakers_found, scored_count, fits_so_far, percent_complete} while PARSING, else absent</td></tr>
+        <tr><td class="op">prior_year_rosters</td><td><span class="typ typ-m">L</span></td><td class="desc">[{year, speaker_count, icp_fit_count}] — drives projected heat</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> name, city, venue (Algolia searchable) · agenda_status, heat_basis, region (facets) · heat_score, start_date (numeric sort/filter) — <b>GSI</b> <code>by_start</code>: gsi_pk = "ALL", gsi_sk = start_date (authoritative calendar-window Query)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--speaker-fits</div>
+      <div class="tbl-keys"><b>pk</b> cnf_{ksuid} · <b>sk</b> spk_{ksuid} · id = {pk}:{sk} · stream → algolia-sync, debounce-writer</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">person_id</td><td><span class="typ typ-s">S</span></td><td class="desc">per_… canonical contact</td></tr>
+        <tr><td class="op">name / title / company_name / company_type</td><td><span class="typ typ-s">S</span></td><td class="desc">denormalized for roster rows (source of truth on people/companies)</td></tr>
+        <tr><td class="op">session</td><td><span class="typ typ-m">M</span></td><td class="desc">{title, starts_at, track, room}</td></tr>
+        <tr><td class="op">icp_score</td><td><span class="typ typ-n">N</span></td><td class="desc">0–100, written by scoring job</td></tr>
+        <tr><td class="op">score_padded</td><td><span class="typ typ-s">S</span></td><td class="desc">"087" zero-padded — GSI sort key (DDB sorts N keys fine; padded S kept for composite sk reuse)</td></tr>
+        <tr><td class="op">fit_band</td><td><span class="typ typ-s">S</span></td><td class="desc">STRONG_FIT | GOOD_FIT | WEAK_FIT (server thresholds)</td></tr>
+        <tr><td class="op">topic_heat / signal_tag</td><td><span class="typ typ-s">S</span></td><td class="desc">HOT | WARM | GENERIC · "BTM POWER", "SPEED-TO-POWER"</td></tr>
+        <tr><td class="op">reasons</td><td><span class="typ typ-m">M</span></td><td class="desc">{title_signal: {matched, value}, session_signal, company_signal}</td></tr>
+        <tr><td class="op">enrichment_status</td><td><span class="typ typ-s">S</span></td><td class="desc">ENRICHED | ENRICHING | NOT_ENRICHED</td></tr>
+        <tr><td class="op">has_email / has_linkedin</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">enriched channels</td></tr>
+        <tr><td class="op">in_sequence</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">"+ Sequence" toggle state</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> name, title, company_name, session title (Algolia searchable) · fit_band, topic_heat, track, company_type, enrichment_status (facets) · icp_score (numeric) — <b>GSI</b> <code>by_score</code>: gsi_pk = pk (conference), gsi_sk = score_padded (roster sorted by ICP without client sort)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--people</div>
+      <div class="tbl-keys"><b>pk</b> per_{ksuid} · no sk · stream → algolia-sync, debounce-writer (funnel snapshots)</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">full_name / title</td><td><span class="typ typ-s">S</span></td><td class="desc">"Dana Whitfield" · "Dir. Grid Modernization"</td></tr>
+        <tr><td class="op">company_id / company_name</td><td><span class="typ typ-s">S</span></td><td class="desc">com_… + denorm</td></tr>
+        <tr><td class="op">icp_score</td><td><span class="typ typ-n">N</span></td><td class="desc">0–100</td></tr>
+        <tr><td class="op">is_warm</td><td><span class="typ typ-b">BOOL</span></td><td class="desc"></td></tr>
+        <tr><td class="op">email / linkedin_url</td><td><span class="typ typ-s">S</span></td><td class="desc">from enrichment; email corrected via updatePersonEmail</td></tr>
+        <tr><td class="op">funnel_stage</td><td><span class="typ typ-s">S</span></td><td class="desc">IDENTIFIED … CONVERSATION_BOOKED</td></tr>
+        <tr><td class="op">stage_entered_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s — days_at_stage derived</td></tr>
+        <tr><td class="op">funnel_history</td><td><span class="typ typ-m">L</span></td><td class="desc">[{stage, entered_at, conference_id}] — feeds monthly funnel snapshots</td></tr>
+        <tr><td class="op">conference_ids</td><td><span class="typ typ-m">L</span></td><td class="desc">which conferences this person was identified at</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> full_name, company_name, title (Algolia searchable) · funnel_stage, is_warm, company_type (facets) — <b>GSI</b> <code>by_funnel_stage</code>: gsi_pk = funnel_stage, gsi_sk = stage_entered_at (funnelStagePeople sorted by days-at-stage)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--sequences</div>
+      <div class="tbl-keys"><b>pk</b> seq_{ksuid} · no sk</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">name / status</td><td><span class="typ typ-s">S</span></td><td class="desc">"DTECH 2027 — Speaker Outreach" · LIVE | PAUSED</td></tr>
+        <tr><td class="op">conference_id</td><td><span class="typ typ-s">S</span></td><td class="desc">cnf_… anchor event (T-offsets computed from its start_date)</td></tr>
+        <tr><td class="op">steps</td><td><span class="typ typ-m">L</span></td><td class="desc">bounded (5): [{number, name, kind, offset_days, scheduled_at, status, stats: {sent, opened, replied, bounced, drafts_queued, needs_review}, drafts_generate_at}]</td></tr>
+        <tr><td class="op">stats</td><td><span class="typ typ-m">M</span></td><td class="desc">{enrolled, replied, meetings_booked, bounced} — updated by email-event writers</td></tr>
+        <tr><td class="op">identified_pool_count</td><td><span class="typ typ-n">N</span></td><td class="desc">"7 OF 31 IDENTIFIED" denominator</td></tr>
+        <tr><td class="op">last_synced_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> name (Algolia searchable) · status, conference_id (facets)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--enrollments</div>
+      <div class="tbl-keys"><b>pk</b> seq_{ksuid} · <b>sk</b> enr_{ksuid} · id = {pk}:{sk} · stream → debounce-writer</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">person_id / person_name / person_title / company_name</td><td><span class="typ typ-s">S</span></td><td class="desc">per_… + denorm for roster rows</td></tr>
+        <tr><td class="op">current_step</td><td><span class="typ typ-n">N</span></td><td class="desc">1–5</td></tr>
+        <tr><td class="op">state</td><td><span class="typ typ-s">S</span></td><td class="desc">ACTIVE | EXITED | HALTED (+ state_label for UI: "BOUNCED — FIX EMAIL")</td></tr>
+        <tr><td class="op">per_step_activity</td><td><span class="typ typ-m">L</span></td><td class="desc">[{step, status, open_count, at}] — status: SENT | OPENED | REPLIED | BOUNCED | MEETING_BOOKED | QUEUED | NOT_REACHED</td></tr>
+        <tr><td class="op">heat_score</td><td><span class="typ typ-n">N</span></td><td class="desc">roster sort key ("sorted by heat")</td></tr>
+        <tr><td class="op">exit_reason</td><td><span class="typ typ-s">S</span></td><td class="desc">"exited — replied at step 1"</td></tr>
+        <tr><td class="op">meeting</td><td><span class="typ typ-m">M</span></td><td class="desc">{at, location} when booked ("WED MAR 10 · 9:30 · BOOTH #412")</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> — roster read is <code>Query(pk)</code>, heat sort client-side (≤ tens of rows) — <b>GSI</b> <code>by_person</code>: gsi_pk = person_id, gsi_sk = pk (all sequences a person is enrolled in)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--email-drafts</div>
+      <div class="tbl-keys"><b>pk</b> seq_{ksuid} · <b>sk</b> drf_{ksuid} · id = {pk}:{sk}</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">step_number</td><td><span class="typ typ-n">N</span></td><td class="desc">sequenceDrafts filters on this (small N per sequence — FilterExpression, no GSI)</td></tr>
+        <tr><td class="op">person_id / recipient_email</td><td><span class="typ typ-s">S</span></td><td class="desc"></td></tr>
+        <tr><td class="op">subject</td><td><span class="typ typ-s">S</span></td><td class="desc"></td></tr>
+        <tr><td class="op">body_html</td><td><span class="typ typ-s">S</span></td><td class="desc">inline (drafts are a few KB — far under the 400 KB item cap); move to S3 pointer only if templates balloon</td></tr>
+        <tr><td class="op">personalizations</td><td><span class="typ typ-m">L</span></td><td class="desc">[{text, source_label, source_url}] — highlighted provenance spans</td></tr>
+        <tr><td class="op">status</td><td><span class="typ typ-s">S</span></td><td class="desc">QUEUED | APPROVED | SENT | SKIPPED</td></tr>
+        <tr><td class="op">send_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s</td></tr>
+        <tr><td class="op">needs_review</td><td><span class="typ typ-b">BOOL</span></td><td class="desc">"1 needs review" badge</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> — none (panel reads are Query(pk) + filter; not in Algolia)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--email-events</div>
+      <div class="tbl-keys"><b>pk</b> enr_{ksuid} · <b>sk</b> eml_{ksuid} · id = {pk}:{sk} · stream → debounce-writer (sequence stats, funnel)</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">kind</td><td><span class="typ typ-s">S</span></td><td class="desc">SENT | OPENED | REPLIED | BOUNCED | MEETING_BOOKED</td></tr>
+        <tr><td class="op">step_number</td><td><span class="typ typ-n">N</span></td><td class="desc"></td></tr>
+        <tr><td class="op">occurred_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s (KSUID sk keeps Query chronological)</td></tr>
+        <tr><td class="op">meta</td><td><span class="typ typ-m">M</span></td><td class="desc">provider message id, bounce reason, open count increment</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> — none; enrollmentActivity is Query(pk). Writers also update the parent enrollment + sequence stats.</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--agent-activity</div>
+      <div class="tbl-keys"><b>pk</b> act_{ksuid} · no sk · ttl 30d</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">type</td><td><span class="typ typ-s">S</span></td><td class="desc">PARSE_STARTED | AGENDA_RECHECKED | AGENDA_CHECKED_UNPUBLISHED | EVENT_DETECTED | REPARSED_NO_CHANGES</td></tr>
+        <tr><td class="op">conference_id / conference_name</td><td><span class="typ typ-s">S</span></td><td class="desc"></td></tr>
+        <tr><td class="op">detail</td><td><span class="typ typ-s">S</span></td><td class="desc">"331 speakers found", "+2 ICP fits"</td></tr>
+        <tr><td class="op">day / ttl</td><td><span class="typ typ-s">S</span> <span class="typ typ-n">N</span></td><td class="desc">GSI partition · created_at + 30d</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> — <b>GSI</b> <code>by_day</code>: gsi_pk = day, gsi_sk = pk (same pattern as feed-events; <code>agentActivity(since)</code> reads newest first)</div>
+  </div>
+</section>
+<section id="join">
+  <h2>5 · The Join tables</h2>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--opportunities</div>
+      <div class="tbl-keys"><b>pk</b> opp_{ksuid} · no sk · written by the join/scoring job whenever projects, people, or speaker-fits change · stream → algolia-sync, debounce-writer</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">person_id / project_id / conference_id / speaker_fit_id</td><td><span class="typ typ-s">S</span></td><td class="desc">the join edges</td></tr>
+        <tr><td class="op">match_score</td><td><span class="typ typ-n">N</span></td><td class="desc">0–10 decimal — blends ICP fit, stage momentum, days-until; written by scorer</td></tr>
+        <tr><td class="op">score_padded</td><td><span class="typ typ-s">S</span></td><td class="desc">"098" — GSI sort key (score × 10, padded)</td></tr>
+        <tr><td class="op">why_now</td><td><span class="typ typ-s">S</span></td><td class="desc">"entered FEED 12 days ago · EPC not yet awarded"</td></tr>
+        <tr><td class="op">speaking_slot</td><td><span class="typ typ-m">M</span></td><td class="desc">{conference_name, starts_at, talk_title}</td></tr>
+        <tr><td class="op">person / project denorm</td><td><span class="typ typ-m">M</span></td><td class="desc">{name, title, company, icp_score, is_warm} · {name, stage, stage_confidence, capacity_mw, county} — row renders without fan-out</td></tr>
+        <tr><td class="op">event_starts_at</td><td><span class="typ typ-n">N</span></td><td class="desc">epoch s — days_until derived</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> person name, project name, company (Algolia searchable) · conference_id, project stage, is_warm (facets) · match_score, event_starts_at (numeric sorts) — <b>GSI</b> <code>by_score</code>: gsi_pk = "ALL", gsi_sk = score_padded (authoritative BEST_NOW list; single partition is fine at this cardinality)</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--saved-views</div>
+      <div class="tbl-keys"><b>pk</b> svw_{ksuid} · no sk</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">name</td><td><span class="typ typ-s">S</span></td><td class="desc">"Stage FEL-1→FEED · TX · 120 days"</td></tr>
+        <tr><td class="op">filter</td><td><span class="typ typ-m">M</span></td><td class="desc">serialized OpportunityFilter</td></tr>
+        <tr><td class="op">user_id</td><td><span class="typ typ-s">S</span></td><td class="desc">single-user at hackathon scale; GSI later if needed</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> — none (Scan; tiny table)</div>
+  </div>
+</section>
+
+<section id="infra">
+  <h2>6 · Snapshot &amp; debounce tables</h2>
+  <p class="sec-note">Every aggregate the API serves (<code>portfolioStats</code>, <code>stageDistribution</code>, <code>funnelReport</code>, <code>conferenceCalendar</code> summary, movers) is a <strong>materialized snapshot item</strong> — resolvers only ever <code>GetItem</code>/<code>Query</code> these. These two tables deliberately break the KSUID rule: they are keyed by <em>natural keys</em> so re-materialization is idempotent (same scope ⇒ same item, overwritten in place).</p>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--snapshots</div>
+      <div class="tbl-keys"><b>pk</b> snp_{type} · <b>sk</b> {scope} · id = {pk}:{sk} · written only by the materializer λ</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>pk (type)</th><th>sk (scope)</th><th>payload contents</th><th>Feeds resolver</th></tr></thead>
+      <tbody>
+        <tr><td class="op">snp_pfl</td><td class="op">latest · {iso_week}</td><td class="desc">tracked_projects, new_this_week, pipeline_capacity_gw, stage_changes_this_week, into_feed_plus, core_focus counts, pre_feed_gw, movers: [{project_id, name, from_stage, to_stage, occurred_at}]</td><td class="desc">portfolioStats, moversThisWeek</td></tr>
+        <tr><td class="op">snp_std</td><td class="op">latest · latest:{lens}</td><td class="desc">stages: [{stage, count, capacity_gw}]</td><td class="desc">stageDistribution</td></tr>
+        <tr><td class="op">snp_fnl</td><td class="op">{yyyy-mm}:ALL · {yyyy-mm}:{cnf_id}</td><td class="desc">total_people, stages: [{stage, count, conversion_from_prev_pct, drop_off}], end_to_end_pct; deltas + sparkline come from reading 6 sibling months in one BatchGet</td><td class="desc">funnelReport</td></tr>
+        <tr><td class="op">snp_cal</td><td class="op">{yyyy-mm}:{window_months}</td><td class="desc">upcoming_count, agendas_live_count, parsing_count, awaiting_count, confirmed_icp_fits_total</td><td class="desc">conferenceCalendar.summary</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Envelope extras</b> <code>materialized_version</code> (N — last debounce version applied, the write condition) · <code>computed_at</code> (N) · payload in a single <code>data</code> (M) attribute</div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <div class="tbl-name"><span class="env">{env}-{repo}</span>--debounce</div>
+      <div class="tbl-keys"><b>pk</b> dbn_{snapshot pk}:{scope} (e.g. <code>dbn_snp_fnl:2026-08:ALL</code>) · no sk · ttl 7d · stream → debounce-dispatch λ</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attribute</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="op">version</td><td><span class="typ typ-n">N</span></td><td class="desc">monotonic per key — every touch is <code>UpdateItem … ADD version 1</code>; this is the number the whole pipeline compares</td></tr>
+        <tr><td class="op">source_table / source_pk</td><td><span class="typ typ-s">S</span></td><td class="desc">hint: what changed last (debugging only, not used by logic)</td></tr>
+        <tr><td class="op">ttl</td><td><span class="typ typ-n">N</span></td><td class="desc">updated_at + 7d — idle keys evaporate</td></tr>
+      </tbody>
+    </table></div>
+    <div class="searchrow"><b>Search by</b> — none. Note <code>version</code> here is the debounce counter itself; the standard envelope's optimistic-lock semantics don't apply to this table.</div>
+  </div>
+</section>
+<section id="algolia">
+  <h2>7 · Algolia indexes (search only)</h2>
+  <p class="sec-note">Algolia serves the ⌘K omnibox and filtered list search — nothing else. Aggregates are <em>not</em> read from Algolia (they're snapshots, §6), and authoritative ordered lists come from DDB GSIs. Index names follow the table convention: <code>{env}-{repo}--idx-{entity}</code>. objectID = the DDB <code>id</code> (<code>pk</code> or <code>pk:sk</code>), so a search hit resolves straight to a GetItem.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Index</th><th>Source table</th><th>Searchable attributes</th><th>Facets / numeric</th></tr></thead>
+    <tbody>
+      <tr><td class="op">idx-projects</td><td class="op">--projects (+ alias names from --identities)</td><td class="desc">name, alias_names, county, queue_id</td><td class="desc">stage, project_type, stage_confidence, is_core_focus · capacity_mw</td></tr>
+      <tr><td class="op">idx-source-events</td><td class="op">--source-events</td><td class="desc">title, doc_ref, summary</td><td class="desc">source_system, stage_trigger</td></tr>
+      <tr><td class="op">idx-companies</td><td class="op">--companies</td><td class="desc">name</td><td class="desc">company_type</td></tr>
+      <tr><td class="op">idx-conferences</td><td class="op">--conferences</td><td class="desc">name, city, venue</td><td class="desc">agenda_status, heat_basis, region · heat_score, start_date</td></tr>
+      <tr><td class="op">idx-speaker-fits</td><td class="op">--speaker-fits</td><td class="desc">name, title, company_name, session.title</td><td class="desc">fit_band, topic_heat, session.track, company_type, enrichment_status · icp_score</td></tr>
+      <tr><td class="op">idx-people</td><td class="op">--people</td><td class="desc">full_name, company_name, title</td><td class="desc">funnel_stage, is_warm · icp_score</td></tr>
+      <tr><td class="op">idx-opportunities</td><td class="op">--opportunities</td><td class="desc">person.name, project.name, person.company</td><td class="desc">conference_id, project.stage, person.is_warm · match_score, event_starts_at</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sec-note">The omnibox <code>search(query)</code> resolver is one Algolia multi-index query across idx-projects, idx-people, idx-conferences, idx-companies; structured list filters (roster min-score chips, calendar heat filter) hit the entity index with facet filters.</p>
+</section>
+
+<section id="pipeline">
+  <h2>8 · Materialization pipeline</h2>
+  <p class="sec-note">One generic, version-checked debounce pipeline serves every snapshot type. The invariant: <strong>a snapshot is only ever overwritten by a computation that observed a newer debounce version than the one stored</strong> — bursts coalesce, stale recomputes lose, and the last write always reflects the latest data.</p>
+
+  <div class="diagram">
+  <pre class="mermaid">
+flowchart LR
+  W[entity write<br/>projects · people · feed-events<br/>conferences · speaker-fits<br/>enrollments · email-events · opportunities] --stream--> DW[debounce-writer λ<br/>maps change → snapshot keys]
+  W --stream--> AS[algolia-sync λ] --> ALG[(idx-*)]
+  DW --"UpdateItem ADD version 1"--> DB[(--debounce<br/>dbn_snp_fnl:2026-08:ALL<br/>version 42)]
+  DB --stream--> DP[debounce-dispatch λ] --"send {key, version:42}<br/>DelaySeconds:10"--> Q[[SQS<br/>materialize-queue]]
+  Q --> M[materializer λ]
+  M --"1· GetItem debounce<br/>version &gt; 42? → drop"--> DB
+  M --"2· recompute from<br/>entity tables"--> W2[(entity tables)]
+  M --"3· conditional write<br/>materialized_version &lt; 42"--> S[(--snapshots<br/>snp_fnl : 2026-08:ALL)]
+  </pre>
+  </div>
+
+  <h3>Protocol, step by step</h3>
+  <ol class="proto">
+    <li><strong>Entity write.</strong> Any writer (ingestion, scoring job, mutation resolver) updates an entity table normally. No writer knows the pipeline exists.</li>
+    <li><strong>Debounce touch.</strong> The table's stream invokes <code>debounce-writer</code>, which maps the change to the snapshot keys it affects (e.g. a <code>people</code> funnel_stage change → <code>dbn_snp_fnl:{month}:ALL</code> and <code>dbn_snp_fnl:{month}:{cnf_id}</code>) and touches each with <code>UpdateItem … ADD version 1</code>. The returned <code>version</code> is strictly monotonic per key.</li>
+    <li><strong>Dispatch with delay.</strong> The debounce table's own stream invokes <code>debounce-dispatch</code>, which sends <code>{key, version}</code> to SQS with <code>DelaySeconds: 10</code>. A burst of N writes produces N messages but versions 1…N — only the last one will survive the checks.</li>
+    <li><strong>Freshness check (cheap).</strong> Ten seconds later <code>materializer</code> receives <code>{key, version: 42}</code>. It reads the debounce item: if <code>debounce.version &gt; 42</code>, a newer message is already in flight — <strong>do nothing</strong>, delete the message.</li>
+    <li><strong>Recompute.</strong> Otherwise it recomputes the aggregate from the entity tables (Query per stage, per month bucket, etc. — hackathon cardinalities make this cheap).</li>
+    <li><strong>Conditional write.</strong> It writes the snapshot with <code>ConditionExpression: attribute_not_exists(materialized_version) OR materialized_version &lt; :v</code>, setting <code>materialized_version = 42</code> in the same write. A concurrent materializer that finished later with an older version fails the condition and is discarded. This is the "write last updated monotonic version" step — the snapshot itself records the version it reflects.</li>
+    <li><strong>Failure behavior.</strong> Lambda errors → SQS redelivery (at-least-once); the version checks make redelivery idempotent. Idle debounce keys expire via TTL after 7 days.</li>
+  </ol>
+
+  <h3>Change → snapshot routing</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Source table change</th><th>Debounce keys touched</th></tr></thead>
+    <tbody>
+      <tr><td class="desc">--projects (stage, capacity, core-focus, new/deleted)</td><td class="op">dbn_snp_pfl:latest · dbn_snp_pfl:{iso_week} · dbn_snp_std:latest</td></tr>
+      <tr><td class="desc">--feed-events (SYS stage-change rows)</td><td class="op">dbn_snp_pfl:{iso_week}</td></tr>
+      <tr><td class="desc">--people (funnel_stage transitions)</td><td class="op">dbn_snp_fnl:{month}:ALL · dbn_snp_fnl:{month}:{cnf_id}</td></tr>
+      <tr><td class="desc">--email-events / --enrollments (replies, meetings, bounces)</td><td class="op">dbn_snp_fnl:{month}:… (via person funnel effects)</td></tr>
+      <tr><td class="desc">--conferences (detected, agenda status, heat, stats)</td><td class="op">dbn_snp_cal:{month}:{window}</td></tr>
+      <tr><td class="desc">--speaker-fits (parse/score/enrich)</td><td class="op">dbn_snp_cal:… (fit totals) — conference.stats itself is updated directly by the crawler</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Assumptions carried forward</h3>
+  <ul class="conv">
+    <li><strong>ENV</strong> env var supplies <code>{env}</code>; repo segment is <code>hackathon-energy-ai</code>.</li>
+    <li>Optimistic-lock <code>version</code> starts at 1 and increments on every write; writers retry on conditional failure.</li>
+    <li>Map bounding-box filtering is client-side — Texas cardinality (~150 projects) means the full set ships to the map; no geo GSI.</li>
+    <li>Draft <code>body_html</code> stays inline in DynamoDB (few KB each); S3 offload only if items approach the 400 KB cap.</li>
+    <li>The WSS event-bus publisher (from the API spec) hangs off the <code>--feed-events</code> stream — same stream, third consumer.</li>
+  </ul>
+</section>
+<script>
+  document.querySelectorAll('pre.code').forEach(function (pre) {
+    var esc = function (s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    };
+    pre.innerHTML = pre.textContent.split('\n').map(function (line) {
+      var m = line.match(/^(\s*)(#.*)$/);
+      if (m) return esc(m[1]) + '<span class="c">' + esc(m[2]) + '</span>';
+      return esc(line);
+    }).join('\n');
+  });
+</script>
+<!-- SECTIONS -->
+</div>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs"; mermaid.initialize({ startOnLoad: true, theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "neutral" });</script>
+</html>

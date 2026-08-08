@@ -8,7 +8,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/savaki/hackathon-energy-ai/lambda/internal/auth"
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/store"
 )
 
@@ -18,12 +17,6 @@ type memoryStore struct {
 
 func (s memoryStore) List(context.Context) ([]store.Project, error) {
 	return s.projects, nil
-}
-
-func TestNewRequiresAuthService(t *testing.T) {
-	if _, err := New(Options{}); err == nil {
-		t.Fatal("expected missing auth service error")
-	}
 }
 
 func TestHealthIsPublic(t *testing.T) {
@@ -77,7 +70,7 @@ func TestGraphQLRouteUsesSharedSchema(t *testing.T) {
 }
 
 func TestFrontendDoesNotRequireAuthentication(t *testing.T) {
-	h, err := New(Options{Auth: &auth.Service{}})
+	h, err := New(Options{})
 	if err != nil {
 		t.Fatalf("build app: %v", err)
 	}
@@ -92,7 +85,6 @@ func newTestApp(t *testing.T, projects []store.Project) http.Handler {
 	t.Helper()
 	h, err := New(Options{
 		Store: memoryStore{projects: projects},
-		Auth:  &auth.Service{Disabled: true},
 	})
 	if err != nil {
 		t.Fatalf("build app: %v", err)

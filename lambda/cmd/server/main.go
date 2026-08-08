@@ -1,9 +1,6 @@
 // server runs the Go side of the application locally: the embedded production
-// frontend (if built), GraphQL, and the auth endpoints. For frontend HMR,
-// browse Vite on :5173; it proxies the Go-owned routes here on :8080.
-//
-// Auth is disabled by default so the server runs offline; to exercise the
-// real login flow set AUTH_DISABLED=false, SECRET_NAME, and BASE_URL.
+// frontend (if built) and GraphQL. For frontend HMR, browse Vite on :5173; it
+// proxies the Go-owned routes here on :8080.
 package main
 
 import (
@@ -14,7 +11,6 @@ import (
 	"time"
 
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/app"
-	"github.com/savaki/hackathon-energy-ai/lambda/internal/auth"
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/gql"
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/store"
 )
@@ -67,16 +63,6 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
-	if os.Getenv("AUTH_DISABLED") == "" {
-		os.Setenv("AUTH_DISABLED", "true")
-		log.Printf("AUTH_DISABLED not set; disabling auth for local dev")
-	}
-	if os.Getenv("BASE_URL") == "" {
-		// OAuth returns through Vite in the normal local workflow; Vite proxies
-		// /callback back to this server. Cookies are host-scoped, not port-scoped.
-		os.Setenv("BASE_URL", "http://localhost:5173")
-	}
-
 	var st gql.Store
 	if os.Getenv("TABLE_NAME") != "" {
 		s, err := store.New(ctx)
@@ -90,7 +76,7 @@ func main() {
 		log.Printf("TABLE_NAME not set; using in-memory store with sample data")
 	}
 
-	h, err := app.New(app.Options{Store: st, Auth: auth.New(), GraphiQL: true})
+	h, err := app.New(app.Options{Store: st, GraphiQL: true})
 	if err != nil {
 		log.Fatalf("build handler: %v", err)
 	}

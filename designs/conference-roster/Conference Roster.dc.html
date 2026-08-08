@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efedea;}
+a{color:#a87a58;} a:hover{color:#8a5a36;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+</style>
+</helmet>
+<section style="padding:48px;display:flex;flex-direction:column;gap:24px;font-family:'DM Sans',sans-serif;color:#2c2825;min-width:max-content;">
+  <div style="max-width:900px;display:flex;flex-direction:column;gap:6px;">
+    <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em;">Candid Origination — single-conference speaker roster, three passes</div>
+    <div style="font-size:13px;color:#7a7268;">Same data, same header, same filters. What varies: how score and reason share the row, and whether the person or the session topic leads. <a href="#1a">1a</a> continuous ledger · <a href="#1b">1b</a> dossier cards · <a href="#1c">1c</a> banded, topic-first. Filters are live and shared across all three.</div>
+  </div>
+  <div style="display:flex;gap:56px;align-items:flex-start;">
+
+    <!-- ══════════ 1a LEDGER ══════════ -->
+    <div id="1a" data-screen-label="1a Ledger" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:baseline;gap:10px;max-width:1100px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;background:#2c2825;color:#fff;padding:3px 8px;border-radius:6px;">1a</span>
+        <span style="font-size:13px;color:#7a7268;">Ledger — continuous rank, person-first, one row per speaker. Reason as a sub-line. Maximum scan density.</span>
+      </div>
+      <div style="width:1220px;background:#f7f5f2;border:1px solid rgba(0,0,0,0.08);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div style="height:52px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:12px;padding:0 28px;">
+          <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em;">Candid</span>
+          <div style="width:1px;height:18px;background:rgba(0,0,0,0.1);"></div>
+          <span style="font-size:13px;color:#7a7268;">Conferences</span>
+          <span style="font-size:12px;color:#a39e96;">/</span>
+          <span style="font-size:13px;font-weight:500;">DTECH Data Centers &amp; AI</span>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.05em;color:#a39e96;display:flex;align-items:center;gap:7px;"><span style="width:6px;height:6px;border-radius:50%;background:#4a9c6e;animation:pulse 2.4s ease infinite;"></span>LAST CRAWL 2H AGO · AGENDA v6</span>
+        </div>
+        <div style="padding:22px 28px 18px;display:flex;align-items:flex-end;gap:32px;border-bottom:1px solid rgba(0,0,0,0.06);background:#ffffff;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:23px;font-weight:700;letter-spacing:-0.02em;">DTECH Data Centers &amp; AI</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.06em;background:#2c2825;color:#f7f5f2;padding:4px 10px;border-radius:6px;white-space:nowrap;">T−{{ daysOut }} DAYS</span>
+            </div>
+            <span style="font-size:13px;color:#7a7268;">Oct 13–15, 2026 · Kay Bailey Hutchison Center · Dallas, TX</span>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:32px;">
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;">214</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">Speakers parsed</div></div>
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:#a87a58;">31</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">ICP fits</div></div>
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:#3d8b63;">22</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">Enriched</div></div>
+          </div>
+        </div>
+        <div style="padding:11px 28px;display:flex;align-items:center;gap:8px;background:#faf6f1;border-bottom:1px solid rgba(0,0,0,0.06);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;margin-right:2px;">Min score</span>
+          <button style="{{ fAll }}" onClick="{{ mAll }}">All</button>
+          <button style="{{ f70 }}" onClick="{{ m70 }}">70+</button>
+          <button style="{{ f85 }}" onClick="{{ m85 }}">85+</button>
+          <div style="width:1px;height:18px;background:rgba(0,0,0,0.08);margin:0 4px;"></div>
+          <select style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#7a7268;"><option>Company: all types</option><option>Owner-operator</option><option>Developer</option><option>Utility</option><option>Vendor</option></select>
+          <select style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#7a7268;"><option>Track: all</option><option>Power &amp; Grid</option><option>Development</option><option>Construction</option><option>Sustainability</option></select>
+          <button style="{{ fEnr }}" onClick="{{ tEnr }}">Enriched only</button>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a39e96;">{{ shownCount }} SHOWN · SORTED BY ICP SCORE ↓</span>
+        </div>
+        <div style="background:#ffffff;">
+          <div style="display:grid;grid-template-columns:36px 88px 296px 1fr 128px 116px;gap:16px;padding:9px 28px;border-bottom:1px solid rgba(0,0,0,0.06);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#a39e96;">
+            <span>#</span><span>Fit</span><span>Speaker</span><span>Session</span><span>Enrichment</span><span></span>
+          </div>
+          <sc-for list="{{ items }}" as="item" hint-placeholder-count="6">
+            <div style="border-bottom:1px solid rgba(0,0,0,0.05);padding:12px 28px 10px;">
+              <div style="display:grid;grid-template-columns:36px 88px 296px 1fr 128px 116px;gap:16px;align-items:center;">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a39e96;">{{ item.rankStr }}</span>
+                <div><span style="{{ item.scoreStyle }}">{{ item.score }}</span><div style="width:56px;height:3px;border-radius:2px;background:rgba(0,0,0,0.07);margin-top:4px;"><div style="{{ item.barStyle }}"></div></div></div>
+                <div><div style="font-size:13.5px;font-weight:600;">{{ item.name }}</div><div style="font-size:12px;color:#7a7268;">{{ item.title }} · {{ item.company }}</div></div>
+                <div><div style="display:flex;align-items:center;gap:8px;"><span style="{{ item.tagStyle }}">{{ item.tag }}</span><span style="{{ item.sessStyle }}">{{ item.session }}</span></div><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a39e96;margin-top:2px;">{{ item.when }} · {{ item.trackU }}</div></div>
+                <div style="display:flex;align-items:center;gap:7px;"><span style="{{ item.dotStyle }}"></span><span style="{{ item.enrStyle }}">{{ item.enrText }}</span></div>
+                <div style="text-align:right;"><button style="{{ item.btnStyle }}" onClick="{{ item.toggle }}">{{ item.btnText }}</button></div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:baseline;margin-top:7px;padding-left:140px;">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#a87a58;">Why</span>
+                <span style="font-size:12px;color:#7a7268;">{{ item.reason }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ 1b DOSSIER ══════════ -->
+    <div id="1b" data-screen-label="1b Dossier" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:baseline;gap:10px;max-width:1100px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;background:#2c2825;color:#fff;padding:3px 8px;border-radius:6px;">1b</span>
+        <span style="font-size:13px;color:#7a7268;">Dossier — card per speaker, score gets a block with a band label; the reason is parsed into three labeled signals instead of a sentence.</span>
+      </div>
+      <div style="width:1220px;background:#f7f5f2;border:1px solid rgba(0,0,0,0.08);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div style="height:52px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:12px;padding:0 28px;">
+          <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em;">Candid</span>
+          <div style="width:1px;height:18px;background:rgba(0,0,0,0.1);"></div>
+          <span style="font-size:13px;color:#7a7268;">Conferences</span>
+          <span style="font-size:12px;color:#a39e96;">/</span>
+          <span style="font-size:13px;font-weight:500;">DTECH Data Centers &amp; AI</span>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.05em;color:#a39e96;display:flex;align-items:center;gap:7px;"><span style="width:6px;height:6px;border-radius:50%;background:#4a9c6e;animation:pulse 2.4s ease infinite;"></span>LAST CRAWL 2H AGO · AGENDA v6</span>
+        </div>
+        <div style="padding:22px 28px 18px;display:flex;align-items:flex-end;gap:32px;border-bottom:1px solid rgba(0,0,0,0.06);background:#ffffff;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:23px;font-weight:700;letter-spacing:-0.02em;">DTECH Data Centers &amp; AI</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.06em;background:#2c2825;color:#f7f5f2;padding:4px 10px;border-radius:6px;white-space:nowrap;">T−{{ daysOut }} DAYS</span>
+            </div>
+            <span style="font-size:13px;color:#7a7268;">Oct 13–15, 2026 · Kay Bailey Hutchison Center · Dallas, TX</span>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:32px;">
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;">214</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">Speakers parsed</div></div>
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:#a87a58;">31</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">ICP fits</div></div>
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:#3d8b63;">22</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">Enriched</div></div>
+          </div>
+        </div>
+        <div style="padding:11px 28px;display:flex;align-items:center;gap:8px;background:#faf6f1;border-bottom:1px solid rgba(0,0,0,0.06);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;margin-right:2px;">Min score</span>
+          <button style="{{ fAll }}" onClick="{{ mAll }}">All</button>
+          <button style="{{ f70 }}" onClick="{{ m70 }}">70+</button>
+          <button style="{{ f85 }}" onClick="{{ m85 }}">85+</button>
+          <div style="width:1px;height:18px;background:rgba(0,0,0,0.08);margin:0 4px;"></div>
+          <select style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#7a7268;"><option>Company: all types</option><option>Owner-operator</option><option>Developer</option><option>Utility</option><option>Vendor</option></select>
+          <select style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#7a7268;"><option>Track: all</option><option>Power &amp; Grid</option><option>Development</option><option>Construction</option><option>Sustainability</option></select>
+          <button style="{{ fEnr }}" onClick="{{ tEnr }}">Enriched only</button>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a39e96;">{{ shownCount }} SHOWN · SORTED BY ICP SCORE ↓</span>
+        </div>
+        <div style="padding:16px 28px 24px;display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ items }}" as="item" hint-placeholder-count="4">
+            <div style="background:#ffffff;border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:14px 16px;display:flex;gap:16px;align-items:stretch;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+              <div style="{{ item.blockStyle }}">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;">{{ item.score }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:0.08em;opacity:0.85;">{{ item.bandL }}</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <div style="display:flex;align-items:baseline;gap:9px;">
+                  <span style="font-size:15px;font-weight:600;">{{ item.name }}</span>
+                  <span style="font-size:13px;color:#7a7268;">{{ item.title }} · {{ item.company }}</span>
+                  <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#a39e96;border:1px solid rgba(0,0,0,0.09);border-radius:5px;padding:1px 6px;">{{ item.ctype }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="{{ item.tagStyle }}">{{ item.tag }}</span>
+                  <span style="{{ item.sessStyle }}">{{ item.session }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a39e96;">{{ item.when }}</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div style="background:#faf6f1;border:1px solid rgba(0,0,0,0.05);border-radius:7px;padding:4px 9px;display:flex;flex-direction:column;gap:1px;"><span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#a39e96;">{{ item.r1k }}</span><span style="font-size:12px;">{{ item.r1 }}</span></div>
+                  <div style="background:#faf6f1;border:1px solid rgba(0,0,0,0.05);border-radius:7px;padding:4px 9px;display:flex;flex-direction:column;gap:1px;"><span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#a87a58;">Session signal</span><span style="{{ item.r2vStyle }}">{{ item.r2 }}</span></div>
+                  <div style="background:#faf6f1;border:1px solid rgba(0,0,0,0.05);border-radius:7px;padding:4px 9px;display:flex;flex-direction:column;gap:1px;"><span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#a39e96;">Company type</span><span style="font-size:12px;">{{ item.r3 }}</span></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;flex-shrink:0;padding:2px 0;">
+                <div style="display:flex;align-items:center;gap:7px;"><span style="{{ item.dotStyle }}"></span><span style="{{ item.enrStyle }}">{{ item.enrText }}</span></div>
+                <button style="{{ item.btnStyle }}" onClick="{{ item.toggle }}">{{ item.btnText }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ 1c BANDED QUEUE ══════════ -->
+    <div id="1c" data-screen-label="1c Banded queue" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:baseline;gap:10px;max-width:1100px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;background:#2c2825;color:#fff;padding:3px 8px;border-radius:6px;">1c</span>
+        <span style="font-size:13px;color:#7a7268;">Banded queue — grouped by fit band, session topic leads the row (scan by what they speak about); score compressed to a bar.</span>
+      </div>
+      <div style="width:1220px;background:#f7f5f2;border:1px solid rgba(0,0,0,0.08);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div style="height:52px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:12px;padding:0 28px;">
+          <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em;">Candid</span>
+          <div style="width:1px;height:18px;background:rgba(0,0,0,0.1);"></div>
+          <span style="font-size:13px;color:#7a7268;">Conferences</span>
+          <span style="font-size:12px;color:#a39e96;">/</span>
+          <span style="font-size:13px;font-weight:500;">DTECH Data Centers &amp; AI</span>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.05em;color:#a39e96;display:flex;align-items:center;gap:7px;"><span style="width:6px;height:6px;border-radius:50%;background:#4a9c6e;animation:pulse 2.4s ease infinite;"></span>LAST CRAWL 2H AGO · AGENDA v6</span>
+        </div>
+        <div style="padding:22px 28px 18px;display:flex;align-items:flex-end;gap:32px;border-bottom:1px solid rgba(0,0,0,0.06);background:#ffffff;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:23px;font-weight:700;letter-spacing:-0.02em;">DTECH Data Centers &amp; AI</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.06em;background:#2c2825;color:#f7f5f2;padding:4px 10px;border-radius:6px;white-space:nowrap;">T−{{ daysOut }} DAYS</span>
+            </div>
+            <span style="font-size:13px;color:#7a7268;">Oct 13–15, 2026 · Kay Bailey Hutchison Center · Dallas, TX</span>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:32px;">
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;">214</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">Speakers parsed</div></div>
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:#a87a58;">31</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">ICP fits</div></div>
+            <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:#3d8b63;">22</div><div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">Enriched</div></div>
+          </div>
+        </div>
+        <div style="padding:11px 28px;display:flex;align-items:center;gap:8px;background:#faf6f1;border-bottom:1px solid rgba(0,0,0,0.06);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;margin-right:2px;">Min score</span>
+          <button style="{{ fAll }}" onClick="{{ mAll }}">All</button>
+          <button style="{{ f70 }}" onClick="{{ m70 }}">70+</button>
+          <button style="{{ f85 }}" onClick="{{ m85 }}">85+</button>
+          <div style="width:1px;height:18px;background:rgba(0,0,0,0.08);margin:0 4px;"></div>
+          <select style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#7a7268;"><option>Company: all types</option><option>Owner-operator</option><option>Developer</option><option>Utility</option><option>Vendor</option></select>
+          <select style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#7a7268;"><option>Track: all</option><option>Power &amp; Grid</option><option>Development</option><option>Construction</option><option>Sustainability</option></select>
+          <button style="{{ fEnr }}" onClick="{{ tEnr }}">Enriched only</button>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a39e96;">{{ shownCount }} SHOWN · SORTED BY ICP SCORE ↓</span>
+        </div>
+        <div style="background:#ffffff;">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+            <div>
+              <div style="padding:9px 28px;background:#faf6f1;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:10px;">
+                <span style="{{ g.dotStyle }}"></span>
+                <span style="{{ g.labelStyle }}">{{ g.label }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a39e96;">{{ g.count }}</span>
+                <span style="margin-left:auto;font-size:12px;color:#a39e96;">{{ g.hint }}</span>
+              </div>
+              <sc-for list="{{ g.items }}" as="item" hint-placeholder-count="3">
+                <div style="padding:12px 28px 10px;border-bottom:1px solid rgba(0,0,0,0.05);">
+                  <div style="display:grid;grid-template-columns:1fr 290px 128px 124px 116px;gap:16px;align-items:center;">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:8px;"><span style="{{ item.tagStyle }}">{{ item.tag }}</span><span style="{{ item.sessBig }}">{{ item.session }}</span></div>
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a39e96;margin-top:3px;">{{ item.when }} · {{ item.trackU }}</div>
+                    </div>
+                    <div><div style="font-size:13px;font-weight:600;">{{ item.name }}</div><div style="font-size:12px;color:#7a7268;">{{ item.title }} · {{ item.company }}</div></div>
+                    <div style="display:flex;align-items:center;gap:9px;"><div style="width:56px;height:3px;border-radius:2px;background:rgba(0,0,0,0.07);"><div style="{{ item.barStyle }}"></div></div><span style="{{ item.score13Style }}">{{ item.score }}</span></div>
+                    <div style="display:flex;align-items:center;gap:7px;"><span style="{{ item.dotStyle }}"></span><span style="{{ item.enrStyle }}">{{ item.enrText }}</span></div>
+                    <div style="text-align:right;"><button style="{{ item.btnStyle }}" onClick="{{ item.toggle }}">{{ item.btnText }}</button></div>
+                  </div>
+                  <div style="display:flex;gap:9px;align-items:baseline;margin-top:7px;">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#a87a58;">Why</span>
+                    <span style="font-size:12px;color:#7a7268;">{{ item.reason }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;minScore&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:5,&quot;unit&quot;:&quot;pts&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Roster filters&quot;},&quot;enrichedOnly&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Roster filters&quot;}}">
+class Component extends DCLogic {
+  state = { min: 0, enrOnly: false, added: {} };
+
+  raw() {
+    return [
+      {id:1,name:'Marcus Reyes',title:'VP Engineering',company:'Ardent Power Development',ctype:'Developer',session:'Powering AI Campuses Behind the Meter',when:'Oct 13 · 10:30 AM',track:'Power & Grid',score:94,heat:'hot',tag:'BTM POWER',enriched:true,r:[['Title match','VP Engineering'],['BTM power for AI campuses'],['lean developer, ~40 FTE']]},
+      {id:2,name:'Dana Whitfield',title:'Director of Project Delivery',company:'Cimarron Energy Partners',ctype:'Owner-operator',session:'Fast-Track Substations: Interconnecting AI Load in 18 Months',when:'Oct 14 · 9:00 AM',track:'Power & Grid',score:91,heat:'hot',tag:'AI LOAD',enriched:true,r:[['Title match','Director of Project Delivery'],['fast-track interconnection for AI load'],['owner-operator']]},
+      {id:3,name:'Priya Raghavan',title:'VP, Engineering & Construction',company:'Meridian Peak Energy',ctype:'Developer',session:'BTM Power Procurement for Hyperscale Data Centers',when:'Oct 13 · 2:00 PM',track:'Development',score:89,heat:'hot',tag:'BTM POWER',enriched:false,r:[['Title match','VP Engineering & Construction'],['BTM procurement for hyperscale'],['IPP developer']]},
+      {id:4,name:'David Ostrander',title:'Director of Project Delivery',company:'Wolfpine Energy Development',ctype:'Developer',session:'Delivering 500MW Campuses on Compressed Schedules',when:'Oct 14 · 11:15 AM',track:'Construction',score:88,heat:'hot',tag:'SPEED-TO-POWER',enriched:false,r:[['Title match','Director of Project Delivery'],['speed-to-power campus delivery'],['lean developer']]},
+      {id:5,name:'Tom Okafor',title:'Head of Development',company:'Bluestem Infrastructure',ctype:'Owner-operator',session:'Siting On-Site Generation Next to Hyperscale Load',when:'Oct 15 · 11:15 AM',track:'Development',score:86,heat:'hot',tag:'ON-SITE GEN',enriched:true,r:[['Title match','Head of Development'],['on-site generation for hyperscale load'],['owner-operator']]},
+      {id:6,name:'Rachel Kim',title:'Sr Director, Project Delivery',company:'Halcyon Grid Co',ctype:'Owner-operator',session:'Modular Construction for Mission-Critical Power',when:'Oct 14 · 3:30 PM',track:'Construction',score:78,heat:'warm',tag:'MODULAR',enriched:false,r:[['Title match','Sr Director, Project Delivery'],['modular mission-critical builds'],['owner-operator, mid-size']]},
+      {id:7,name:'Luis Herrera',title:'VP Engineering',company:'Sabine River Energy',ctype:'Developer',session:"Interconnection Queues: A Developer's Survival Guide",when:'Oct 15 · 9:45 AM',track:'Power & Grid',score:74,heat:'warm',tag:'INTERCONNECT',enriched:true,r:[['Title match','VP Engineering'],['interconnection — adjacent signal'],['developer, ~120 FTE']]},
+      {id:8,name:'Jennifer Stoltz',title:'Director of Engineering',company:'NorthPeak Cooperative',ctype:'Utility',session:'Grid Modernization at Scale',when:'Oct 14 · 1:00 PM',track:'Power & Grid',score:61,heat:'gen',tag:'',enriched:true,r:[['Title match','Director of Engineering'],['generic grid modernization'],['co-op utility — outside ICP']]},
+      {id:9,name:'Alan Marsh',title:'Chief Sustainability Officer',company:'Stackpoint Data Centers',ctype:'End user',session:'The Future of Sustainable Energy',when:'Oct 13 · 4:15 PM',track:'Sustainability',score:44,heat:'gen',tag:'',enriched:false,r:[['Title miss','Chief Sustainability Officer'],['generic sustainability panel'],['data-center end user']]},
+      {id:10,name:'Sofia Bianchi',title:'VP Marketing',company:'GridWorks Software',ctype:'Vendor',session:'Storytelling for the Energy Transition',when:'Oct 15 · 2:30 PM',track:'Sustainability',score:27,heat:'gen',tag:'',enriched:true,r:[['Title miss','VP Marketing'],['generic transition panel'],['software vendor']]}
+    ];
+  }
+
+  renderVals() {
+    const st = this.state;
+    const MONO = "font-family:'JetBrains Mono',monospace;";
+    const min = Math.max(st.min, this.props.minScore ?? 0);
+    const enrOnly = st.enrOnly || (this.props.enrichedOnly ?? false);
+
+    const band = s => s >= 85 ? {l:'STRONG FIT',c:'#3d8b63',soft:'rgba(74,156,110,0.10)'}
+      : s >= 70 ? {l:'GOOD FIT',c:'#a97c2f',soft:'rgba(212,160,87,0.14)'}
+      : {l:'WEAK FIT',c:'#8a8378',soft:'rgba(0,0,0,0.05)'};
+    const tagStyle = h => h === 'hot'
+      ? MONO + 'font-size:9px;font-weight:600;letter-spacing:0.05em;padding:2px 7px;border-radius:5px;background:#c4916a;color:#fff;white-space:nowrap;'
+      : h === 'warm'
+      ? MONO + 'font-size:9px;font-weight:600;letter-spacing:0.05em;padding:2px 7px;border-radius:5px;background:rgba(212,160,87,0.2);color:#8a6420;white-space:nowrap;'
+      : 'display:none;';
+    const sessStyle = h => h === 'hot' ? 'font-size:13px;font-weight:600;color:#8a5a36;'
+      : h === 'warm' ? 'font-size:13px;font-weight:500;color:#2c2825;'
+      : 'font-size:13px;color:#7a7268;';
+    const sessBig = h => h === 'hot' ? 'font-size:14px;font-weight:650;color:#8a5a36;'
+      : h === 'warm' ? 'font-size:14px;font-weight:600;color:#2c2825;'
+      : 'font-size:14px;font-weight:500;color:#7a7268;';
+
+    const items = this.raw()
+      .filter(s => s.score >= min && (!enrOnly || s.enriched))
+      .map((s, i) => {
+        const b = band(s.score);
+        const added = !!st.added[s.id];
+        return Object.assign({}, s, {
+          rankStr: String(i + 1).padStart(2, '0'),
+          trackU: s.track.toUpperCase(),
+          scoreStyle: MONO + `font-size:15px;font-weight:600;color:${b.c};`,
+          score13Style: MONO + `font-size:13px;font-weight:600;color:${b.c};`,
+          barStyle: `height:3px;border-radius:2px;background:${b.c};width:${s.score}%;`,
+          blockStyle: `width:88px;flex-shrink:0;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:${b.soft};color:${b.c};`,
+          bandL: b.l,
+          tagStyle: tagStyle(s.heat),
+          sessStyle: sessStyle(s.heat),
+          sessBig: sessBig(s.heat),
+          dotStyle: 'width:6px;height:6px;border-radius:50%;flex-shrink:0;background:' + (s.enriched ? '#4a9c6e;' : '#d4a057;animation:pulse 1.8s ease infinite;'),
+          enrText: s.enriched ? 'Email · LinkedIn' : 'Enriching…',
+          enrStyle: 'font-size:12px;color:' + (s.enriched ? '#7a7268;' : '#a97c2f;'),
+          btnText: added ? '✓ In sequence' : '+ Sequence',
+          btnStyle: "font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:all 0.12s ease;" + (added
+            ? 'border:1px solid rgba(74,156,110,0.35);background:rgba(74,156,110,0.08);color:#3d8b63;'
+            : 'border:1px solid rgba(196,145,106,0.55);background:#fff;color:#a87a58;'),
+          toggle: () => this.setState(p => ({ added: Object.assign({}, p.added, { [s.id]: !p.added[s.id] }) })),
+          reason: s.r[0][0] + ': ' + s.r[0][1] + ' · Session: ' + s.r[1][0] + ' · Company: ' + s.r[2][0],
+          r1k: s.r[0][0], r1: s.r[0][1], r2: s.r[1][0], r3: s.r[2][0],
+          r2vStyle: 'font-size:12px;' + (s.heat === 'hot' ? 'font-weight:600;color:#8a5a36;' : s.heat === 'warm' ? 'color:#2c2825;' : 'color:#7a7268;')
+        });
+      });
+
+    const gLabel = c => MONO + `font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:${c};`;
+    const gDot = c => `width:7px;height:7px;border-radius:50%;background:${c};`;
+    const groups = [
+      { label: 'Strong fits · 85+', c: '#3d8b63', hint: 'Priority outreach — title, session and company all match', test: x => x.score >= 85 },
+      { label: 'Good fits · 70–84', c: '#a97c2f', hint: 'Adjacent signals — review before sequencing', test: x => x.score >= 70 && x.score < 85 },
+      { label: 'Below threshold', c: '#8a8378', hint: 'Logged for coverage — no active outreach', test: x => x.score < 70 }
+    ].map(g => ({ label: g.label, hint: g.hint, labelStyle: gLabel(g.c), dotStyle: gDot(g.c), items: items.filter(g.test), count: String(items.filter(g.test).length).padStart(2, '0') }))
+     .filter(g => g.items.length > 0);
+
+    const chip = on => "font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;" + (on
+      ? 'font-weight:600;border:1px solid rgba(196,145,106,0.6);background:rgba(196,145,106,0.12);color:#a87a58;'
+      : 'font-weight:500;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#7a7268;');
+
+    return {
+      items, groups,
+      shownCount: items.length,
+      daysOut: Math.max(0, Math.ceil((new Date('2026-10-13T00:00:00') - Date.now()) / 864e5)),
+      fAll: chip(st.min === 0), f70: chip(st.min === 70), f85: chip(st.min === 85), fEnr: chip(st.enrOnly || (this.props.enrichedOnly ?? false)),
+      mAll: () => this.setState({ min: 0 }),
+      m70: () => this.setState({ min: 70 }),
+      m85: () => this.setState({ min: 85 }),
+      tEnr: () => this.setState(p => ({ enrOnly: !p.enrOnly }))
+    };
+  }
+}
+</script>
+</body>
+</html>

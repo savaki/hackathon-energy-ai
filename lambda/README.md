@@ -7,57 +7,46 @@ Go application deployed as multiple AWS Lambda functions (ARM64 /
 
 | Function | Entry point  | Trigger                       | Purpose |
 |----------|--------------|-------------------------------|---------|
-| `api` | `cmd/api` | API Gateway HTTP API | Serves the embedded Svelte app, Auth0 routes, GraphQL, and `/health` |
-| `ingest` | `cmd/ingest` | EventBridge schedule (15 min) | Pulls public sources into DynamoDB |
+| `api` | `cmd/api` | API Gateway HTTP API | Serves the embedded Svelte app, GraphQL, and `/health` |
+| `ingest` | `cmd/ingest` | None (legacy/manual) | Original placeholder ingest Lambda |
+| `fetch-dispatch` | `cmd/fetch-dispatch` | `fetch_jobs` DynamoDB stream | Turns request rows into versioned SQS jobs |
+| `fetch-worker` | `cmd/fetch-worker` | Fetch SQS queue | Saves PUCT records to S3, evaluates them with Google ADK + OpenAI, and writes signals to DynamoDB |
 
-The API Gateway is a pure proxy. The Go app performs the server-side Auth0
-Authorization Code flow and protects `/graphql` with an HMAC-signed,
-`HttpOnly` session cookie. The frontend remains public so it can render a
-signed-out state and link to `/login`; `/health`, `/login`, `/callback`, and
-`/logout` are also public routes.
-
-## Auth0 configuration
-
-The deployed API loads `${Env}/hackathon-energy-ai` from Secrets Manager. Its
-JSON value must contain four non-empty string properties:
-
-```json
-{
-  "auth0_domain": "tenant.example.auth0.com",
-  "auth0_client_id": "...",
-  "auth0_client_secret": "...",
-  "session_secret": "at least 32 random bytes"
-}
-```
-
-Configure the Auth0 application as a **Regular Web Application** with:
-
-- Allowed Callback URL: `https://<DomainName>/callback`
-- Allowed Logout URL: `https://<DomainName>/`
-- Authorization Code grant enabled
-
-The stack and secret always live in `us-west-2`. Rotating `session_secret`
-invalidates existing sessions after the warm Lambda processes that cache the
-secret have been recycled (for example, by a function update).
+The API Gateway is a pure proxy. The Svelte frontend, GraphQL API, and health
+check are public and served by the same Go Lambda.
 
 ## Build & deploy
 
 From the repo root:
 
 ```sh
-make build                 # check/build web, test/vet Go, build Lambda zips
+scripts/build.sh           # canonical full build; does not require make
+make build                 # optional convenience wrapper
 scripts/build-web.sh       # frontend only
 scripts/build-lambda.sh    # requires web/dist; Lambda artifacts only
 ```
 
-CI uploads `lambda/build/{api,ingest}.zip`, the CloudFormation template, and
+CI uploads `lambda/build/{api,ingest,fetch-dispatch,fetch-worker}.zip`, the CloudFormation template, and
 deployment parameters with `scripts/deploy.sh`. The API binary embeds
-`web/dist`, keeping the frontend and session cookie on the same origin.
+`web/dist`, serving the frontend and backend as one application.
 
-For local development, `cmd/server` defaults `AUTH_DISABLED=true`, uses a stub
-user, and does not contact Auth0 or Secrets Manager. Set `AUTH_DISABLED=false`,
-`SECRET_NAME`, `BASE_URL`, and `AWS_REGION=us-west-2` explicitly to exercise
-real login.
+The shared Secrets Manager value named `{env}/hackathon-energy-ai` must contain
+an `openai_api_key` JSON field. The key is loaded by `fetch-worker` at cold
+start; it is never passed as a Lambda environment variable.
+
+## Fetch flow
+
+There is one schedule: weekday EventBridge Scheduler writes a `req_...` item
+to `{env}-hackathon-energy-ai--fetch_jobs`. The stream dispatcher versions a
+natural `job_...` item and sends it to SQS. The worker writes:
+
+- Original PUCT HTML to `s3://{env}-hackathon-energy-ai--data/raw/puct/daily_filing/YYYY/MM/DD/{sha12}-daily-{from}_{to}.html`.
+- One source-only OpenAI input per filing to `s3://{env}-hackathon-energy-ai--data/records/puct/daily_filing/dt=YYYY-MM-DD/{record_id}.json`.
+- One evaluated row to `{env}-hackathon-energy-ai--projects`, keyed by `pk=SIGNAL#puct#{record_id}`, `sk=SIGNAL`, with `raw_record_s3_key` pointing to the exact S3 input.
+
+All persisted field names are snake_case. To request a day manually, run
+`make fetch SCOPE=YYYY-MM-DD`; it enters the same table-driven protocol as the
+schedule.
 
 ## Adding a function
 

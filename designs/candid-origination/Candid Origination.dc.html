@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f0eee9;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#a87a58}a:hover{color:#c4916a}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px 'JetBrains Mono',monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 'DM Sans',sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px 'JetBrains Mono',monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11.5px/1.4 'DM Sans',sans-serif;color:rgba(0,0,0,.55);max-width:1380px}
+.dv-card{max-width:100%;background:#f7f5f2;border:1px solid rgba(0,0,0,.1);border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden}
+.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}
+.dv-next{margin:24px 0 0;font:12px/1.5 'DM Sans',sans-serif;color:rgba(0,0,0,.5)}
+</style>
+</helmet>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Candid Origination — the joined view, three structures for the two-directional pivot</span></div>
+<div class="dv-opts">
+
+<!-- ═════════ 1a — LENS TOGGLE ═════════ -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Lens toggle — one ranked list, direction flips. The segmented control is live: click "By project" to see the same data pivoted.</div>
+<div class="dv-card" style="width:1400px">
+  <!-- app header -->
+  <div style="height:52px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:14px;padding:0 24px">
+    <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
+    <span style="font-size:15px;font-weight:600;letter-spacing:-.01em;color:#2c2825">Candid</span>
+    <div style="display:flex;gap:2px;margin-left:16px">
+      <span style="font-size:13px;font-weight:500;color:#c4916a;background:rgba(196,145,106,.09);padding:6px 12px;border-radius:7px">Origination</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Pipeline</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Sequences</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Signals</span>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+      <div style="font-size:12.5px;color:#a39e96;border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:6px 12px;width:200px;background:#fff">Search people, projects…</div>
+      <div style="width:28px;height:28px;border-radius:50%;background:#5289a0;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">JR</div>
+    </div>
+  </div>
+  <!-- page head + toggle -->
+  <div style="padding:22px 28px 0;display:flex;align-items:flex-start;gap:20px">
+    <div>
+      <div style="font-size:20px;font-weight:600;letter-spacing:-.02em;color:#2c2825">Who to talk to</div>
+      <div style="font-size:13px;color:#7a7268;margin-top:2px">People with live early-stage projects, ranked by how good the conversation is right now.</div>
+    </div>
+    <div style="margin-left:auto;display:flex;background:rgba(0,0,0,.05);border-radius:9px;padding:3px">
+      <button onClick="{{ setConf }}" style="{{ confBtnStyle }}">By conference</button>
+      <button onClick="{{ setProj }}" style="{{ projBtnStyle }}">By project</button>
+    </div>
+  </div>
+  <sc-if value="{{ lensConf }}" hint-placeholder-val="{{ true }}">
+  <!-- conference lens -->
+  <div style="padding:16px 28px 28px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:9px;padding:8px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <span style="font-size:14px;font-weight:600;color:#2c2825">DTECH Data Centers &amp; AI</span>
+        <span style="font-size:12px;color:#7a7268">Mar 9–11, 2027 · San Antonio, TX</span>
+        <span style="color:#a39e96;font-size:10px">▾</span>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a7268">38 speakers · <strong style="color:#4a9c6e;font-weight:600">12 warm</strong></span>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <span style="font-size:12px;color:#a39e96">Sort</span>
+        <span style="font-size:12px;font-weight:500;color:#2c2825;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:7px;padding:5px 10px">Best conversation now ▾</span>
+      </div>
+    </div>
+    <!-- speaker rows -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <!-- row 1 -->
+      <div style="background:#fff;border:1px solid rgba(196,145,106,.35);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:26px 250px 1fr 96px;gap:16px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#c4916a">1</div>
+        <div>
+          <div style="font-size:14.5px;font-weight:600;color:#2c2825">Marcus Reyes</div>
+          <div style="font-size:12px;color:#7a7268">VP Engineering · Lonestar Digital Infrastructure</div>
+          <div style="font-size:11.5px;color:#a39e96;margin-top:3px">🗓 Mar 10, 2:15 PM — "Behind-the-Meter Generation for AI Campuses"</div>
+        </div>
+        <div style="border-left:2px solid rgba(196,145,106,.3);padding-left:14px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:600;color:#2c2825">Webb County BTM Gas + BESS</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a7268">400 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#a87a58;background:rgba(196,145,106,.15);padding:2px 8px;border-radius:4px">FEED</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 6px;border-radius:3px">HIGH</span>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:4px;text-wrap:pretty">Speaking on BTM power for AI data centers; the 400 MW Webb County project entered FEED 12 days ago — EPC not yet awarded.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#4a9c6e">ICP 94</div>
+          <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#c4916a;color:#fff;border:none;border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+        </div>
+      </div>
+      <!-- row 2 -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:26px 250px 1fr 96px;gap:16px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#a39e96">2</div>
+        <div>
+          <div style="font-size:14.5px;font-weight:600;color:#2c2825">Dana Whitfield</div>
+          <div style="font-size:12px;color:#7a7268">Director of Project Delivery · Redbud Energy Partners</div>
+          <div style="font-size:11.5px;color:#a39e96;margin-top:3px">🗓 Mar 9, 11:00 AM — "Surviving the ERCOT Interconnection Queue"</div>
+        </div>
+        <div style="border-left:2px solid rgba(0,0,0,.06);padding-left:14px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:600;color:#2c2825">Caldwell County Solar + Storage</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a7268">250 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#5289a0;background:rgba(82,137,160,.12);padding:2px 8px;border-radius:4px">FEL-2 / PRE-FEED</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#b98a2e;border:1px solid rgba(185,138,46,.35);padding:1px 6px;border-radius:3px">MED</span>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:4px;text-wrap:pretty">Owns delivery on a 250 MW hybrid filing for interconnection this quarter; her session is literally about the queue you'd help her survive.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#4a9c6e">ICP 88</div>
+          <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+        </div>
+      </div>
+      <!-- row 3 -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:26px 250px 1fr 96px;gap:16px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#a39e96">3</div>
+        <div>
+          <div style="font-size:14.5px;font-weight:600;color:#2c2825">Priya Natarajan</div>
+          <div style="font-size:12px;color:#7a7268">SVP Development · Halcyon Grid Services</div>
+          <div style="font-size:11.5px;color:#a39e96;margin-top:3px">🗓 Mar 11, 9:30 AM — "Storage Economics After the ITC Step-Down"</div>
+        </div>
+        <div style="border-left:2px solid rgba(0,0,0,.06);padding-left:14px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:600;color:#2c2825">Ector County BESS</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a7268">180 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#7c6b9a;background:rgba(124,107,154,.12);padding:2px 8px;border-radius:4px">INTERCONNECTION AGMT</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 6px;border-radius:3px">HIGH</span>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:4px;text-wrap:pretty">IA executed in January; PUCT filing shows balance-of-plant engineering not yet awarded.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#4a9c6e">ICP 83</div>
+          <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+        </div>
+      </div>
+      <!-- row 4 -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:26px 250px 1fr 96px;gap:16px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#a39e96">4</div>
+        <div>
+          <div style="font-size:14.5px;font-weight:600;color:#2c2825">Tom Kaczmarek</div>
+          <div style="font-size:12px;color:#7a7268">Chief Development Officer · Brazos Peak Power</div>
+          <div style="font-size:11.5px;color:#a39e96;margin-top:3px">🗓 Mar 10, 4:00 PM — "Fast-Track Peakers for Data Center Load"</div>
+        </div>
+        <div style="border-left:2px solid rgba(0,0,0,.06);padding-left:14px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:600;color:#2c2825">Milam County Gas Peaker</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a7268">220 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#7a7268;background:rgba(0,0,0,.05);padding:2px 8px;border-radius:4px">CONCEPT</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#c45a4a;border:1px solid rgba(196,90,74,.35);padding:1px 6px;border-radius:3px">LOW</span>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:4px;text-wrap:pretty">Early signal only — Milam County tax abatement application filed last month; no ERCOT queue position yet.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#b98a2e">ICP 79</div>
+          <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+        </div>
+      </div>
+      <!-- row 5, deprioritized -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:26px 250px 1fr 96px;gap:16px;align-items:center;opacity:.72">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#a39e96">5</div>
+        <div>
+          <div style="font-size:14.5px;font-weight:600;color:#2c2825">Elena Vasquez</div>
+          <div style="font-size:12px;color:#7a7268">Director of Energy Strategy · Vantage Hyperscale</div>
+          <div style="font-size:11.5px;color:#a39e96;margin-top:3px">🗓 Mar 9, 1:30 PM — "Powering the Next Gigawatt of Compute"</div>
+        </div>
+        <div style="border-left:2px solid rgba(0,0,0,.06);padding-left:14px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:600;color:#2c2825">Bexar County Campus Substation</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a7268">300 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#7a7268;background:rgba(0,0,0,.05);padding:2px 8px;border-radius:4px">CONSTRUCTION</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 6px;border-radius:3px">HIGH</span>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:4px;text-wrap:pretty">Late for this one — NTP issued in November — but county filings hint at a second Travis County site at Concept.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#7a7268">ICP 72</div>
+          <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ lensProj }}" hint-placeholder-val="{{ false }}">
+  <!-- project lens -->
+  <div style="padding:16px 28px 28px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:9px;padding:8px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <span style="font-size:14px;font-weight:600;color:#2c2825">Hot projects</span>
+        <span style="font-size:12px;color:#7a7268">Stage FEL-1 → FEED · Texas · next 120 days</span>
+        <span style="color:#a39e96;font-size:10px">▾</span>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a7268">31 live · <strong style="color:#4a9c6e;font-weight:600">9 with speakers soon</strong></span>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <span style="font-size:12px;color:#a39e96">Sort</span>
+        <span style="font-size:12px;font-weight:500;color:#2c2825;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:7px;padding:5px 10px">Stage momentum ▾</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <!-- project row 1 -->
+      <div style="background:#fff;border:1px solid rgba(196,145,106,.35);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:330px 1fr;gap:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:14.5px;font-weight:600;color:#2c2825">Webb County BTM Gas + BESS</span>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:2px">Lonestar Digital Infrastructure · Laredo, Webb County · <span style="font-family:'JetBrains Mono',monospace;font-size:11px">400 MW</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#a87a58;background:rgba(196,145,106,.15);padding:2px 8px;border-radius:4px">FEED</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 6px;border-radius:3px">HIGH</span>
+            <span style="font-size:11.5px;color:#a39e96">entered 12 days ago · TCEQ air permit filed</span>
+          </div>
+        </div>
+        <div style="border-left:2px solid rgba(196,145,106,.3);padding-left:14px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#a39e96;margin-bottom:7px">SPEAKING SOON — 2 PEOPLE</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:13px;font-weight:600;color:#2c2825">Marcus Reyes</span>
+              <span style="font-size:12px;color:#7a7268">VP Engineering</span>
+              <span style="font-size:12px;color:#5289a0">DTECH · Mar 10</span>
+              <span style="font-size:12px;color:#a39e96;font-style:italic">"Behind-the-Meter Generation for AI Campuses"</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#4a9c6e;margin-left:auto">ICP 94</span>
+              <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#c4916a;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:13px;font-weight:600;color:#2c2825">Carla Muñoz</span>
+              <span style="font-size:12px;color:#7a7268">Chief Commercial Officer</span>
+              <span style="font-size:12px;color:#5289a0">CERAWeek · Mar 11</span>
+              <span style="font-size:12px;color:#a39e96;font-style:italic">"Financing Behind-the-Meter Gas"</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#b98a2e;margin-left:auto">ICP 76</span>
+              <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- project row 2 -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:330px 1fr;gap:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div>
+          <span style="font-size:14.5px;font-weight:600;color:#2c2825">Caldwell County Solar + Storage</span>
+          <div style="font-size:12px;color:#7a7268;margin-top:2px">Redbud Energy Partners · Lockhart, Caldwell County · <span style="font-family:'JetBrains Mono',monospace;font-size:11px">250 MW</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#5289a0;background:rgba(82,137,160,.12);padding:2px 8px;border-radius:4px">FEL-2 / PRE-FEED</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#b98a2e;border:1px solid rgba(185,138,46,.35);padding:1px 6px;border-radius:3px">MED</span>
+            <span style="font-size:11.5px;color:#a39e96">interconnection filing expected this quarter</span>
+          </div>
+        </div>
+        <div style="border-left:2px solid rgba(0,0,0,.06);padding-left:14px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#a39e96;margin-bottom:7px">SPEAKING SOON — 2 PEOPLE</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:13px;font-weight:600;color:#2c2825">Dana Whitfield</span>
+              <span style="font-size:12px;color:#7a7268">Director of Project Delivery</span>
+              <span style="font-size:12px;color:#5289a0">DTECH · Mar 9</span>
+              <span style="font-size:12px;color:#a39e96;font-style:italic">"Surviving the ERCOT Interconnection Queue"</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#4a9c6e;margin-left:auto">ICP 88</span>
+              <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:13px;font-weight:600;color:#2c2825">Sam Okafor</span>
+              <span style="font-size:12px;color:#7a7268">VP Origination</span>
+              <span style="font-size:12px;color:#5289a0">POWERGEN · Feb 4</span>
+              <span style="font-size:12px;color:#a39e96;font-style:italic">"Hybrid Revenue Stacking in ERCOT"</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#b98a2e;margin-left:auto">ICP 74</span>
+              <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- project row 3 -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:330px 1fr;gap:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div>
+          <span style="font-size:14.5px;font-weight:600;color:#2c2825">Ector County BESS</span>
+          <div style="font-size:12px;color:#7a7268;margin-top:2px">Halcyon Grid Services · Odessa, Ector County · <span style="font-family:'JetBrains Mono',monospace;font-size:11px">180 MW</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#7c6b9a;background:rgba(124,107,154,.12);padding:2px 8px;border-radius:4px">INTERCONNECTION AGMT</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 6px;border-radius:3px">HIGH</span>
+            <span style="font-size:11.5px;color:#a39e96">IA executed Jan 2027 · BOP not awarded</span>
+          </div>
+        </div>
+        <div style="border-left:2px solid rgba(0,0,0,.06);padding-left:14px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#a39e96;margin-bottom:7px">SPEAKING SOON — 1 PERSON</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:13px;font-weight:600;color:#2c2825">Priya Natarajan</span>
+            <span style="font-size:12px;color:#7a7268">SVP Development</span>
+            <span style="font-size:12px;color:#5289a0">DTECH · Mar 11</span>
+            <span style="font-size:12px;color:#a39e96;font-style:italic">"Storage Economics After the ITC Step-Down"</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#4a9c6e;margin-left:auto">ICP 83</span>
+            <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+          </div>
+        </div>
+      </div>
+      <!-- project row 4: no speakers -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:330px 1fr;gap:16px;opacity:.75">
+        <div>
+          <span style="font-size:14.5px;font-weight:600;color:#2c2825">Presidio County Wind Repower</span>
+          <div style="font-size:12px;color:#7a7268;margin-top:2px">Chisos Renewables · Marfa, Presidio County · <span style="font-family:'JetBrains Mono',monospace;font-size:11px">160 MW</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#5289a0;background:rgba(82,137,160,.12);padding:2px 8px;border-radius:4px">FEL-1</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#b98a2e;border:1px solid rgba(185,138,46,.35);padding:1px 6px;border-radius:3px">MED</span>
+          </div>
+        </div>
+        <div style="border-left:2px solid rgba(0,0,0,.06);padding-left:14px;display:flex;align-items:center">
+          <span style="font-size:12px;color:#a39e96">No one from Chisos is speaking in the next 120 days — <a href="#1a" style="font-size:12px">view 4 contacts in directory</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</div>
+
+<!-- ═════════ 1b — DUAL-ENTITY RAIL ═════════ -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Dual-entity rail — conferences and projects live side by side in one master rail; the detail pane always renders the join from the other side. Shown: a project selected, so the detail leads with people.</div>
+<div class="dv-card" style="width:1400px">
+  <div style="height:52px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:14px;padding:0 24px">
+    <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
+    <span style="font-size:15px;font-weight:600;letter-spacing:-.01em;color:#2c2825">Candid</span>
+    <div style="display:flex;gap:2px;margin-left:16px">
+      <span style="font-size:13px;font-weight:500;color:#c4916a;background:rgba(196,145,106,.09);padding:6px 12px;border-radius:7px">Origination</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Pipeline</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Sequences</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Signals</span>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+      <div style="font-size:12.5px;color:#a39e96;border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:6px 12px;width:200px;background:#fff">Search people, projects…</div>
+      <div style="width:28px;height:28px;border-radius:50%;background:#5289a0;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">JR</div>
+    </div>
+  </div>
+  <div style="display:flex;min-height:640px">
+    <!-- master rail -->
+    <div style="width:330px;flex-shrink:0;background:#fff;border-right:1px solid rgba(0,0,0,.07);padding:16px 12px 24px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.07em;color:#a39e96;padding:4px 10px 8px">UPCOMING CONFERENCES</div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="padding:9px 10px;border-radius:8px;cursor:pointer">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:13px;font-weight:600;color:#2c2825">POWERGEN International</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">6 warm</span></div>
+          <div style="font-size:11.5px;color:#a39e96">Feb 3–5 · Dallas, TX</div>
+        </div>
+        <div style="padding:9px 10px;border-radius:8px;cursor:pointer">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:13px;font-weight:600;color:#2c2825">CERAWeek</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">8 warm</span></div>
+          <div style="font-size:11.5px;color:#a39e96">Mar 8–12 · Houston, TX</div>
+        </div>
+        <div style="padding:9px 10px;border-radius:8px;cursor:pointer">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:13px;font-weight:600;color:#2c2825">DTECH Data Centers &amp; AI</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">12 warm</span></div>
+          <div style="font-size:11.5px;color:#a39e96">Mar 9–11 · San Antonio, TX</div>
+        </div>
+        <div style="padding:9px 10px;border-radius:8px;cursor:pointer">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:13px;font-weight:600;color:#2c2825">Data Center World Power</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">4 warm</span></div>
+          <div style="font-size:11.5px;color:#a39e96">Apr 14–16 · Austin, TX</div>
+        </div>
+      </div>
+      <div style="height:1px;background:rgba(0,0,0,.06);margin:14px 4px"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.07em;color:#a39e96;padding:4px 10px 8px">HOT PROJECTS <span style="color:#c4916a">· STAGE FEL-1→FEED</span></div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="padding:9px 10px;border-radius:8px;background:rgba(196,145,106,.09);border-left:3px solid #c4916a;cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;font-weight:600;color:#a87a58">Webb County BTM Gas + BESS</span></div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#a87a58;background:rgba(196,145,106,.18);padding:1px 6px;border-radius:3px">FEED</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#7a7268">400 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">2 speaking</span>
+          </div>
+        </div>
+        <div style="padding:9px 10px;border-radius:8px;cursor:pointer">
+          <div style="font-size:13px;font-weight:600;color:#2c2825">Caldwell County Solar + Storage</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#5289a0;background:rgba(82,137,160,.12);padding:1px 6px;border-radius:3px">FEL-2</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#7a7268">250 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">2 speaking</span>
+          </div>
+        </div>
+        <div style="padding:9px 10px;border-radius:8px;cursor:pointer">
+          <div style="font-size:13px;font-weight:600;color:#2c2825">Ector County BESS</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#7c6b9a;background:rgba(124,107,154,.12);padding:1px 6px;border-radius:3px">IA</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#7a7268">180 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">1 speaking</span>
+          </div>
+        </div>
+        <div style="padding:9px 10px;border-radius:8px;cursor:pointer">
+          <div style="font-size:13px;font-weight:600;color:#2c2825">Milam County Gas Peaker</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#7a7268;background:rgba(0,0,0,.05);padding:1px 6px;border-radius:3px">CONCEPT</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#7a7268">220 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-left:auto">1 speaking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- detail pane: project selected -->
+    <div style="flex:1;padding:24px 32px 32px">
+      <div style="font-size:11.5px;color:#a39e96;margin-bottom:10px">Hot projects <span style="color:#d5d0c8">/</span> <span style="color:#7a7268">Webb County BTM Gas + BESS</span></div>
+      <div style="display:flex;align-items:flex-start;gap:16px">
+        <div>
+          <div style="font-size:21px;font-weight:600;letter-spacing:-.02em;color:#2c2825">Webb County BTM Gas + BESS</div>
+          <div style="font-size:13px;color:#7a7268;margin-top:3px">Lonestar Digital Infrastructure · Laredo, Webb County, TX · <span style="font-family:'JetBrains Mono',monospace;font-size:12px">400 MW</span></div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button style="font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;background:#fff;color:#2c2825;border:1px solid rgba(0,0,0,.12);border-radius:7px;padding:7px 14px;cursor:pointer">Watch project</button>
+          <button style="font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;background:#c4916a;color:#fff;border:none;border-radius:7px;padding:7px 14px;cursor:pointer">Add team to sequence</button>
+        </div>
+      </div>
+      <!-- stage track -->
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:16px 20px;margin-top:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div style="display:flex;align-items:center;gap:0">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:10px;height:10px;border-radius:50%;background:#c4916a"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">CONCEPT</span></div>
+          <div style="height:2px;background:#c4916a;flex:1;margin-bottom:16px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:10px;height:10px;border-radius:50%;background:#c4916a"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">FEL-1</span></div>
+          <div style="height:2px;background:#c4916a;flex:1;margin-bottom:16px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:10px;height:10px;border-radius:50%;background:#c4916a"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">FEL-2</span></div>
+          <div style="height:2px;background:#c4916a;flex:1;margin-bottom:16px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:16px;height:16px;border-radius:50%;background:#c4916a;box-shadow:0 0 0 4px rgba(196,145,106,.22)"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;color:#a87a58">FEED</span></div>
+          <div style="height:2px;background:rgba(0,0,0,.09);flex:1;margin-bottom:16px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.12)"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">IA</span></div>
+          <div style="height:2px;background:rgba(0,0,0,.09);flex:1;margin-bottom:16px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.12)"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">FID</span></div>
+          <div style="height:2px;background:rgba(0,0,0,.09);flex:1;margin-bottom:16px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.12)"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">CONSTR</span></div>
+          <div style="height:2px;background:rgba(0,0,0,.09);flex:1;margin-bottom:16px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1"><div style="width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.12)"></div><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">COD</span></div>
+        </div>
+        <div style="display:flex;gap:24px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.05)">
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.06em;color:#a39e96">STAGE INFERRED FROM</div><div style="font-size:12.5px;color:#2c2825;margin-top:2px">TCEQ air permit PSD-TX-1642 <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 6px;border-radius:3px;margin-left:4px">HIGH</span></div></div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.06em;color:#a39e96">ERCOT QUEUE</div><div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#2c2825;margin-top:2px">24INR0331 <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 6px;border-radius:3px;margin-left:4px">HIGH</span></div></div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.06em;color:#a39e96">EST. FID</div><div style="font-size:12.5px;color:#2c2825;margin-top:2px">Q1 2028 <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:#c45a4a;border:1px solid rgba(196,90,74,.35);padding:1px 6px;border-radius:3px;margin-left:4px">LOW</span></div></div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.06em;color:#a39e96">ENTERED FEED</div><div style="font-size:12.5px;color:#2c2825;margin-top:2px">Jul 26, 2026 · 12 days ago</div></div>
+        </div>
+      </div>
+      <!-- the join: people -->
+      <div style="display:flex;align-items:baseline;gap:10px;margin:24px 0 12px">
+        <span style="font-size:15px;font-weight:600;color:#2c2825">People to reach</span>
+        <span style="font-size:12.5px;color:#7a7268">2 from Lonestar Digital are speaking in the next 60 days</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:#fff;border:1px solid rgba(196,145,106,.35);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(196,145,106,.18);color:#a87a58;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center">MR</div>
+            <div><div style="font-size:14px;font-weight:600;color:#2c2825">Marcus Reyes</div><div style="font-size:12px;color:#7a7268">VP Engineering</div></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#4a9c6e;margin-left:auto">ICP 94</span>
+          </div>
+          <div style="background:#faf6f1;border-radius:8px;padding:10px 12px;margin-top:12px">
+            <div style="font-size:12.5px;color:#2c2825;font-weight:500">DTECH Data Centers &amp; AI <span style="color:#7a7268;font-weight:400">· San Antonio · Mar 10, 2:15 PM</span></div>
+            <div style="font-size:12px;color:#7a7268;font-style:italic;margin-top:2px">"Behind-the-Meter Generation for AI Campuses"</div>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:10px;text-wrap:pretty">Owns the engineering scope you'd bid. His session topic is this project.</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#c4916a;color:#fff;border:none;border-radius:7px;padding:6px 14px;cursor:pointer">+ Add to sequence</button>
+            <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#fff;color:#2c2825;border:1px solid rgba(0,0,0,.12);border-radius:7px;padding:6px 14px;cursor:pointer">View profile</button>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(82,137,160,.15);color:#5289a0;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center">CM</div>
+            <div><div style="font-size:14px;font-weight:600;color:#2c2825">Carla Muñoz</div><div style="font-size:12px;color:#7a7268">Chief Commercial Officer</div></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#b98a2e;margin-left:auto">ICP 76</span>
+          </div>
+          <div style="background:#faf6f1;border-radius:8px;padding:10px 12px;margin-top:12px">
+            <div style="font-size:12.5px;color:#2c2825;font-weight:500">CERAWeek <span style="color:#7a7268;font-weight:400">· Houston · Mar 11, 10:00 AM</span></div>
+            <div style="font-size:12px;color:#7a7268;font-style:italic;margin-top:2px">"Financing Behind-the-Meter Gas"</div>
+          </div>
+          <div style="font-size:12px;color:#7a7268;margin-top:10px;text-wrap:pretty">Commercial lead; likely decision-maker on owner's-engineer selection.</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#c4916a;color:#fff;border:none;border-radius:7px;padding:6px 14px;cursor:pointer">+ Add to sequence</button>
+            <button style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:#fff;color:#2c2825;border:1px solid rgba(0,0,0,.12);border-radius:7px;padding:6px 14px;cursor:pointer">View profile</button>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#a39e96;margin-top:12px">3 more contacts at Lonestar Digital aren't speaking anywhere soon — <a href="#1b" style="font-size:12px">view in directory</a></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═════════ 1c — JOIN AS THE ROW ═════════ -->
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>The join is the row — no modes at all. Every row is a person × project × moment; pivoting is just filtering by either side, so both directions are the same table.</div>
+<div class="dv-card" style="width:1400px">
+  <div style="height:52px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:14px;padding:0 24px">
+    <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
+    <span style="font-size:15px;font-weight:600;letter-spacing:-.01em;color:#2c2825">Candid</span>
+    <div style="display:flex;gap:2px;margin-left:16px">
+      <span style="font-size:13px;font-weight:500;color:#c4916a;background:rgba(196,145,106,.09);padding:6px 12px;border-radius:7px">Origination</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Pipeline</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Sequences</span>
+      <span style="font-size:13px;color:#7a7268;padding:6px 12px">Signals</span>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+      <div style="font-size:12.5px;color:#a39e96;border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:6px 12px;width:200px;background:#fff">Search people, projects…</div>
+      <div style="width:28px;height:28px;border-radius:50%;background:#5289a0;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">JR</div>
+    </div>
+  </div>
+  <div style="padding:22px 28px 28px">
+    <div style="display:flex;align-items:flex-start;gap:20px">
+      <div>
+        <div style="font-size:20px;font-weight:600;letter-spacing:-.02em;color:#2c2825">Opportunities</div>
+        <div style="font-size:13px;color:#7a7268;margin-top:2px">Every row is a person, their live project, and the moment you'll meet them.</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:16px">
+        <div style="text-align:right"><div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:#2c2825">23</div><div style="font-size:11px;color:#a39e96">open matches</div></div>
+        <div style="text-align:right"><div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:#c4916a">7</div><div style="font-size:11px;color:#a39e96">next 30 days</div></div>
+      </div>
+    </div>
+    <!-- facet bar: the pivot -->
+    <div style="display:flex;align-items:center;gap:8px;margin:16px 0 14px;flex-wrap:wrap">
+      <span style="font-size:12px;font-weight:500;color:#2c2825;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:16px;padding:5px 12px">Conference · Any ▾</span>
+      <span style="font-size:12px;font-weight:500;color:#a87a58;background:rgba(196,145,106,.12);border:1px solid rgba(196,145,106,.4);border-radius:16px;padding:5px 12px">Stage · FEL-1 → FEED ✕</span>
+      <span style="font-size:12px;font-weight:500;color:#a87a58;background:rgba(196,145,106,.12);border:1px solid rgba(196,145,106,.4);border-radius:16px;padding:5px 12px">Event within 120 days ✕</span>
+      <span style="font-size:12px;font-weight:500;color:#2c2825;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:16px;padding:5px 12px">ICP ≥ 70 ▾</span>
+      <span style="font-size:12px;font-weight:500;color:#2c2825;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:16px;padding:5px 12px">Project ▾</span>
+      <span style="font-size:12px;color:#a39e96;margin-left:auto">Pivot: filter by a conference to plan a trip, or by a project to chase a deal</span>
+    </div>
+    <!-- table -->
+    <div style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+      <div style="display:grid;grid-template-columns:64px 240px 1fr 300px 110px;gap:14px;padding:9px 18px;background:#faf6f1;border-bottom:1px solid rgba(0,0,0,.06)">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#a39e96">TIMING</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#a39e96">PERSON</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#a39e96">LIVE PROJECT — WHY NOW</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#a39e96">WHERE YOU'LL MEET</span>
+        <span></span>
+      </div>
+      <!-- group: this week -->
+      <div style="padding:7px 18px;background:rgba(196,145,106,.06);border-bottom:1px solid rgba(0,0,0,.05);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.05em;color:#a87a58">FEB — POWERGEN INTERNATIONAL · DALLAS</div>
+      <div style="display:grid;grid-template-columns:64px 240px 1fr 300px 110px;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.05);align-items:center">
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:#c4916a">9.1</div><div style="font-size:10px;color:#a39e96">in 27 days</div></div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600;color:#2c2825">Sam Okafor <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#b98a2e;margin-left:4px">ICP 74</span></div>
+          <div style="font-size:11.5px;color:#7a7268">VP Origination · Redbud Energy Partners</div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span style="font-size:12.5px;font-weight:600;color:#2c2825">Caldwell County Solar + Storage</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268">250 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#5289a0;background:rgba(82,137,160,.12);padding:1px 7px;border-radius:3px">FEL-2</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;color:#b98a2e;border:1px solid rgba(185,138,46,.35);padding:1px 5px;border-radius:3px">MED</span>
+          </div>
+          <div style="font-size:11.5px;color:#7a7268;margin-top:2px;text-wrap:pretty">Interconnection filing due this quarter; EPC and owner's-engineer selection imminent.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:#2c2825">POWERGEN · Feb 4, 1:45 PM</div>
+          <div style="font-size:11.5px;color:#a39e96;font-style:italic">"Hybrid Revenue Stacking in ERCOT"</div>
+        </div>
+        <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+      </div>
+      <!-- group: march -->
+      <div style="padding:7px 18px;background:rgba(196,145,106,.06);border-bottom:1px solid rgba(0,0,0,.05);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.05em;color:#a87a58">MAR — DTECH DATA CENTERS &amp; AI · SAN ANTONIO</div>
+      <div style="display:grid;grid-template-columns:64px 240px 1fr 300px 110px;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.05);align-items:center;background:rgba(196,145,106,.04)">
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:#c4916a">9.8</div><div style="font-size:10px;color:#a39e96">in 61 days</div></div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600;color:#2c2825">Marcus Reyes <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#4a9c6e;margin-left:4px">ICP 94</span></div>
+          <div style="font-size:11.5px;color:#7a7268">VP Engineering · Lonestar Digital Infrastructure</div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span style="font-size:12.5px;font-weight:600;color:#2c2825">Webb County BTM Gas + BESS</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268">400 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#a87a58;background:rgba(196,145,106,.15);padding:1px 7px;border-radius:3px">FEED</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 5px;border-radius:3px">HIGH</span>
+          </div>
+          <div style="font-size:11.5px;color:#7a7268;margin-top:2px;text-wrap:pretty">Entered FEED 12 days ago; speaking on exactly this project's problem space.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:#2c2825">DTECH · Mar 10, 2:15 PM</div>
+          <div style="font-size:11.5px;color:#a39e96;font-style:italic">"Behind-the-Meter Generation for AI Campuses"</div>
+        </div>
+        <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#c4916a;color:#fff;border:none;border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+      </div>
+      <div style="display:grid;grid-template-columns:64px 240px 1fr 300px 110px;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.05);align-items:center">
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:#c4916a">8.7</div><div style="font-size:10px;color:#a39e96">in 60 days</div></div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600;color:#2c2825">Dana Whitfield <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#4a9c6e;margin-left:4px">ICP 88</span></div>
+          <div style="font-size:11.5px;color:#7a7268">Director of Project Delivery · Redbud Energy Partners</div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span style="font-size:12.5px;font-weight:600;color:#2c2825">Caldwell County Solar + Storage</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268">250 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#5289a0;background:rgba(82,137,160,.12);padding:1px 7px;border-radius:3px">FEL-2</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;color:#b98a2e;border:1px solid rgba(185,138,46,.35);padding:1px 5px;border-radius:3px">MED</span>
+          </div>
+          <div style="font-size:11.5px;color:#7a7268;margin-top:2px;text-wrap:pretty">Second touchpoint on the same deal — she owns delivery; Sam owns origination.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:#2c2825">DTECH · Mar 9, 11:00 AM</div>
+          <div style="font-size:11.5px;color:#a39e96;font-style:italic">"Surviving the ERCOT Interconnection Queue"</div>
+        </div>
+        <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+      </div>
+      <div style="display:grid;grid-template-columns:64px 240px 1fr 300px 110px;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.05);align-items:center">
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:#7a7268">7.4</div><div style="font-size:10px;color:#a39e96">in 62 days</div></div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600;color:#2c2825">Priya Natarajan <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#4a9c6e;margin-left:4px">ICP 83</span></div>
+          <div style="font-size:11.5px;color:#7a7268">SVP Development · Halcyon Grid Services</div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span style="font-size:12.5px;font-weight:600;color:#2c2825">Ector County BESS</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268">180 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#7c6b9a;background:rgba(124,107,154,.12);padding:1px 7px;border-radius:3px">IA</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 5px;border-radius:3px">HIGH</span>
+          </div>
+          <div style="font-size:11.5px;color:#7a7268;margin-top:2px;text-wrap:pretty">IA executed January; balance-of-plant engineering still unawarded per PUCT filing.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:#2c2825">DTECH · Mar 11, 9:30 AM</div>
+          <div style="font-size:11.5px;color:#a39e96;font-style:italic">"Storage Economics After the ITC Step-Down"</div>
+        </div>
+        <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+      </div>
+      <div style="padding:7px 18px;background:rgba(196,145,106,.06);border-bottom:1px solid rgba(0,0,0,.05);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.05em;color:#a87a58">MAR — CERAWEEK · HOUSTON</div>
+      <div style="display:grid;grid-template-columns:64px 240px 1fr 300px 110px;gap:14px;padding:14px 18px;align-items:center">
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:#7a7268">7.1</div><div style="font-size:10px;color:#a39e96">in 62 days</div></div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600;color:#2c2825">Carla Muñoz <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#b98a2e;margin-left:4px">ICP 76</span></div>
+          <div style="font-size:11.5px;color:#7a7268">Chief Commercial Officer · Lonestar Digital Infrastructure</div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span style="font-size:12.5px;font-weight:600;color:#2c2825">Webb County BTM Gas + BESS</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268">400 MW</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.04em;color:#a87a58;background:rgba(196,145,106,.15);padding:1px 7px;border-radius:3px">FEED</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;color:#4a9c6e;border:1px solid rgba(74,156,110,.35);padding:1px 5px;border-radius:3px">HIGH</span>
+          </div>
+          <div style="font-size:11.5px;color:#7a7268;margin-top:2px;text-wrap:pretty">Same project as Marcus Reyes — commercial angle; likely signs the owner's-engineer contract.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:#2c2825">CERAWeek · Mar 11, 10:00 AM</div>
+          <div style="font-size:11.5px;color:#a39e96;font-style:italic">"Financing Behind-the-Meter Gas"</div>
+        </div>
+        <button style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;background:#fff;color:#a87a58;border:1px solid rgba(196,145,106,.5);border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap">+ Sequence</button>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#a39e96;margin-top:12px">19 more matches below the fold · scores blend ICP fit, stage momentum, and days until you meet</div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "make <a class="dv-oid" href="#1b">1b</a>'s rail collapsible with the toggle from <a class="dv-oid" href="#1a">1a</a>" · "add the stage track from <a class="dv-oid" href="#1b">1b</a> into <a class="dv-oid" href="#1c">1c</a> rows" · "show <a class="dv-oid" href="#1a">1a</a> with a speaker row expanded"</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lens: 'conf' };
+  renderVals() {
+    const base = "font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border:none;border-radius:7px;padding:6px 16px;cursor:pointer;transition:all .12s ease;";
+    const on = base + "background:#ffffff;color:#2c2825;box-shadow:0 1px 3px rgba(0,0,0,.08);";
+    const off = base + "background:transparent;color:#7a7268;";
+    return {
+      lensConf: this.state.lens === 'conf',
+      lensProj: this.state.lens === 'proj',
+      confBtnStyle: this.state.lens === 'conf' ? on : off,
+      projBtnStyle: this.state.lens === 'proj' ? on : off,
+      setConf: () => this.setState({ lens: 'conf' }),
+      setProj: () => this.setState({ lens: 'proj' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

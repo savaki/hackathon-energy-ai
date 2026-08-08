@@ -1,0 +1,135 @@
+[
+  {
+    "speaker_key": "aes",
+    "project_key": "aes clean energy",
+    "relationship": "brand",
+    "confidence": 0.95,
+    "basis": "AES Clean Energy is AES Corporation's utility-scale renewables brand"
+  },
+  {
+    "speaker_key": "nextera energy",
+    "project_key": "nextera energy resources - ercot",
+    "relationship": "subsidiary",
+    "confidence": 0.95,
+    "basis": "NextEra Energy Resources is NextEra Energy's competitive generation subsidiary"
+  },
+  {
+    "speaker_key": "entergy",
+    "project_key": "entergy texas",
+    "relationship": "subsidiary",
+    "confidence": 0.95,
+    "basis": "Entergy Texas Inc. is an operating subsidiary of Entergy Corporation"
+  },
+  {
+    "speaker_key": "southern",
+    "project_key": "southern power",
+    "relationship": "subsidiary",
+    "confidence": 0.93,
+    "basis": "Southern Power Co is Southern Company's competitive generation subsidiary"
+  },
+  {
+    "speaker_key": "southern",
+    "project_key": "powersecure",
+    "relationship": "subsidiary",
+    "confidence": 0.85,
+    "basis": "PowerSecure Inc. is a wholly owned Southern Company subsidiary acquired 2016"
+  },
+  {
+    "speaker_key": "bechtel",
+    "project_key": "bechtel energy",
+    "relationship": "subsidiary",
+    "confidence": 0.85,
+    "basis": "Bechtel Energy Inc. is Bechtel Corporation's energy business unit"
+  },
+  {
+    "speaker_key": "nextdecade",
+    "project_key": "nextdecade lng",
+    "relationship": "subsidiary",
+    "confidence": 0.93,
+    "basis": "NextDecade LNG LLC is NextDecade Corporation's Rio Grande project subsidiary"
+  },
+  {
+    "speaker_key": "vistra",
+    "project_key": "luminant generation",
+    "relationship": "subsidiary",
+    "confidence": 0.95,
+    "basis": "Luminant is Vistra Corp's Texas generation subsidiary brand"
+  },
+  {
+    "speaker_key": "xcel energy",
+    "project_key": "southwestern public service",
+    "relationship": "subsidiary",
+    "confidence": 0.93,
+    "basis": "Southwestern Public Service Co is an Xcel Energy operating subsidiary"
+  },
+  {
+    "speaker_key": "aep",
+    "project_key": "southwestern electric power",
+    "relationship": "subsidiary",
+    "confidence": 0.93,
+    "basis": "SWEPCO is an American Electric Power operating subsidiary"
+  },
+  {
+    "speaker_key": "constellation energy",
+    "project_key": "constellation south texas",
+    "relationship": "subsidiary",
+    "confidence": 0.85,
+    "basis": "Constellation South Texas LLC is a Constellation Energy generation entity"
+  },
+  {
+    "speaker_key": "oxy",
+    "project_key": "occidental chemical",
+    "relationship": "subsidiary",
+    "confidence": 0.93,
+    "basis": "Occidental Chemical Corp (OxyChem) is Occidental Petroleum's chemicals subsidiary"
+  },
+  {
+    "speaker_key": "rwe supply trading",
+    "project_key": "rwe clean energy",
+    "relationship": "brand",
+    "confidence": 0.85,
+    "basis": "Both are subsidiaries of parent RWE AG"
+  },
+  {
+    "speaker_key": "rwe supply trading",
+    "project_key": "rwe solar development",
+    "relationship": "brand",
+    "confidence": 0.85,
+    "basis": "Both are subsidiaries of parent RWE AG"
+  },
+  {
+    "speaker_key": "sempra infrastructure",
+    "project_key": "port arthur lng",
+    "relationship": "subsidiary",
+    "confidence": 0.9,
+    "basis": "Port Arthur LNG is developed and majority-owned by Sempra Infrastructure"
+  },
+  {
+    "speaker_key": "saudi aramco",
+    "project_key": "motiva enterprises",
+    "relationship": "subsidiary",
+    "confidence": 0.92,
+    "basis": "Motiva Enterprises LLC is a wholly owned Saudi Aramco subsidiary since 2017"
+  },
+  {
+    "speaker_key": "competitive power ventures",
+    "project_key": "cpv basin ranch",
+    "relationship": "same",
+    "confidence": 0.92,
+    "basis": "CPV Basin Ranch is Competitive Power Ventures' own-branded Texas project entity"
+  },
+  {
+    "speaker_key": "glenfarne group",
+    "project_key": "texas lng brownsville",
+    "relationship": "subsidiary",
+    "confidence": 0.9,
+    "basis": "Texas LNG Brownsville LLC is a subsidiary of Glenfarne Group"
+  },
+  {
+    "speaker_key": "bp",
+    "project_key": "lightsource renewable energy asset management",
+    "relationship": "parent",
+    "confidence": 0.82,
+    "basis": "Lightsource bp is bp's solar joint-venture/subsidiary brand"
+  }
+]

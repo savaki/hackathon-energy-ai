@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#eceae6; font-family:'DM Sans',-apple-system,sans-serif; color:#2c2825; -webkit-font-smoothing:antialiased; }
+  a { color:#a87a58; text-decoration:none; }
+  a:hover { color:#c4916a; text-decoration:underline; }
+</style>
+</helmet>
+
+<section style="padding:48px; display:flex; flex-direction:column; gap:28px">
+  <div style="font-size:15px; color:#7a7268; max-width:900px"><strong style="color:#2c2825">Candid Origination — sequence screen, 3 treatments.</strong> Same data, same email, same status vocabulary. What varies: how the event-anchored timeline and the people list share the screen — <a href="#1a">1a</a> timeline-as-header over a roster table, <a href="#1b">1b</a> per-person swimlanes on a shared time axis, <a href="#1c">1c</a> step-centric columns.</div>
+  <div style="display:flex; gap:40px; align-items:flex-start">
+
+  <!-- ═══════════════ 1a · TIMELINE AS HEADER ═══════════════ -->
+  <div id="1a" style="flex-shrink:0">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px">
+      <span style="background:#2c2825; color:#fff; font:600 12px 'JetBrains Mono',monospace; padding:3px 9px; border-radius:6px">1a</span>
+      <span style="font-size:13px; color:#7a7268">Timeline as header — cadence on top, roster below, draft docked right</span>
+    </div>
+    <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+      <div style="height:56px; background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); display:flex; align-items:center; gap:12px; padding:0 24px">
+        <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
+        <span style="font-size:16px; font-weight:600; letter-spacing:-0.01em">Candid</span>
+        <span style="font-size:16px; color:#a39e96; font-weight:400">Origination</span>
+        <div style="width:1px; height:20px; background:rgba(0,0,0,0.1); margin:0 4px"></div>
+        <span style="font-size:14px; color:#7a7268">Sequences</span>
+        <span style="color:#a39e96; font-size:13px">/</span>
+        <span style="font-size:14px; font-weight:500">DTECH 2027 — Speaker Outreach</span>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:8px">
+          <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e"></span>
+          <span style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268">LIVE · SYNCED 2M AGO</span>
+        </div>
+      </div>
+      <div style="padding:20px 28px 14px; display:flex; align-items:flex-start; gap:24px; background:#fff">
+        <div>
+          <div style="font-size:20px; font-weight:600; letter-spacing:-0.02em">DTECH Data Centers &amp; AI</div>
+          <div style="font-size:13px; color:#7a7268; margin-top:2px">March 9–11, 2027 · Dallas, TX · anchor for all 5 steps</div>
+        </div>
+        <div style="display:flex; gap:28px; margin-left:auto; align-items:center">
+          <div><div style="font:600 18px 'JetBrains Mono',monospace">7</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em">Enrolled</div></div>
+          <div><div style="font:600 18px 'JetBrains Mono',monospace; color:#4a9c6e">2</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em">Replied</div></div>
+          <div><div style="font:600 18px 'JetBrains Mono',monospace; color:#a87a58">2</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em">Meetings</div></div>
+          <div style="background:rgba(196,145,106,0.14); border:1px solid rgba(196,145,106,0.3); border-radius:8px; padding:8px 14px; text-align:center">
+            <div style="font:600 16px 'JetBrains Mono',monospace; color:#a87a58">T–5d</div>
+            <div style="font-size:10px; color:#a87a58; text-transform:uppercase; letter-spacing:0.05em">to event</div>
+          </div>
+          <button style="font:500 13px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer">Pause</button>
+          <button style="font:500 13px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer">+ Enroll people</button>
+        </div>
+      </div>
+
+      <!-- Timeline band -->
+      <div style="position:relative; height:216px; background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); margin:0; padding:0 36px">
+        <div style="position:relative; height:100%">
+          <!-- axis -->
+          <div style="position:absolute; left:0; right:0; bottom:38px; height:2px; background:rgba(0,0,0,0.08)"></div>
+          <div style="position:absolute; left:0; bottom:38px; height:2px; width:50%; background:#c4916a"></div>
+          <!-- event band on axis -->
+          <div style="position:absolute; left:73%; width:9%; bottom:30px; height:18px; background:rgba(196,145,106,0.18); border-radius:4px"></div>
+          <!-- date ticks -->
+          <div style="position:absolute; left:0; bottom:12px; font:400 10px 'JetBrains Mono',monospace; color:#a39e96">FEB 21</div>
+          <div style="position:absolute; right:0; bottom:12px; font:400 10px 'JetBrains Mono',monospace; color:#a39e96">MAR 15</div>
+          <!-- today marker -->
+          <div style="position:absolute; left:50%; top:8px; bottom:26px; width:0; border-left:2px dashed #c4916a"></div>
+          <div style="position:absolute; left:50%; top:0; transform:translateX(-50%); background:#c4916a; color:#fff; font:600 10px 'JetBrains Mono',monospace; padding:2px 8px; border-radius:5px; white-space:nowrap">TODAY · THU MAR 4 · T–5D</div>
+          <!-- nodes -->
+          <div style="position:absolute; left:9%; bottom:33px; width:12px; height:12px; border-radius:50%; background:#4a9c6e; transform:translateX(-50%); border:2px solid #fff; box-shadow:0 0 0 1px rgba(74,156,110,0.4)"></div>
+          <div style="position:absolute; left:41%; bottom:33px; width:12px; height:12px; border-radius:50%; background:#4a9c6e; transform:translateX(-50%); border:2px solid #fff; box-shadow:0 0 0 1px rgba(74,156,110,0.4)"></div>
+          <div style="position:absolute; left:64%; bottom:33px; width:12px; height:12px; border-radius:50%; background:#fff; border:2px dashed #c4916a; transform:translateX(-50%)"></div>
+          <div style="position:absolute; left:77.5%; bottom:31px; width:16px; height:16px; border-radius:50%; background:#c4916a; transform:translateX(-50%); border:3px solid #fff; box-shadow:0 0 0 1px #c4916a"></div>
+          <div style="position:absolute; left:91%; bottom:33px; width:12px; height:12px; border-radius:50%; background:#fff; border:2px dashed rgba(0,0,0,0.25); transform:translateX(-50%)"></div>
+          <!-- step cards -->
+          <div style="position:absolute; left:9%; bottom:64px; transform:translateX(-50%); width:176px; background:#fff; border:1px solid rgba(0,0,0,0.08); border-top:3px solid #4a9c6e; border-radius:10px; padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:600">1 · Intro</span><span style="font:500 10px 'JetBrains Mono',monospace; color:#4a9c6e">✓ DONE</span></div>
+            <div style="font:400 11px 'JetBrains Mono',monospace; color:#a39e96; margin:2px 0 6px">T–14d · Mon Feb 23</div>
+            <div style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268">7 sent · 5 open · <span style="color:#4a9c6e">1 reply</span> · <span style="color:#c45a4a">1 bounce</span></div>
+          </div>
+          <div style="position:absolute; left:41%; bottom:64px; transform:translateX(-50%); width:176px; background:#fff; border:1px solid rgba(0,0,0,0.08); border-top:3px solid #4a9c6e; border-radius:10px; padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:600">2 · Follow-up</span><span style="font:500 10px 'JetBrains Mono',monospace; color:#4a9c6e">✓ DONE</span></div>
+            <div style="font:400 11px 'JetBrains Mono',monospace; color:#a39e96; margin:2px 0 6px">T–7d · Mon Mar 2</div>
+            <div style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268">5 sent · 3 open · <span style="color:#4a9c6e">1 reply</span></div>
+          </div>
+          <div style="position:absolute; left:64%; bottom:64px; transform:translateX(-50%); width:184px; background:#faf6f1; border:1px dashed rgba(196,145,106,0.6); border-radius:10px; padding:10px 12px">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:600">3 · Meet at DTECH</span><span style="font:500 10px 'JetBrains Mono',monospace; color:#a87a58">NEXT</span></div>
+            <div style="font:400 11px 'JetBrains Mono',monospace; color:#a39e96; margin:2px 0 6px">T–2d · Sun Mar 7, 8:00 AM</div>
+            <div style="font:500 11px 'JetBrains Mono',monospace; color:#a87a58">4 drafts queued · <a href="#1a" style="color:#a87a58; text-decoration:underline">review</a></div>
+          </div>
+          <div style="position:absolute; left:77.5%; bottom:70px; transform:translateX(-50%); width:170px; background:#2c2825; color:#fff; border-radius:10px; padding:10px 12px">
+            <div style="font-size:13px; font-weight:600">4 · On site</div>
+            <div style="font:400 11px 'JetBrains Mono',monospace; color:rgba(255,255,255,0.55); margin:2px 0 6px">EVENT · Mar 9–11</div>
+            <div style="font:500 11px 'JetBrains Mono',monospace; color:#dcae85">2 meetings booked</div>
+          </div>
+          <div style="position:absolute; left:91%; bottom:64px; transform:translateX(-50%); width:160px; background:#fff; border:1px dashed rgba(0,0,0,0.15); border-radius:10px; padding:10px 12px">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:600">5 · Debrief</span><span style="font:500 10px 'JetBrains Mono',monospace; color:#a39e96">SCHEDULED</span></div>
+            <div style="font:400 11px 'JetBrains Mono',monospace; color:#a39e96; margin:2px 0 6px">T+2d · Sat Mar 13</div>
+            <div style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268">4 queued</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- roster + email -->
+      <div style="display:flex; align-items:stretch">
+        <div style="flex:1; min-width:0; padding:18px 0 24px 28px">
+          <div style="display:flex; align-items:center; gap:14px; padding:0 20px 10px 12px">
+            <span style="font-size:13px; font-weight:600">Enrolled speakers</span>
+            <span style="font:500 11px 'JetBrains Mono',monospace; color:#a39e96">7 OF 31 IDENTIFIED</span>
+            <div style="margin-left:auto; display:flex; gap:14px; font-size:11px; color:#7a7268; align-items:center">
+              <span style="display:flex; align-items:center; gap:5px"><span style="width:9px; height:9px; border-radius:50%; background:#4a9c6e"></span>replied</span>
+              <span style="display:flex; align-items:center; gap:5px"><span style="width:9px; height:9px; border-radius:50%; background:#5289a0"></span>opened</span>
+              <span style="display:flex; align-items:center; gap:5px"><span style="width:9px; height:9px; border-radius:50%; background:#cbc6bf"></span>sent</span>
+              <span style="display:flex; align-items:center; gap:5px"><span style="width:9px; height:9px; border-radius:50%; background:#c45a4a"></span>bounced</span>
+              <span style="display:flex; align-items:center; gap:5px"><span style="width:9px; height:9px; border-radius:50%; background:#fff; border:1.5px solid #c4916a; box-sizing:border-box"></span>meeting</span>
+              <span style="display:flex; align-items:center; gap:5px"><span style="width:9px; height:9px; border-radius:50%; border:1.5px dashed #a39e96; box-sizing:border-box"></span>queued</span>
+            </div>
+          </div>
+          <div style="background:#fff; border:1px solid rgba(0,0,0,0.07); border-radius:12px; overflow:hidden; margin-right:20px">
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; gap:0; padding:9px 16px; border-bottom:1px solid rgba(0,0,0,0.06); background:#faf6f1; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#a39e96">
+              <span>Person</span><span>Company</span><span>Current step</span><span>Steps 1–5</span><span>Last activity</span>
+            </div>
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; align-items:center; padding:11px 16px; border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(196,145,106,0.07); box-shadow:inset 3px 0 0 #c4916a">
+              <div><div style="font-size:13.5px; font-weight:600">Dana Whitfield</div><div style="font-size:11.5px; color:#7a7268">Director, Energy Strategy</div></div>
+              <span style="font-size:12.5px; color:#7a7268">Vantage Data Centers</span>
+              <span style="font:500 11px 'JetBrains Mono',monospace; color:#a87a58; background:rgba(196,145,106,0.14); padding:2px 8px; border-radius:5px; justify-self:start">3 · QUEUED T–2D</span>
+              <div style="display:flex; gap:7px"><span title="Intro: opened" style="width:11px;height:11px;border-radius:50%;background:#5289a0"></span><span title="Follow-up: opened" style="width:11px;height:11px;border-radius:50%;background:#5289a0"></span><span title="Meet: queued" style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span title="Debrief: queued" style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span></div>
+              <span style="font:400 11.5px 'JetBrains Mono',monospace; color:#7a7268">Opened Mar 3 · 2×</span>
+            </div>
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; align-items:center; padding:11px 16px; border-bottom:1px solid rgba(0,0,0,0.05)">
+              <div><div style="font-size:13.5px; font-weight:600">Priya Raghunathan</div><div style="font-size:11.5px; color:#7a7268">Head of Grid Interconnection</div></div>
+              <span style="font-size:12.5px; color:#7a7268">QTS Data Centers</span>
+              <span style="font:500 11px 'JetBrains Mono',monospace; color:#4a9c6e; background:rgba(74,156,110,0.1); padding:2px 8px; border-radius:5px; justify-self:start">MEETING WED 9:30</span>
+              <div style="display:flex; gap:7px"><span title="Intro: replied" style="width:11px;height:11px;border-radius:50%;background:#4a9c6e"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span title="On site: meeting booked" style="width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #c4916a;box-sizing:border-box"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span></div>
+              <span style="font:400 11.5px 'JetBrains Mono',monospace; color:#4a9c6e">Replied Feb 24</span>
+            </div>
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; align-items:center; padding:11px 16px; border-bottom:1px solid rgba(0,0,0,0.05)">
+              <div><div style="font-size:13.5px; font-weight:600">Jim Halloran</div><div style="font-size:11.5px; color:#7a7268">VP, Distributed Generation</div></div>
+              <span style="font-size:12.5px; color:#7a7268">NextEra Energy Resources</span>
+              <span style="font:500 11px 'JetBrains Mono',monospace; color:#4a9c6e; background:rgba(74,156,110,0.1); padding:2px 8px; border-radius:5px; justify-self:start">MEETING TUE 16:00</span>
+              <div style="display:flex; gap:7px"><span title="Intro: opened" style="width:11px;height:11px;border-radius:50%;background:#5289a0"></span><span title="Follow-up: replied" style="width:11px;height:11px;border-radius:50%;background:#4a9c6e"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span title="On site: meeting booked" style="width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #c4916a;box-sizing:border-box"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span></div>
+              <span style="font:400 11.5px 'JetBrains Mono',monospace; color:#4a9c6e">Replied Mar 3</span>
+            </div>
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; align-items:center; padding:11px 16px; border-bottom:1px solid rgba(0,0,0,0.05)">
+              <div><div style="font-size:13.5px; font-weight:600">Marcus Oyelaran</div><div style="font-size:11.5px; color:#7a7268">VP, Power Development</div></div>
+              <span style="font-size:12.5px; color:#7a7268">Crusoe</span>
+              <span style="font:500 11px 'JetBrains Mono',monospace; color:#a87a58; background:rgba(196,145,106,0.14); padding:2px 8px; border-radius:5px; justify-self:start">3 · QUEUED T–2D</span>
+              <div style="display:flex; gap:7px"><span title="Intro: opened" style="width:11px;height:11px;border-radius:50%;background:#5289a0"></span><span title="Follow-up: sent" style="width:11px;height:11px;border-radius:50%;background:#cbc6bf"></span><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span></div>
+              <span style="font:400 11.5px 'JetBrains Mono',monospace; color:#7a7268">Opened Mar 2</span>
+            </div>
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; align-items:center; padding:11px 16px; border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(196,90,74,0.03)">
+              <div><div style="font-size:13.5px; font-weight:600">Elena Vasquez</div><div style="font-size:11.5px; color:#7a7268">Sr. Manager, Utility Partnerships</div></div>
+              <span style="font-size:12.5px; color:#7a7268">Switch</span>
+              <span style="font:500 11px 'JetBrains Mono',monospace; color:#c45a4a; background:rgba(196,90,74,0.08); padding:2px 8px; border-radius:5px; justify-self:start">BOUNCED — FIX EMAIL</span>
+              <div style="display:flex; gap:7px"><span title="Intro: bounced" style="width:11px;height:11px;border-radius:50%;background:#c45a4a"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span></div>
+              <span style="font:400 11.5px 'JetBrains Mono',monospace; color:#c45a4a">Bounced Feb 23</span>
+            </div>
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; align-items:center; padding:11px 16px; border-bottom:1px solid rgba(0,0,0,0.05)">
+              <div><div style="font-size:13.5px; font-weight:600">Tom Kessler</div><div style="font-size:11.5px; color:#7a7268">Director, Site Development</div></div>
+              <span style="font-size:12.5px; color:#7a7268">Aligned Data Centers</span>
+              <span style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 8px; border-radius:5px; justify-self:start">3 · STALLED, 0 OPENS</span>
+              <div style="display:flex; gap:7px"><span title="Intro: sent, unopened" style="width:11px;height:11px;border-radius:50%;background:#cbc6bf"></span><span title="Follow-up: sent, unopened" style="width:11px;height:11px;border-radius:50%;background:#cbc6bf"></span><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span></div>
+              <span style="font:400 11.5px 'JetBrains Mono',monospace; color:#a39e96">No opens yet</span>
+            </div>
+            <div style="display:grid; grid-template-columns:2.2fr 1.5fr 1.2fr 150px 1.1fr; align-items:center; padding:11px 16px">
+              <div><div style="font-size:13.5px; font-weight:600">Grace Lindqvist</div><div style="font-size:11.5px; color:#7a7268">Principal Power Engineer</div></div>
+              <span style="font-size:12.5px; color:#7a7268">Stream Data Centers</span>
+              <span style="font:500 11px 'JetBrains Mono',monospace; color:#a87a58; background:rgba(196,145,106,0.14); padding:2px 8px; border-radius:5px; justify-self:start">3 · QUEUED T–2D</span>
+              <div style="display:flex; gap:7px"><span title="Intro: opened" style="width:11px;height:11px;border-radius:50%;background:#5289a0"></span><span title="Follow-up: opened" style="width:11px;height:11px;border-radius:50%;background:#5289a0"></span><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span><span style="width:11px;height:11px;border-radius:50%;background:#efece8"></span><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed #a39e96;box-sizing:border-box"></span></div>
+              <span style="font:400 11.5px 'JetBrains Mono',monospace; color:#7a7268">Opened Mar 3</span>
+            </div>
+          </div>
+        </div>
+        <!-- email panel -->
+        <div style="width:430px; flex-shrink:0; border-left:1px solid rgba(0,0,0,0.07); background:#fff; padding:18px 22px 24px">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px">
+            <span style="font-size:13px; font-weight:600">Draft · Step 3 — Meet at DTECH</span>
+            <span style="font:500 10px 'JetBrains Mono',monospace; color:#a87a58; background:rgba(196,145,106,0.14); padding:2px 7px; border-radius:5px">QUEUED · SENDS SUN MAR 7, 8:00 AM</span>
+          </div>
+          <div style="font-size:11.5px; color:#a39e96; margin-bottom:12px">To Dana Whitfield · <span style="font-family:'JetBrains Mono',monospace">dana.whitfield@vantagedc.com</span></div>
+          <div style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; overflow:hidden">
+            <div style="padding:10px 14px; border-bottom:1px solid rgba(0,0,0,0.06); background:#faf6f1; font-size:12.5px"><span style="color:#a39e96">Subject:</span> <strong>Wednesday at DTECH — <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">your BTM session</span> + Frontier FEED</strong></div>
+            <div style="padding:14px 16px; font-size:12.5px; line-height:1.65; color:#2c2825">
+              <p style="margin:0 0 10px">Hi Dana,</p>
+              <p style="margin:0 0 10px">We're set for DTECH next week — and your session <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">“Behind-the-Meter Power for AI Data Centers” (Wed Mar 10, 2:15 PM · Hall B)</span> is first on my list. It's squarely the problem my team spends most of its time on.</p>
+              <p style="margin:0 0 10px">Congratulations on <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">Frontier Reno entering FEED last month</span> — a <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">400 MW</span> grid-parallel campus is exactly the scale where BTM design decisions get expensive to change later. We've carried three comparable campuses through IFC, and I'd value 20 minutes on gas-plus-storage bridging while you're in Dallas.</p>
+              <p style="margin:0 0 10px">I'll be at booth #412 all three days. Would <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">Wednesday morning, before your session</span>, work?</p>
+              <p style="margin:0">— Sarah Okafor<br><span style="color:#7a7268">Business Development · Meridian Engineering Group</span></p>
+            </div>
+            <div style="padding:10px 16px; border-top:1px solid rgba(0,0,0,0.06); background:#faf6f1; font-size:10.5px; line-height:1.5; color:#a39e96">You're receiving this short series because you're listed as a speaker in the DTECH 2027 program. Reply “opt out” or <a href="#1a">unsubscribe</a> and I'll remove you before the next send. Meridian Engineering Group · 800 Brazos St, Austin, TX</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:11px; color:#a39e96">
+            <span style="width:6px; height:6px; border-radius:50%; background:#5289a0"></span>Personalized from: DTECH program listing · Vantage press release, Feb 12
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px">
+            <button style="font:500 12.5px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer">Approve</button>
+            <button style="font:500 12.5px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer">Edit</button>
+            <button style="font:500 12.5px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer; color:#7a7268">Skip Dana</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 1b · SWIMLANES ═══════════════ -->
+  <div id="1b" style="flex-shrink:0">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px">
+      <span style="background:#2c2825; color:#fff; font:600 12px 'JetBrains Mono',monospace; padding:3px 9px; border-radius:6px">1b</span>
+      <span style="font-size:13px; color:#7a7268">Per-person swimlanes — every person plotted on the same event-anchored axis</span>
+    </div>
+    <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+      <div style="height:56px; background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); display:flex; align-items:center; gap:12px; padding:0 24px">
+        <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
+        <span style="font-size:16px; font-weight:600; letter-spacing:-0.01em">Candid</span>
+        <span style="font-size:16px; color:#a39e96; font-weight:400">Origination</span>
+        <div style="width:1px; height:20px; background:rgba(0,0,0,0.1); margin:0 4px"></div>
+        <span style="font-size:14px; color:#7a7268">Sequences</span>
+        <span style="color:#a39e96; font-size:13px">/</span>
+        <span style="font-size:14px; font-weight:500">DTECH 2027 — Speaker Outreach</span>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:8px">
+          <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e"></span>
+          <span style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268">LIVE · SYNCED 2M AGO</span>
+        </div>
+      </div>
+      <div style="padding:20px 28px; display:flex; align-items:center; gap:24px; background:#fff; border-bottom:1px solid rgba(0,0,0,0.06)">
+        <div>
+          <div style="font-size:20px; font-weight:600; letter-spacing:-0.02em">DTECH Data Centers &amp; AI</div>
+          <div style="font-size:13px; color:#7a7268; margin-top:2px">March 9–11, 2027 · Dallas, TX</div>
+        </div>
+        <div style="display:flex; gap:8px; margin-left:24px">
+          <span style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.04); padding:4px 10px; border-radius:6px">7 ENROLLED</span>
+          <span style="font:500 11px 'JetBrains Mono',monospace; color:#4a9c6e; background:rgba(74,156,110,0.1); padding:4px 10px; border-radius:6px">2 REPLIED</span>
+          <span style="font:500 11px 'JetBrains Mono',monospace; color:#a87a58; background:rgba(196,145,106,0.14); padding:4px 10px; border-radius:6px">2 MEETINGS</span>
+          <span style="font:500 11px 'JetBrains Mono',monospace; color:#c45a4a; background:rgba(196,90,74,0.08); padding:4px 10px; border-radius:6px">1 BOUNCE</span>
+        </div>
+        <div style="margin-left:auto; display:flex; gap:8px; align-items:center">
+          <span style="background:rgba(196,145,106,0.14); border:1px solid rgba(196,145,106,0.3); border-radius:8px; padding:6px 12px; font:600 13px 'JetBrains Mono',monospace; color:#a87a58">T–5d to event</span>
+          <button style="font:500 13px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer">Pause</button>
+          <button style="font:500 13px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer">+ Enroll people</button>
+        </div>
+      </div>
+
+      <!-- lanes -->
+      <div style="position:relative; background:#fff; margin:0 0 0 0">
+        <!-- overlays over lane region only -->
+        <div style="position:absolute; left:300px; right:28px; top:0; bottom:0; pointer-events:none">
+          <div style="position:relative; width:100%; height:100%">
+            <div style="position:absolute; left:73%; width:9%; top:0; bottom:0; background:rgba(196,145,106,0.07); border-left:1px solid rgba(196,145,106,0.25); border-right:1px solid rgba(196,145,106,0.25)"></div>
+            <div style="position:absolute; left:50%; top:6px; bottom:0; width:0; border-left:2px dashed #c4916a"></div>
+            <div style="position:absolute; left:50%; top:0; transform:translateX(-50%); background:#c4916a; color:#fff; font:600 10px 'JetBrains Mono',monospace; padding:2px 8px; border-radius:5px; white-space:nowrap; z-index:3">TODAY · MAR 4</div>
+          </div>
+        </div>
+        <!-- axis header row -->
+        <div style="display:flex; border-bottom:1px solid rgba(0,0,0,0.07)">
+          <div style="width:300px; flex-shrink:0; padding:34px 16px 10px 28px; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#a39e96">Person · sorted by heat</div>
+          <div style="flex:1; position:relative; height:96px; margin-right:28px">
+            <div style="position:absolute; left:0; right:0; bottom:14px; height:2px; background:rgba(0,0,0,0.07)"></div>
+            <div style="position:absolute; left:0; bottom:14px; width:50%; height:2px; background:#c4916a"></div>
+            <div style="position:absolute; left:9%; bottom:34px; transform:translateX(-50%); text-align:center">
+              <div style="font-size:11.5px; font-weight:600; color:#4a9c6e">1 · Intro ✓</div>
+              <div style="font:400 10px 'JetBrains Mono',monospace; color:#a39e96">T–14d · FEB 23</div>
+              <div style="font:500 10px 'JetBrains Mono',monospace; color:#7a7268; margin-top:2px">7s · 5o · 1r · 1b</div>
+            </div>
+            <div style="position:absolute; left:41%; bottom:34px; transform:translateX(-50%); text-align:center">
+              <div style="font-size:11.5px; font-weight:600; color:#4a9c6e">2 · Follow-up ✓</div>
+              <div style="font:400 10px 'JetBrains Mono',monospace; color:#a39e96">T–7d · MAR 2</div>
+              <div style="font:500 10px 'JetBrains Mono',monospace; color:#7a7268; margin-top:2px">5s · 3o · 1r</div>
+            </div>
+            <div style="position:absolute; left:64%; bottom:34px; transform:translateX(-50%); text-align:center">
+              <div style="font-size:11.5px; font-weight:600; color:#a87a58">3 · Meet at DTECH</div>
+              <div style="font:400 10px 'JetBrains Mono',monospace; color:#a39e96">T–2d · MAR 7</div>
+              <div style="font:500 10px 'JetBrains Mono',monospace; color:#a87a58; margin-top:2px">4 QUEUED</div>
+            </div>
+            <div style="position:absolute; left:77.5%; bottom:34px; transform:translateX(-50%); text-align:center">
+              <div style="font-size:11.5px; font-weight:700; color:#2c2825">4 · EVENT</div>
+              <div style="font:400 10px 'JetBrains Mono',monospace; color:#a39e96">MAR 9–11</div>
+              <div style="font:500 10px 'JetBrains Mono',monospace; color:#a87a58; margin-top:2px">2 MTGS</div>
+            </div>
+            <div style="position:absolute; left:91%; bottom:34px; transform:translateX(-50%); text-align:center">
+              <div style="font-size:11.5px; font-weight:600; color:#a39e96">5 · Debrief</div>
+              <div style="font:400 10px 'JetBrains Mono',monospace; color:#a39e96">T+2d · MAR 13</div>
+              <div style="font:500 10px 'JetBrains Mono',monospace; color:#7a7268; margin-top:2px">4 QUEUED</div>
+            </div>
+            <div style="position:absolute; left:9%; bottom:10px; width:10px; height:10px; border-radius:50%; background:#4a9c6e; transform:translateX(-50%); border:2px solid #fff"></div>
+            <div style="position:absolute; left:41%; bottom:10px; width:10px; height:10px; border-radius:50%; background:#4a9c6e; transform:translateX(-50%); border:2px solid #fff"></div>
+            <div style="position:absolute; left:64%; bottom:10px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px dashed #c4916a; transform:translateX(-50%); box-sizing:border-box"></div>
+            <div style="position:absolute; left:77.5%; bottom:8px; width:14px; height:14px; border-radius:50%; background:#c4916a; transform:translateX(-50%); border:2px solid #fff; box-shadow:0 0 0 1px #c4916a"></div>
+            <div style="position:absolute; left:91%; bottom:10px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px dashed rgba(0,0,0,0.25); transform:translateX(-50%); box-sizing:border-box"></div>
+          </div>
+        </div>
+        <!-- lane rows: chip base style reused -->
+        <div style="display:flex; align-items:center; border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(196,145,106,0.06); box-shadow:inset 3px 0 0 #c4916a">
+          <div style="width:300px; flex-shrink:0; padding:12px 16px 12px 28px"><div style="font-size:13.5px; font-weight:600">Dana Whitfield</div><div style="font-size:11.5px; color:#7a7268">Dir., Energy Strategy · Vantage Data Centers</div></div>
+          <div style="flex:1; position:relative; height:58px; margin-right:28px">
+            <div style="position:absolute; left:9%; right:36%; top:50%; height:1.5px; background:rgba(0,0,0,0.08)"></div>
+            <span style="position:absolute; left:9%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:9px">opened</span>
+            <span style="position:absolute; left:41%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:9px">opened 2×</span>
+            <span style="position:absolute; left:64%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a87a58; background:#fff; border:1px dashed #c4916a; padding:2px 7px; border-radius:9px; white-space:nowrap">draft ready ↓</span>
+            <span style="position:absolute; left:91%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.2); padding:2px 7px; border-radius:9px">queued</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; border-bottom:1px solid rgba(0,0,0,0.05)">
+          <div style="width:300px; flex-shrink:0; padding:12px 16px 12px 28px"><div style="font-size:13.5px; font-weight:600">Priya Raghunathan</div><div style="font-size:11.5px; color:#7a7268">Head of Grid Interconnection · QTS</div></div>
+          <div style="flex:1; position:relative; height:58px; margin-right:28px">
+            <div style="position:absolute; left:9%; right:22.5%; top:50%; height:1.5px; background:rgba(74,156,110,0.3)"></div>
+            <span style="position:absolute; left:9%; top:50%; transform:translate(-50%,-50%); font:600 10px 'JetBrains Mono',monospace; color:#fff; background:#4a9c6e; padding:2px 8px; border-radius:9px">replied ✓</span>
+            <span style="position:absolute; left:77.5%; top:50%; transform:translate(-50%,-50%); font:600 10px 'JetBrains Mono',monospace; color:#a87a58; background:#fff; border:1.5px solid #c4916a; padding:2px 8px; border-radius:9px; white-space:nowrap">mtg Wed 9:30</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; border-bottom:1px solid rgba(0,0,0,0.05)">
+          <div style="width:300px; flex-shrink:0; padding:12px 16px 12px 28px"><div style="font-size:13.5px; font-weight:600">Jim Halloran</div><div style="font-size:11.5px; color:#7a7268">VP, Distributed Generation · NextEra</div></div>
+          <div style="flex:1; position:relative; height:58px; margin-right:28px">
+            <div style="position:absolute; left:9%; right:22.5%; top:50%; height:1.5px; background:rgba(74,156,110,0.3)"></div>
+            <span style="position:absolute; left:9%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:9px">opened</span>
+            <span style="position:absolute; left:41%; top:50%; transform:translate(-50%,-50%); font:600 10px 'JetBrains Mono',monospace; color:#fff; background:#4a9c6e; padding:2px 8px; border-radius:9px">replied ✓</span>
+            <span style="position:absolute; left:77.5%; top:50%; transform:translate(-50%,-50%); font:600 10px 'JetBrains Mono',monospace; color:#a87a58; background:#fff; border:1.5px solid #c4916a; padding:2px 8px; border-radius:9px; white-space:nowrap">mtg Tue 16:00</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; border-bottom:1px solid rgba(0,0,0,0.05)">
+          <div style="width:300px; flex-shrink:0; padding:12px 16px 12px 28px"><div style="font-size:13.5px; font-weight:600">Marcus Oyelaran</div><div style="font-size:11.5px; color:#7a7268">VP, Power Development · Crusoe</div></div>
+          <div style="flex:1; position:relative; height:58px; margin-right:28px">
+            <div style="position:absolute; left:9%; right:36%; top:50%; height:1.5px; background:rgba(0,0,0,0.08)"></div>
+            <span style="position:absolute; left:9%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:9px">opened</span>
+            <span style="position:absolute; left:41%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 7px; border-radius:9px">sent</span>
+            <span style="position:absolute; left:64%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.2); padding:2px 7px; border-radius:9px">queued</span>
+            <span style="position:absolute; left:91%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.2); padding:2px 7px; border-radius:9px">queued</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(196,90,74,0.025)">
+          <div style="width:300px; flex-shrink:0; padding:12px 16px 12px 28px"><div style="font-size:13.5px; font-weight:600">Elena Vasquez</div><div style="font-size:11.5px; color:#7a7268">Sr. Mgr, Utility Partnerships · Switch</div></div>
+          <div style="flex:1; position:relative; height:58px; margin-right:28px">
+            <span style="position:absolute; left:9%; top:50%; transform:translate(-50%,-50%); font:600 10px 'JetBrains Mono',monospace; color:#fff; background:#c45a4a; padding:2px 8px; border-radius:9px">bounced ✕</span>
+            <span style="position:absolute; left:14%; top:50%; transform:translate(0,-50%); font-size:10.5px; color:#c45a4a; white-space:nowrap; margin-left:10px">sequence halted — <a href="#1b" style="color:#c45a4a; text-decoration:underline">fix address</a></span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; border-bottom:1px solid rgba(0,0,0,0.05)">
+          <div style="width:300px; flex-shrink:0; padding:12px 16px 12px 28px"><div style="font-size:13.5px; font-weight:600">Tom Kessler</div><div style="font-size:11.5px; color:#7a7268">Dir., Site Development · Aligned</div></div>
+          <div style="flex:1; position:relative; height:58px; margin-right:28px">
+            <div style="position:absolute; left:9%; right:36%; top:50%; height:1.5px; background:rgba(0,0,0,0.08)"></div>
+            <span style="position:absolute; left:9%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 7px; border-radius:9px">sent</span>
+            <span style="position:absolute; left:41%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 7px; border-radius:9px">sent</span>
+            <span style="position:absolute; left:64%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.2); padding:2px 7px; border-radius:9px; white-space:nowrap">queued · stalled?</span>
+            <span style="position:absolute; left:91%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.2); padding:2px 7px; border-radius:9px">queued</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center">
+          <div style="width:300px; flex-shrink:0; padding:12px 16px 12px 28px"><div style="font-size:13.5px; font-weight:600">Grace Lindqvist</div><div style="font-size:11.5px; color:#7a7268">Principal Power Engineer · Stream</div></div>
+          <div style="flex:1; position:relative; height:58px; margin-right:28px">
+            <div style="position:absolute; left:9%; right:36%; top:50%; height:1.5px; background:rgba(0,0,0,0.08)"></div>
+            <span style="position:absolute; left:9%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:9px">opened</span>
+            <span style="position:absolute; left:41%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:9px">opened</span>
+            <span style="position:absolute; left:64%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.2); padding:2px 7px; border-radius:9px">queued</span>
+            <span style="position:absolute; left:91%; top:50%; transform:translate(-50%,-50%); font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.2); padding:2px 7px; border-radius:9px">queued</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- docked draft under lanes -->
+      <div style="padding:16px 28px 24px; background:#faf6f1; border-top:1px solid rgba(0,0,0,0.06)">
+        <div style="font-size:12px; color:#7a7268; margin-bottom:10px"><span style="font-family:'JetBrains Mono',monospace; color:#a87a58">↳ DRAFT READY</span> · Step 3 for <strong>Dana Whitfield</strong> · sends Sun Mar 7, 8:00 AM CT (T–2d)</div>
+        <div style="display:flex; gap:20px; align-items:flex-start">
+          <div style="flex:1; background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:10px; overflow:hidden">
+            <div style="padding:10px 16px; border-bottom:1px solid rgba(0,0,0,0.06); font-size:12.5px"><span style="color:#a39e96">Subject:</span> <strong>Wednesday at DTECH — <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">your BTM session</span> + Frontier FEED</strong></div>
+            <div style="padding:14px 16px; font-size:12.5px; line-height:1.65; column-count:2; column-gap:28px">
+              <p style="margin:0 0 10px">Hi Dana,</p>
+              <p style="margin:0 0 10px">We're set for DTECH next week — and your session <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">“Behind-the-Meter Power for AI Data Centers” (Wed Mar 10, 2:15 PM · Hall B)</span> is first on my list. It's squarely the problem my team spends most of its time on.</p>
+              <p style="margin:0 0 10px">Congratulations on <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">Frontier Reno entering FEED last month</span> — a <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">400 MW</span> grid-parallel campus is exactly the scale where BTM design decisions get expensive to change later. We've carried three comparable campuses through IFC, and I'd value 20 minutes on gas-plus-storage bridging while you're in Dallas.</p>
+              <p style="margin:0 0 10px">I'll be at booth #412 all three days. Would <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 2px">Wednesday morning, before your session</span>, work?</p>
+              <p style="margin:0">— Sarah Okafor · <span style="color:#7a7268">Business Development, Meridian Engineering Group</span></p>
+            </div>
+            <div style="padding:9px 16px; border-top:1px solid rgba(0,0,0,0.06); background:#faf6f1; font-size:10.5px; color:#a39e96">You're receiving this short series because you're listed as a speaker in the DTECH 2027 program. Reply “opt out” or <a href="#1b">unsubscribe</a> and I'll remove you before the next send. Meridian Engineering Group · 800 Brazos St, Austin, TX</div>
+          </div>
+          <div style="width:220px; flex-shrink:0; display:flex; flex-direction:column; gap:8px">
+            <div style="font-size:11px; color:#a39e96; line-height:1.5"><span style="width:6px; height:6px; border-radius:50%; background:#5289a0; display:inline-block; margin-right:5px"></span>Personalized from: DTECH program listing · Vantage press release, Feb 12</div>
+            <button style="font:500 12.5px 'DM Sans',sans-serif; padding:8px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer">Approve draft</button>
+            <button style="font:500 12.5px 'DM Sans',sans-serif; padding:8px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer">Edit</button>
+            <button style="font:500 12.5px 'DM Sans',sans-serif; padding:8px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; color:#7a7268; cursor:pointer">Skip this step</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 1c · STEP-CENTRIC COLUMNS ═══════════════ -->
+  <div id="1c" style="flex-shrink:0">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px">
+      <span style="background:#2c2825; color:#fff; font:600 12px 'JetBrains Mono',monospace; padding:3px 9px; border-radius:6px">1c</span>
+      <span style="font-size:13px; color:#7a7268">Step-centric columns — each step is a workspace; the next send is the widest column</span>
+    </div>
+    <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+      <div style="height:56px; background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); display:flex; align-items:center; gap:12px; padding:0 24px">
+        <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
+        <span style="font-size:16px; font-weight:600; letter-spacing:-0.01em">Candid</span>
+        <span style="font-size:16px; color:#a39e96; font-weight:400">Origination</span>
+        <div style="width:1px; height:20px; background:rgba(0,0,0,0.1); margin:0 4px"></div>
+        <span style="font-size:14px; color:#7a7268">Sequences</span>
+        <span style="color:#a39e96; font-size:13px">/</span>
+        <span style="font-size:14px; font-weight:500">DTECH 2027 — Speaker Outreach</span>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:8px">
+          <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e"></span>
+          <span style="font:500 11px 'JetBrains Mono',monospace; color:#7a7268">LIVE · SYNCED 2M AGO</span>
+        </div>
+      </div>
+      <div style="padding:18px 28px 0; background:#fff">
+        <div style="display:flex; align-items:center; gap:24px">
+          <div>
+            <div style="font-size:20px; font-weight:600; letter-spacing:-0.02em">DTECH Data Centers &amp; AI</div>
+            <div style="font-size:13px; color:#7a7268; margin-top:2px">March 9–11, 2027 · Dallas, TX · 7 enrolled · 2 replied · 2 meetings</div>
+          </div>
+          <div style="margin-left:auto; display:flex; gap:8px; align-items:center">
+            <button style="font:500 13px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer">Pause</button>
+            <button style="font:500 13px 'DM Sans',sans-serif; padding:7px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer">+ Enroll people</button>
+          </div>
+        </div>
+        <!-- thin date strip -->
+        <div style="position:relative; height:64px; margin-top:14px">
+          <div style="position:absolute; left:0; right:0; bottom:24px; height:2px; background:rgba(0,0,0,0.08)"></div>
+          <div style="position:absolute; left:0; bottom:24px; width:50%; height:2px; background:#c4916a"></div>
+          <div style="position:absolute; left:73%; width:9%; bottom:17px; height:16px; background:rgba(196,145,106,0.18); border-radius:4px"></div>
+          <div style="position:absolute; left:77.5%; bottom:19px; transform:translateX(-50%); font:600 9px 'JetBrains Mono',monospace; color:#a87a58; bottom:2px">EVENT · MAR 9–11</div>
+          <div style="position:absolute; left:50%; top:0; bottom:16px; width:0; border-left:2px dashed #c4916a"></div>
+          <div style="position:absolute; left:50%; top:-4px; transform:translateX(-50%); background:#c4916a; color:#fff; font:600 9.5px 'JetBrains Mono',monospace; padding:2px 7px; border-radius:5px; white-space:nowrap">TODAY · MAR 4 · T–5D</div>
+          <div style="position:absolute; left:9%; bottom:21px; width:9px; height:9px; border-radius:50%; background:#4a9c6e; transform:translateX(-50%); border:2px solid #fff"></div>
+          <div style="position:absolute; left:41%; bottom:21px; width:9px; height:9px; border-radius:50%; background:#4a9c6e; transform:translateX(-50%); border:2px solid #fff"></div>
+          <div style="position:absolute; left:64%; bottom:21px; width:9px; height:9px; border-radius:50%; background:#fff; border:2px dashed #c4916a; transform:translateX(-50%); box-sizing:border-box"></div>
+          <div style="position:absolute; left:91%; bottom:21px; width:9px; height:9px; border-radius:50%; background:#fff; border:2px dashed rgba(0,0,0,0.25); transform:translateX(-50%); box-sizing:border-box"></div>
+          <div style="position:absolute; left:9%; bottom:2px; transform:translateX(-50%); font:400 9px 'JetBrains Mono',monospace; color:#a39e96">FEB 23</div>
+          <div style="position:absolute; left:41%; bottom:2px; transform:translateX(-50%); font:400 9px 'JetBrains Mono',monospace; color:#a39e96">MAR 2</div>
+          <div style="position:absolute; left:64%; bottom:2px; transform:translateX(-50%); font:400 9px 'JetBrains Mono',monospace; color:#a39e96">MAR 7</div>
+          <div style="position:absolute; left:91%; bottom:2px; transform:translateX(-50%); font:400 9px 'JetBrains Mono',monospace; color:#a39e96">MAR 13</div>
+        </div>
+      </div>
+
+      <!-- columns -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1.7fr 1fr 1fr; gap:14px; padding:20px 28px 28px; align-items:start">
+        <!-- col 1 -->
+        <div style="background:#fff; border:1px solid rgba(0,0,0,0.07); border-top:3px solid #4a9c6e; border-radius:12px; overflow:hidden">
+          <div style="padding:12px 14px; border-bottom:1px solid rgba(0,0,0,0.06)">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:600">1 · Intro</span><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a9c6e">✓ SENT</span></div>
+            <div style="font:400 10.5px 'JetBrains Mono',monospace; color:#a39e96; margin-top:2px">T–14d · Feb 23</div>
+            <div style="display:flex; gap:10px; margin-top:8px; font:500 10.5px 'JetBrains Mono',monospace"><span style="color:#7a7268">7 sent</span><span style="color:#4a7d92">5 open</span><span style="color:#4a9c6e">1 reply</span><span style="color:#c45a4a">1 bnc</span></div>
+          </div>
+          <div style="padding:10px 12px; display:flex; flex-direction:column; gap:6px">
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Priya Raghunathan</div><div style="font-size:10.5px; color:#a39e96">QTS</div></div><span style="font:600 9.5px 'JetBrains Mono',monospace; color:#fff; background:#4a9c6e; padding:2px 7px; border-radius:8px; flex-shrink:0">replied</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Dana Whitfield</div><div style="font-size:10.5px; color:#a39e96">Vantage</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:8px; flex-shrink:0">opened</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Jim Halloran</div><div style="font-size:10.5px; color:#a39e96">NextEra</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:8px; flex-shrink:0">opened</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Marcus Oyelaran</div><div style="font-size:10.5px; color:#a39e96">Crusoe</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:8px; flex-shrink:0">opened</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Grace Lindqvist</div><div style="font-size:10.5px; color:#a39e96">Stream</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:8px; flex-shrink:0">opened</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Tom Kessler</div><div style="font-size:10.5px; color:#a39e96">Aligned</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 7px; border-radius:8px; flex-shrink:0">sent</span></div>
+            <div style="border:1px solid rgba(196,90,74,0.2); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px; background:rgba(196,90,74,0.03)"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Elena Vasquez</div><div style="font-size:10.5px; color:#a39e96">Switch</div></div><span style="font:600 9.5px 'JetBrains Mono',monospace; color:#fff; background:#c45a4a; padding:2px 7px; border-radius:8px; flex-shrink:0">bounced</span></div>
+          </div>
+        </div>
+        <!-- col 2 -->
+        <div style="background:#fff; border:1px solid rgba(0,0,0,0.07); border-top:3px solid #4a9c6e; border-radius:12px; overflow:hidden">
+          <div style="padding:12px 14px; border-bottom:1px solid rgba(0,0,0,0.06)">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:600">2 · Follow-up</span><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a9c6e">✓ SENT</span></div>
+            <div style="font:400 10.5px 'JetBrains Mono',monospace; color:#a39e96; margin-top:2px">T–7d · Mar 2</div>
+            <div style="display:flex; gap:10px; margin-top:8px; font:500 10.5px 'JetBrains Mono',monospace"><span style="color:#7a7268">5 sent</span><span style="color:#4a7d92">3 open</span><span style="color:#4a9c6e">1 reply</span></div>
+          </div>
+          <div style="padding:10px 12px; display:flex; flex-direction:column; gap:6px">
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Jim Halloran</div><div style="font-size:10.5px; color:#a39e96">NextEra</div></div><span style="font:600 9.5px 'JetBrains Mono',monospace; color:#fff; background:#4a9c6e; padding:2px 7px; border-radius:8px; flex-shrink:0">replied</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Dana Whitfield</div><div style="font-size:10.5px; color:#a39e96">Vantage</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:8px; flex-shrink:0">opened 2×</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Grace Lindqvist</div><div style="font-size:10.5px; color:#a39e96">Stream</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#4a7d92; background:rgba(82,137,160,0.12); padding:2px 7px; border-radius:8px; flex-shrink:0">opened</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Marcus Oyelaran</div><div style="font-size:10.5px; color:#a39e96">Crusoe</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 7px; border-radius:8px; flex-shrink:0">sent</span></div>
+            <div style="border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px"><div style="min-width:0"><div style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Tom Kessler</div><div style="font-size:10.5px; color:#a39e96">Aligned</div></div><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 7px; border-radius:8px; flex-shrink:0">sent</span></div>
+            <div style="font-size:10.5px; color:#a39e96; padding:4px 2px 2px">Priya exited — replied at step 1 · Elena halted — bounce</div>
+          </div>
+        </div>
+        <!-- col 3 (next, wide) -->
+        <div style="background:#faf6f1; border:1.5px dashed rgba(196,145,106,0.65); border-radius:12px; overflow:hidden">
+          <div style="padding:12px 16px; border-bottom:1px solid rgba(196,145,106,0.25)">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:700; color:#a87a58">3 · Meet at DTECH</span><span style="font:600 9.5px 'JetBrains Mono',monospace; color:#fff; background:#c4916a; padding:2px 8px; border-radius:5px">NEXT · IN 3 DAYS</span></div>
+            <div style="font:400 10.5px 'JetBrains Mono',monospace; color:#a87a58; margin-top:2px">T–2d · sends Sun Mar 7, 8:00 AM CT</div>
+            <div style="font:500 10.5px 'JetBrains Mono',monospace; color:#7a7268; margin-top:8px">4 drafts queued · 1 needs review</div>
+          </div>
+          <div style="padding:12px 14px; display:flex; flex-direction:column; gap:8px">
+            <div style="display:flex; gap:6px; flex-wrap:wrap">
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#2c2825; background:#fff; border:1px solid rgba(196,145,106,0.5); padding:3px 9px; border-radius:9px">Dana Whitfield ●</span>
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#7a7268; background:#fff; border:1px solid rgba(0,0,0,0.1); padding:3px 9px; border-radius:9px">Marcus Oyelaran</span>
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#7a7268; background:#fff; border:1px solid rgba(0,0,0,0.1); padding:3px 9px; border-radius:9px">Grace Lindqvist</span>
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#a39e96; background:#fff; border:1px dashed rgba(0,0,0,0.2); padding:3px 9px; border-radius:9px">Tom Kessler · 0 opens ⚠</span>
+            </div>
+            <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:10px; overflow:hidden">
+              <div style="padding:8px 12px; border-bottom:1px solid rgba(0,0,0,0.06); background:#faf6f1; display:flex; justify-content:space-between; align-items:center"><span style="font-size:11px; font-weight:600">Draft · Dana Whitfield</span><span style="font:500 9px 'JetBrains Mono',monospace; color:#a87a58">QUEUED</span></div>
+              <div style="padding:9px 12px; border-bottom:1px solid rgba(0,0,0,0.05); font-size:11.5px"><span style="color:#a39e96">Subj:</span> <strong>Wednesday at DTECH — <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 1px">your BTM session</span> + Frontier FEED</strong></div>
+              <div style="padding:11px 12px; font-size:11.5px; line-height:1.6">
+                <p style="margin:0 0 8px">Hi Dana,</p>
+                <p style="margin:0 0 8px">We're set for DTECH next week — and your session <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 1px">“Behind-the-Meter Power for AI Data Centers” (Wed Mar 10, 2:15 PM · Hall B)</span> is first on my list. It's squarely the problem my team spends most of its time on.</p>
+                <p style="margin:0 0 8px">Congratulations on <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 1px">Frontier Reno entering FEED last month</span> — a <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 1px">400 MW</span> grid-parallel campus is exactly the scale where BTM design decisions get expensive to change later. We've carried three comparable campuses through IFC, and I'd value 20 minutes on gas-plus-storage bridging while you're in Dallas.</p>
+                <p style="margin:0 0 8px">I'll be at booth #412 all three days. Would <span style="background:rgba(196,145,106,0.18); border-bottom:1px dashed #c4916a; border-radius:3px; padding:0 1px">Wednesday morning, before your session</span>, work?</p>
+                <p style="margin:0">— Sarah Okafor · <span style="color:#7a7268">BD, Meridian Engineering Group</span></p>
+              </div>
+              <div style="padding:8px 12px; border-top:1px solid rgba(0,0,0,0.06); background:#faf6f1; font-size:9.5px; line-height:1.5; color:#a39e96">You're receiving this short series because you're listed as a speaker in the DTECH 2027 program. Reply “opt out” or <a href="#1c">unsubscribe</a> and I'll remove you before the next send. Meridian Engineering Group · Austin, TX</div>
+            </div>
+            <div style="display:flex; gap:8px">
+              <button style="flex:1; font:500 12px 'DM Sans',sans-serif; padding:8px 0; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer">Approve all 4</button>
+              <button style="flex:1; font:500 12px 'DM Sans',sans-serif; padding:8px 0; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer">Review one by one</button>
+            </div>
+          </div>
+        </div>
+        <!-- col 4 event -->
+        <div style="background:#2c2825; border-radius:12px; overflow:hidden; color:#fff">
+          <div style="padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.1)">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:700">4 · On site</span><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#dcae85">EVENT</span></div>
+            <div style="font:400 10.5px 'JetBrains Mono',monospace; color:rgba(255,255,255,0.5); margin-top:2px">Mar 9–11 · Dallas</div>
+            <div style="font:500 10.5px 'JetBrains Mono',monospace; color:#dcae85; margin-top:8px">2 meetings booked</div>
+          </div>
+          <div style="padding:10px 12px; display:flex; flex-direction:column; gap:6px">
+            <div style="border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:8px 10px"><div style="font-size:12px; font-weight:600">Priya Raghunathan</div><div style="font:400 10px 'JetBrains Mono',monospace; color:#dcae85; margin-top:2px">WED MAR 10 · 9:30 · BOOTH #412</div></div>
+            <div style="border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:8px 10px"><div style="font-size:12px; font-weight:600">Jim Halloran</div><div style="font:400 10px 'JetBrains Mono',monospace; color:#dcae85; margin-top:2px">TUE MAR 9 · 16:00 · FLOOR CAFÉ</div></div>
+            <div style="border:1px dashed rgba(255,255,255,0.2); border-radius:8px; padding:8px 10px; font-size:11px; color:rgba(255,255,255,0.55)">Walk-up targets: anyone who opened step 3 → flagged in the event-day view</div>
+            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); padding:2px 2px 0">Dana's session: Wed 2:15 PM · Hall B — attend before pitch</div>
+          </div>
+        </div>
+        <!-- col 5 -->
+        <div style="background:#fff; border:1px dashed rgba(0,0,0,0.15); border-radius:12px; overflow:hidden">
+          <div style="padding:12px 14px; border-bottom:1px solid rgba(0,0,0,0.06)">
+            <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:13px; font-weight:600; color:#7a7268">5 · Debrief</span><span style="font:500 9.5px 'JetBrains Mono',monospace; color:#a39e96">SCHEDULED</span></div>
+            <div style="font:400 10.5px 'JetBrains Mono',monospace; color:#a39e96; margin-top:2px">T+2d · Sat Mar 13</div>
+            <div style="font:500 10.5px 'JetBrains Mono',monospace; color:#7a7268; margin-top:8px">4 queued · drafts generate Mar 12</div>
+          </div>
+          <div style="padding:10px 12px; display:flex; flex-direction:column; gap:6px">
+            <div style="border:1px dashed rgba(0,0,0,0.1); border-radius:8px; padding:8px 10px; font-size:11px; color:#a39e96">“Great to meet at DTECH — booking a working session” · personalization pulls from event-day meeting notes</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; padding:2px">
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.18); padding:3px 9px; border-radius:9px">Dana</span>
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.18); padding:3px 9px; border-radius:9px">Marcus</span>
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.18); padding:3px 9px; border-radius:9px">Grace</span>
+              <span style="font:500 10px 'JetBrains Mono',monospace; color:#a39e96; border:1px dashed rgba(0,0,0,0.18); padding:3px 9px; border-radius:9px">Tom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</section>
+</x-dc>
+</body>
+</html>
+

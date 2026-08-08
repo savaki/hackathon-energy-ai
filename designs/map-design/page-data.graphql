@@ -1,0 +1,154 @@
+"""ISO-8601 calendar date, for example 2026-08-08."""
+scalar Date
+
+"""ISO-8601 timestamp, for example 2026-08-08T14:30:00Z."""
+scalar DateTime
+
+"""An absolute or application-relative URL."""
+scalar URL
+
+type Query {
+  radarPage(id: ID!): RadarPage!
+}
+
+type RadarPage {
+  schemaVersion: String!
+  generatedAt: DateTime!
+  freshnessWindowDays: Int!
+  page: PageConfig!
+  map: MapConfig!
+  stages: [Stage!]!
+  sources: [Source!]!
+  projectTypes: [ProjectType!]!
+  lenses: [Lens!]!
+
+  """Header metrics for the currently selected lens and stage."""
+  summary(filter: ProjectFilter): RadarSummary!
+
+  """Aggregate bars. stageId is ignored so every stage remains selectable."""
+  stageBuckets(filter: StageBucketFilter): [StageBucket!]!
+
+  """Cards and map markers for the active filter."""
+  projects(
+    filter: ProjectFilter
+    orderBy: ProjectOrder = CAPACITY_DESC
+  ): [Project!]!
+}
+
+input ProjectFilter {
+  lensId: ID
+  stageId: ID
+}
+
+input StageBucketFilter {
+  lensId: ID
+}
+
+enum ProjectOrder {
+  CAPACITY_DESC
+  CAPACITY_ASC
+  LATEST_ACTIVITY_DESC
+  STAGE_ASC
+  NAME_ASC
+}
+
+type PageConfig {
+  id: ID!
+  title: String!
+  subtitle: String!
+  defaultLensId: ID!
+  scheduleUrl: URL
+}
+
+type MapConfig {
+  center: Coordinate!
+  zoom: Float!
+  pitch: Float!
+  styleUrl: String
+}
+
+type Coordinate {
+  longitude: Float!
+  latitude: Float!
+}
+
+type RadarSummary {
+  projectCount: Int!
+  totalCapacityMW: Float!
+  preFeedCount: Int!
+  newProjectCount: Int!
+  lastSuccessfulSyncAt: DateTime
+}
+
+type StageBucket {
+  stage: Stage!
+  projectCount: Int!
+  newProjectCount: Int!
+  totalCapacityMW: Float!
+  averageConfidence: Float
+}
+
+type Stage {
+  id: ID!
+  label: String!
+  shortLabel: String!
+  order: Int!
+  color: String!
+}
+
+type Source {
+  id: ID!
+  label: String!
+  color: String!
+  homepageUrl: URL
+}
+
+type ProjectType {
+  id: ID!
+  label: String!
+}
+
+type Lens {
+  id: ID!
+  label: String!
+  projectTypeIds: [ID!]!
+}
+
+type Project {
+  id: ID!
+  name: String!
+  aliases: [String!]!
+  projectType: ProjectType!
+  capacityMW: Float!
+  stage: Stage!
+  stageConfidence: Float!
+  location: ProjectLocation!
+  latestActivityAt: DateTime
+  isNew: Boolean!
+  events: [ProjectEvent!]!
+}
+
+type ProjectLocation {
+  county: String!
+  state: String!
+  postalCode: String!
+  coordinate: Coordinate!
+}
+
+type ProjectEvent {
+  id: ID
+  occurredOn: Date!
+  source: Source!
+  title: String!
+  summary: String!
+  confidence: Float!
+  reference: ReferenceDocument
+}
+
+type ReferenceDocument {
+  label: String!
+  url: URL!
+  documentId: String
+  mimeType: String
+  publishedAt: DateTime
+}

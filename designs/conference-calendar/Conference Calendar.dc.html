@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#eceae6; font-family:'DM Sans',sans-serif; color:#2c2825; -webkit-font-smoothing:antialiased; }
+a { color:#a87a58; text-decoration:none; } a:hover { color:#c4916a; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+@keyframes sweep { 0%{transform:translateX(-100%)} 100%{transform:translateX(340%)} }
+</style>
+</helmet>
+<section style="padding:48px 56px; display:flex; flex-direction:column; gap:28px;">
+  <div style="display:flex; align-items:baseline; gap:16px;">
+    <div style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#a39e96;">Turn 1 — Conference Calendar, three treatments</div>
+    <div style="font-size:13px; color:#a39e96;"><a href="#1a">1a</a> ledger list &middot; <a href="#1b">1b</a> horizon timeline &middot; <a href="#1c">1c</a> triage split</div>
+  </div>
+  <div style="display:flex; gap:56px; align-items:flex-start; flex-wrap:wrap;">
+
+    <!-- ══════════ 1a — LEDGER LIST ══════════ -->
+    <div id="1a" style="width:1440px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="background:#2c2825; color:#fff; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; padding:3px 10px; border-radius:6px;">1a</span>
+        <span style="font-size:14px; font-weight:600;">Ledger list</span>
+        <span style="font-size:13px; color:#7a7268;">— date-ordered rows under month rules; heat as a labeled segment meter per row</span>
+      </div>
+      <div style="background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+        <!-- app header -->
+        <div style="background:#ffffff; border-bottom:1px solid rgba(0,0,0,0.06); height:56px; display:flex; align-items:center; gap:14px; padding:0 28px;">
+          <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <div style="font-size:15px; font-weight:700; letter-spacing:-0.01em;">Candid <span style="font-weight:400; color:#7a7268;">Origination</span></div>
+          <div style="width:1px; height:20px; background:rgba(0,0,0,0.1); margin:0 6px;"></div>
+          <div style="display:flex; gap:4px;">
+            <span style="font-size:13px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.09); padding:6px 12px; border-radius:7px;">Conferences</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">People</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">Sequences</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">Accounts</span>
+          </div>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px; background:rgba(74,156,110,0.08); border:1px solid rgba(74,156,110,0.18); border-radius:99px; padding:5px 14px 5px 11px;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; animation:pulse 2.2s ease infinite;"></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#3d7d58;">watching 84 sources &middot; last sweep 12m ago</span>
+          </div>
+        </div>
+        <div style="padding:28px 32px 36px;">
+          <div style="display:flex; align-items:flex-end; gap:16px; margin-bottom:24px;">
+            <div>
+              <div style="font-size:21px; font-weight:700; letter-spacing:-0.02em;">Conference Calendar</div>
+              <div style="font-size:13px; color:#7a7268; margin-top:2px;">7 upcoming &middot; 3 agendas live &middot; 1 parsing &middot; 3 awaiting publication</div>
+            </div>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <span style="font-size:12px; font-weight:600; background:#ffffff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:6px 12px; color:#2c2825;">All events</span>
+              <span style="font-size:12px; font-weight:500; border:1px solid transparent; border-radius:8px; padding:6px 12px; color:#7a7268;">High heat</span>
+              <span style="font-size:12px; font-weight:500; border:1px solid transparent; border-radius:8px; padding:6px 12px; color:#7a7268;">Agenda live</span>
+              <span style="font-size:12px; font-weight:500; border:1px solid transparent; border-radius:8px; padding:6px 12px; color:#7a7268;">In sequence</span>
+            </div>
+          </div>
+
+          <!-- SEPTEMBER -->
+          <div style="display:flex; align-items:center; gap:12px; margin:0 0 10px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.1em; color:#a39e96;">SEPTEMBER 2026</span>
+            <div style="flex:1; height:1px; background:rgba(0,0,0,0.07);"></div>
+          </div>
+          <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:18px 24px; display:grid; grid-template-columns:80px 1fr 320px 200px 130px; gap:24px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04); margin-bottom:20px;">
+            <div style="text-align:center;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.08em; color:#a39e96;">SEP</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600; color:#2c2825;">8&ndash;11</div>
+            </div>
+            <div>
+              <div style="font-size:16px; font-weight:600; letter-spacing:-0.01em;">Gastech 2026</div>
+              <div style="font-size:13px; color:#7a7268; margin-top:2px;">Fiera Milano &middot; Milan, Italy</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:3px 8px; border-radius:5px;">AGENDA LIVE</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">re-checked 2h ago</span>
+              </div>
+              <div style="font-size:13px; color:#2c2825;"><span style="font-family:'JetBrains Mono',monospace; font-weight:600;">412</span> speakers parsed &middot; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#c45a4a;">38</span> ICP fits</div>
+            </div>
+            <div>
+              <div style="display:flex; gap:3px; margin-bottom:5px;">
+                <span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#e8b1a8;"></span>
+              </div>
+              <div style="font-size:11px; font-weight:600; color:#c45a4a; letter-spacing:0.04em;">HIGH HEAT <span style="font-family:'JetBrains Mono',monospace; color:#a39e96; font-weight:400;">&middot; 94</span></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">32d</div>
+              <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:2px 9px; margin-top:4px;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">12 in sequence</span></div>
+            </div>
+          </div>
+
+          <!-- OCTOBER -->
+          <div style="display:flex; align-items:center; gap:12px; margin:0 0 10px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.1em; color:#a39e96;">OCTOBER 2026</span>
+            <div style="flex:1; height:1px; background:rgba(0,0,0,0.07);"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:18px 24px; display:grid; grid-template-columns:80px 1fr 320px 200px 130px; gap:24px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="text-align:center;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.08em; color:#a39e96;">OCT</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">6&ndash;7</div>
+              </div>
+              <div>
+                <div style="font-size:16px; font-weight:600; letter-spacing:-0.01em;">Reuters Events: Energy Transition North America</div>
+                <div style="font-size:13px; color:#7a7268; margin-top:2px;">Hilton Americas &middot; Houston, TX</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:3px 8px; border-radius:5px;">AGENDA LIVE</span>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">re-checked 5h ago</span>
+                </div>
+                <div style="font-size:13px;"><span style="font-family:'JetBrains Mono',monospace; font-weight:600;">148</span> speakers parsed &middot; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#b07f3a;">11</span> ICP fits</div>
+              </div>
+              <div>
+                <div style="display:flex; gap:3px; margin-bottom:5px;">
+                  <span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#efe0c7;"></span><span style="width:26px; height:6px; border-radius:2px; background:#efe0c7;"></span>
+                </div>
+                <div style="font-size:11px; font-weight:600; color:#b07f3a; letter-spacing:0.04em;">MEDIUM <span style="font-family:'JetBrains Mono',monospace; color:#a39e96; font-weight:400;">&middot; 61</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">60d</div>
+                <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:2px 9px; margin-top:4px;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">4 in sequence</span></div>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(82,137,160,0.25); border-radius:14px; padding:18px 24px; display:grid; grid-template-columns:80px 1fr 320px 200px 130px; gap:24px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="text-align:center;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.08em; color:#a39e96;">OCT</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">27&ndash;29</div>
+              </div>
+              <div>
+                <div style="font-size:16px; font-weight:600; letter-spacing:-0.01em;">DTECH Data Centers &amp; AI</div>
+                <div style="font-size:13px; color:#7a7268; margin-top:2px;">Kay Bailey Hutchison Center &middot; Dallas, TX</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(82,137,160,0.1); color:#41708a; padding:3px 8px; border-radius:5px; display:inline-flex; align-items:center; gap:5px;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0; animation:pulse 1.2s ease infinite;"></span>PARSING AGENDA</span>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">started 14m ago</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div style="width:110px; height:4px; border-radius:2px; background:rgba(82,137,160,0.15); overflow:hidden; position:relative;"><span style="position:absolute; left:0; top:0; bottom:0; width:61%; background:#5289a0; border-radius:2px;"></span></div>
+                  <span style="font-size:13px;"><span style="font-family:'JetBrains Mono',monospace; font-weight:600;">203</span>/331 scored &middot; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#c45a4a;">19</span> fits so far</span>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex; gap:3px; margin-bottom:5px;">
+                  <span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:repeating-linear-gradient(45deg,#e8b1a8,#e8b1a8 3px,#f6ddd8 3px,#f6ddd8 6px);"></span><span style="width:26px; height:6px; border-radius:2px; background:repeating-linear-gradient(45deg,#e8b1a8,#e8b1a8 3px,#f6ddd8 3px,#f6ddd8 6px);"></span>
+                </div>
+                <div style="font-size:11px; font-weight:600; color:#c45a4a; letter-spacing:0.04em;">BUILDING <span style="font-family:'JetBrains Mono',monospace; color:#a39e96; font-weight:400;">&middot; est 78+</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">81d</div>
+                <div style="font-size:11px; color:#a39e96; margin-top:4px;">no sequence yet</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NOVEMBER -->
+          <div style="display:flex; align-items:center; gap:12px; margin:0 0 10px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.1em; color:#a39e96;">NOVEMBER 2026</span>
+            <div style="flex:1; height:1px; background:rgba(0,0,0,0.07);"></div>
+          </div>
+          <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:18px 24px; display:grid; grid-template-columns:80px 1fr 320px 200px 130px; gap:24px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04); margin-bottom:20px;">
+            <div style="text-align:center;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.08em; color:#a39e96;">NOV</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">16&ndash;18</div>
+            </div>
+            <div>
+              <div style="font-size:16px; font-weight:600; letter-spacing:-0.01em;">Data Center World Power</div>
+              <div style="font-size:13px; color:#7a7268; margin-top:2px;">Austin Convention Center &middot; Austin, TX</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:3px 8px; border-radius:5px;">AGENDA NOT PUBLISHED</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">checked 6h ago &middot; expected Sep</span>
+              </div>
+              <div style="font-size:13px; color:#7a7268;">2025 roster: 240 speakers &middot; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#b07f3a;">23</span> would fit ICP</div>
+            </div>
+            <div>
+              <div style="display:flex; gap:3px; margin-bottom:5px;">
+                <span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#efe0c7;"></span><span style="width:26px; height:6px; border-radius:2px; background:#efe0c7;"></span>
+              </div>
+              <div style="font-size:11px; font-weight:600; color:#b07f3a; letter-spacing:0.04em;">PROJECTED <span style="font-family:'JetBrains Mono',monospace; color:#a39e96; font-weight:400;">&middot; ~58</span></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">101d</div>
+              <div style="font-size:11px; color:#a39e96; margin-top:4px;">no sequence yet</div>
+            </div>
+          </div>
+
+          <!-- JANUARY -->
+          <div style="display:flex; align-items:center; gap:12px; margin:0 0 10px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.1em; color:#a39e96;">JANUARY 2027</span>
+            <div style="flex:1; height:1px; background:rgba(0,0,0,0.07);"></div>
+          </div>
+          <div style="background:linear-gradient(90deg, rgba(196,145,106,0.06), #ffffff 30%); border:1px solid rgba(196,145,106,0.4); border-radius:14px; padding:18px 24px; display:grid; grid-template-columns:80px 1fr 320px 200px 130px; gap:24px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04); margin-bottom:20px;">
+            <div style="text-align:center;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.08em; color:#a39e96;">JAN</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">26&ndash;28</div>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:16px; font-weight:600; letter-spacing:-0.01em;">Infocast Power &amp; Data Center Infrastructure Summit</span>
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:#c4916a; color:#fff; padding:3px 8px; border-radius:5px;">NEW</span>
+              </div>
+              <div style="font-size:13px; color:#7a7268; margin-top:2px;">San Diego, CA &middot; <span style="color:#a87a58; font-weight:500;">detected 3 days ago from announcement</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:3px 8px; border-radius:5px;">AGENDA NOT PUBLISHED</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">watching daily</span>
+              </div>
+              <div style="font-size:13px; color:#7a7268;">First edition &middot; no roster history</div>
+            </div>
+            <div>
+              <div style="display:flex; gap:3px; margin-bottom:5px;">
+                <span style="width:26px; height:6px; border-radius:2px; background:#d9d5cf;"></span><span style="width:26px; height:6px; border-radius:2px; background:#e9e6e1;"></span><span style="width:26px; height:6px; border-radius:2px; background:#e9e6e1;"></span><span style="width:26px; height:6px; border-radius:2px; background:#e9e6e1;"></span><span style="width:26px; height:6px; border-radius:2px; background:#e9e6e1;"></span>
+              </div>
+              <div style="font-size:11px; font-weight:600; color:#a39e96; letter-spacing:0.04em;">NO SIGNAL YET</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">172d</div>
+              <div style="font-size:11px; color:#a39e96; margin-top:4px;">no sequence yet</div>
+            </div>
+          </div>
+
+          <!-- FEB / MAR -->
+          <div style="display:flex; align-items:center; gap:12px; margin:0 0 10px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.1em; color:#a39e96;">FEBRUARY&ndash;MARCH 2027</span>
+            <div style="flex:1; height:1px; background:rgba(0,0,0,0.07);"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:18px 24px; display:grid; grid-template-columns:80px 1fr 320px 200px 130px; gap:24px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="text-align:center;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.08em; color:#a39e96;">FEB</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">9&ndash;11</div>
+              </div>
+              <div>
+                <div style="font-size:16px; font-weight:600; letter-spacing:-0.01em;">POWERGEN International</div>
+                <div style="font-size:13px; color:#7a7268; margin-top:2px;">Orange County Convention Center &middot; Orlando, FL</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:3px 8px; border-radius:5px;">AGENDA LIVE</span>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">early program &middot; re-checked 1d ago</span>
+                </div>
+                <div style="font-size:13px;"><span style="font-family:'JetBrains Mono',monospace; font-weight:600;">96</span> speakers parsed &middot; <span style="font-family:'JetBrains Mono',monospace; font-weight:600;">7</span> ICP fits</div>
+              </div>
+              <div>
+                <div style="display:flex; gap:3px; margin-bottom:5px;">
+                  <span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#d4a057;"></span><span style="width:26px; height:6px; border-radius:2px; background:#efe0c7;"></span><span style="width:26px; height:6px; border-radius:2px; background:#efe0c7;"></span><span style="width:26px; height:6px; border-radius:2px; background:#efe0c7;"></span>
+                </div>
+                <div style="font-size:11px; font-weight:600; color:#b07f3a; letter-spacing:0.04em;">MODERATE <span style="font-family:'JetBrains Mono',monospace; color:#a39e96; font-weight:400;">&middot; 44</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">186d</div>
+                <div style="font-size:11px; color:#a39e96; margin-top:4px;">no sequence yet</div>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:18px 24px; display:grid; grid-template-columns:80px 1fr 320px 200px 130px; gap:24px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="text-align:center;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.08em; color:#a39e96;">MAR</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">8&ndash;12</div>
+              </div>
+              <div>
+                <div style="font-size:16px; font-weight:600; letter-spacing:-0.01em;">CERAWeek by S&amp;P Global</div>
+                <div style="font-size:13px; color:#7a7268; margin-top:2px;">Hilton Americas &middot; Houston, TX</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:3px 8px; border-radius:5px;">AGENDA NOT PUBLISHED</span>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">checked 3h ago &middot; expected Dec</span>
+                </div>
+                <div style="font-size:13px; color:#7a7268;">2026 roster: 1,380 speakers &middot; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#c45a4a;">51</span> would fit ICP</div>
+              </div>
+              <div>
+                <div style="display:flex; gap:3px; margin-bottom:5px;">
+                  <span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#c45a4a;"></span><span style="width:26px; height:6px; border-radius:2px; background:#e8b1a8;"></span>
+                </div>
+                <div style="font-size:11px; font-weight:600; color:#c45a4a; letter-spacing:0.04em;">PROJECTED HIGH <span style="font-family:'JetBrains Mono',monospace; color:#a39e96; font-weight:400;">&middot; ~86</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:600;">213d</div>
+                <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:2px 9px; margin-top:4px;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">6 in sequence</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ 1b — HORIZON TIMELINE ══════════ -->
+    <div id="1b" style="width:1440px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="background:#2c2825; color:#fff; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; padding:3px 10px; border-radius:6px;">1b</span>
+        <span style="font-size:14px; font-weight:600;">Horizon timeline</span>
+        <span style="font-size:13px; color:#7a7268;">— nine-month strip up top for spacing/clustering; heat as dot size + card color; cards in flow below</span>
+      </div>
+      <div style="background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+        <div style="background:#ffffff; border-bottom:1px solid rgba(0,0,0,0.06); height:56px; display:flex; align-items:center; gap:14px; padding:0 28px;">
+          <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <div style="font-size:15px; font-weight:700; letter-spacing:-0.01em;">Candid <span style="font-weight:400; color:#7a7268;">Origination</span></div>
+          <div style="width:1px; height:20px; background:rgba(0,0,0,0.1); margin:0 6px;"></div>
+          <div style="display:flex; gap:4px;">
+            <span style="font-size:13px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.09); padding:6px 12px; border-radius:7px;">Conferences</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">People</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">Sequences</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">Accounts</span>
+          </div>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px; background:rgba(74,156,110,0.08); border:1px solid rgba(74,156,110,0.18); border-radius:99px; padding:5px 14px 5px 11px;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; animation:pulse 2.2s ease infinite;"></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#3d7d58;">watching 84 sources &middot; last sweep 12m ago</span>
+          </div>
+        </div>
+        <div style="padding:28px 32px 36px;">
+          <div style="display:flex; align-items:flex-end; margin-bottom:20px;">
+            <div>
+              <div style="font-size:21px; font-weight:700; letter-spacing:-0.02em;">Conference Calendar</div>
+              <div style="font-size:13px; color:#7a7268; margin-top:2px;">Next 9 months &middot; 7 events &middot; 76 confirmed ICP fits so far</div>
+            </div>
+            <div style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">AUG 2026 &mdash; MAY 2027</div>
+          </div>
+
+          <!-- timeline strip -->
+          <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:26px 28px 14px; box-shadow:0 1px 3px rgba(0,0,0,0.04); margin-bottom:24px;">
+            <div style="position:relative; height:96px;">
+              <div style="position:absolute; left:0; right:0; top:58px; height:2px; background:rgba(0,0,0,0.08); border-radius:1px;"></div>
+              <!-- today marker -->
+              <div style="position:absolute; left:2%; top:34px; bottom:0; width:2px; background:#4a9c6e;"></div>
+              <div style="position:absolute; left:2%; top:16px; transform:translateX(-6px); font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.1); padding:2px 7px; border-radius:4px;">TODAY</div>
+              <!-- month ticks -->
+              <div style="position:absolute; left:0%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">AUG</div>
+              <div style="position:absolute; left:10.2%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">SEP</div>
+              <div style="position:absolute; left:20.1%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">OCT</div>
+              <div style="position:absolute; left:30.4%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">NOV</div>
+              <div style="position:absolute; left:40.3%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">DEC</div>
+              <div style="position:absolute; left:50.5%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">JAN</div>
+              <div style="position:absolute; left:60.7%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">FEB</div>
+              <div style="position:absolute; left:70%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">MAR</div>
+              <div style="position:absolute; left:80.2%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">APR</div>
+              <div style="position:absolute; left:90%; top:66px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">MAY</div>
+              <!-- event dots: size = heat -->
+              <div style="position:absolute; left:12.5%; top:58px; transform:translate(-50%,-50%); width:22px; height:22px; border-radius:50%; background:#c45a4a; border:3px solid #fff; box-shadow:0 0 0 4px rgba(196,90,74,0.18), 0 1px 4px rgba(0,0,0,0.15);"></div>
+              <div style="position:absolute; left:12.5%; top:22px; transform:translateX(-50%); font-size:11px; font-weight:600; color:#c45a4a; white-space:nowrap;">Gastech</div>
+              <div style="position:absolute; left:21.8%; top:58px; transform:translate(-50%,-50%); width:14px; height:14px; border-radius:50%; background:#d4a057; border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,0.12);"></div>
+              <div style="position:absolute; left:21.8%; top:30px; transform:translateX(-50%); font-size:11px; font-weight:500; color:#7a7268; white-space:nowrap;">Reuters ETNA</div>
+              <div style="position:absolute; left:28.7%; top:58px; transform:translate(-50%,-50%); width:18px; height:18px; border-radius:50%; background:#5289a0; border:3px solid #fff; box-shadow:0 0 0 4px rgba(82,137,160,0.18); animation:pulse 1.6s ease infinite;"></div>
+              <div style="position:absolute; left:28.7%; top:82px; transform:translateX(-50%); font-size:11px; font-weight:600; color:#41708a; white-space:nowrap;">DTECH &middot; parsing</div>
+              <div style="position:absolute; left:35.3%; top:58px; transform:translate(-50%,-50%); width:14px; height:14px; border-radius:50%; background:#d4a057; border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,0.12);"></div>
+              <div style="position:absolute; left:35.3%; top:30px; transform:translateX(-50%); font-size:11px; font-weight:500; color:#7a7268; white-space:nowrap;">DCW Power</div>
+              <div style="position:absolute; left:58.7%; top:58px; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:#fff; border:2.5px dashed #c4916a; box-shadow:0 1px 4px rgba(0,0,0,0.1);"></div>
+              <div style="position:absolute; left:58.7%; top:30px; transform:translateX(-50%); font-size:11px; font-weight:600; color:#a87a58; white-space:nowrap;">Infocast <span style="background:#c4916a; color:#fff; font-size:9px; font-weight:700; padding:1px 5px; border-radius:3px;">NEW</span></div>
+              <div style="position:absolute; left:63.4%; top:58px; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:#d4a057; border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,0.12);"></div>
+              <div style="position:absolute; left:63.4%; top:82px; transform:translateX(-50%); font-size:11px; font-weight:500; color:#7a7268; white-space:nowrap;">POWERGEN</div>
+              <div style="position:absolute; left:72.3%; top:58px; transform:translate(-50%,-50%); width:20px; height:20px; border-radius:50%; background:#fff; border:3px solid #c45a4a; box-shadow:0 0 0 4px rgba(196,90,74,0.12);"></div>
+              <div style="position:absolute; left:72.3%; top:26px; transform:translateX(-50%); font-size:11px; font-weight:600; color:#c45a4a; white-space:nowrap;">CERAWeek</div>
+            </div>
+            <div style="display:flex; gap:18px; padding-top:10px; border-top:1px solid rgba(0,0,0,0.05); margin-top:6px;">
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#7a7268;"><span style="width:12px; height:12px; border-radius:50%; background:#c45a4a;"></span>confirmed heat (agenda parsed)</span>
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#7a7268;"><span style="width:12px; height:12px; border-radius:50%; background:#fff; border:2.5px solid #c45a4a; box-sizing:border-box;"></span>projected from prior year</span>
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#7a7268;"><span style="width:12px; height:12px; border-radius:50%; background:#fff; border:2px dashed #c4916a; box-sizing:border-box;"></span>no signal yet</span>
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#7a7268;"><span style="width:12px; height:12px; border-radius:50%; background:#5289a0;"></span>parse in progress</span>
+              <span style="margin-left:auto; font-size:11px; color:#a39e96;">dot size = heat &middot; count &times; quality of ICP-fit speakers</span>
+            </div>
+          </div>
+
+          <!-- cards -->
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-top:3px solid #c45a4a; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:#c45a4a;">SEP 8&ndash;11</span>
+                <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:#a39e96;">32d</span>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Gastech 2026</div>
+                <div style="font-size:12px; color:#7a7268;">Milan, Italy</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:#c45a4a;">38</span>
+                <span style="font-size:12px; color:#7a7268; line-height:1.3;">ICP fits<br>of 412 parsed</span>
+                <span style="margin-left:auto; display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:2px 9px;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">12 in seq</span></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.05);">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:2px 7px; border-radius:4px;">AGENDA LIVE</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">re-checked 2h ago</span>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-top:3px solid #d4a057; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:#b07f3a;">OCT 6&ndash;7</span>
+                <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:#a39e96;">60d</span>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Reuters Events: Energy Transition NA</div>
+                <div style="font-size:12px; color:#7a7268;">Houston, TX</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:#b07f3a;">11</span>
+                <span style="font-size:12px; color:#7a7268; line-height:1.3;">ICP fits<br>of 148 parsed</span>
+                <span style="margin-left:auto; display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:2px 9px;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">4 in seq</span></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.05);">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:2px 7px; border-radius:4px;">AGENDA LIVE</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">re-checked 5h ago</span>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(82,137,160,0.3); border-top:3px solid #5289a0; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:#41708a;">OCT 27&ndash;29</span>
+                <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:#a39e96;">81d</span>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">DTECH Data Centers &amp; AI</div>
+                <div style="font-size:12px; color:#7a7268;">Dallas, TX</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:#41708a;">19</span>
+                <span style="font-size:12px; color:#7a7268; line-height:1.3;">fits so far<br>203/331 scored</span>
+              </div>
+              <div style="height:4px; border-radius:2px; background:rgba(82,137,160,0.15); overflow:hidden; position:relative;">
+                <span style="position:absolute; left:0; top:0; bottom:0; width:61%; background:#5289a0; border-radius:2px;"></span>
+                <span style="position:absolute; top:0; bottom:0; width:30%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.7),transparent); animation:sweep 1.8s linear infinite;"></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.05);">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(82,137,160,0.1); color:#41708a; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#5289a0; animation:pulse 1.2s ease infinite;"></span>PARSING &middot; 61%</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">started 14m ago</span>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-top:3px solid #d4a057; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:#b07f3a;">NOV 16&ndash;18</span>
+                <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:#a39e96;">101d</span>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Data Center World Power</div>
+                <div style="font-size:12px; color:#7a7268;">Austin, TX</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:#a39e96;">~23</span>
+                <span style="font-size:12px; color:#7a7268; line-height:1.3;">projected fits<br>from 2025 roster</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.05);">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:2px 7px; border-radius:4px;">NOT PUBLISHED</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">checked 6h ago &middot; exp Sep</span>
+              </div>
+            </div>
+            <div style="background:linear-gradient(180deg, rgba(196,145,106,0.07), #ffffff 45%); border:1px solid rgba(196,145,106,0.45); border-top:3px solid #c4916a; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:#a87a58;">JAN 26&ndash;28</span>
+                <span style="font-size:9px; font-weight:700; letter-spacing:0.05em; background:#c4916a; color:#fff; padding:2px 6px; border-radius:4px;">NEW</span>
+                <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:#a39e96;">172d</span>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Infocast Power &amp; Data Center Infra Summit</div>
+                <div style="font-size:12px; color:#7a7268;">San Diego, CA</div>
+              </div>
+              <div style="font-size:12px; color:#a87a58; font-weight:500;">Detected 3 days ago from announcement &middot; first edition, no roster history</div>
+              <div style="display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.05); margin-top:auto;">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:2px 7px; border-radius:4px;">NOT PUBLISHED</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">watching daily</span>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-top:3px solid #d4a057; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:#b07f3a;">FEB 9&ndash;11</span>
+                <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:#a39e96;">186d</span>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">POWERGEN International</div>
+                <div style="font-size:12px; color:#7a7268;">Orlando, FL</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:#b07f3a;">7</span>
+                <span style="font-size:12px; color:#7a7268; line-height:1.3;">ICP fits<br>of 96 parsed</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.05);">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:2px 7px; border-radius:4px;">AGENDA LIVE</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">early program &middot; 1d ago</span>
+              </div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-top:3px solid #e8b1a8; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:#c45a4a;">MAR 8&ndash;12</span>
+                <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:#a39e96;">213d</span>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">CERAWeek by S&amp;P Global</div>
+                <div style="font-size:12px; color:#7a7268;">Houston, TX</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:#a39e96;">~51</span>
+                <span style="font-size:12px; color:#7a7268; line-height:1.3;">projected fits<br>from 2026 roster</span>
+                <span style="margin-left:auto; display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:2px 9px;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">6 in seq</span></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.05);">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:2px 7px; border-radius:4px;">NOT PUBLISHED</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">checked 3h ago &middot; exp Dec</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ 1c — TRIAGE SPLIT ══════════ -->
+    <div id="1c" style="width:1440px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="background:#2c2825; color:#fff; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; padding:3px 10px; border-radius:6px;">1c</span>
+        <span style="font-size:14px; font-weight:600;">Triage split</span>
+        <span style="font-size:13px; color:#7a7268;">— heat-ranked queue on the left, compact chronological rail + agent activity feed on the right</span>
+      </div>
+      <div style="background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+        <div style="background:#ffffff; border-bottom:1px solid rgba(0,0,0,0.06); height:56px; display:flex; align-items:center; gap:14px; padding:0 28px;">
+          <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <div style="font-size:15px; font-weight:700; letter-spacing:-0.01em;">Candid <span style="font-weight:400; color:#7a7268;">Origination</span></div>
+          <div style="width:1px; height:20px; background:rgba(0,0,0,0.1); margin:0 6px;"></div>
+          <div style="display:flex; gap:4px;">
+            <span style="font-size:13px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.09); padding:6px 12px; border-radius:7px;">Conferences</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">People</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">Sequences</span>
+            <span style="font-size:13px; color:#7a7268; padding:6px 12px;">Accounts</span>
+          </div>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px; background:rgba(74,156,110,0.08); border:1px solid rgba(74,156,110,0.18); border-radius:99px; padding:5px 14px 5px 11px;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; animation:pulse 2.2s ease infinite;"></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#3d7d58;">watching 84 sources &middot; last sweep 12m ago</span>
+          </div>
+        </div>
+        <div style="padding:28px 32px 36px; display:grid; grid-template-columns:1fr 400px; gap:24px; align-items:start;">
+          <!-- left: heat-ranked queue -->
+          <div>
+            <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:16px;">
+              <div style="font-size:21px; font-weight:700; letter-spacing:-0.02em;">Conference Calendar</div>
+              <div style="font-size:12px; color:#a39e96;">ranked by heat &middot; count &times; quality of ICP-fit speakers</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <!-- 1 Gastech -->
+              <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="width:64px; text-align:center; flex-shrink:0;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#c45a4a; line-height:1;">94</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.08em; color:#c45a4a; margin-top:3px;">HEAT</div>
+                </div>
+                <div style="width:1px; align-self:stretch; background:rgba(0,0,0,0.06);"></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Gastech 2026</span>
+                    <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:2px 7px; border-radius:4px;">AGENDA LIVE</span>
+                  </div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:3px;">Milan &middot; Sep 8&ndash;11 &middot; in 32 days &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#2c2825;">412</span> parsed, <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#c45a4a;">38</span> fits (9 exec-level) &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; color:#a39e96;">re-checked 2h ago</span></div>
+                </div>
+                <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:3px 10px; flex-shrink:0;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">12 in sequence</span></div>
+              </div>
+              <!-- 2 CERAWeek -->
+              <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="width:64px; text-align:center; flex-shrink:0;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#c45a4a; line-height:1; opacity:0.75;">~86</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.08em; color:#a39e96; margin-top:3px;">PROJECTED</div>
+                </div>
+                <div style="width:1px; align-self:stretch; background:rgba(0,0,0,0.06);"></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">CERAWeek by S&amp;P Global</span>
+                    <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:2px 7px; border-radius:4px;">NOT PUBLISHED</span>
+                  </div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:3px;">Houston &middot; Mar 8&ndash;12 &middot; in 213 days &nbsp;&middot;&nbsp; 2026 roster had <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#c45a4a;">51</span> ICP fits &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; color:#a39e96;">agenda expected Dec &middot; checked 3h ago</span></div>
+                </div>
+                <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:3px 10px; flex-shrink:0;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">6 in sequence</span></div>
+              </div>
+              <!-- 3 DTECH parsing -->
+              <div style="background:#ffffff; border:1px solid rgba(82,137,160,0.3); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="width:64px; text-align:center; flex-shrink:0;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#41708a; line-height:1;">&hellip;</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.08em; color:#41708a; margin-top:3px;">SCORING</div>
+                </div>
+                <div style="width:1px; align-self:stretch; background:rgba(0,0,0,0.06);"></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">DTECH Data Centers &amp; AI</span>
+                    <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(82,137,160,0.1); color:#41708a; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#5289a0; animation:pulse 1.2s ease infinite;"></span>PARSING NOW</span>
+                  </div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:3px; display:flex; align-items:center; gap:8px;">
+                    <span>Dallas &middot; Oct 27&ndash;29 &middot; in 81 days</span>
+                    <span style="width:90px; height:4px; border-radius:2px; background:rgba(82,137,160,0.15); overflow:hidden; position:relative; display:inline-block;"><span style="position:absolute; left:0; top:0; bottom:0; width:61%; background:#5289a0;"></span></span>
+                    <span><span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#2c2825;">203</span>/331 scored &middot; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#c45a4a;">19</span> fits so far</span>
+                  </div>
+                </div>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; flex-shrink:0;">started 14m ago</span>
+              </div>
+              <!-- 4 Reuters -->
+              <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="width:64px; text-align:center; flex-shrink:0;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#b07f3a; line-height:1;">61</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.08em; color:#b07f3a; margin-top:3px;">HEAT</div>
+                </div>
+                <div style="width:1px; align-self:stretch; background:rgba(0,0,0,0.06);"></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Reuters Events: Energy Transition North America</span>
+                    <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:2px 7px; border-radius:4px;">AGENDA LIVE</span>
+                  </div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:3px;">Houston &middot; Oct 6&ndash;7 &middot; in 60 days &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#2c2825;">148</span> parsed, <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#b07f3a;">11</span> fits &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; color:#a39e96;">re-checked 5h ago</span></div>
+                </div>
+                <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(82,137,160,0.08); border-radius:99px; padding:3px 10px; flex-shrink:0;"><span style="width:5px; height:5px; border-radius:50%; background:#5289a0;"></span><span style="font-size:11px; font-weight:600; color:#5289a0;">4 in sequence</span></div>
+              </div>
+              <!-- 5 DCW -->
+              <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="width:64px; text-align:center; flex-shrink:0;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#b07f3a; line-height:1; opacity:0.75;">~58</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.08em; color:#a39e96; margin-top:3px;">PROJECTED</div>
+                </div>
+                <div style="width:1px; align-self:stretch; background:rgba(0,0,0,0.06);"></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Data Center World Power</span>
+                    <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(0,0,0,0.05); color:#7a7268; padding:2px 7px; border-radius:4px;">NOT PUBLISHED</span>
+                  </div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:3px;">Austin &middot; Nov 16&ndash;18 &middot; in 101 days &nbsp;&middot;&nbsp; 2025 roster had <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#b07f3a;">23</span> ICP fits &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; color:#a39e96;">agenda expected Sep &middot; checked 6h ago</span></div>
+                </div>
+              </div>
+              <!-- 6 POWERGEN -->
+              <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="width:64px; text-align:center; flex-shrink:0;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#b07f3a; line-height:1;">44</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.08em; color:#b07f3a; margin-top:3px;">HEAT</div>
+                </div>
+                <div style="width:1px; align-self:stretch; background:rgba(0,0,0,0.06);"></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">POWERGEN International</span>
+                    <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:rgba(74,156,110,0.1); color:#3d7d58; padding:2px 7px; border-radius:4px;">AGENDA LIVE</span>
+                  </div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:3px;">Orlando &middot; Feb 9&ndash;11 &middot; in 186 days &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:#2c2825;">96</span> parsed (early program), <span style="font-family:'JetBrains Mono',monospace; font-weight:600;">7</span> fits &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; color:#a39e96;">re-checked 1d ago</span></div>
+                </div>
+              </div>
+              <!-- 7 Infocast -->
+              <div style="background:linear-gradient(90deg, rgba(196,145,106,0.07), #ffffff 35%); border:1px solid rgba(196,145,106,0.45); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="width:64px; text-align:center; flex-shrink:0;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#a39e96; line-height:1;">&mdash;</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.08em; color:#a39e96; margin-top:3px;">NO SIGNAL</div>
+                </div>
+                <div style="width:1px; align-self:stretch; background:rgba(0,0,0,0.06);"></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Infocast Power &amp; Data Center Infrastructure Summit</span>
+                    <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; background:#c4916a; color:#fff; padding:2px 7px; border-radius:4px;">NEW</span>
+                  </div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:3px;">San Diego &middot; Jan 26&ndash;28 &middot; in 172 days &nbsp;&middot;&nbsp; <span style="color:#a87a58; font-weight:500;">detected 3 days ago from announcement</span> &nbsp;&middot;&nbsp; <span style="font-family:'JetBrains Mono',monospace; color:#a39e96;">watching daily</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- right: month rail + feed -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="background:#ffffff; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:#a39e96; margin-bottom:14px;">NEXT 9 MONTHS</div>
+              <div style="display:flex; flex-direction:column; gap:2px;">
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">SEP</span>
+                  <span style="width:10px; height:10px; border-radius:50%; background:#c45a4a; justify-self:center;"></span>
+                  <span style="font-size:13px; font-weight:500;">Gastech <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">32d</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">OCT</span>
+                  <span style="width:8px; height:8px; border-radius:50%; background:#d4a057; justify-self:center;"></span>
+                  <span style="font-size:13px; font-weight:500;">Reuters ETNA <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">60d</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;"></span>
+                  <span style="width:8px; height:8px; border-radius:50%; background:#5289a0; justify-self:center; animation:pulse 1.4s ease infinite;"></span>
+                  <span style="font-size:13px; font-weight:500;">DTECH <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#41708a;">parsing</span> <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">81d</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">NOV</span>
+                  <span style="width:8px; height:8px; border-radius:50%; background:#efe0c7; border:1.5px solid #d4a057; box-sizing:border-box; justify-self:center;"></span>
+                  <span style="font-size:13px; font-weight:500;">DCW Power <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">101d</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0; opacity:0.45;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">DEC</span>
+                  <span></span>
+                  <span style="font-size:13px; color:#a39e96;">&mdash;</span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">JAN</span>
+                  <span style="width:8px; height:8px; border-radius:50%; background:#fff; border:1.5px dashed #c4916a; box-sizing:border-box; justify-self:center;"></span>
+                  <span style="font-size:13px; font-weight:500;">Infocast <span style="background:#c4916a; color:#fff; font-size:9px; font-weight:700; padding:1px 5px; border-radius:3px;">NEW</span> <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">172d</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">FEB</span>
+                  <span style="width:8px; height:8px; border-radius:50%; background:#d4a057; justify-self:center;"></span>
+                  <span style="font-size:13px; font-weight:500;">POWERGEN <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">186d</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">MAR</span>
+                  <span style="width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid #c45a4a; box-sizing:border-box; justify-self:center;"></span>
+                  <span style="font-size:13px; font-weight:500;">CERAWeek <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">213d</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:36px 10px 1fr; gap:10px; align-items:center; padding:5px 0; opacity:0.45;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">APR</span>
+                  <span></span>
+                  <span style="font-size:13px; color:#a39e96;">&mdash;</span>
+                </div>
+              </div>
+            </div>
+            <div style="background:#2c2825; border-radius:14px; padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+                <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; animation:pulse 2.2s ease infinite;"></span>
+                <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:#a39e96;">AGENT ACTIVITY</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:grid; grid-template-columns:44px 1fr; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;">14m</span>
+                  <span style="font-size:12px; color:#e9e6e1; line-height:1.45;">Started parsing <span style="color:#8fb8cc;">DTECH</span> agenda &mdash; 331 speakers found</span>
+                </div>
+                <div style="display:grid; grid-template-columns:44px 1fr; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;">2h</span>
+                  <span style="font-size:12px; color:#e9e6e1; line-height:1.45;">Re-checked <span style="color:#e0a89b;">Gastech</span> agenda &mdash; 6 speakers added, <span style="color:#e0a89b;">+2 ICP fits</span></span>
+                </div>
+                <div style="display:grid; grid-template-columns:44px 1fr; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;">3h</span>
+                  <span style="font-size:12px; color:#e9e6e1; line-height:1.45;">Checked <span style="color:#c9c4bc;">CERAWeek</span> &mdash; agenda still unpublished</span>
+                </div>
+                <div style="display:grid; grid-template-columns:44px 1fr; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;">3d</span>
+                  <span style="font-size:12px; color:#e9e6e1; line-height:1.45;">Detected new event <span style="color:#d9b28f;">Infocast Power &amp; Data Center Infra Summit</span> from announcement</span>
+                </div>
+                <div style="display:grid; grid-template-columns:44px 1fr; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;">5d</span>
+                  <span style="font-size:12px; color:#e9e6e1; line-height:1.45;">Re-parsed <span style="color:#c9c4bc;">Reuters ETNA</span> &mdash; no roster changes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+</body>
+</html>
+

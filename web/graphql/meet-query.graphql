@@ -1,0 +1,43 @@
+# Contract for /data/meet.json — the static file is exactly the response of
+# this query ({"data": {"meetPage": {...}}}). Filters run client-side today;
+# the arguments document where they move server-side later.
+query MeetPage($conference: String, $minIcpScore: Int, $withinDays: Int) {
+  meetPage(conference: $conference, minIcpScore: $minIcpScore, withinDays: $withinDays) {
+    generatedAt
+    title
+    subtitle
+    conferences
+    groups {
+      id
+      label
+      conference
+      rows {
+        id
+        score
+        highlight
+        person {
+          name
+          title
+          company
+          icpScore
+        }
+        project {
+          id # radar project id; null when the project is not yet on the map
+          name
+          capacityMW
+          stageLabel
+          stageColor
+          confidence
+          whyNow
+        }
+        moment {
+          conference
+          city
+          date
+          time
+          sessionTitle
+        }
+      }
+    }
+  }
+}

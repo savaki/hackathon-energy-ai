@@ -28,7 +28,12 @@ jobs:
           cache-dependency-path: lambda/go.sum
 
       - name: Build application
-        run: make build
+        run: scripts/build.sh
+        env:
+          # Client-side keys inlined into the CSR bundle by web/vite.config.ts
+          # (surfaced as import.meta.env.VITE_*).
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
 
       - name: Configure AWS credentials
         if: github.ref == 'refs/heads/main'

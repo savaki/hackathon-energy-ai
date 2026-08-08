@@ -1,6 +1,4 @@
-// api serves the web frontend and GraphQL API behind the API Gateway HTTP
-// API. The gateway is a pure proxy; authentication (server-side Auth0 flow,
-// signed session cookie) happens here — see internal/auth.
+// api serves the web frontend and GraphQL API behind the API Gateway HTTP API.
 package main
 
 import (
@@ -11,7 +9,6 @@ import (
 	"github.com/awslabs/aws-lambda-go-api-proxy/httpadapter"
 
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/app"
-	"github.com/savaki/hackathon-energy-ai/lambda/internal/auth"
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/store"
 )
 
@@ -23,7 +20,7 @@ func main() {
 		log.Fatalf("init store: %v", err)
 	}
 
-	h, err := app.New(app.Options{Store: s, Auth: auth.New()})
+	h, err := app.New(app.Options{Store: s})
 	if err != nil {
 		log.Fatalf("build handler: %v", err)
 	}

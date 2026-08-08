@@ -1,0 +1,5796 @@
+{
+"speaker_companies": [
+{
+"key": "baker hughes",
+"name": "Baker Hughes",
+"speakers": 28
+},
+{
+"key": "technip energies",
+"name": "Technip Energies",
+"speakers": 15
+},
+{
+"key": "bp",
+"name": "bp",
+"speakers": 14
+},
+{
+"key": "rystad energy",
+"name": "Rystad Energy",
+"speakers": 13
+},
+{
+"key": "totalenergies",
+"name": "TotalEnergies",
+"speakers": 12
+},
+{
+"key": "slb",
+"name": "SLB",
+"speakers": 12
+},
+{
+"key": "shell",
+"name": "Shell",
+"speakers": 11
+},
+{
+"key": "egyptian natural gas holding egas",
+"name": "Egyptian Natural Gas Holding Company (EGAS)",
+"speakers": 11
+},
+{
+"key": "siemens energy",
+"name": "Siemens Energy",
+"speakers": 10
+},
+{
+"key": "adnoc",
+"name": "ADNOC",
+"speakers": 9
+},
+{
+"key": "engie",
+"name": "ENGIE",
+"speakers": 8
+},
+{
+"key": "kent",
+"name": "Kent",
+"speakers": 8
+},
+{
+"key": "saipem",
+"name": "Saipem",
+"speakers": 8
+},
+{
+"key": "black veatch",
+"name": "Black & Veatch",
+"speakers": 8
+},
+{
+"key": "worley",
+"name": "Worley",
+"speakers": 8
+},
+{
+"key": "wood",
+"name": "Wood",
+"speakers": 7
+},
+{
+"key": "kiewit",
+"name": "Kiewit",
+"speakers": 7
+},
+{
+"key": "wood mackenzie",
+"name": "Wood Mackenzie",
+"speakers": 7
+},
+{
+"key": "exxonmobil",
+"name": "ExxonMobil",
+"speakers": 7
+},
+{
+"key": "united energy egypt",
+"name": "United Energy Egypt",
+"speakers": 7
+},
+{
+"key": "hd korea shipbuilding offshore engineering hd ksoe",
+"name": "HD Korea Shipbuilding & Offshore Engineering (HD KSOE)",
+"speakers": 6
+},
+{
+"key": "nlng",
+"name": "NLNG",
+"speakers": 6
+},
+{
+"key": "kpler",
+"name": "Kpler",
+"speakers": 6
+},
+{
+"key": "egyptian general petroleum egpc",
+"name": "Egyptian General Petroleum Corporation (EGPC)",
+"speakers": 6
+},
+{
+"key": "poten partners",
+"name": "Poten & Partners",
+"speakers": 5
+},
+{
+"key": "honeywell uop",
+"name": "Honeywell UOP",
+"speakers": 5
+},
+{
+"key": "arab republic of egypt",
+"name": "Arab Republic of Egypt",
+"speakers": 5
+},
+{
+"key": "kbr",
+"name": "KBR",
+"speakers": 5
+},
+{
+"key": "energean",
+"name": "Energean",
+"speakers": 5
+},
+{
+"key": "climate investment",
+"name": "Climate Investment",
+"speakers": 4
+},
+{
+"key": "fluor",
+"name": "Fluor",
+"speakers": 4
+},
+{
+"key": "bcg",
+"name": "BCG",
+"speakers": 4
+},
+{
+"key": "cheniere energy",
+"name": "Cheniere Energy",
+"speakers": 4
+},
+{
+"key": "sefe",
+"name": "SEFE",
+"speakers": 4
+},
+{
+"key": "maire",
+"name": "MAIRE",
+"speakers": 4
+},
+{
+"key": "mckinsey",
+"name": "McKinsey & Company",
+"speakers": 4
+},
+{
+"key": "schneider electric",
+"name": "Schneider Electric",
+"speakers": 4
+},
+{
+"key": "honeywell lng",
+"name": "Honeywell LNG",
+"speakers": 4
+},
+{
+"key": "mcdermott",
+"name": "McDermott",
+"speakers": 4
+},
+{
+"key": "uniper",
+"name": "Uniper",
+"speakers": 4
+},
+{
+"key": "jgc",
+"name": "JGC Corporation",
+"speakers": 4
+},
+{
+"key": "gas strategies",
+"name": "Gas Strategies",
+"speakers": 4
+},
+{
+"key": "aker solutions",
+"name": "Aker Solutions",
+"speakers": 4
+},
+{
+"key": "classnk",
+"name": "ClassNK",
+"speakers": 4
+},
+{
+"key": "electricity generating authority of thailand egat",
+"name": "Electricity Generating Authority of Thailand (EGAT)",
+"speakers": 4
+},
+{
+"key": "flowserve",
+"name": "Flowserve Corporation",
+"speakers": 4
+},
+{
+"key": "harbour energy",
+"name": "Harbour Energy",
+"speakers": 4
+},
+{
+"key": "epri",
+"name": "EPRI",
+"speakers": 4
+},
+{
+"key": "national grid",
+"name": "National Grid",
+"speakers": 3
+},
+{
+"key": "ge vernova",
+"name": "GE Vernova",
+"speakers": 3
+},
+{
+"key": "federal energy regulatory commission ferc",
+"name": "Federal Energy Regulatory Commission (FERC)",
+"speakers": 3
+},
+{
+"key": "eni",
+"name": "Eni",
+"speakers": 3
+},
+{
+"key": "united states",
+"name": "United States",
+"speakers": 3
+},
+{
+"key": "abs",
+"name": "ABS",
+"speakers": 3
+},
+{
+"key": "eic energy industries council",
+"name": "EIC (Energy Industries Council)",
+"speakers": 3
+},
+{
+"key": "dnv",
+"name": "DNV",
+"speakers": 3
+},
+{
+"key": "international energy agency iea",
+"name": "International Energy Agency (IEA)",
+"speakers": 3
+},
+{
+"key": "snam",
+"name": "Snam",
+"speakers": 3
+},
+{
+"key": "bureau veritas marine offshore",
+"name": "Bureau Veritas Marine & Offshore",
+"speakers": 3
+},
+{
+"key": "woodside energy",
+"name": "Woodside Energy",
+"speakers": 3
+},
+{
+"key": "shell global solutions international",
+"name": "Shell Global Solutions International",
+"speakers": 3
+},
+{
+"key": "linde",
+"name": "Linde",
+"speakers": 3
+},
+{
+"key": "hanwha ocean",
+"name": "Hanwha Ocean",
+"speakers": 3
+},
+{
+"key": "siemens industry software",
+"name": "Siemens Industry Software",
+"speakers": 3
+},
+{
+"key": "equinor",
+"name": "Equinor",
+"speakers": 3
+},
+{
+"key": "bechtel",
+"name": "Bechtel Corporation",
+"speakers": 3
+},
+{
+"key": "sempra infrastructure",
+"name": "Sempra Infrastructure",
+"speakers": 3
+},
+{
+"key": "energex partners",
+"name": "Energex Partners",
+"speakers": 3
+},
+{
+"key": "adnoc sour gas",
+"name": "ADNOC Sour Gas",
+"speakers": 3
+},
+{
+"key": "w\u00e4rtsil\u00e4",
+"name": "W\u00e4rtsil\u00e4",
+"speakers": 3
+},
+{
+"key": "tokyo gas",
+"name": "Tokyo Gas",
+"speakers": 3
+},
+{
+"key": "norton rose fulbright",
+"name": "Norton Rose Fulbright",
+"speakers": 3
+},
+{
+"key": "adnoc gas",
+"name": "ADNOC Gas",
+"speakers": 3
+},
+{
+"key": "baker botts",
+"name": "Baker Botts",
+"speakers": 3
+},
+{
+"key": "chiyoda",
+"name": "Chiyoda Corporation",
+"speakers": 3
+},
+{
+"key": "itron",
+"name": "Itron",
+"speakers": 3
+},
+{
+"key": "pacificorp",
+"name": "PacifiCorp",
+"speakers": 3
+},
+{
+"key": "republic of cyprus",
+"name": "Republic of Cyprus",
+"speakers": 3
+},
+{
+"key": "ipr energy group",
+"name": "IPR Energy Group",
+"speakers": 3
+},
+{
+"key": "rashpetco shell-jv",
+"name": "Rashpetco (Shell-JV)",
+"speakers": 3
+},
+{
+"key": "apache",
+"name": "Apache Corporation",
+"speakers": 3
+},
+{
+"key": "united energy group",
+"name": "United Energy Group",
+"speakers": 3
+},
+{
+"key": "arcius",
+"name": "Arcius",
+"speakers": 3
+},
+{
+"key": "capricorn energy",
+"name": "Capricorn Energy",
+"speakers": 3
+},
+{
+"key": "cnpc",
+"name": "CNPC",
+"speakers": 3
+},
+{
+"key": "banpu",
+"name": "Banpu",
+"speakers": 3
+},
+{
+"key": "qualus",
+"name": "Qualus",
+"speakers": 3
+},
+{
+"key": "petronas",
+"name": "PETRONAS",
+"speakers": 3
+},
+{
+"key": "wingd",
+"name": "WinGD",
+"speakers": 3
+},
+{
+"key": "burns mcdonnell",
+"name": "Burns & McDonnell",
+"speakers": 3
+},
+{
+"key": "kevala",
+"name": "Kevala",
+"speakers": 2
+},
+{
+"key": "nuclear",
+"name": "The Nuclear Company",
+"speakers": 2
+},
+{
+"key": "pge",
+"name": "PGE",
+"speakers": 2
+},
+{
+"key": "hdr engineering",
+"name": "HDR Engineering Inc.",
+"speakers": 2
+},
+{
+"key": "detechtion technologies",
+"name": "Detechtion Technologies",
+"speakers": 2
+},
+{
+"key": "cnbc",
+"name": "CNBC",
+"speakers": 2
+},
+{
+"key": "nigeria",
+"name": "Nigeria",
+"speakers": 2
+},
+{
+"key": "samp",
+"name": "Samp",
+"speakers": 2
+},
+{
+"key": "jera",
+"name": "JERA",
+"speakers": 2
+},
+{
+"key": "miq",
+"name": "MiQ",
+"speakers": 2
+},
+{
+"key": "independent commodity intelligence services",
+"name": "Independent Commodity Intelligence Services",
+"speakers": 2
+},
+{
+"key": "itp interpipe",
+"name": "ITP Interpipe",
+"speakers": 2
+},
+{
+"key": "air liquide engineering construction",
+"name": "Air Liquide Engineering & Construction",
+"speakers": 2
+},
+{
+"key": "energy intelligence",
+"name": "Energy Intelligence",
+"speakers": 2
+},
+{
+"key": "totalenergies onetech",
+"name": "TotalEnergies OneTech",
+"speakers": 2
+},
+{
+"key": "cb i",
+"name": "CB&I",
+"speakers": 2
+},
+{
+"key": "bluebeam",
+"name": "Bluebeam",
+"speakers": 2
+},
+{
+"key": "jgc",
+"name": "JGC",
+"speakers": 2
+},
+{
+"key": "nanyang technological university",
+"name": "Nanyang Technological University",
+"speakers": 2
+},
+{
+"key": "ptt",
+"name": "PTT",
+"speakers": 2
+},
+{
+"key": "seoul national university",
+"name": "Seoul National University",
+"speakers": 2
+},
+{
+"key": "basf",
+"name": "BASF",
+"speakers": 2
+},
+{
+"key": "standard bank",
+"name": "Standard Bank",
+"speakers": 2
+},
+{
+"key": "s p global",
+"name": "S&P Global",
+"speakers": 2
+},
+{
+"key": "lloyd\u2019s register",
+"name": "Lloyd\u2019s Register",
+"speakers": 2
+},
+{
+"key": "insight m",
+"name": "Insight M",
+"speakers": 2
+},
+{
+"key": "nuovo pignone baker hughes",
+"name": "Nuovo Pignone Baker Hughes Company",
+"speakers": 2
+},
+{
+"key": "climeworks",
+"name": "Climeworks",
+"speakers": 2
+},
+{
+"key": "oman lng",
+"name": "Oman LNG",
+"speakers": 2
+},
+{
+"key": "midocean energy",
+"name": "MidOcean Energy",
+"speakers": 2
+},
+{
+"key": "air liquide",
+"name": "Air Liquide",
+"speakers": 2
+},
+{
+"key": "shape digital",
+"name": "Shape Digital",
+"speakers": 2
+},
+{
+"key": "kfw ipex-bank",
+"name": "KfW IPEX-Bank",
+"speakers": 2
+},
+{
+"key": "samsung heavy industries",
+"name": "Samsung Heavy Industries",
+"speakers": 2
+},
+{
+"key": "enermech",
+"name": "EnerMech",
+"speakers": 2
+},
+{
+"key": "vitol",
+"name": "Vitol",
+"speakers": 2
+},
+{
+"key": "engineers india",
+"name": "Engineers India Limited",
+"speakers": 2
+},
+{
+"key": "ypf",
+"name": "YPF",
+"speakers": 2
+},
+{
+"key": "oil and gas climate initiative",
+"name": "Oil and Gas Climate Initiative",
+"speakers": 2
+},
+{
+"key": "united states trade development agency",
+"name": "United States Trade & Development Agency",
+"speakers": 2
+},
+{
+"key": "gtt",
+"name": "GTT",
+"speakers": 2
+},
+{
+"key": "china classification society",
+"name": "China Classification Society",
+"speakers": 2
+},
+{
+"key": "kawasaki heavy industries",
+"name": "Kawasaki Heavy Industries",
+"speakers": 2
+},
+{
+"key": "icis \u2013 independent commodity intelligence services",
+"name": "ICIS \u2013 Independent Commodity Intelligence Services",
+"speakers": 2
+},
+{
+"key": "rely",
+"name": "Rely",
+"speakers": 2
+},
+{
+"key": "shell india markets",
+"name": "Shell India Markets",
+"speakers": 2
+},
+{
+"key": "babcock lge",
+"name": "Babcock LGE",
+"speakers": 2
+},
+{
+"key": "gentari",
+"name": "Gentari",
+"speakers": 2
+},
+{
+"key": "fertiglobe",
+"name": "Fertiglobe",
+"speakers": 2
+},
+{
+"key": "johnson matthey",
+"name": "Johnson Matthey",
+"speakers": 2
+},
+{
+"key": "petrochina international",
+"name": "PetroChina International",
+"speakers": 2
+},
+{
+"key": "8 rivers capital",
+"name": "8 Rivers Capital",
+"speakers": 2
+},
+{
+"key": "exmar",
+"name": "Exmar",
+"speakers": 2
+},
+{
+"key": "tes",
+"name": "TES",
+"speakers": 2
+},
+{
+"key": "petroliam nasional berhad petronas",
+"name": "Petroliam Nasional Berhad (PETRONAS)",
+"speakers": 2
+},
+{
+"key": "gas exporting countries forum gecf",
+"name": "Gas Exporting Countries Forum (GECF)",
+"speakers": 2
+},
+{
+"key": "egypes 2026",
+"name": "EGYPES 2026",
+"speakers": 2
+},
+{
+"key": "union for mediterranean ufm",
+"name": "Union for the Mediterranean (UfM)",
+"speakers": 2
+},
+{
+"key": "obs\u00e9rvatoire m\u00e9diterran\u00e9en de l\u2019energie ed du climate omec",
+"name": "Obs\u00e9rvatoire M\u00e9diterran\u00e9en de l\u2019Energie ed du Climate (OMEC)",
+"speakers": 2
+},
+{
+"key": "international finance",
+"name": "International Finance Corporation",
+"speakers": 2
+},
+{
+"key": "african energy commission afrec",
+"name": "African Energy Commission (AFREC)",
+"speakers": 2
+},
+{
+"key": "african union commission",
+"name": "African Union Commission",
+"speakers": 2
+},
+{
+"key": "egyptian petrochemicals holding echem",
+"name": "Egyptian Petrochemicals Holding Company (ECHEM)",
+"speakers": 2
+},
+{
+"key": "aveva",
+"name": "AVEVA",
+"speakers": 2
+},
+{
+"key": "belayim petroleum petrobel",
+"name": "Belayim Petroleum Company (Petrobel)",
+"speakers": 2
+},
+{
+"key": "african petroleum producers' organization appo",
+"name": "African Petroleum Producers' Organization (APPO)",
+"speakers": 2
+},
+{
+"key": "aps",
+"name": "APS",
+"speakers": 2
+},
+{
+"key": "oati",
+"name": "OATI",
+"speakers": 2
+},
+{
+"key": "omaha public power district",
+"name": "Omaha Public Power District",
+"speakers": 2
+},
+{
+"key": "cognite",
+"name": "Cognite",
+"speakers": 2
+},
+{
+"key": "clarion events",
+"name": "Clarion Events, Inc.",
+"speakers": 2
+},
+{
+"key": "alectra utilities",
+"name": "Alectra Utilities Corporation",
+"speakers": 2
+},
+{
+"key": "exelon",
+"name": "Exelon",
+"speakers": 2
+},
+{
+"key": "firstenergy",
+"name": "FirstEnergy",
+"speakers": 2
+},
+{
+"key": "idaho national laboratory",
+"name": "Idaho National Laboratory",
+"speakers": 2
+},
+{
+"key": "fluence energy",
+"name": "Fluence Energy",
+"speakers": 2
+},
+{
+"key": "pg e'",
+"name": "PG&E'",
+"speakers": 2
+},
+{
+"key": "ercot",
+"name": "ERCOT",
+"speakers": 2
+},
+{
+"key": "pakistan lng",
+"name": "Pakistan LNG Limited",
+"speakers": 2
+},
+{
+"key": "baringa partners",
+"name": "Baringa Partners",
+"speakers": 2
+},
+{
+"key": "energy regulatory commission of thailand",
+"name": "Energy Regulatory Commission of Thailand",
+"speakers": 2
+},
+{
+"key": "emerson",
+"name": "Emerson",
+"speakers": 2
+},
+{
+"key": "s p global energy",
+"name": "S&P Global Energy",
+"speakers": 2
+},
+{
+"key": "mubadala energy",
+"name": "Mubadala Energy",
+"speakers": 2
+},
+{
+"key": "trafigura",
+"name": "Trafigura",
+"speakers": 2
+},
+{
+"key": "national rural electric cooperative association",
+"name": "National Rural Electric Cooperative Association",
+"speakers": 2
+},
+{
+"key": "lansing board of water light",
+"name": "Lansing Board of Water & Light",
+"speakers": 2
+},
+{
+"key": "sargent lundy",
+"name": "Sargent & Lundy",
+"speakers": 2
+},
+{
+"key": "duke energy",
+"name": "DUKE ENERGY",
+"speakers": 2
+},
+{
+"key": "elevate renewables",
+"name": "Elevate Renewables",
+"speakers": 1
+},
+{
+"key": "clean power research l l c '",
+"name": "Clean Power Research, L.L.C.'",
+"speakers": 1
+},
+{
+"key": "con edison",
+"name": "Con Edison",
+"speakers": 1
+},
+{
+"key": "eversource energy",
+"name": "Eversource Energy",
+"speakers": 1
+},
+{
+"key": "tata consulting services",
+"name": "Tata Consulting Services",
+"speakers": 1
+},
+{
+"key": "visualk",
+"name": "VisualK",
+"speakers": 1
+},
+{
+"key": "city of dublin",
+"name": "City of Dublin",
+"speakers": 1
+},
+{
+"key": "at t",
+"name": "AT&T",
+"speakers": 1
+},
+{
+"key": "kraken",
+"name": "Kraken",
+"speakers": 1
+},
+{
+"key": "clarion events",
+"name": "Clarion Events",
+"speakers": 1
+},
+{
+"key": "vaa engineering",
+"name": "VAA Engineering",
+"speakers": 1
+},
+{
+"key": "hitachi energy",
+"name": "Hitachi Energy",
+"speakers": 1
+},
+{
+"key": "grid united",
+"name": "GRID UNITED",
+"speakers": 1
+},
+{
+"key": "united brotherhood of carpenters - ubc millwrights",
+"name": "United Brotherhood of Carpenters - UBC Millwrights",
+"speakers": 1
+},
+{
+"key": "exelon",
+"name": "Exelon Corporation",
+"speakers": 1
+},
+{
+"key": "siemens energy",
+"name": "Siemens Energy Inc.",
+"speakers": 1
+},
+{
+"key": "nova scotia power",
+"name": "Nova Scotia Power",
+"speakers": 1
+},
+{
+"key": "white house national energy dominance council nedc",
+"name": "White House National Energy Dominance Council (NEDC)",
+"speakers": 1
+},
+{
+"key": "national",
+"name": "The National",
+"speakers": 1
+},
+{
+"key": "european commission",
+"name": "European Commission",
+"speakers": 1
+},
+{
+"key": "economist",
+"name": "The Economist",
+"speakers": 1
+},
+{
+"key": "exxar",
+"name": "Exxar",
+"speakers": 1
+},
+{
+"key": "venture global",
+"name": "Venture Global",
+"speakers": 1
+},
+{
+"key": "gradyent",
+"name": "Gradyent",
+"speakers": 1
+},
+{
+"key": "nnpc",
+"name": "NNPC Ltd",
+"speakers": 1
+},
+{
+"key": "nbc",
+"name": "NBC",
+"speakers": 1
+},
+{
+"key": "ministry of energy thailand",
+"name": "Ministry of Energy, Thailand",
+"speakers": 1
+},
+{
+"key": "italy",
+"name": "Italy",
+"speakers": 1
+},
+{
+"key": "hungary",
+"name": "Hungary",
+"speakers": 1
+},
+{
+"key": "t\u00fcrkiye",
+"name": "T\u00fcrkiye",
+"speakers": 1
+},
+{
+"key": "phaseshift technologies",
+"name": "Phaseshift Technologies",
+"speakers": 1
+},
+{
+"key": "sustainable energy for all seforall",
+"name": "Sustainable Energy for All (SEforAll)",
+"speakers": 1
+},
+{
+"key": "saudi aramco",
+"name": "Saudi Aramco",
+"speakers": 1
+},
+{
+"key": "compressor controls",
+"name": "Compressor Controls Corporation",
+"speakers": 1
+},
+{
+"key": "hydrogen council",
+"name": "Hydrogen Council",
+"speakers": 1
+},
+{
+"key": "8 rivers",
+"name": "8 Rivers",
+"speakers": 1
+},
+{
+"key": "tdk ventures",
+"name": "TDK Ventures",
+"speakers": 1
+},
+{
+"key": "copenhagen infrastructure partners",
+"name": "Copenhagen Infrastructure Partners",
+"speakers": 1
+},
+{
+"key": "macquarie bank",
+"name": "Macquarie Bank",
+"speakers": 1
+},
+{
+"key": "nmdpra",
+"name": "NMDPRA",
+"speakers": 1
+},
+{
+"key": "marcogaz",
+"name": "MARCOGAZ",
+"speakers": 1
+},
+{
+"key": "eurogas",
+"name": "Eurogas",
+"speakers": 1
+},
+{
+"key": "dena",
+"name": "dena",
+"speakers": 1
+},
+{
+"key": "canada research chair in clean hydrogen",
+"name": "Canada Research Chair in Clean Hydrogen",
+"speakers": 1
+},
+{
+"key": "giignl",
+"name": "GIIGNL",
+"speakers": 1
+},
+{
+"key": "jogmec",
+"name": "JOGMEC",
+"speakers": 1
+},
+{
+"key": "united nations environment programme",
+"name": "United Nations Environment Programme",
+"speakers": 1
+},
+{
+"key": "oceos",
+"name": "OCEOS",
+"speakers": 1
+},
+{
+"key": "haskoning",
+"name": "Haskoning",
+"speakers": 1
+},
+{
+"key": "sigtto",
+"name": "SIGTTO",
+"speakers": 1
+},
+{
+"key": "wideangle energy",
+"name": "Wideangle Energy",
+"speakers": 1
+},
+{
+"key": "nov ",
+"name": " apl norway as",
+"speakers": 1
+},
+{
+"key": "jht consulting",
+"name": "JHT Consulting",
+"speakers": 1
+},
+{
+"key": "global center for energy analysis gcea",
+"name": "Global Center for Energy Analysis (GCEA)",
+"speakers": 1
+},
+{
+"key": "imi group",
+"name": "IMI Group",
+"speakers": 1
+},
+{
+"key": "ontras",
+"name": "ONTRAS",
+"speakers": 1
+},
+{
+"key": "hydrogenious lohc technologies",
+"name": "Hydrogenious LOHC Technologies",
+"speakers": 1
+},
+{
+"key": "kawasaki gas turbine europe",
+"name": "Kawasaki Gas Turbine Europe",
+"speakers": 1
+},
+{
+"key": "bdew german association of energy and water industries",
+"name": "BDEW (German Association of Energy and Water Industries)",
+"speakers": 1
+},
+{
+"key": "capsol technologies asa",
+"name": "Capsol Technologies ASA",
+"speakers": 1
+},
+{
+"key": "pillsbury winthrop shaw pittman",
+"name": "Pillsbury Winthrop Shaw Pittman",
+"speakers": 1
+},
+{
+"key": "enoflex",
+"name": "Enoflex",
+"speakers": 1
+},
+{
+"key": "timera energy",
+"name": "Timera Energy",
+"speakers": 1
+},
+{
+"key": "ahmadiah contracting trading",
+"name": "Ahmadiah Contracting & Trading Co.",
+"speakers": 1
+},
+{
+"key": "baker hughes nuovo pignone tecnologie",
+"name": "Baker Hughes Nuovo Pignone Tecnologie",
+"speakers": 1
+},
+{
+"key": "teknobuilt",
+"name": "Teknobuilt",
+"speakers": 1
+},
+{
+"key": "inpex",
+"name": "INPEX",
+"speakers": 1
+},
+{
+"key": "chevron global gas",
+"name": "Chevron Global Gas",
+"speakers": 1
+},
+{
+"key": "exxonmobil upstream",
+"name": "ExxonMobil Upstream",
+"speakers": 1
+},
+{
+"key": "principal buyer",
+"name": "Principal Buyer",
+"speakers": 1
+},
+{
+"key": "pelagus 3d",
+"name": "Pelagus 3D",
+"speakers": 1
+},
+{
+"key": "rbac",
+"name": "RBAC",
+"speakers": 1
+},
+{
+"key": "soci\u00e9t\u00e9 g\u00e9n\u00e9rale india",
+"name": "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale India",
+"speakers": 1
+},
+{
+"key": "energy geopolitics expert",
+"name": "Energy Geopolitics Expert",
+"speakers": 1
+},
+{
+"key": "ibm",
+"name": "IBM",
+"speakers": 1
+},
+{
+"key": "expand energy",
+"name": "Expand Energy",
+"speakers": 1
+},
+{
+"key": "stellar energy",
+"name": "Stellar Energy",
+"speakers": 1
+},
+{
+"key": "semafor",
+"name": "Semafor",
+"speakers": 1
+},
+{
+"key": "azule energy",
+"name": "Azule Energy",
+"speakers": 1
+},
+{
+"key": "bhe gt s cove point lng",
+"name": "BHE GT&S Cove Point LNG",
+"speakers": 1
+},
+{
+"key": "shell crosswind",
+"name": "Shell CrossWind",
+"speakers": 1
+},
+{
+"key": "power to hydrogen",
+"name": "Power to Hydrogen",
+"speakers": 1
+},
+{
+"key": "elemental energies",
+"name": "Elemental Energies",
+"speakers": 1
+},
+{
+"key": "xplorobot",
+"name": "Xplorobot",
+"speakers": 1
+},
+{
+"key": "ajax",
+"name": "Ajax Holdings",
+"speakers": 1
+},
+{
+"key": "labrynth deep fission",
+"name": "Labrynth, Deep Fission",
+"speakers": 1
+},
+{
+"key": "university of texas at austin",
+"name": "University of Texas at Austin",
+"speakers": 1
+},
+{
+"key": "energy studies institute national university of singapore",
+"name": "Energy Studies Institute, National University of Singapore",
+"speakers": 1
+},
+{
+"key": "environmental defense fund",
+"name": "Environmental Defense Fund",
+"speakers": 1
+},
+{
+"key": "wpc energy",
+"name": "WPC Energy",
+"speakers": 1
+},
+{
+"key": "senergetics",
+"name": "Senergetics",
+"speakers": 1
+},
+{
+"key": "iraq",
+"name": "Iraq",
+"speakers": 1
+},
+{
+"key": "mauritania",
+"name": "Mauritania",
+"speakers": 1
+},
+{
+"key": "united states department of energy",
+"name": "United States Department of Energy",
+"speakers": 1
+},
+{
+"key": "international energy forum ief",
+"name": "International Energy Forum (IEF)",
+"speakers": 1
+},
+{
+"key": "sonatrach",
+"name": "Sonatrach",
+"speakers": 1
+},
+{
+"key": "noc libya",
+"name": "NOC Libya",
+"speakers": 1
+},
+{
+"key": "luminant energy consultancy former minister of petroleum mineral resources egypt",
+"name": "Luminant Energy Consultancy & Former Minister of Petroleum & Mineral Resources Egypt",
+"speakers": 1
+},
+{
+"key": "mitsubishi power europe",
+"name": "Mitsubishi Power Europe",
+"speakers": 1
+},
+{
+"key": "wison new energies",
+"name": "Wison New Energies",
+"speakers": 1
+},
+{
+"key": "siemens energy industrial turbomachinery",
+"name": "Siemens Energy Industrial Turbomachinery",
+"speakers": 1
+},
+{
+"key": "gotlandsbolaget gotland tech development",
+"name": "Gotlandsbolaget,Gotland Tech Development",
+"speakers": 1
+},
+{
+"key": "w\u00e4rtsil\u00e4 italia s p a",
+"name": "W\u00e4rtsil\u00e4 Italia S.p.A.",
+"speakers": 1
+},
+{
+"key": "sgmf",
+"name": "SGMF",
+"speakers": 1
+},
+{
+"key": "repair carbon capture",
+"name": "RepAir Carbon Capture",
+"speakers": 1
+},
+{
+"key": "airmo",
+"name": "AIRMO",
+"speakers": 1
+},
+{
+"key": "tulum energy",
+"name": "Tulum Energy",
+"speakers": 1
+},
+{
+"key": "sensorx solutions",
+"name": "SensorX Solutions",
+"speakers": 1
+},
+{
+"key": "fluves nv",
+"name": "Fluves NV",
+"speakers": 1
+},
+{
+"key": "n3e technologies",
+"name": "n3e Technologies",
+"speakers": 1
+},
+{
+"key": "highwood emissions management",
+"name": "Highwood Emissions Management",
+"speakers": 1
+},
+{
+"key": "qube technologies",
+"name": "Qube Technologies",
+"speakers": 1
+},
+{
+"key": "resilco srl societ\u00e0 benefit",
+"name": "Resilco Srl Societ\u00e0 Benefit",
+"speakers": 1
+},
+{
+"key": "derblaue\u00ae",
+"name": "DERBLAUE\u00ae",
+"speakers": 1
+},
+{
+"key": "roots systems",
+"name": "Roots Systems",
+"speakers": 1
+},
+{
+"key": "glartek",
+"name": "Glartek",
+"speakers": 1
+},
+{
+"key": "arculus solutions",
+"name": "Arculus Solutions, Inc.",
+"speakers": 1
+},
+{
+"key": "oggn",
+"name": "OGGN",
+"speakers": 1
+},
+{
+"key": "rockwell automation",
+"name": "Rockwell Automation",
+"speakers": 1
+},
+{
+"key": "foran energy group",
+"name": "Foran Energy Group",
+"speakers": 1
+},
+{
+"key": "petronas malaysia liquefied natural gas mlng",
+"name": "PETRONAS Malaysia Liquefied Natural Gas (MLNG)",
+"speakers": 1
+},
+{
+"key": "petronas digital sdn bhd",
+"name": "Petronas Digital SDN BHD",
+"speakers": 1
+},
+{
+"key": "samsung e a",
+"name": "Samsung E&A",
+"speakers": 1
+},
+{
+"key": "chevron new energies",
+"name": "Chevron New Energies",
+"speakers": 1
+},
+{
+"key": "orlen s a",
+"name": "Orlen S.A.",
+"speakers": 1
+},
+{
+"key": "holcim",
+"name": "Holcim",
+"speakers": 1
+},
+{
+"key": "republic of congo",
+"name": "Republic of the Congo",
+"speakers": 1
+},
+{
+"key": "ghana",
+"name": "Ghana",
+"speakers": 1
+},
+{
+"key": "senegal",
+"name": "Senegal",
+"speakers": 1
+},
+{
+"key": "east mediterranean gas forum",
+"name": "East Mediterranean Gas Forum",
+"speakers": 1
+},
+{
+"key": "aircapture",
+"name": "Aircapture",
+"speakers": 1
+},
+{
+"key": "airhive",
+"name": "Airhive",
+"speakers": 1
+},
+{
+"key": "neg8 carbon",
+"name": "NEG8 Carbon",
+"speakers": 1
+},
+{
+"key": "eemua engineering equipment materials users association",
+"name": "EEMUA (Engineering Equipment & Materials Users Association)",
+"speakers": 1
+},
+{
+"key": "pipeline infrastructure",
+"name": "Pipeline Infrastructure",
+"speakers": 1
+},
+{
+"key": "ministry of economy trade and industry meti",
+"name": "Ministry of Economy, Trade and Industry (METI)",
+"speakers": 1
+},
+{
+"key": "nnpc",
+"name": "NNPC Limited",
+"speakers": 1
+},
+{
+"key": "nextdecade",
+"name": "NextDecade",
+"speakers": 1
+},
+{
+"key": "energy flux",
+"name": "Energy Flux",
+"speakers": 1
+},
+{
+"key": "enn natural gas",
+"name": "ENN Natural Gas",
+"speakers": 1
+},
+{
+"key": "columbia center on global energy policy",
+"name": "Columbia Center on Global Energy Policy",
+"speakers": 1
+},
+{
+"key": "international association of oil gas producers",
+"name": "International Association of Oil & Gas Producers",
+"speakers": 1
+},
+{
+"key": "svante",
+"name": "Svante",
+"speakers": 1
+},
+{
+"key": "north sea transition authority",
+"name": "North Sea Transition Authority",
+"speakers": 1
+},
+{
+"key": "carbon capture storage association",
+"name": "Carbon Capture & Storage Association",
+"speakers": 1
+},
+{
+"key": "independent consultant",
+"name": "Independent Consultant",
+"speakers": 1
+},
+{
+"key": "worley consulting digital",
+"name": "Worley Consulting Digital",
+"speakers": 1
+},
+{
+"key": "context labs",
+"name": "Context Labs",
+"speakers": 1
+},
+{
+"key": "cnooc",
+"name": "CNOOC",
+"speakers": 1
+},
+{
+"key": "capterio",
+"name": "Capterio",
+"speakers": 1
+},
+{
+"key": "modec",
+"name": "MODEC",
+"speakers": 1
+},
+{
+"key": "singapore gasco",
+"name": "Singapore GasCo",
+"speakers": 1
+},
+{
+"key": "petronet lng",
+"name": "Petronet LNG",
+"speakers": 1
+},
+{
+"key": "desfa",
+"name": "DESFA",
+"speakers": 1
+},
+{
+"key": "s p global commodity insights",
+"name": "S&P Global Commodity Insights",
+"speakers": 1
+},
+{
+"key": "aeromon oy",
+"name": "Aeromon Oy",
+"speakers": 1
+},
+{
+"key": "ghgsat",
+"name": "GHGSat",
+"speakers": 1
+},
+{
+"key": "kayrros",
+"name": "Kayrros",
+"speakers": 1
+},
+{
+"key": "seekops",
+"name": "SeekOps",
+"speakers": 1
+},
+{
+"key": "rina assorisorse",
+"name": "RINA, Assorisorse",
+"speakers": 1
+},
+{
+"key": "ghpl",
+"name": "GHPL",
+"speakers": 1
+},
+{
+"key": "mckinsey",
+"name": "McKinsey",
+"speakers": 1
+},
+{
+"key": "cheniere marketing",
+"name": "Cheniere Marketing",
+"speakers": 1
+},
+{
+"key": "evercore",
+"name": "Evercore",
+"speakers": 1
+},
+{
+"key": "ogdcl",
+"name": "OGDCL",
+"speakers": 1
+},
+{
+"key": "intesa sanpaolo",
+"name": "Intesa Sanpaolo",
+"speakers": 1
+},
+{
+"key": "export-import bank of united states",
+"name": "Export-Import Bank of the United States",
+"speakers": 1
+},
+{
+"key": "chart industries",
+"name": "Chart Industries",
+"speakers": 1
+},
+{
+"key": "hypatia women ceo index etf",
+"name": "Hypatia Women CEO Index, ETF",
+"speakers": 1
+},
+{
+"key": "escp business school",
+"name": "ESCP Business School",
+"speakers": 1
+},
+{
+"key": "adani total gas",
+"name": "Adani Total Gas",
+"speakers": 1
+},
+{
+"key": "arqh",
+"name": "Arqh",
+"speakers": 1
+},
+{
+"key": "bureau veritas",
+"name": "Bureau Veritas",
+"speakers": 1
+},
+{
+"key": "mitsui osk lines",
+"name": "Mitsui OSK Lines",
+"speakers": 1
+},
+{
+"key": "port of corpus christi",
+"name": "Port of Corpus Christi",
+"speakers": 1
+},
+{
+"key": "gastech",
+"name": "Gastech",
+"speakers": 1
+},
+{
+"key": "mvm group",
+"name": "MVM Group",
+"speakers": 1
+},
+{
+"key": "emgf empowermed network",
+"name": "EMGF EmpowerMed Network",
+"speakers": 1
+},
+{
+"key": "mes - mozup",
+"name": "MES - MozUp",
+"speakers": 1
+},
+{
+"key": "technipfmc",
+"name": "TechnipFMC",
+"speakers": 1
+},
+{
+"key": "cedigaz",
+"name": "CEDIGAZ",
+"speakers": 1
+},
+{
+"key": "stamicarbon",
+"name": "Stamicarbon",
+"speakers": 1
+},
+{
+"key": "air products and chemicals",
+"name": "Air Products and Chemicals",
+"speakers": 1
+},
+{
+"key": "amogy",
+"name": "Amogy",
+"speakers": 1
+},
+{
+"key": "thenergy",
+"name": "THEnergy",
+"speakers": 1
+},
+{
+"key": "nov",
+"name": "NOV",
+"speakers": 1
+},
+{
+"key": "hd hyundai heavy industries",
+"name": "HD Hyundai Heavy Industries",
+"speakers": 1
+},
+{
+"key": "france lng shipping",
+"name": "France LNG Shipping",
+"speakers": 1
+},
+{
+"key": "ponant",
+"name": "PONANT",
+"speakers": 1
+},
+{
+"key": "maritex business advisors",
+"name": "MARITEX Business Advisors",
+"speakers": 1
+},
+{
+"key": "cpc taiwan",
+"name": "CPC Taiwan",
+"speakers": 1
+},
+{
+"key": "president eurogas",
+"name": "President, Eurogas",
+"speakers": 1
+},
+{
+"key": "crystol energy",
+"name": "Crystol Energy",
+"speakers": 1
+},
+{
+"key": "shenzhen energy gas investment holding",
+"name": "Shenzhen Energy Gas Investment Holding",
+"speakers": 1
+},
+{
+"key": "energy and regulation partners uef law school",
+"name": "Energy and Regulation Partners, UEF Law School",
+"speakers": 1
+},
+{
+"key": "energy regulation partners",
+"name": "Energy & Regulation Partners",
+"speakers": 1
+},
+{
+"key": "fti consulting",
+"name": "FTI Consulting",
+"speakers": 1
+},
+{
+"key": "edison next s p a",
+"name": "Edison Next S.p.A",
+"speakers": 1
+},
+{
+"key": "moeve",
+"name": "Moeve",
+"speakers": 1
+},
+{
+"key": "exxonmobil low carbon solutions",
+"name": "ExxonMobil Low Carbon Solutions",
+"speakers": 1
+},
+{
+"key": "hy24",
+"name": "Hy24",
+"speakers": 1
+},
+{
+"key": "rakhou associates",
+"name": "Rakhou Associates",
+"speakers": 1
+},
+{
+"key": "mercuria",
+"name": "Mercuria",
+"speakers": 1
+},
+{
+"key": "rwe supply trading",
+"name": "RWE Supply & Trading",
+"speakers": 1
+},
+{
+"key": "jera global markets",
+"name": "JERA Global Markets",
+"speakers": 1
+},
+{
+"key": "energyz black",
+"name": "Energyz Black",
+"speakers": 1
+},
+{
+"key": "aeromon",
+"name": "Aeromon",
+"speakers": 1
+},
+{
+"key": "rme media",
+"name": "RME Media",
+"speakers": 1
+},
+{
+"key": "berkshire hathaway energy",
+"name": "Berkshire Hathaway Energy",
+"speakers": 1
+},
+{
+"key": "assolombarda",
+"name": "Assolombarda",
+"speakers": 1
+},
+{
+"key": "petronas lng",
+"name": "Petronas LNG",
+"speakers": 1
+},
+{
+"key": "glenfarne group",
+"name": "Glenfarne Group",
+"speakers": 1
+},
+{
+"key": "omv petrom",
+"name": "OMV Petrom",
+"speakers": 1
+},
+{
+"key": "zero emissions traders alliance zeta",
+"name": "Zero Emissions Traders Alliance (ZETA)",
+"speakers": 1
+},
+{
+"key": "centrica energy",
+"name": "Centrica Energy",
+"speakers": 1
+},
+{
+"key": "omega oil and gas",
+"name": "Omega Oil and Gas",
+"speakers": 1
+},
+{
+"key": "bechtel",
+"name": "Bechtel",
+"speakers": 1
+},
+{
+"key": "penspen",
+"name": "Penspen",
+"speakers": 1
+},
+{
+"key": "gti energy",
+"name": "GTI Energy",
+"speakers": 1
+},
+{
+"key": "ready4h2",
+"name": "Ready4H2",
+"speakers": 1
+},
+{
+"key": "nuovo pignone tecnologie s r l baker hughes",
+"name": "Nuovo Pignone Tecnologie s.r.l., Baker Hughes Company",
+"speakers": 1
+},
+{
+"key": "gizil gmbh",
+"name": "Gizil GmbH",
+"speakers": 1
+},
+{
+"key": "equinox shipping",
+"name": "Equinox Shipping",
+"speakers": 1
+},
+{
+"key": "rotoboost",
+"name": "ROTOBOOST",
+"speakers": 1
+},
+{
+"key": "gaztransport technigaz",
+"name": "Gaztransport & Technigaz",
+"speakers": 1
+},
+{
+"key": "charles river associates",
+"name": "Charles River Associates",
+"speakers": 1
+},
+{
+"key": "scope ai",
+"name": "Scope AI",
+"speakers": 1
+},
+{
+"key": "minimax labs",
+"name": "Minimax Labs",
+"speakers": 1
+},
+{
+"key": "calypso commodities",
+"name": "Calypso Commodities",
+"speakers": 1
+},
+{
+"key": "bird bird attorneys",
+"name": "Bird & Bird Attorneys",
+"speakers": 1
+},
+{
+"key": "eni s p a",
+"name": "Eni S.p.A.",
+"speakers": 1
+},
+{
+"key": "ammonigy gmbh",
+"name": "Ammonigy GmbH",
+"speakers": 1
+},
+{
+"key": "mol europe africa",
+"name": "MOL (Europe Africa)",
+"speakers": 1
+},
+{
+"key": "toyo engineering",
+"name": "TOYO Engineering",
+"speakers": 1
+},
+{
+"key": "imodco part of sbm offshore group",
+"name": "Imodco, part of SBM Offshore group",
+"speakers": 1
+},
+{
+"key": "snam energy terminals",
+"name": "Snam Energy Terminals",
+"speakers": 1
+},
+{
+"key": "hd ksoe",
+"name": "HD KSOE",
+"speakers": 1
+},
+{
+"key": "liquefied gas consultancy",
+"name": "Liquefied Gas Consultancy",
+"speakers": 1
+},
+{
+"key": "clng",
+"name": "CLNG",
+"speakers": 1
+},
+{
+"key": "smartsea",
+"name": "SmartSea",
+"speakers": 1
+},
+{
+"key": "digital energy",
+"name": "Digital Energy",
+"speakers": 1
+},
+{
+"key": "aes",
+"name": "AES Corporation",
+"speakers": 1
+},
+{
+"key": "italfluid geoenergy assorisorse",
+"name": "Italfluid Geoenergy, Assorisorse",
+"speakers": 1
+},
+{
+"key": "eclipse capital",
+"name": "Eclipse Capital",
+"speakers": 1
+},
+{
+"key": "oando energy resources",
+"name": "Oando Energy Resources",
+"speakers": 1
+},
+{
+"key": "tanaka global iea",
+"name": "Tanaka Global, IEA",
+"speakers": 1
+},
+{
+"key": "aboitiz power aboitiz data innovations",
+"name": "Aboitiz Power, Aboitiz Data Innovations",
+"speakers": 1
+},
+{
+"key": "energy connects",
+"name": "Energy Connects",
+"speakers": 1
+},
+{
+"key": "zhero",
+"name": "zhero",
+"speakers": 1
+},
+{
+"key": "national gas of trinidad and tobago",
+"name": "The National Gas Company of Trinidad and Tobago",
+"speakers": 1
+},
+{
+"key": "nordic hydrogen",
+"name": "Nordic Hydrogen",
+"speakers": 1
+},
+{
+"key": "first ammonia",
+"name": "First Ammonia",
+"speakers": 1
+},
+{
+"key": "uniper global commodities",
+"name": "Uniper Global Commodities",
+"speakers": 1
+},
+{
+"key": "women in renewables alliance wira",
+"name": "Women in Renewables Alliance (WiRA)",
+"speakers": 1
+},
+{
+"key": "indian youth nuclear society",
+"name": "Indian Youth Nuclear Society",
+"speakers": 1
+},
+{
+"key": "politecnico di milano",
+"name": "Politecnico di Milano",
+"speakers": 1
+},
+{
+"key": "am green group",
+"name": "AM Green Group",
+"speakers": 1
+},
+{
+"key": "spotlight",
+"name": "SpotLight",
+"speakers": 1
+},
+{
+"key": "kn energies",
+"name": "KN Energies",
+"speakers": 1
+},
+{
+"key": "knutsen nyk carbon carrires as",
+"name": "Knutsen NYK Carbon Carrires AS",
+"speakers": 1
+},
+{
+"key": "siemens energy global",
+"name": "Siemens Energy Global",
+"speakers": 1
+},
+{
+"key": "rina",
+"name": "RINA",
+"speakers": 1
+},
+{
+"key": "green investors",
+"name": "Green Investors",
+"speakers": 1
+},
+{
+"key": "topsoe",
+"name": "Topsoe",
+"speakers": 1
+},
+{
+"key": "mara",
+"name": "MARA",
+"speakers": 1
+},
+{
+"key": "vysus group",
+"name": "Vysus Group",
+"speakers": 1
+},
+{
+"key": "erm",
+"name": "ERM",
+"speakers": 1
+},
+{
+"key": "lloyd's register",
+"name": "Lloyd's Register",
+"speakers": 1
+},
+{
+"key": "lngshipping",
+"name": "LNGShipping",
+"speakers": 1
+},
+{
+"key": "titan clean fuels",
+"name": "Titan Clean Fuels",
+"speakers": 1
+},
+{
+"key": "world bank",
+"name": "World Bank",
+"speakers": 1
+},
+{
+"key": "brunei lng",
+"name": "Brunei LNG",
+"speakers": 1
+},
+{
+"key": "eqt",
+"name": "EQT",
+"speakers": 1
+},
+{
+"key": "women in energy network - wien",
+"name": "Women in Energy Network - WIEN",
+"speakers": 1
+},
+{
+"key": "rice university\u2019s baker institute",
+"name": "Rice University\u2019s Baker Institute",
+"speakers": 1
+},
+{
+"key": "natural gas supply association",
+"name": "Natural Gas Supply Association",
+"speakers": 1
+},
+{
+"key": "energy workforce technology council",
+"name": "Energy Workforce & Technology Council",
+"speakers": 1
+},
+{
+"key": "wavetransition",
+"name": "WaveTransition",
+"speakers": 1
+},
+{
+"key": "goc engineering gmbh",
+"name": "GOC Engineering GmbH",
+"speakers": 1
+},
+{
+"key": "louis dreyfus armateurs",
+"name": "Louis Dreyfus Armateurs",
+"speakers": 1
+},
+{
+"key": "kiewit engineering group",
+"name": "Kiewit Engineering Group",
+"speakers": 1
+},
+{
+"key": "tractebel",
+"name": "Tractebel",
+"speakers": 1
+},
+{
+"key": "yokogawa europe",
+"name": "Yokogawa Europe",
+"speakers": 1
+},
+{
+"key": "orlen s a",
+"name": "ORLEN S.A.",
+"speakers": 1
+},
+{
+"key": "european biogas association",
+"name": "European Biogas Association",
+"speakers": 1
+},
+{
+"key": "edison",
+"name": "Edison",
+"speakers": 1
+},
+{
+"key": "gasgrid finland",
+"name": "Gasgrid Finland",
+"speakers": 1
+},
+{
+"key": "poten and partners",
+"name": "Poten and Partners",
+"speakers": 1
+},
+{
+"key": "nyk line",
+"name": "NYK Line",
+"speakers": 1
+},
+{
+"key": "gtt china",
+"name": "GTT China",
+"speakers": 1
+},
+{
+"key": "office of fossil energy carbon management united states department of energy",
+"name": "Office of Fossil Energy & Carbon Management, United States Department of Energy",
+"speakers": 1
+},
+{
+"key": "extantia capital",
+"name": "Extantia Capital",
+"speakers": 1
+},
+{
+"key": "greater lafourche port commission port fourchon",
+"name": "Greater Lafourche Port Commission (Port Fourchon)",
+"speakers": 1
+},
+{
+"key": "us international development finance",
+"name": "US International Development Finance Corporation",
+"speakers": 1
+},
+{
+"key": "osaka gas",
+"name": "Osaka Gas",
+"speakers": 1
+},
+{
+"key": "giammarco technologies",
+"name": "Giammarco Technologies",
+"speakers": 1
+},
+{
+"key": "carbon clean",
+"name": "Carbon Clean",
+"speakers": 1
+},
+{
+"key": "air products",
+"name": "Air Products",
+"speakers": 1
+},
+{
+"key": "atlantic council",
+"name": "Atlantic Council",
+"speakers": 1
+},
+{
+"key": "norton rose fulbright australia",
+"name": "Norton Rose Fulbright Australia",
+"speakers": 1
+},
+{
+"key": "pwc",
+"name": "PwC",
+"speakers": 1
+},
+{
+"key": "nextchem",
+"name": "NEXTCHEM",
+"speakers": 1
+},
+{
+"key": "sea-lng",
+"name": "SEA-LNG",
+"speakers": 1
+},
+{
+"key": "catagen",
+"name": "Catagen",
+"speakers": 1
+},
+{
+"key": "bapco energies",
+"name": "Bapco Energies",
+"speakers": 1
+},
+{
+"key": "thegridco",
+"name": "TheGridCo LLC",
+"speakers": 1
+},
+{
+"key": "leidos",
+"name": "Leidos",
+"speakers": 1
+},
+{
+"key": "hazen and sawyer",
+"name": "Hazen and Sawyer",
+"speakers": 1
+},
+{
+"key": "lansing board of water and light",
+"name": "Lansing Board of Water and Light",
+"speakers": 1
+},
+{
+"key": "southern services",
+"name": "Southern Company Services",
+"speakers": 1
+},
+{
+"key": "ifs",
+"name": "IFS",
+"speakers": 1
+},
+{
+"key": "integrated energy",
+"name": "Integrated Energy",
+"speakers": 1
+},
+{
+"key": "mid-america engine",
+"name": "Mid-America Engine, Inc.",
+"speakers": 1
+},
+{
+"key": "lebanese republic",
+"name": "Lebanese Republic",
+"speakers": 1
+},
+{
+"key": "sky news arabia",
+"name": "Sky News Arabia",
+"speakers": 1
+},
+{
+"key": "libyan national oil",
+"name": "Libyan National Oil Corporation",
+"speakers": 1
+},
+{
+"key": "republic of zimbabwe",
+"name": "Republic of Zimbabwe",
+"speakers": 1
+},
+{
+"key": "republic of tunisia",
+"name": "Republic of Tunisia",
+"speakers": 1
+},
+{
+"key": "east mediterranean gas forum emgf",
+"name": "East Mediterranean Gas Forum (EMGF)",
+"speakers": 1
+},
+{
+"key": "ministry of petroleum mineral resources",
+"name": "Ministry of Petroleum & Mineral Resources",
+"speakers": 1
+},
+{
+"key": "xrg",
+"name": "XRG",
+"speakers": 1
+},
+{
+"key": "bulgartransgaz",
+"name": "Bulgartransgaz",
+"speakers": 1
+},
+{
+"key": "dragon oil",
+"name": "Dragon Oil",
+"speakers": 1
+},
+{
+"key": "h\u00f6egh evi",
+"name": "H\u00f6egh Evi",
+"speakers": 1
+},
+{
+"key": "tgs",
+"name": "TGS",
+"speakers": 1
+},
+{
+"key": "eni ieoc",
+"name": "Eni Ieoc",
+"speakers": 1
+},
+{
+"key": "africa finance",
+"name": "Africa Finance Corporation",
+"speakers": 1
+},
+{
+"key": "african export-import bank",
+"name": "African Export-Import Bank",
+"speakers": 1
+},
+{
+"key": "chevron upstream",
+"name": "Chevron Upstream",
+"speakers": 1
+},
+{
+"key": "seforall",
+"name": "SEforAll",
+"speakers": 1
+},
+{
+"key": "cheiron",
+"name": "Cheiron",
+"speakers": 1
+},
+{
+"key": "vontier",
+"name": "Vontier",
+"speakers": 1
+},
+{
+"key": "international gas union",
+"name": "International Gas Union",
+"speakers": 1
+},
+{
+"key": "nesr",
+"name": "NESR",
+"speakers": 1
+},
+{
+"key": "sahara oil and gas",
+"name": "Sahara Oil and Gas",
+"speakers": 1
+},
+{
+"key": "african refiners distributors association arda",
+"name": "African Refiners & Distributors Association (ARDA)",
+"speakers": 1
+},
+{
+"key": "axens",
+"name": "AXENS",
+"speakers": 1
+},
+{
+"key": "energos infrastructure",
+"name": "Energos Infrastructure",
+"speakers": 1
+},
+{
+"key": "socar",
+"name": "SOCAR",
+"speakers": 1
+},
+{
+"key": "herema s a",
+"name": "HEREMA S.A.",
+"speakers": 1
+},
+{
+"key": "gulf of suez petroleum gupco",
+"name": "Gulf of Suez Petroleum Company (GUPCO)",
+"speakers": 1
+},
+{
+"key": "methanex",
+"name": "Methanex",
+"speakers": 1
+},
+{
+"key": "green investors ag",
+"name": "Green Investors AG",
+"speakers": 1
+},
+{
+"key": "infinity power holding",
+"name": "Infinity Power Holding",
+"speakers": 1
+},
+{
+"key": "taqa geothermal",
+"name": "TAQA Geothermal",
+"speakers": 1
+},
+{
+"key": "iogp",
+"name": "IOGP",
+"speakers": 1
+},
+{
+"key": "abu qir petroleum",
+"name": "Abu Qir Petroleum",
+"speakers": 1
+},
+{
+"key": "ministry of petroleum and mineral resources arab republic of egypt",
+"name": "Ministry of Petroleum and Mineral Resources, Arab Republic of Egypt",
+"speakers": 1
+},
+{
+"key": "mena hydrogen alliance",
+"name": "MENA Hydrogen Alliance",
+"speakers": 1
+},
+{
+"key": "scatec asa",
+"name": "Scatec ASA",
+"speakers": 1
+},
+{
+"key": "viridien",
+"name": "Viridien",
+"speakers": 1
+},
+{
+"key": "mcs holding",
+"name": "MCS Holding",
+"speakers": 1
+},
+{
+"key": "egyptian lng",
+"name": "Egyptian LNG",
+"speakers": 1
+},
+{
+"key": "nuclear power plants authority nppa",
+"name": "Nuclear Power Plants Authority (NPPA)",
+"speakers": 1
+},
+{
+"key": "deepgeo",
+"name": "DeepGEO",
+"speakers": 1
+},
+{
+"key": "medreg",
+"name": "MEDREG",
+"speakers": 1
+},
+{
+"key": "delegation of european union to egypt",
+"name": "Delegation of the European Union to Egypt",
+"speakers": 1
+},
+{
+"key": "hyperion systems engineering",
+"name": "Hyperion Systems Engineering",
+"speakers": 1
+},
+{
+"key": "utec",
+"name": "UTEC",
+"speakers": 1
+},
+{
+"key": "green hydrogen organisation gh2",
+"name": "Green Hydrogen Organisation (GH2)",
+"speakers": 1
+},
+{
+"key": "hellenic hydrogen sa",
+"name": "Hellenic Hydrogen SA",
+"speakers": 1
+},
+{
+"key": "axens",
+"name": "Axens",
+"speakers": 1
+},
+{
+"key": "motor oil group",
+"name": "Motor Oil Group",
+"speakers": 1
+},
+{
+"key": "enppi",
+"name": "Enppi",
+"speakers": 1
+},
+{
+"key": "khalda petroleum",
+"name": "Khalda Petroleum Company",
+"speakers": 1
+},
+{
+"key": "tetracore energy group",
+"name": "Tetracore Energy Group",
+"speakers": 1
+},
+{
+"key": "africa energy investment",
+"name": "Africa Energy Investment Corporation",
+"speakers": 1
+},
+{
+"key": "vaalco energy",
+"name": "Vaalco Energy",
+"speakers": 1
+},
+{
+"key": "taqa",
+"name": "TAQA",
+"speakers": 1
+},
+{
+"key": "petronas",
+"name": "Petronas",
+"speakers": 1
+},
+{
+"key": "lebanese petroleum administration",
+"name": "Lebanese Petroleum Administration",
+"speakers": 1
+},
+{
+"key": "zimbabwe electricity supply authority zesa",
+"name": "Zimbabwe Electricity Supply Authority (ZESA Holdings)",
+"speakers": 1
+},
+{
+"key": "kraftwerk box gmbh",
+"name": "kraftwerk BOX GmbH",
+"speakers": 1
+},
+{
+"key": "methanex",
+"name": "Methanex Corporation",
+"speakers": 1
+},
+{
+"key": "country manager egypt",
+"name": "Country Manager Egypt",
+"speakers": 1
+},
+{
+"key": "hynfra",
+"name": "Hynfra",
+"speakers": 1
+},
+{
+"key": "john cockerill",
+"name": "John Cockerill",
+"speakers": 1
+},
+{
+"key": "protasis sa",
+"name": "PROTASIS SA",
+"speakers": 1
+},
+{
+"key": "solarizegypt",
+"name": "SolarizEgypt",
+"speakers": 1
+},
+{
+"key": "zimbabwe energy regulatory authority",
+"name": "Zimbabwe Energy Regulatory Authority",
+"speakers": 1
+},
+{
+"key": "weatherford",
+"name": "Weatherford",
+"speakers": 1
+},
+{
+"key": "african refiners distributors association",
+"name": "African Refiners & Distributors Association",
+"speakers": 1
+},
+{
+"key": "bilateral chamber of commerce",
+"name": "Bilateral Chamber of Commerce",
+"speakers": 1
+},
+{
+"key": "gambia national petroleum",
+"name": "Gambia National Petroleum Corporation",
+"speakers": 1
+},
+{
+"key": "kuwait foreign petroleum exploration kufpec",
+"name": "Kuwait Foreign Petroleum Exploration Company (KUFPEC)",
+"speakers": 1
+},
+{
+"key": "egyptian basic industries ebic egypt fertiglobe efc",
+"name": "Egyptian Basic Industries Corporation (EBIC), Egypt Fertiglobe Company (EFC)",
+"speakers": 1
+},
+{
+"key": "ocior energy",
+"name": "Ocior Energy",
+"speakers": 1
+},
+{
+"key": "cheiron energy",
+"name": "Cheiron Energy",
+"speakers": 1
+},
+{
+"key": "maire tecnimont",
+"name": "Maire Tecnimont",
+"speakers": 1
+},
+{
+"key": "gasreg",
+"name": "GASREG",
+"speakers": 1
+},
+{
+"key": "nerc",
+"name": "NERC",
+"speakers": 1
+},
+{
+"key": "pseg long island",
+"name": "PSEG LONG ISLAND",
+"speakers": 1
+},
+{
+"key": "512cmg",
+"name": "512CMG",
+"speakers": 1
+},
+{
+"key": "pacific gas electric pg e",
+"name": "Pacific Gas & Electric (PG&E)",
+"speakers": 1
+},
+{
+"key": "oppd",
+"name": "OPPD",
+"speakers": 1
+},
+{
+"key": "s c electric",
+"name": "S&C Electric Company",
+"speakers": 1
+},
+{
+"key": "mount victoria consulting dnp-ug",
+"name": "Mount Victoria Consulting / DNP-UG",
+"speakers": 1
+},
+{
+"key": "nextera energy",
+"name": "NextEra Energy",
+"speakers": 1
+},
+{
+"key": "argonne national laboratory",
+"name": "Argonne National Laboratory",
+"speakers": 1
+},
+{
+"key": "ptt exploration production pttep",
+"name": "PTT Exploration & Production (PTTEP)",
+"speakers": 1
+},
+{
+"key": "honeywell international",
+"name": "Honeywell International",
+"speakers": 1
+},
+{
+"key": "petronas carigali turkmenistan",
+"name": "PETRONAS Carigali (Turkmenistan)",
+"speakers": 1
+},
+{
+"key": "mitsubishi power asia pacific",
+"name": "Mitsubishi Power Asia Pacific",
+"speakers": 1
+},
+{
+"key": "banpu power public",
+"name": "Banpu Power Public Company Limited",
+"speakers": 1
+},
+{
+"key": "concord new energy",
+"name": "Concord New Energy",
+"speakers": 1
+},
+{
+"key": "falkor",
+"name": "Falkor",
+"speakers": 1
+},
+{
+"key": "kinemetrics",
+"name": "Kinemetrics",
+"speakers": 1
+},
+{
+"key": "amazon web services aws",
+"name": "Amazon Web Services (AWS)",
+"speakers": 1
+},
+{
+"key": "hitachi energy thailand",
+"name": "Hitachi Energy Thailand",
+"speakers": 1
+},
+{
+"key": "energy climate policy advisory europe",
+"name": "Energy & Climate Policy Advisory Europe",
+"speakers": 1
+},
+{
+"key": "city of madrid",
+"name": "City of Madrid",
+"speakers": 1
+},
+{
+"key": "digital climate securities dcshk - dcg",
+"name": "Digital Climate Securities Limited (DCSHK) - DCG",
+"speakers": 1
+},
+{
+"key": "nplan",
+"name": "nPlan",
+"speakers": 1
+},
+{
+"key": "us trade and development agency",
+"name": "US Trade and Development Agency",
+"speakers": 1
+},
+{
+"key": "louisiana economic development led",
+"name": "Louisiana Economic Development (LED)",
+"speakers": 1
+},
+{
+"key": "eni",
+"name": "ENI",
+"speakers": 1
+},
+{
+"key": "government of alberta",
+"name": "Government of Alberta",
+"speakers": 1
+},
+{
+"key": "kewazo",
+"name": "KEWAZO",
+"speakers": 1
+},
+{
+"key": "afed digital",
+"name": "AFED Digital",
+"speakers": 1
+},
+{
+"key": "excelerate energy",
+"name": "Excelerate Energy",
+"speakers": 1
+},
+{
+"key": "crown lng",
+"name": "Crown LNG",
+"speakers": 1
+},
+{
+"key": "geminus ai",
+"name": "Geminus Ai",
+"speakers": 1
+},
+{
+"key": "aize",
+"name": "Aize",
+"speakers": 1
+},
+{
+"key": "donguan daosen natural gas",
+"name": "Donguan Daosen Natural Gas",
+"speakers": 1
+},
+{
+"key": "deeplify",
+"name": "deeplify",
+"speakers": 1
+},
+{
+"key": "applied computing technologies",
+"name": "Applied Computing Technologies",
+"speakers": 1
+},
+{
+"key": "wison engineering",
+"name": "Wison Engineering",
+"speakers": 1
+},
+{
+"key": "bcg x",
+"name": "BCG X",
+"speakers": 1
+},
+{
+"key": "toluai",
+"name": "Toluai",
+"speakers": 1
+},
+{
+"key": "aveva",
+"name": "Aveva",
+"speakers": 1
+},
+{
+"key": "rovula - arv",
+"name": "Rovula - ARV",
+"speakers": 1
+},
+{
+"key": "vtti",
+"name": "VTTI",
+"speakers": 1
+},
+{
+"key": "national cyber security agency ncsa thailand",
+"name": "National Cyber Security Agency (NCSA Thailand)",
+"speakers": 1
+},
+{
+"key": "aboitizpower",
+"name": "AboitizPower",
+"speakers": 1
+},
+{
+"key": "expresso nb - ptt group",
+"name": "ExpresSo NB - PTT Group",
+"speakers": 1
+},
+{
+"key": "aep",
+"name": "AEP",
+"speakers": 1
+},
+{
+"key": "softbank",
+"name": "SoftBank",
+"speakers": 1
+},
+{
+"key": "dominion energy dev virginia",
+"name": "Dominion Energy DEV Virginia",
+"speakers": 1
+},
+{
+"key": "spp innovations",
+"name": "SPP Innovations, LLC",
+"speakers": 1
+},
+{
+"key": "danovo energy solutions",
+"name": "Danovo Energy Solutions",
+"speakers": 1
+},
+{
+"key": "manitoba hydro",
+"name": "Manitoba Hydro",
+"speakers": 1
+},
+{
+"key": "esri",
+"name": "Esri",
+"speakers": 1
+},
+{
+"key": "expedium consulting",
+"name": "Expedium Consulting, LLC",
+"speakers": 1
+},
+{
+"key": "beacon",
+"name": "Beacon LLC",
+"speakers": 1
+},
+{
+"key": "advanced energy united",
+"name": "Advanced Energy United",
+"speakers": 1
+},
+{
+"key": "landis + gyr",
+"name": "Landis + Gyr",
+"speakers": 1
+},
+{
+"key": "kinetic energy data solutions",
+"name": "Kinetic Energy Data Solutions",
+"speakers": 1
+},
+{
+"key": "danovo energy solutions'",
+"name": "Danovo Energy Solutions'",
+"speakers": 1
+},
+{
+"key": "platte river power authority",
+"name": "Platte River Power Authority",
+"speakers": 1
+},
+{
+"key": "wires",
+"name": "WIRES",
+"speakers": 1
+},
+{
+"key": "ameresco",
+"name": "Ameresco",
+"speakers": 1
+},
+{
+"key": "utility 2030 leadership colllaborative",
+"name": "Utility 2030 Leadership Colllaborative",
+"speakers": 1
+},
+{
+"key": "constellation energy",
+"name": "Constellation Energy",
+"speakers": 1
+},
+{
+"key": "westwood professional services",
+"name": "Westwood Professional Services",
+"speakers": 1
+},
+{
+"key": "entergy",
+"name": "Entergy",
+"speakers": 1
+},
+{
+"key": "sel",
+"name": "SEL, Inc.",
+"speakers": 1
+},
+{
+"key": "competitive power ventures",
+"name": "Competitive Power Ventures",
+"speakers": 1
+},
+{
+"key": "krevat energy innovations",
+"name": "Krevat Energy Innovations",
+"speakers": 1
+},
+{
+"key": "vistra",
+"name": "Vistra Corp.",
+"speakers": 1
+},
+{
+"key": "omaha public power district oppd",
+"name": "Omaha Public Power District (OPPD)",
+"speakers": 1
+},
+{
+"key": "anterix",
+"name": "Anterix",
+"speakers": 1
+},
+{
+"key": "fire risk alliance",
+"name": "Fire & Risk Alliance",
+"speakers": 1
+},
+{
+"key": "barlett west",
+"name": "Barlett & West, Inc.",
+"speakers": 1
+},
+{
+"key": "duquesne light",
+"name": "Duquesne Light Co.",
+"speakers": 1
+},
+{
+"key": "integra mission critical",
+"name": "Integra Mission Critical",
+"speakers": 1
+},
+{
+"key": "luminary energy",
+"name": "Luminary Energy, LLC",
+"speakers": 1
+},
+{
+"key": "power generation integrated",
+"name": "Power Generation Integrated",
+"speakers": 1
+},
+{
+"key": "outage data initiative org",
+"name": "The Outage Data Initiative .org",
+"speakers": 1
+},
+{
+"key": "ernst and young us llp",
+"name": "Ernst and Young, US LLP",
+"speakers": 1
+},
+{
+"key": "e source",
+"name": "E Source",
+"speakers": 1
+},
+{
+"key": "intera",
+"name": "Intera Inc.",
+"speakers": 1
+},
+{
+"key": "paragon energy solutions",
+"name": "Paragon Energy Solutions, LLC",
+"speakers": 1
+},
+{
+"key": "american municipal power",
+"name": "American Municipal Power",
+"speakers": 1
+},
+{
+"key": "guidepost energy",
+"name": "Guidepost Energy",
+"speakers": 1
+},
+{
+"key": "wolf narrative",
+"name": "Wolf Narrative LLC",
+"speakers": 1
+},
+{
+"key": "toronto hydro electric systems",
+"name": "Toronto Hydro Electric Systems ltd.",
+"speakers": 1
+},
+{
+"key": "aspentech",
+"name": "AspenTech",
+"speakers": 1
+},
+{
+"key": "cleco",
+"name": "Cleco",
+"speakers": 1
+},
+{
+"key": "sanima mai hydropower",
+"name": "Sanima Mai Hydropower Limited",
+"speakers": 1
+},
+{
+"key": "national energy technology laboratory",
+"name": "National Energy Technology Laboratory",
+"speakers": 1
+},
+{
+"key": "2g energy",
+"name": "2G Energy, Inc.",
+"speakers": 1
+},
+{
+"key": "xcel energy",
+"name": "Xcel Energy",
+"speakers": 1
+},
+{
+"key": "bjelovuk design advisory partners",
+"name": "Bjelovuk Design & Advisory Partners",
+"speakers": 1
+},
+{
+"key": "wago",
+"name": "WAGO Corporation",
+"speakers": 1
+},
+{
+"key": "deloitte consulting",
+"name": "Deloitte Consulting",
+"speakers": 1
+},
+{
+"key": "kloudgin",
+"name": "KloudGin",
+"speakers": 1
+},
+{
+"key": "southern",
+"name": "SOUTHERN COMPANY",
+"speakers": 1
+},
+{
+"key": "jdm associates",
+"name": "JDM Associates, LLC",
+"speakers": 1
+},
+{
+"key": "ericsson",
+"name": "Ericsson, Inc.",
+"speakers": 1
+},
+{
+"key": "southern california edison",
+"name": "SOUTHERN CALIFORNIA EDISON CO.",
+"speakers": 1
+},
+{
+"key": "san diego gas electric",
+"name": "San Diego Gas & Electric",
+"speakers": 1
+},
+{
+"key": "ethosenergy",
+"name": "EthosEnergy",
+"speakers": 1
+},
+{
+"key": "houpu global clean energy",
+"name": "Houpu Global Clean Energy",
+"speakers": 1
+},
+{
+"key": "b grimm power",
+"name": "B.Grimm Power",
+"speakers": 1
+},
+{
+"key": "wideangle lng",
+"name": "Wideangle LNG",
+"speakers": 1
+},
+{
+"key": "nikkiso",
+"name": "Nikkiso",
+"speakers": 1
+},
+{
+"key": "connector international",
+"name": "Connector International",
+"speakers": 1
+},
+{
+"key": "cnpc economics technology research institute cnpc national high-end think tank research centre",
+"name": "CNPC Economics & Technology Research Institute / CNPC National High-End Think Tank Research Centre",
+"speakers": 1
+},
+{
+"key": "channel news asia",
+"name": "Channel News Asia",
+"speakers": 1
+},
+{
+"key": "eni rovuma basin",
+"name": "Eni Rovuma Basin",
+"speakers": 1
+},
+{
+"key": "pilbara clean fuels",
+"name": "Pilbara Clean Fuels",
+"speakers": 1
+},
+{
+"key": "pelagus",
+"name": "Pelagus",
+"speakers": 1
+},
+{
+"key": "united states development finance",
+"name": "United States Development Finance Corporation",
+"speakers": 1
+},
+{
+"key": "asean centre for energy ace",
+"name": "ASEAN Centre for Energy (ACE)",
+"speakers": 1
+},
+{
+"key": "advantage partners",
+"name": "Advantage Partners",
+"speakers": 1
+},
+{
+"key": "tanaka global iea",
+"name": "Tanaka Global Inc, IEA",
+"speakers": 1
+},
+{
+"key": "energy gas solutions",
+"name": "Energy & Gas Solutions",
+"speakers": 1
+},
+{
+"key": "nnpc",
+"name": "NNPC",
+"speakers": 1
+},
+{
+"key": "mantel",
+"name": "Mantel",
+"speakers": 1
+},
+{
+"key": "international finance ifc",
+"name": "International Finance Corporation (IFC)",
+"speakers": 1
+},
+{
+"key": "h2mof",
+"name": "H2MOF",
+"speakers": 1
+},
+{
+"key": "xi'an shiyou university",
+"name": "Xi'an Shiyou University",
+"speakers": 1
+},
+{
+"key": "shell global solutions",
+"name": "Shell Global Solutions",
+"speakers": 1
+},
+{
+"key": "chart energy chemicals",
+"name": "Chart Energy & Chemicals",
+"speakers": 1
+},
+{
+"key": "welligence energy analytics",
+"name": "Welligence Energy Analytics",
+"speakers": 1
+},
+{
+"key": "petroleum and energy institute of thailand",
+"name": "Petroleum and Energy Institute of Thailand",
+"speakers": 1
+},
+{
+"key": "egat",
+"name": "EGAT",
+"speakers": 1
+},
+{
+"key": "drivepath advisors",
+"name": "Drivepath Advisors",
+"speakers": 1
+},
+{
+"key": "pt pln",
+"name": "PT PLN",
+"speakers": 1
+},
+{
+"key": "abaxx exchange clearing",
+"name": "Abaxx Exchange & Clearing",
+"speakers": 1
+},
+{
+"key": "nigerian midstream downstream petroleum regulatory authority",
+"name": "Nigerian Midstream & Downstream Petroleum Regulatory Authority",
+"speakers": 1
+},
+{
+"key": "advanced ionics",
+"name": "Advanced Ionics",
+"speakers": 1
+},
+{
+"key": "lummus technology",
+"name": "Lummus Technology",
+"speakers": 1
+},
+{
+"key": "one step advisors",
+"name": "One Step Advisors",
+"speakers": 1
+},
+{
+"key": "capsol technologies",
+"name": "Capsol Technologies",
+"speakers": 1
+},
+{
+"key": "freeport lng",
+"name": "Freeport LNG",
+"speakers": 1
+},
+{
+"key": "american bureau of shipping",
+"name": "American Bureau of Shipping",
+"speakers": 1
+},
+{
+"key": "howe robinson partners uk",
+"name": "Howe Robinson Partners (UK)",
+"speakers": 1
+},
+{
+"key": "spark commodities",
+"name": "Spark Commodities",
+"speakers": 1
+},
+{
+"key": "flame centre pte",
+"name": "The Flame Centre Pte. Ltd.",
+"speakers": 1
+},
+{
+"key": "meranti green steel",
+"name": "Meranti Green Steel",
+"speakers": 1
+},
+{
+"key": "ongc",
+"name": "ONGC",
+"speakers": 1
+},
+{
+"key": "atlas copco gas and process",
+"name": "Atlas Copco Gas and Process",
+"speakers": 1
+},
+{
+"key": "bsm group",
+"name": "BSM Group",
+"speakers": 1
+},
+{
+"key": "china classification society wuhan rules research institutes",
+"name": "China Classification Society Wuhan Rules & Research Institutes",
+"speakers": 1
+},
+{
+"key": "worley consulting",
+"name": "Worley Consulting",
+"speakers": 1
+},
+{
+"key": "energy aspects",
+"name": "Energy Aspects",
+"speakers": 1
+},
+{
+"key": "hsbc",
+"name": "HSBC",
+"speakers": 1
+},
+{
+"key": "nemetschek group",
+"name": "Nemetschek Group",
+"speakers": 1
+},
+{
+"key": "deutsche regas",
+"name": "Deutsche ReGas",
+"speakers": 1
+},
+{
+"key": "korean register",
+"name": "Korean Register",
+"speakers": 1
+},
+{
+"key": "aet tankers",
+"name": "AET Tankers",
+"speakers": 1
+},
+{
+"key": "abu dhabi investment authority",
+"name": "Abu Dhabi Investment Authority",
+"speakers": 1
+},
+{
+"key": "national transmission dispatch ntdc",
+"name": "National Transmission & Dispatch Company (NTDC)",
+"speakers": 1
+},
+{
+"key": "verisk maplecroft",
+"name": "Verisk Maplecroft",
+"speakers": 1
+},
+{
+"key": "new era cleantech solutions",
+"name": "New Era Cleantech Solutions",
+"speakers": 1
+},
+{
+"key": "world bank group",
+"name": "The World Bank Group",
+"speakers": 1
+},
+{
+"key": "honeywell process technology",
+"name": "Honeywell Process Technology",
+"speakers": 1
+},
+{
+"key": "cnooc energy economics institute",
+"name": "CNOOC Energy Economics Institute",
+"speakers": 1
+},
+{
+"key": "university of houston law centre",
+"name": "University of Houston Law Centre",
+"speakers": 1
+},
+{
+"key": "east daley analytics",
+"name": "East Daley Analytics",
+"speakers": 1
+},
+{
+"key": "toyota mobility foundation",
+"name": "Toyota Mobility Foundation",
+"speakers": 1
+},
+{
+"key": "bostenergies",
+"name": "BOSTEnergies",
+"speakers": 1
+},
+{
+"key": "summit power international",
+"name": "Summit Power International",
+"speakers": 1
+},
+{
+"key": "anp brazil",
+"name": "ANP Brazil",
+"speakers": 1
+},
+{
+"key": "eneos xplora",
+"name": "ENEOS Xplora",
+"speakers": 1
+},
+{
+"key": "enbw trading",
+"name": "EnBW Trading",
+"speakers": 1
+},
+{
+"key": "fessia",
+"name": "FESSIA",
+"speakers": 1
+},
+{
+"key": "anpg",
+"name": "ANPG",
+"speakers": 1
+},
+{
+"key": "shell australia",
+"name": "Shell Australia",
+"speakers": 1
+},
+{
+"key": "fleet management",
+"name": "Fleet Management",
+"speakers": 1
+},
+{
+"key": "munich re",
+"name": "Munich RE",
+"speakers": 1
+},
+{
+"key": "j-power",
+"name": "J-POWER",
+"speakers": 1
+},
+{
+"key": "mvm onenergy",
+"name": "MVM ONEnergy",
+"speakers": 1
+},
+{
+"key": "jera asia",
+"name": "JERA Asia",
+"speakers": 1
+},
+{
+"key": "pakistan gasport",
+"name": "Pakistan GasPort",
+"speakers": 1
+},
+{
+"key": "anp timor leste",
+"name": "ANP Timor Leste",
+"speakers": 1
+},
+{
+"key": "nigerian upstream petroleum regulatory commission",
+"name": "Nigerian Upstream Petroleum Regulatory Commission",
+"speakers": 1
+},
+{
+"key": "bkv",
+"name": "BKV Corporation",
+"speakers": 1
+},
+{
+"key": "hysights",
+"name": "HySights",
+"speakers": 1
+},
+{
+"key": "hif asia-pacific",
+"name": "HIF Asia-Pacific",
+"speakers": 1
+},
+{
+"key": "deutsche energy terminal",
+"name": "Deutsche Energy Terminal",
+"speakers": 1
+},
+{
+"key": "american bureau of shipping abs",
+"name": "American Bureau of Shipping (ABS)",
+"speakers": 1
+},
+{
+"key": "jgc",
+"name": "JGC CORPORATION",
+"speakers": 1
+},
+{
+"key": "foreign policy magazine university of southern california",
+"name": "Foreign Policy Magazine / University of Southern California",
+"speakers": 1
+},
+{
+"key": "energy dominance council",
+"name": "Energy Dominance Council",
+"speakers": 1
+},
+{
+"key": "petroleum institute of pakistan",
+"name": "Petroleum Institute of Pakistan",
+"speakers": 1
+},
+{
+"key": "oxford institute for energy studies",
+"name": "Oxford Institute for Energy Studies",
+"speakers": 1
+},
+{
+"key": "oil brokerage",
+"name": "Oil Brokerage",
+"speakers": 1
+},
+{
+"key": "icis",
+"name": "ICIS",
+"speakers": 1
+},
+{
+"key": "miso energy",
+"name": "MISO Energy",
+"speakers": 1
+},
+{
+"key": "logic20 20",
+"name": "Logic20/20",
+"speakers": 1
+},
+{
+"key": "bloom energy",
+"name": "Bloom Energy",
+"speakers": 1
+},
+{
+"key": "westinghouse",
+"name": "Westinghouse",
+"speakers": 1
+},
+{
+"key": "entrust solutions group",
+"name": "Entrust Solutions Group",
+"speakers": 1
+},
+{
+"key": "corpfinance international",
+"name": "Corpfinance International Limited",
+"speakers": 1
+},
+{
+"key": "xmplr energy",
+"name": "XMPLR Energy LLC",
+"speakers": 1
+},
+{
+"key": "hanara software",
+"name": "HanAra Software",
+"speakers": 1
+},
+{
+"key": "avangrid networks",
+"name": "Avangrid Networks",
+"speakers": 1
+},
+{
+"key": "pittsburgh chemical solutions",
+"name": "Pittsburgh Chemical Solutions",
+"speakers": 1
+},
+{
+"key": "spatial business systems sbs",
+"name": "Spatial Business Systems (SBS)",
+"speakers": 1
+},
+{
+"key": "tampa electric",
+"name": "Tampa Electric",
+"speakers": 1
+},
+{
+"key": "nexcergy",
+"name": "Nexcergy",
+"speakers": 1
+},
+{
+"key": "futuron energy",
+"name": "Futuron Energy",
+"speakers": 1
+},
+{
+"key": "american public power association",
+"name": "American Public Power Association",
+"speakers": 1
+},
+{
+"key": "holt group",
+"name": "HOLT Group",
+"speakers": 1
+},
+{
+"key": "pepco",
+"name": "Pepco Holdings",
+"speakers": 1
+},
+{
+"key": "dte energy",
+"name": "DTE Energy",
+"speakers": 1
+},
+{
+"key": "mitsubishi power americas",
+"name": "Mitsubishi Power Americas",
+"speakers": 1
+},
+{
+"key": "california iso",
+"name": "California ISO",
+"speakers": 1
+},
+{
+"key": "world wide technology",
+"name": "World Wide Technology",
+"speakers": 1
+},
+{
+"key": "utilitech advisors",
+"name": "Utilitech Advisors",
+"speakers": 1
+},
+{
+"key": "peco an exelon",
+"name": "PECO, an Exelon Company",
+"speakers": 1
+},
+{
+"key": "ameren",
+"name": "Ameren",
+"speakers": 1
+},
+{
+"key": "alectra utilities",
+"name": "Alectra Utilities",
+"speakers": 1
+},
+{
+"key": "abb",
+"name": "ABB",
+"speakers": 1
+},
+{
+"key": "hydro one",
+"name": "Hydro One",
+"speakers": 1
+},
+{
+"key": "vass solutions",
+"name": "VASS Solutions",
+"speakers": 1
+},
+{
+"key": "university of kansas tertiary oil recovery program",
+"name": "University of Kansas, Tertiary Oil Recovery Program",
+"speakers": 1
+},
+{
+"key": "mercer talent enterprise",
+"name": "Mercer Talent Enterprise",
+"speakers": 1
+},
+{
+"key": "unixporter",
+"name": "Unixporter",
+"speakers": 1
+},
+{
+"key": "oxy",
+"name": "Oxy",
+"speakers": 1
+},
+{
+"key": "oxy abu dhabi",
+"name": "Oxy Abu Dhabi",
+"speakers": 1
+},
+{
+"key": "eni abu dhabi",
+"name": "ENI Abu Dhabi",
+"speakers": 1
+},
+{
+"key": "petronas abu dhabi",
+"name": "PETRONAS Abu Dhabi",
+"speakers": 1
+},
+{
+"key": "eog resources - gulf states",
+"name": "EOG Resources - Gulf States",
+"speakers": 1
+},
+{
+"key": "caturus energy",
+"name": "Caturus Energy",
+"speakers": 1
+},
+{
+"key": "kufpec",
+"name": "KUFPEC",
+"speakers": 1
+},
+{
+"key": "reignite future",
+"name": "Reignite Future",
+"speakers": 1
+},
+{
+"key": "adnoc lc ig",
+"name": "ADNOC LC&IG",
+"speakers": 1
+},
+{
+"key": "international association of oil gas producers iogp",
+"name": "International Association of Oil & Gas Producers (IOGP)",
+"speakers": 1
+},
+{
+"key": "slb capturi",
+"name": "SLB Capturi",
+"speakers": 1
+},
+{
+"key": "1pointfive",
+"name": "1PointFive",
+"speakers": 1
+},
+{
+"key": "inpex",
+"name": "INPEX Corporation",
+"speakers": 1
+},
+{
+"key": "pdo",
+"name": "PDO",
+"speakers": 1
+},
+{
+"key": "corva ai",
+"name": "Corva.ai",
+"speakers": 1
+},
+{
+"key": "corva ai",
+"name": "Corva AI",
+"speakers": 1
+},
+{
+"key": "aiq",
+"name": "AIQ",
+"speakers": 1
+},
+{
+"key": "fluor",
+"name": "Fluor Corporation",
+"speakers": 1
+},
+{
+"key": "avista utilities",
+"name": "Avista Utilities",
+"speakers": 1
+},
+{
+"key": "schneider electric",
+"name": "SCHNEIDER ELECTRIC",
+"speakers": 1
+},
+{
+"key": "aep-transmission",
+"name": "AEP-Transmission",
+"speakers": 1
+},
+{
+"key": "evergy",
+"name": "Evergy, Inc",
+"speakers": 1
+},
+{
+"key": "kokosing industrial",
+"name": "Kokosing Industrial",
+"speakers": 1
+},
+{
+"key": "aecom",
+"name": "AECOM",
+"speakers": 1
+},
+{
+"key": "ubba'",
+"name": "UBBA'",
+"speakers": 1
+},
+{
+"key": "1898",
+"name": "1898 & Co.",
+"speakers": 1
+},
+{
+"key": "simple thread",
+"name": "Simple Thread",
+"speakers": 1
+},
+{
+"key": "avangrid power",
+"name": "Avangrid Power",
+"speakers": 1
+},
+{
+"key": "nv energy",
+"name": "NV Energy",
+"speakers": 1
+},
+{
+"key": "kiewit - lenexa ks",
+"name": "Kiewit - Lenexa, KS",
+"speakers": 1
+},
+{
+"key": "holtec international",
+"name": "Holtec International",
+"speakers": 1
+},
+{
+"key": "tennessee valley authority",
+"name": "Tennessee Valley Authority",
+"speakers": 1
+},
+{
+"key": "eastern municipal water district",
+"name": "Eastern Municipal Water District",
+"speakers": 1
+},
+{
+"key": "powerx",
+"name": "POWERX",
+"speakers": 1
+},
+{
+"key": "terabase energy",
+"name": "Terabase Energy",
+"speakers": 1
+},
+{
+"key": "aes",
+"name": "AES",
+"speakers": 1
+},
+{
+"key": "south plains electric cooperative",
+"name": "South Plains Electric Cooperative",
+"speakers": 1
+},
+{
+"key": "city of fort collins light power'",
+"name": "City of Fort Collins Light & Power'",
+"speakers": 1
+},
+{
+"key": "petr\u00f3leo brasileiro s a",
+"name": "Petr\u00f3leo Brasileiro S.A.",
+"speakers": 1
+},
+{
+"key": "nationl electric coil",
+"name": "Nationl Electric Coil",
+"speakers": 1
+},
+{
+"key": "hanwha power previously psm - a hanwha",
+"name": "Hanwha Power (previously PSM - a Hanwha company)",
+"speakers": 1
+},
+{
+"key": "turbine logic",
+"name": "Turbine Logic",
+"speakers": 1
+},
+{
+"key": "electricfish energy",
+"name": "ElectricFish Energy Inc.",
+"speakers": 1
+},
+{
+"key": "vertical incorporated",
+"name": "Vertical, Incorporated",
+"speakers": 1
+}
+],
+"project_companies": [
+{
+"key": "fermi america",
+"name": "Fermi America",
+"tx_projects": 41
+},
+{
+"key": "ric development",
+"name": "RIC Development, LLC",
+"tx_projects": 12
+},
+{
+"key": "belltown power texas 2",
+"name": "Belltown Power Texas 2, LLC",
+"tx_projects": 11
+},
+{
+"key": "vesper energy development",
+"name": "Vesper Energy Development LLC",
+"tx_projects": 10
+},
+{
+"key": "red river clean energy",
+"name": "Red River Clean Energy",
+"tx_projects": 8
+},
+{
+"key": "sunraycer assets i",
+"name": "Sunraycer Assets I LLC",
+"tx_projects": 7
+},
+{
+"key": "intersect usa",
+"name": "Intersect USA, LLC",
+"tx_projects": 7
+},
+{
+"key": "rpc merchant",
+"name": "RPC Merchant, LLC",
+"tx_projects": 7
+},
+{
+"key": "crusoe technologies",
+"name": "Crusoe Technologies Llc",
+"tx_projects": 7
+},
+{
+"key": "cypress creek renewables",
+"name": "Cypress Creek Renewables",
+"tx_projects": 6
+},
+{
+"key": "rwe clean energy",
+"name": "RWE Clean Energy",
+"tx_projects": 6
+},
+{
+"key": "lydian energy",
+"name": "Lydian Energy",
+"tx_projects": 5
+},
+{
+"key": "samsung c t renewables",
+"name": "Samsung C&T Renewables, LLC",
+"tx_projects": 5
+},
+{
+"key": "van eaton ready mix",
+"name": "Van Eaton Ready Mix, Inc.",
+"tx_projects": 5
+},
+{
+"key": "moser engine service",
+"name": "Moser Engine Service, Inc.",
+"tx_projects": 5
+},
+{
+"key": "fermi nuclear",
+"name": "Fermi Nuclear",
+"tx_projects": 4
+},
+{
+"key": "solar proponent",
+"name": "Solar Proponent LLC",
+"tx_projects": 4
+},
+{
+"key": "entergy texas",
+"name": "Entergy Texas Inc.",
+"tx_projects": 4
+},
+{
+"key": "lightsource renewable energy asset management",
+"name": "Lightsource Renewable Energy Asset Management, LLC",
+"tx_projects": 4
+},
+{
+"key": "energy forge one",
+"name": "Energy Forge One LLC",
+"tx_projects": 4
+},
+{
+"key": "on energy storage",
+"name": "On Energy Storage",
+"tx_projects": 4
+},
+{
+"key": "southwestern public service",
+"name": "Southwestern Public Service Company",
+"tx_projects": 4
+},
+{
+"key": "nexus hubbard power",
+"name": "Nexus Hubbard Power, LLC",
+"tx_projects": 4
+},
+{
+"key": "westline tx",
+"name": "Westline Tx Holdings LLC",
+"tx_projects": 4
+},
+{
+"key": "engie north america",
+"name": "Elio Energy LLC",
+"tx_projects": 3
+},
+{
+"key": "origis energy usa",
+"name": "Origis Energy USA, Inc",
+"tx_projects": 3
+},
+{
+"key": "nexus renewable power",
+"name": "Nexus Renewable Power, LLC",
+"tx_projects": 3
+},
+{
+"key": "voltagrid",
+"name": "Voltagrid LLC",
+"tx_projects": 3
+},
+{
+"key": "big hill energy l l c",
+"name": "Big Hill Energy, L.L.C.",
+"tx_projects": 3
+},
+{
+"key": "enchanted rock",
+"name": "Enchanted Rock, LLC",
+"tx_projects": 3
+},
+{
+"key": "north royal energy center",
+"name": "North Royal Energy Center LLC",
+"tx_projects": 3
+},
+{
+"key": "nrg prairie energy center",
+"name": "Nrg Prairie Energy Center LLC",
+"tx_projects": 3
+},
+{
+"key": "west royal energy center",
+"name": "West Royal Energy Center LLC",
+"tx_projects": 3
+},
+{
+"key": "ip roman iii gas",
+"name": "Ip Roman Iii Gas, LLC",
+"tx_projects": 3
+},
+{
+"key": "aes clean energy",
+"name": "AES Clean Energy",
+"tx_projects": 2
+},
+{
+"key": "birch creek development",
+"name": "Birch Creek Development",
+"tx_projects": 2
+},
+{
+"key": "cpv basin ranch",
+"name": "CPV Basin Ranch",
+"tx_projects": 2
+},
+{
+"key": "sl energy power plant i",
+"name": "SL Energy Power Plant I, LLC",
+"tx_projects": 2
+},
+{
+"key": "alina energy",
+"name": "Alina Energy LLC",
+"tx_projects": 2
+},
+{
+"key": "nextera energy resources - ercot",
+"name": "NextEra Energy Resources - ERCOT",
+"tx_projects": 2
+},
+{
+"key": "gigawatt solar",
+"name": "Gigawatt Solar LLC",
+"tx_projects": 2
+},
+{
+"key": "gransolar texas three",
+"name": "Gransolar Texas Three, LLC",
+"tx_projects": 2
+},
+{
+"key": "gransolar texas two",
+"name": "Gransolar Texas Two LLC",
+"tx_projects": 2
+},
+{
+"key": "trex us red holly",
+"name": "TREX US Red Holly LLC",
+"tx_projects": 2
+},
+{
+"key": "sgt hoskins solar project",
+"name": "SGT Hoskins Solar Project, LLC",
+"tx_projects": 2
+},
+{
+"key": "acciona energy usa global",
+"name": "Acciona Energy USA Global, LLC",
+"tx_projects": 2
+},
+{
+"key": "mission clean energy devco",
+"name": "Mission Clean Energy Devco LLC",
+"tx_projects": 2
+},
+{
+"key": "gransolar texas four",
+"name": "Gransolar Texas Four LLC",
+"tx_projects": 2
+},
+{
+"key": "eldora energy",
+"name": "Eldora Energy LLC",
+"tx_projects": 2
+},
+{
+"key": "hec renewable energy america",
+"name": "HEC Renewable Energy America LLC",
+"tx_projects": 2
+},
+{
+"key": "dahlia energy",
+"name": "Dahlia Energy LLC",
+"tx_projects": 2
+},
+{
+"key": "leeward asset management",
+"name": "Leeward Asset Management, LLC",
+"tx_projects": 2
+},
+{
+"key": "vernon solar and storage",
+"name": "Vernon Solar and Storage, LLC",
+"tx_projects": 2
+},
+{
+"key": "gransolar texas twenty two",
+"name": "Gransolar Texas Twenty Two LLC",
+"tx_projects": 2
+},
+{
+"key": "gransolar texas sixteen",
+"name": "Gransolar Texas Sixteen, LLC",
+"tx_projects": 2
+},
+{
+"key": "texas central rail",
+"name": "Texas Central Rail Holdings, LLC",
+"tx_projects": 2
+},
+{
+"key": "cc polymers",
+"name": "CC Polymers LLC",
+"tx_projects": 2
+},
+{
+"key": "marubeni power international",
+"name": "Marubeni Power International, Inc.",
+"tx_projects": 2
+},
+{
+"key": "ellomay usa",
+"name": "Ellomay USA Inc",
+"tx_projects": 2
+},
+{
+"key": "powersecure",
+"name": "PowerSecure, Inc.",
+"tx_projects": 2
+},
+{
+"key": "amrize south central",
+"name": "Amrize South Central Inc.",
+"tx_projects": 2
+},
+{
+"key": "southwestern electric power",
+"name": "Southwestern Electric Power Company",
+"tx_projects": 2
+},
+{
+"key": "accelerated mobile power",
+"name": "Accelerated Mobile Power, LLC",
+"tx_projects": 2
+},
+{
+"key": "port arthur lng",
+"name": "Port Arthur LNG, LLC",
+"tx_projects": 2
+},
+{
+"key": "nextdecade lng",
+"name": "NextDecade LNG, LLC",
+"tx_projects": 2
+},
+{
+"key": "schlachter realty",
+"name": "Schlachter Realty, Ltd.",
+"tx_projects": 2
+},
+{
+"key": "catalyze dallas 7750 dynasty drive microgrid",
+"name": "Catalyze Dallas 7750 Dynasty Drive Microgrid, LLC",
+"tx_projects": 1
+},
+{
+"key": "constellation south texas",
+"name": "Constellation South Texas, LLC",
+"tx_projects": 1
+},
+{
+"key": "kalnin ventures",
+"name": "Kalnin Ventures, LLC",
+"tx_projects": 1
+},
+{
+"key": "anderson energy center",
+"name": "Anderson Energy Center, LLC",
+"tx_projects": 1
+},
+{
+"key": "apex energy solutions",
+"name": "Apex Energy Solutions, LLC",
+"tx_projects": 1
+},
+{
+"key": "mitchell bess",
+"name": "Mitchell BESS",
+"tx_projects": 1
+},
+{
+"key": "trailblazer infrastructure",
+"name": "Trailblazer Infrastructure LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas fourteen",
+"name": "Gransolar Texas Fourteen, LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas nineteen",
+"name": "Gransolar Texas Nineteen LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power wensowitch",
+"name": "Greenalia Solar Power Wensowitch, LLC",
+"tx_projects": 1
+},
+{
+"key": "main horn solar",
+"name": "Main Horn Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "cedar bayou 5",
+"name": "Cedar Bayou 5 LLC",
+"tx_projects": 1
+},
+{
+"key": "nrg texas power",
+"name": "NRG Texas Power LLC",
+"tx_projects": 1
+},
+{
+"key": "echols grove",
+"name": "Echols Grove LLC",
+"tx_projects": 1
+},
+{
+"key": "wichita solar i",
+"name": "Wichita Solar I, LLC",
+"tx_projects": 1
+},
+{
+"key": "danish fields solar",
+"name": "Danish Fields Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "swenson solar",
+"name": "Swenson Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "clear fork",
+"name": "Clear Fork",
+"tx_projects": 1
+},
+{
+"key": "renegade renewables",
+"name": "Renegade Renewables, LLC",
+"tx_projects": 1
+},
+{
+"key": "hecate energy harley hand solar",
+"name": "Hecate Energy Harley Hand Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "enel green power roseland solar",
+"name": "Enel Green Power Roseland Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "hecate energy ramsey storage",
+"name": "Hecate Energy Ramsey Storage, LLC",
+"tx_projects": 1
+},
+{
+"key": "pledger",
+"name": "Pledger LLC",
+"tx_projects": 1
+},
+{
+"key": "raven storage",
+"name": "Raven Storage, LLC",
+"tx_projects": 1
+},
+{
+"key": "clairemont solar",
+"name": "Clairemont Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "la salle ess",
+"name": "La Salle ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "la salle solar",
+"name": "La Salle Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "rising star solar",
+"name": "Rising Star Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "dog star solar",
+"name": "Dog Star Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "gregory power partners",
+"name": "Gregory Power Partners LLC",
+"tx_projects": 1
+},
+{
+"key": "gulfstar power",
+"name": "GulfStar Power, LLC",
+"tx_projects": 1
+},
+{
+"key": "nrg greens bayou 6",
+"name": "NRG Greens Bayou 6 LLC",
+"tx_projects": 1
+},
+{
+"key": "permian power i",
+"name": "Permian Power I LLC",
+"tx_projects": 1
+},
+{
+"key": "flat creek solar",
+"name": "Flat Creek Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "enbridge solar sequoia ii",
+"name": "Enbridge Solar (Sequoia II), LLC",
+"tx_projects": 1
+},
+{
+"key": "hill solar 1",
+"name": "Hill Solar 1, LLC",
+"tx_projects": 1
+},
+{
+"key": "misae gas power",
+"name": "Misae Gas Power",
+"tx_projects": 1
+},
+{
+"key": "callisto ii energy center",
+"name": "Callisto II Energy Center LLC",
+"tx_projects": 1
+},
+{
+"key": "iron belt energy storage project",
+"name": "Iron Belt Energy Storage Project, LLC",
+"tx_projects": 1
+},
+{
+"key": "ap solar 4",
+"name": "AP Solar 4 LLC",
+"tx_projects": 1
+},
+{
+"key": "southern power",
+"name": "Southern Power Co",
+"tx_projects": 1
+},
+{
+"key": "concho county solar 1",
+"name": "Concho County Solar 1 LLC",
+"tx_projects": 1
+},
+{
+"key": "cottonwood bayou solar",
+"name": "Cottonwood Bayou Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "chillingham solar",
+"name": "Chillingham Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "limewood bell renewables",
+"name": "Limewood Bell Renewables LLC",
+"tx_projects": 1
+},
+{
+"key": "anson solar center 2",
+"name": "Anson Solar Center 2, LLC",
+"tx_projects": 1
+},
+{
+"key": "funston solar",
+"name": "Funston Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "repsol renewables na",
+"name": "Repsol Renewables NA",
+"tx_projects": 1
+},
+{
+"key": "brazoria solar i",
+"name": "Brazoria Solar i, LLC",
+"tx_projects": 1
+},
+{
+"key": "myrtle solar",
+"name": "Myrtle Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "red egret",
+"name": "Red Egret, LLC",
+"tx_projects": 1
+},
+{
+"key": "scout energy management",
+"name": "SCOUT ENERGY MANAGEMENT, LLC",
+"tx_projects": 1
+},
+{
+"key": "actx bess project",
+"name": "ACTX BESS Project LLC",
+"tx_projects": 1
+},
+{
+"key": "hubbard wind ii",
+"name": "Hubbard Wind II, LLC",
+"tx_projects": 1
+},
+{
+"key": "barbar storage",
+"name": "BarBar Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "bocanova power ii",
+"name": "Bocanova Power II LLC",
+"tx_projects": 1
+},
+{
+"key": "elio energy",
+"name": "ESTX-PLD-HOUSTON2, LLC",
+"tx_projects": 1
+},
+{
+"key": "estx-pld-houston2",
+"name": "Engie North America",
+"tx_projects": 1
+},
+{
+"key": "nexus renewables u s",
+"name": "Nexus Renewables U.S. Inc.",
+"tx_projects": 1
+},
+{
+"key": "oyster creek solar 1",
+"name": "Oyster Creek Solar 1, LLC",
+"tx_projects": 1
+},
+{
+"key": "pr damon",
+"name": "PR DAMON, LLC",
+"tx_projects": 1
+},
+{
+"key": "cantaloupe solar - ercot",
+"name": "Cantaloupe Solar - ERCOT",
+"tx_projects": 1
+},
+{
+"key": "cazadores solar",
+"name": "Cazadores Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "pease river solar",
+"name": "Pease River Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "sypert branch solar",
+"name": "Sypert Branch Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "invenergy services",
+"name": "Invenergy Services LLC",
+"tx_projects": 1
+},
+{
+"key": "monarch creek wind",
+"name": "Monarch Creek Wind, LLC",
+"tx_projects": 1
+},
+{
+"key": "freestone solar",
+"name": "Freestone Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power ratcliff",
+"name": "Freestone Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "piedra solar",
+"name": "Greenalia Solar Power Ratcliff, LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia wind power blue hills",
+"name": "Greenalia Wind Power Blue Hills, LLC",
+"tx_projects": 1
+},
+{
+"key": "fge goodnight ii",
+"name": "FGE Goodnight II, LLC",
+"tx_projects": 1
+},
+{
+"key": "big sampson wind project",
+"name": "Big Sampson Wind Project, LLC",
+"tx_projects": 1
+},
+{
+"key": "fermi equipment holdco",
+"name": "Fermi Equipment Holdco, LLC",
+"tx_projects": 1
+},
+{
+"key": "oci energy",
+"name": "OCI Energy LLC",
+"tx_projects": 1
+},
+{
+"key": "ray ranch solar",
+"name": "Ray Ranch Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "hecate grid east valley storage",
+"name": "Hecate Grid East Valley Storage, LLC",
+"tx_projects": 1
+},
+{
+"key": "oak valley solar",
+"name": "Oak Valley Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "vertus energy storage",
+"name": "Vertus Energy Storage, LLC",
+"tx_projects": 1
+},
+{
+"key": "mallard energy storage",
+"name": "Mallard Energy Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "vaca del sol",
+"name": "Vaca Del Sol, LLC",
+"tx_projects": 1
+},
+{
+"key": "lazy u ess 1",
+"name": "Lazy U ESS 1 LLC",
+"tx_projects": 1
+},
+{
+"key": "lazy u ess 2",
+"name": "Lazy U ESS 2 LLC",
+"tx_projects": 1
+},
+{
+"key": "lazy u solar 1",
+"name": "Lazy U Solar 1 LLC",
+"tx_projects": 1
+},
+{
+"key": "lazy u solar 2",
+"name": "Lazy U Solar 2 LLC",
+"tx_projects": 1
+},
+{
+"key": "cattlemen solar park",
+"name": "Cattlemen Solar Park II LLC",
+"tx_projects": 1
+},
+{
+"key": "cattlemen solar park ii",
+"name": "Cattlemen Solar Park LLC",
+"tx_projects": 1
+},
+{
+"key": "two rivers solar",
+"name": "Two Rivers Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "yaupon solar",
+"name": "Yaupon Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas thirteen",
+"name": "Gransolar Texas Thirteen, LLC",
+"tx_projects": 1
+},
+{
+"key": "duffy energy storage",
+"name": "Duffy Energy Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas twelve",
+"name": "Gransolar Texas Twelve LLC",
+"tx_projects": 1
+},
+{
+"key": "throckmorton wind",
+"name": "Throckmorton Wind, LLC",
+"tx_projects": 1
+},
+{
+"key": "pecos power plant",
+"name": "Pecos Power Plant LLC",
+"tx_projects": 1
+},
+{
+"key": "luminant generation",
+"name": "Luminant Generation Company LLC",
+"tx_projects": 1
+},
+{
+"key": "bt amador storage",
+"name": "BT Amador Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "belgian renewable energy group breg",
+"name": "BREG - Belgian Renewable Energy Group",
+"tx_projects": 1
+},
+{
+"key": "breg - belgian renewable energy group",
+"name": "Belgian Renewable Energy Group (BREG)",
+"tx_projects": 1
+},
+{
+"key": "grs bess texas eight",
+"name": "GRS BESS Texas Eight",
+"tx_projects": 1
+},
+{
+"key": "hill solar ii",
+"name": "Hill Solar II, LLC",
+"tx_projects": 1
+},
+{
+"key": "blue jay solar i",
+"name": "Blue Jay Solar I, LLC",
+"tx_projects": 1
+},
+{
+"key": "pecan springs energy",
+"name": "Pecan Springs Energy, LLC",
+"tx_projects": 1
+},
+{
+"key": "ferrovial energy us",
+"name": "Ferrovial Energy US",
+"tx_projects": 1
+},
+{
+"key": "new hickory solar",
+"name": "New Hickory Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power donegal",
+"name": "Greenalia Solar Power Donegal, LLC",
+"tx_projects": 1
+},
+{
+"key": "erath county solar",
+"name": "Erath County Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "tidwell prairie iia",
+"name": "Tidwell Prairie IIA LLC",
+"tx_projects": 1
+},
+{
+"key": "barton branch ia",
+"name": "Barton Branch IA LLC",
+"tx_projects": 1
+},
+{
+"key": "rwe solar development",
+"name": "RWE Solar Development, LLC",
+"tx_projects": 1
+},
+{
+"key": "tx nazareth solar",
+"name": "TX Nazareth Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "erin solar",
+"name": "Erin Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power wittig",
+"name": "Greenalia Solar Power Wittig, LLC",
+"tx_projects": 1
+},
+{
+"key": "mesteno windpower",
+"name": "Mesteno Windpower, LLC",
+"tx_projects": 1
+},
+{
+"key": "alamo city ess",
+"name": "Alamo City ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "padua 3",
+"name": "Padua 3",
+"tx_projects": 1
+},
+{
+"key": "bt cantwell solar",
+"name": "BT Cantwell Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "harlingen ess assets",
+"name": "Harlingen ESS Assets LLC",
+"tx_projects": 1
+},
+{
+"key": "reunion solar",
+"name": "Reunion Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "abeja solar farm",
+"name": "Abeja Solar Farm LLC",
+"tx_projects": 1
+},
+{
+"key": "honeycomb solar holdco",
+"name": "Honeycomb Solar Holdco, LLC",
+"tx_projects": 1
+},
+{
+"key": "kaufman solar",
+"name": "Kaufman Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "apache hill energy center",
+"name": "Apache Hill Energy Center",
+"tx_projects": 1
+},
+{
+"key": "iep tejas verde",
+"name": "IEP Tejas Verde LLC",
+"tx_projects": 1
+},
+{
+"key": "rock rose energy storage",
+"name": "IEP Tejas Verde, LLC",
+"tx_projects": 1
+},
+{
+"key": "industrial bravo project",
+"name": "Industrial Bravo Project, LLC",
+"tx_projects": 1
+},
+{
+"key": "avant prairie ess",
+"name": "Avant Prairie ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "bravo ess",
+"name": "Bravo ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "prost ess",
+"name": "Prost ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "rush ess",
+"name": "Rush ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "sunshiner ess",
+"name": "SunShiner ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "tex-bar ess",
+"name": "Tex-Bar ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas eleven",
+"name": "Gransolar Texas Eleven LLC",
+"tx_projects": 1
+},
+{
+"key": "waco solar ii",
+"name": "Waco Solar II, LLC",
+"tx_projects": 1
+},
+{
+"key": "diamondback solar",
+"name": "Diamondback Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "hornet energy storage",
+"name": "Hornet Energy Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "sun angel ess",
+"name": "Sun Angel ESS LLC",
+"tx_projects": 1
+},
+{
+"key": "oakley bess",
+"name": "Oakley BESS LLC",
+"tx_projects": 1
+},
+{
+"key": "metro bess",
+"name": "Metro BESS LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power blackwelder ranch",
+"name": "Greenalia Solar Power Blackwelder Ranch, LLC",
+"tx_projects": 1
+},
+{
+"key": "cardinal investment",
+"name": "Cardinal Investment Company, Inc.",
+"tx_projects": 1
+},
+{
+"key": "grs bess texas seven",
+"name": "GRS BESS TEXAS SEVEN, LLC",
+"tx_projects": 1
+},
+{
+"key": "accalia point solar",
+"name": "Accalia Point Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "industrial kilo project",
+"name": "Industrial Kilo Project, LLC",
+"tx_projects": 1
+},
+{
+"key": "frizzle bess l l c",
+"name": "Frizzle BESS, L.L.C.",
+"tx_projects": 1
+},
+{
+"key": "sol systems",
+"name": "Sol Systems",
+"tx_projects": 1
+},
+{
+"key": "innovative solar 245",
+"name": "Innovative Solar 245 LLC",
+"tx_projects": 1
+},
+{
+"key": "flatland solar energy",
+"name": "Flatland Solar Energy, LLC",
+"tx_projects": 1
+},
+{
+"key": "tri global energy",
+"name": "Tri Global Energy, LLC",
+"tx_projects": 1
+},
+{
+"key": "king mountain solar",
+"name": "King Mountain Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "hackberry creek solar",
+"name": "Hackberry Creek Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "bob creek wind",
+"name": "Bob Creek Wind, LLC",
+"tx_projects": 1
+},
+{
+"key": "mustang creek solar i",
+"name": "Mustang Creek Solar I, LLC",
+"tx_projects": 1
+},
+{
+"key": "saddle horn station",
+"name": "Saddle Horn Station LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power roscommon",
+"name": "Greenalia Solar Power Roscommon, LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas eight",
+"name": "Gransolar Texas Eight, LLC",
+"tx_projects": 1
+},
+{
+"key": "greenlia solar power misae iii",
+"name": "Greenlia Solar Power Misae III, LLC",
+"tx_projects": 1
+},
+{
+"key": "carol wind",
+"name": "Carol Wind, LLC",
+"tx_projects": 1
+},
+{
+"key": "mccrae wind energy ii",
+"name": "McCrae Wind Energy II, LLC",
+"tx_projects": 1
+},
+{
+"key": "lake whitney solar",
+"name": "Lake Whitney Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "peacock energy project",
+"name": "Peacock Energy Project, LLC",
+"tx_projects": 1
+},
+{
+"key": "gunnar reliability project",
+"name": "Gunnar Reliability Project LLC",
+"tx_projects": 1
+},
+{
+"key": "gatsby energy storage",
+"name": "Gatsby Energy Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "marigold bess",
+"name": "Marigold BESS LLC",
+"tx_projects": 1
+},
+{
+"key": "enbridge wind easter",
+"name": "Enbridge Wind (Easter), LLC",
+"tx_projects": 1
+},
+{
+"key": "ables springs solar",
+"name": "Ables Springs Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "bnb tennyson solar",
+"name": "BNB Tennyson Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "heritage solar",
+"name": "Heritage Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "cedar range",
+"name": "Cedar Range LLC",
+"tx_projects": 1
+},
+{
+"key": "cone renewable energy project",
+"name": "Cone Renewable Energy Project, LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas twenty",
+"name": "Gransolar Texas Twenty LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia wind power pioneer field",
+"name": "Greenalia Wind Power Pioneer Field, LLC",
+"tx_projects": 1
+},
+{
+"key": "hunt energy network",
+"name": "Hunt Energy Network, LLC",
+"tx_projects": 1
+},
+{
+"key": "white wing solar",
+"name": "White Wing Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "bordas renewable energy",
+"name": "Bordas Renewable Energy, LLC",
+"tx_projects": 1
+},
+{
+"key": "project lynx - giga texas energy",
+"name": "Project Lynx - Giga Texas Energy",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power hutcherson",
+"name": "Greenalia Solar Power Hutcherson, LLC",
+"tx_projects": 1
+},
+{
+"key": "rio lago solar",
+"name": "Rio Lago Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "backbone bess",
+"name": "Backbone BESS LLC",
+"tx_projects": 1
+},
+{
+"key": "pepper solar farm",
+"name": "Pepper Solar Farm, LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas five",
+"name": "Gransolar Texas Five LLC",
+"tx_projects": 1
+},
+{
+"key": "three w solar",
+"name": "Three W Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia wind power blackwelder ranch",
+"name": "Greenalia Wind Power Blackwelder Ranch, LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power reis",
+"name": "Greenalia Solar Power Reis, LLC",
+"tx_projects": 1
+},
+{
+"key": "bell 1 storage",
+"name": "Bell 1 Storage, LLC",
+"tx_projects": 1
+},
+{
+"key": "evans creek energy storage",
+"name": "Evans Creek Energy Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas fifteen",
+"name": "Gransolar Texas Fifteen, LLC",
+"tx_projects": 1
+},
+{
+"key": "dolce bess",
+"name": "Dolce BESS, LLC",
+"tx_projects": 1
+},
+{
+"key": "bell 1 solar",
+"name": "Bell 1 Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "pamela heights i energy center",
+"name": "Pamela Heights I Energy Center LLC",
+"tx_projects": 1
+},
+{
+"key": "lucky 7 solar farm",
+"name": "Lucky 7 Solar Farm LLC",
+"tx_projects": 1
+},
+{
+"key": "solex ridge",
+"name": "Solex Ridge, LLC",
+"tx_projects": 1
+},
+{
+"key": "229hd 8me",
+"name": "229HD 8me, LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas ten",
+"name": "Gransolar Texas Ten LLC",
+"tx_projects": 1
+},
+{
+"key": "greenalia solar power leitrim",
+"name": "Greenalia Solar Power Leitrim, LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas seven",
+"name": "Gransolar Texas Seven LLC",
+"tx_projects": 1
+},
+{
+"key": "vesi 37",
+"name": "VESI 37 LLC",
+"tx_projects": 1
+},
+{
+"key": "ryan storage",
+"name": "Ryan Storage LLC",
+"tx_projects": 1
+},
+{
+"key": "gransolar texas nine",
+"name": "Gransolar Texas Nine LLC",
+"tx_projects": 1
+},
+{
+"key": "delaware ranch solar",
+"name": "Delaware Ranch Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "elawan pitts dudik solar ii",
+"name": "ELAWAN PITTS DUDIK SOLAR II, LLC",
+"tx_projects": 1
+},
+{
+"key": "greater bryant g solar",
+"name": "Greater Bryant G Solar, LLC",
+"tx_projects": 1
+},
+{
+"key": "wise county power",
+"name": "Wise County Power Company LLC",
+"tx_projects": 1
+},
+{
+"key": "kerrville public utility board public facility",
+"name": "Kerrville Public Utility Board Public Facility Corp",
+"tx_projects": 1
+},
+{
+"key": "edinburg ess assets",
+"name": "Edinburg ESS Assets LLC",
+"tx_projects": 1
+},
+{
+"key": "elm st infra",
+"name": "Elm St Infra LLC",
+"tx_projects": 1
+},
+{
+"key": "hen infrastructure 1",
+"name": "HEN INFRASTRUCTURE, LLC 1",
+"tx_projects": 1
+},
+{
+"key": "hen infrastructure l l c",
+"name": "HEN Infrastructure, L.L.C.",
+"tx_projects": 1
+},
+{
+"key": "grizzly ridge solar",
+"name": "Grizzly Ridge Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "goldenmax energy",
+"name": "GoldenMax Energy Inc",
+"tx_projects": 1
+},
+{
+"key": "estx-pld-houston5",
+"name": "ESTX-PLD-HOUSTON5, LLC",
+"tx_projects": 1
+},
+{
+"key": "hockley",
+"name": "Hockley LLC",
+"tx_projects": 1
+},
+{
+"key": "prologis logistics services incorporated bess",
+"name": "Prologis Logistics Services Incorporated BESS",
+"tx_projects": 1
+},
+{
+"key": "cedar hill ess assets",
+"name": "Cedar Hill ESS Assets, LLC",
+"tx_projects": 1
+},
+{
+"key": "regis medina",
+"name": "Regis Medina LLC",
+"tx_projects": 1
+},
+{
+"key": "apple infra",
+"name": "Apple Infra, LLC",
+"tx_projects": 1
+},
+{
+"key": "buda infra",
+"name": "Buda Infra LLC",
+"tx_projects": 1
+},
+{
+"key": "county rd infra",
+"name": "County Rd Infra LLC",
+"tx_projects": 1
+},
+{
+"key": "regis escondido",
+"name": "Regis Escondido LLC",
+"tx_projects": 1
+},
+{
+"key": "regis leakey",
+"name": "Regis Leakey LLC",
+"tx_projects": 1
+},
+{
+"key": "regis leaky",
+"name": "Regis Leaky LLC",
+"tx_projects": 1
+},
+{
+"key": "torrecillas energy storage",
+"name": "Torrecillas Energy Storage, LLC",
+"tx_projects": 1
+},
+{
+"key": "torrecillas interconnect",
+"name": "Torrecillas Interconnect, LLC",
+"tx_projects": 1
+},
+{
+"key": "east bernard",
+"name": "East Bernard LLC",
+"tx_projects": 1
+},
+{
+"key": "texas a m utilities energy services",
+"name": "Texas A&M, Utilities & Energy Services",
+"tx_projects": 1
+},
+{
+"key": "giga texas energy",
+"name": "GIGA TEXAS ENERGY LLC",
+"tx_projects": 1
+},
+{
+"key": "tesla",
+"name": "Tesla Inc.",
+"tx_projects": 1
+},
+{
+"key": "sherbino ii wind farm",
+"name": "Sherbino II Wind Farm LLC",
+"tx_projects": 1
+},
+{
+"key": "rayburn country electric cooperative",
+"name": "RAYBURN COUNTRY ELECTRIC COOPERATIVE, INC",
+"tx_projects": 1
+},
+{
+"key": "sjrr power",
+"name": "Sjrr Power LLC",
+"tx_projects": 1
+},
+{
+"key": "nrg thw gt",
+"name": "Nrg Thw Gt LLC",
+"tx_projects": 1
+},
+{
+"key": "ep energy e p l p",
+"name": "EP Energy E&P Company, L.P.",
+"tx_projects": 1
+},
+{
+"key": "tenaska gateway partners",
+"name": "Tenaska Gateway Partners, LTD.",
+"tx_projects": 1
+},
+{
+"key": "texas lng brownsville",
+"name": "TEXAS LNG BROWNSVILLE LLC",
+"tx_projects": 1
+},
+{
+"key": "turner construction",
+"name": "Turner Construction Company",
+"tx_projects": 1
+},
+{
+"key": "ascension texas",
+"name": "Ascension Texas",
+"tx_projects": 1
+},
+{
+"key": "prime data centers",
+"name": "Prime Data Centers, LLC",
+"tx_projects": 1
+},
+{
+"key": "mph bastrop peakers",
+"name": "MPH Bastrop Peakers, LLC",
+"tx_projects": 1
+},
+{
+"key": "chamon power",
+"name": "Chamon Power LLC",
+"tx_projects": 1
+},
+{
+"key": "ector county generation",
+"name": "Ector County Generation, LLC",
+"tx_projects": 1
+},
+{
+"key": "farmers electric cooperative",
+"name": "Farmers Electric Cooperative, Inc.",
+"tx_projects": 1
+},
+{
+"key": "arkansas electric cooperative",
+"name": "Arkansas Electric Cooperative Corporation",
+"tx_projects": 1
+},
+{
+"key": "new gulf energy center",
+"name": "New Gulf Energy Center, LLC",
+"tx_projects": 1
+},
+{
+"key": "nrg wolf bone energy center",
+"name": "Nrg Wolf Bone Energy Center LLC",
+"tx_projects": 1
+},
+{
+"key": "nscale ward county ii",
+"name": "Nscale Ward County Ii, LLC",
+"tx_projects": 1
+},
+{
+"key": "occidental chemical",
+"name": "Occidental Chemical Corporation",
+"tx_projects": 1
+},
+{
+"key": "permian power solutions",
+"name": "Permian Power Solutions Llc",
+"tx_projects": 1
+},
+{
+"key": "port comfort power",
+"name": "Port Comfort Power LLC",
+"tx_projects": 1
+},
+{
+"key": "motiva enterprises",
+"name": "Motiva Enterprises LLC",
+"tx_projects": 1
+},
+{
+"key": "victoria port power ii",
+"name": "Victoria Port Power II LLC",
+"tx_projects": 1
+},
+{
+"key": "wolf hollow ii power",
+"name": "Wolf Hollow II Power, LLC",
+"tx_projects": 1
+},
+{
+"key": "pacifico gw",
+"name": "Pacifico Gw LLC",
+"tx_projects": 1
+},
+{
+"key": "hill valley ec",
+"name": "Hill Valley Ec LLC",
+"tx_projects": 1
+},
+{
+"key": "kmt azurite solar",
+"name": "Kmt Azurite Solar LLC",
+"tx_projects": 1
+},
+{
+"key": "powersite",
+"name": "POWERSITE LLC",
+"tx_projects": 1
+},
+{
+"key": "bechtel energy",
+"name": "Bechtel Energy Inc.",
+"tx_projects": 1
+},
+{
+"key": "san miguel electric cooperative",
+"name": "San Miguel Electric Cooperative, Inc.",
+"tx_projects": 1
+},
+{
+"key": "murphy exploration production - usa",
+"name": "Murphy Exploration & Production Company - USA",
+"tx_projects": 1
+},
+{
+"key": "silver star i power partners",
+"name": "Silver Star I Power Partners, LLC",
+"tx_projects": 1
+}
+]
+}

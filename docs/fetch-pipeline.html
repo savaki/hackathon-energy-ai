@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fetch Pipeline — Vertical Slice Plan</title>
+<style>
+  :root {
+    --paper: #f5f5f1;
+    --surface: #fcfcfa;
+    --surface-2: #ecece6;
+    --ink: #23282c;
+    --ink-soft: #545c61;
+    --ink-faint: #878f94;
+    --rule: #d9d9d0;
+    --copper: #a06a40;
+    --copper-ink: #8a5730;
+    --copper-wash: #f1e6da;
+    --steel: #3f7f9e;
+    --steel-ink: #2f6a86;
+    --steel-wash: #dfeaf0;
+    --moss: #3e8a60;
+    --moss-ink: #2f7350;
+    --moss-wash: #ddece3;
+    --slate-ink: #6b5f8a;
+    --slate-wash: #e6e1ef;
+    --code-bg: #22272b;
+    --code-ink: #d9dde0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #191d20; --surface: #21262a; --surface-2: #2a3035;
+      --ink: #e6e4de; --ink-soft: #aab1b6; --ink-faint: #7d858b; --rule: #363d42;
+      --copper: #c98f5e; --copper-ink: #d6a375; --copper-wash: #33291f;
+      --steel: #6ba7c4; --steel-ink: #85b8d1; --steel-wash: #1f2b33;
+      --moss: #63a983; --moss-ink: #7cba97; --moss-wash: #1f2e26;
+      --slate-ink: #a89bc9; --slate-wash: #292434;
+      --code-bg: #14181b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #191d20; --surface: #21262a; --surface-2: #2a3035;
+    --ink: #e6e4de; --ink-soft: #aab1b6; --ink-faint: #7d858b; --rule: #363d42;
+    --copper: #c98f5e; --copper-ink: #d6a375; --copper-wash: #33291f;
+    --steel: #6ba7c4; --steel-ink: #85b8d1; --steel-wash: #1f2b33;
+    --moss: #63a983; --moss-ink: #7cba97; --moss-wash: #1f2e26;
+    --slate-ink: #a89bc9; --slate-wash: #292434;
+    --code-bg: #14181b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    font-size: 16px; line-height: 1.55;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px 96px; }
+  header.masthead { padding: 56px 0 8px; border-bottom: 3px solid var(--ink); }
+  .eyebrow {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  h1 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: clamp(26px, 4.5vw, 40px); line-height: 1.12; margin: 10px 0 14px;
+    letter-spacing: -0.01em; text-wrap: balance; font-weight: 700;
+  }
+  .lede { max-width: 62ch; font-size: 17px; color: var(--ink-soft); margin: 0 0 28px; }
+  section { margin-top: 64px; }
+  h2 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 21px; font-weight: 700; margin: 0 0 6px;
+    padding-top: 14px; border-top: 2px solid var(--ink); text-wrap: balance;
+  }
+  .sec-note { color: var(--ink-soft); max-width: 68ch; margin: 4px 0 22px; }
+  h3 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin: 34px 0 10px;
+  }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  thead th {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-align: left; color: var(--ink-faint);
+    padding: 10px 14px; border-bottom: 2px solid var(--rule); background: var(--surface-2);
+  }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.op { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; white-space: nowrap; font-weight: 600; }
+  td.desc { color: var(--ink-soft); min-width: 240px; }
+  td code, p code, li code, .sec-note code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.86em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px;
+  }
+  pre.code {
+    background: var(--code-bg); color: var(--code-ink); border-radius: 8px;
+    padding: 20px 22px; overflow-x: auto;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.5; margin: 14px 0;
+  }
+  ul.conv { padding-left: 20px; max-width: 72ch; }
+  ul.conv li { margin-bottom: 10px; color: var(--ink-soft); }
+  ul.conv li strong { color: var(--ink); }
+  ol.proto { padding-left: 22px; max-width: 74ch; }
+  ol.proto li { margin-bottom: 12px; color: var(--ink-soft); }
+  ol.proto li strong { color: var(--ink); }
+  nav.toc {
+    margin: 26px 0 0; padding: 14px 18px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px;
+  }
+  nav.toc a { color: var(--ink-soft); text-decoration: none; margin-right: 18px; display: inline-block; padding: 2px 0; }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
+  td, th { font-variant-numeric: tabular-nums; }
+  .diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; overflow-x: auto; }
+  .badge {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 10px; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 3px; white-space: nowrap;
+  }
+  .b-new { background: var(--moss-wash); color: var(--moss-ink); }
+  .b-port { background: var(--steel-wash); color: var(--steel-ink); }
+  .b-keep { background: var(--slate-wash); color: var(--slate-ink); }
+</style>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">hackathon-energy-ai · plan · 2026-08-08</div>
+  <h1>Fetch Pipeline — one vertical slice, POC → Go / AWS / CloudFormation</h1>
+  <p class="lede">Move one source from the <code>tmp/energy-hackathon</code> POC into permanent code: scheduled + on-demand fetch through a DynamoDB job table, raw records to S3, OpenAI evaluation to canonical <code>ProjectSignal</code> records in DynamoDB, served by the existing GraphQL API. One trigger mechanism — a record in a table — whether the clock or a human asks.</p>
+  <p class="sec-note"><strong>Hackathon acceptance criterion:</strong> a PUCT filing becomes a source-only record at <code>s3://{env}-{repo}--data/records/…</code>; the worker reads that object, evaluates it with OpenAI, validates the response against the <code>ProjectSignal</code> schema, and upserts the result into <code>{env}-{repo}--projects</code> with a backpointer to the exact S3 record.</p>
+  <nav class="toc">
+    <a href="#slice">1 · The slice</a>
+    <a href="#flow">2 · Data flow</a>
+    <a href="#protocol">3 · Trigger &amp; debounce protocol</a>
+    <a href="#tables">4 · DynamoDB names &amp; fields</a>
+    <a href="#s3">5 · S3 objects &amp; key layout</a>
+    <a href="#moves">6 · Code moves</a>
+    <a href="#cfn">7 · CloudFormation delta</a>
+    <a href="#phases">8 · Phases &amp; verification</a>
+    <a href="#scope">9 · Out of scope</a>
+  </nav>
+</header>
+
+<section id="slice">
+  <h2>1 · The slice: <code>puct.daily</code></h2>
+  <p class="sec-note">One source, end to end: PUCT Interchange daily filings — new Texas utility-commission filing activity each business day.</p>
+  <ul class="conv">
+    <li><strong>Robots-compliant and enabled by default in the POC.</strong> Unlike ERCOT (drop-directory ingest fed by a human download) and <code>tceq.nsr</code> (robots-blocked, excluded from schedules), PUCT can be fetched on a timer with nothing manual in the loop. FERC needs an API key first.</li>
+    <li><strong>Real liveness.</strong> New filings appear daily, so the schedule does visible work — the judging criterion the brief weights most.</li>
+    <li><strong>The evaluation half already exists.</strong> <code>extract/prompts/03-puct-docket-filing.md</code> + sampled fixtures project raw filings onto the canonical <code>ProjectSignal</code> record (evidence quotes, high/medium/low confidence, <code>relevant: false</code> as a first-class answer).</li>
+    <li><strong>It lands in the product data plane.</strong> Source-keyed signal rows go into <code>{env}-{repo}--projects</code>; phase 3 adds an explicit <code>project_signals</code> GraphQL query and, if the demo needs it, a clearly labelled one-source projection into the existing <code>Project</code> shape. A raw signal is not silently treated as a cross-source-resolved project.</li>
+  </ul>
+  <p class="sec-note">Everything below is source-agnostic except one worker registration and one schedule resource. A later source on the same rate-limit domain is a schedule row + registered crawler + evaluator; a new domain also gets its own queue/function concurrency boundary so one slow host cannot starve another.</p>
+</section>
+
+<section id="flow">
+  <h2>2 · Data flow</h2>
+  <p class="sec-note">Both triggers converge on the same act: <em>put a record in the <code>{env}-{repo}--fetch_jobs</code> table that says exactly what to fetch.</em> Everything downstream of the table is identical regardless of who asked.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  subgraph TRIG [triggers — both are just a PutItem]
+    SCH["EventBridge Scheduler<br/>cron, universal target<br/>aws-sdk:dynamodb:putItem<br/><i>no Lambda in this path</i>"]
+    MAN["manual<br/>make fetch SOURCE=puct.daily<br/>(later: GraphQL mutation)"]
+  end
+  SCH -- "PutItem req_…" --> T[("{env}-{repo}--fetch_jobs<br/>req_{execution_id}<br/>source · scheduled_at · requested_by")]
+  MAN -- "PutItem req_…" --> T
+  T -- "stream: INSERT req_ only" --> D["fetch-dispatch λ<br/><i>ignore every job_ event</i>"]
+  D -- "derive scope + TTL<br/>ADD version 1<br/>ReturnValues UPDATED_NEW" --> DB[("{env}-{repo}--fetch_jobs<br/>job_puct.daily:2026-08-08<br/>version 7 · status · last_run_at")]
+  D -- "{job_key, job_version:7}<br/>DelaySeconds:10" --> Q[["SQS --fetch<br/>(+ --fetch-dlq)"]]
+  Q --> W["fetch-worker λ<br/>reserved concurrency 1"]
+  W -- "1 · current version &gt; 7<br/>or fetched_version ≥ 7? drop" --> DB
+  W -- "2 · identified HTTPS fetch" --> SRC["interchange.puc.texas.gov"]
+  W -- "3 · raw source + source-only record" --> S3[("{env}-{repo}--data<br/>records/puct/daily_filing/<br/>dt=2026-08-08/{record_id}.json")]
+  W -- "4 · exact saved envelope" --> LLM["Google ADK Go agent<br/>OpenAI Responses API<br/>JSON-schema structured output"]
+  W -- "6 · write source-keyed signals" --> P[("{env}-{repo}--projects<br/>pk SIGNAL#puct#{record_id}<br/>sk SIGNAL")]
+  W -- "7 · terminal job sets DONE<br/>(version = message version)" --> DB
+</pre>
+  </div>
+  <ul class="conv">
+    <li><strong>The scheduled path has no trigger Lambda.</strong> EventBridge Scheduler's universal target calls <code>dynamodb:PutItem</code> directly; <code>&lt;aws.scheduler.execution-id&gt;</code> and the full <code>&lt;aws.scheduler.scheduled-time&gt;</code> fill the request id and <code>scheduled_at</code>. The dispatcher derives the source-specific scope and numeric epoch TTL; Scheduler performs substitution, not date arithmetic.</li>
+    <li><strong>S3 before OpenAI.</strong> The worker first preserves the source response under <code>raw/</code>, then writes source-only record envelopes under <code>records/</code>. OpenAI receives a record loaded from <code>records/</code>; a parser or prompt bug is replayable without re-hitting the government site.</li>
+    <li><strong>Reserved concurrency 1 on the worker</strong> is the POC's per-domain politeness throttle, expressed in CloudFormation instead of Terraform.</li>
+  </ul>
+</section>
+
+<section id="protocol">
+  <h2>3 · Trigger, dispatch &amp; coalescing protocol</h2>
+  <p class="sec-note">A monotonic version makes stale and duplicate SQS deliveries cheap to discard. The ten-second delay coalesces ordinary bursts, but it is deliberately described as <em>best-effort coalescing</em>, not an exact debounce guarantee: an older version that starts before a newer request exists may still perform work.</p>
+  <ol class="proto">
+    <li><strong>Request.</strong> Scheduler writes append-only <code>req_{id}</code>: <code>{source: "puct.daily", scheduled_at: "2026-08-08T12:00:00Z", requested_by: "schedule"}</code>. A manual request instead carries an explicit <code>scope</code> or <code>from</code>/<code>to</code>. Requesters know nothing about queue jobs; the dispatcher derives <code>scope</code> and writes <code>ttl</code> as epoch seconds.</li>
+    <li><strong>One guarded stream path.</strong> The event-source mapping selects request-shaped new images, and the handler additionally accepts only <code>INSERT</code> records whose key begins <code>req_</code>. It ignores <code>job_</code> inserts/modifications, worker status writes, and TTL removals. There is no recursive <code>job_ → stream → dispatch</code> path.</li>
+    <li><strong>Touch and dispatch together.</strong> For one request record, <code>fetch-dispatch</code> derives the job key, runs <code>UpdateItem … ADD version 1</code> with <code>ReturnValues: UPDATED_NEW</code>, then sends <code>{job_key, job_version, source, scope, from, to}</code> to SQS with <code>DelaySeconds: 10</code>. A retried stream record may create another version/message; the worker checks make that safe.</li>
+    <li><strong>Freshness and duplicate check.</strong> Before touching the source, the worker acknowledges without work when <code>job.version &gt; message.job_version</code> or <code>job.fetched_version &gt;= message.job_version</code>. Otherwise it conditionally sets <code>RUNNING</code> only while <code>job.version = message.job_version</code>. Reserved concurrency 1 serializes same-domain messages; the completed-version check removes same-version SQS redeliveries.</li>
+    <li><strong>Fetch → capture → parse → evaluate → write.</strong> For the hackathon, one versioned SQS message runs the complete bounded vertical slice. The worker writes each source-only envelope to <code>records/</code> before passing that exact envelope through a Google ADK Go agent backed by the OpenAI Responses API. It validates JSON-schema structured output and writes a source-keyed <code>ProjectSignal</code> row using the envelope <code>record_id</code>. A rerun overwrites the latest signal instead of duplicating it.</li>
+    <li><strong>Completion.</strong> The terminal job writes status, counts, timing, and <code>fetched_version</code> with <code>ConditionExpression: version = :v AND (attribute_not_exists(fetched_version) OR fetched_version &lt; :v)</code>. A stale run cannot mark a newer version complete. An error update is also conditioned on <code>version = :v</code> and does not advance <code>fetched_version</code>, so SQS redelivery may retry it.</li>
+    <li><strong>Failure.</strong> Lambda error → SQS redelivery ×3 → worker DLQ. Idle request/job keys evaporate via TTL; their stream removals never dispatch work. Extra stream/scheduler failure destinations and alarm coverage can wait until after the demo.</li>
+  </ol>
+</section>
+
+<section id="tables">
+  <h2>4 · DynamoDB names &amp; field convention</h2>
+  <p class="sec-note"><strong>Physical table names are always <code>{env}-{repo}--{table_name}</code></strong>, with a snake-case table suffix. This hackathon slice uses <code>{env}-{repo}--projects</code> and <code>{env}-{repo}--fetch_jobs</code>. DynamoDB attributes, SQS payload fields, S3 metadata, and persisted JSON fields are snake_case. CloudFormation logical IDs may remain PascalCase; AWS environment-variable names remain uppercase.</p>
+  <p class="sec-note"><code>{env}-{repo}--fetch_jobs</code> has pk only (S), stream NEW_IMAGE, and TTL on <code>ttl</code>. Two row kinds share it; job rows use natural keys so re-triggering the same scope is an update, not a duplicate.</p>
+  <h3>req_ — a fetch request (who asked)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>attribute</th><th>notes</th></tr></thead>
+    <tbody>
+      <tr><td class="op">pk</td><td class="desc"><code>req_{scheduler execution-id | ksuid}</code></td></tr>
+      <tr><td class="op">source / scheduled_at</td><td class="desc">Scheduled request: <code>"puct.daily"</code> · full Scheduler timestamp; dispatcher derives the checkpointed scope</td></tr>
+      <tr><td class="op">scope / from / to</td><td class="desc">Manual request only: an exact day or bounded range. The crawler must honor it instead of consulting the scheduled checkpoint.</td></tr>
+      <tr><td class="op">requested_by</td><td class="desc"><code>schedule</code> | <code>manual</code> — provenance, not logic</td></tr>
+      <tr><td class="op">ttl</td><td class="desc">created + 7d as epoch seconds; added by the dispatcher because Scheduler cannot calculate it</td></tr>
+    </tbody>
+  </table></div>
+  <h3>job_ — the debounced unit of work (what runs, and how it went)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>attribute</th><th>notes</th></tr></thead>
+    <tbody>
+      <tr><td class="op">pk</td><td class="desc"><code>job_{source}:{scope}</code> — natural key; same ask ⇒ same item</td></tr>
+      <tr><td class="op">version</td><td class="desc">N · monotonic, <code>ADD version 1</code> per touch — the number the whole pipeline compares</td></tr>
+      <tr><td class="op">status</td><td class="desc"><code>PENDING → RUNNING → DONE | ERROR</code> — what the manual-trigger UX polls</td></tr>
+      <tr><td class="op">fetched_version</td><td class="desc">N · last completed version; equal/newer messages are acknowledged without fetching</td></tr>
+      <tr><td class="op">last_run_at / duration_ms</td><td class="desc">terminal timing fields; all timestamps are RFC 3339 UTC strings and durations are integer milliseconds</td></tr>
+      <tr><td class="op">counts</td><td class="desc">map with <code>raw_object_count</code>, <code>record_count</code>, <code>signal_count</code>, and <code>rejected_count</code></td></tr>
+      <tr><td class="op">error</td><td class="desc">last failure message, cleared on success</td></tr>
+      <tr><td class="op">ttl</td><td class="desc">touched + 30d — recent history visible, idle keys evaporate</td></tr>
+    </tbody>
+  </table></div>
+  <h3>SIGNAL — the OpenAI-evaluated record in <code>{env}-{repo}--projects</code></h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>attribute</th><th>notes</th></tr></thead>
+    <tbody>
+      <tr><td class="op">pk / sk</td><td class="desc"><code>SIGNAL#puct#{record_id}</code> / <code>SIGNAL</code> — stable source key, so replay replaces instead of duplicates</td></tr>
+      <tr><td class="op">record_id / source / dataset</td><td class="desc">Identity copied from the raw record envelope; <code>source = "puct"</code>, <code>dataset = "daily_filing"</code></td></tr>
+      <tr><td class="op">raw_record_s3_key</td><td class="desc">Exact <code>records/…/{record_id}.json</code> key supplied to evaluation; the audit/replay backpointer</td></tr>
+      <tr><td class="op">evaluation_provider / evaluation_model</td><td class="desc"><code>"openai"</code> and the value of <code>OPENAI_MODEL</code></td></tr>
+      <tr><td class="op">evaluation_prompt_version / evaluated_at</td><td class="desc">Prompt/schema version and RFC 3339 UTC completion time</td></tr>
+      <tr><td class="op">relevant / reject_reason / project / location / asset / stage / dates / provenance</td><td class="desc">Validated canonical <code>ProjectSignal</code> output; every nested persisted field is snake_case</td></tr>
+    </tbody>
+  </table></div>
+  <pre class="code"># manual trigger — the entire interface
+make fetch SOURCE=puct.daily SCOPE=2026-08-08
+# → aws dynamodb put-item --table-name ${ENV}-${REPO}--fetch_jobs \
+#     --item '{"pk":{"S":"req_..."},"source":{"S":"puct.daily"}, ...}'
+# later, same write from GraphQL mutation request_fetch(source, scope) → poll fetch_job(source, scope)</pre>
+</section>
+
+<section id="s3">
+  <h2>5 · S3 objects &amp; exact key layout</h2>
+  <p class="sec-note">All crawler artifacts live in the existing dedicated bucket <code>s3://{env}-{repo}--data</code>. The bucket name carries environment/repository identity, so keys do not repeat those prefixes. Keys and JSON fields use snake_case; source and dataset are separate path components so <code>puct.daily</code> maps to source <code>puct</code> + dataset <code>daily_filing</code>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>write</th><th>exact key pattern</th><th>contents / reason</th></tr></thead>
+    <tbody>
+      <tr><td class="op">Raw source response</td><td class="desc"><code>raw/puct/daily_filing/{yyyy}/{mm}/{dd}/{content_sha256_12}-daily-{from_date}_{to_date}.html</code></td><td class="desc">PUCT HTML bytes verbatim, written before parsing. The content hash makes an unchanged refetch idempotent and preserves the evidence used by every downstream row.</td></tr>
+      <tr><td class="op">Raw record envelope (OpenAI input)</td><td class="desc"><code>records/puct/daily_filing/dt={observed_date}/{record_id}.json</code></td><td class="desc">One JSON object containing source values plus provenance only — no AI-derived fields. <code>record_id</code> is stable and URL-safe, so the deterministic key makes retries idempotent and gives each evaluated row an exact backpointer.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Example run</h3>
+  <pre class="code">s3://dev-hackathon-energy-ai--data/
+├── raw/puct/daily_filing/2026/08/08/4ac92f31d017-daily-2026-08-01_2026-08-08.html
+└── records/puct/daily_filing/dt=2026-08-08/filing-574812.json</pre>
+  <ul class="conv">
+    <li><strong>Raw-object S3 metadata</strong> uses <code>source</code>, <code>dataset</code>, <code>source_url</code>, <code>fetched_at</code>, <code>content_sha256</code>, <code>content_type</code>, <code>job_key</code>, and <code>job_version</code>. All keys are lowercase snake_case.</li>
+    <li><strong>Record-envelope fields</strong> are <code>record_id</code>, <code>source</code>, <code>dataset</code>, <code>source_url</code>, <code>artifact_key</code>, <code>fetched_at</code>, <code>observed_at</code>, <code>schema_version</code>, and <code>payload</code>.</li>
+    <li><strong>One-record trace.</strong> <code>records/puct/daily_filing/dt=2026-08-08/filing-574812.json</code> → OpenAI evaluation → <code>{env}-{repo}--projects</code> item <code>pk = SIGNAL#puct#filing-574812</code>, whose <code>raw_record_s3_key</code> points back to that object.</li>
+    <li><strong>Replay rules.</strong> Parse replay starts from a <code>raw/</code> key; evaluation replay starts from one or more <code>records/</code> keys. Deterministic keys make parse replay overwrite the same raw record objects.</li>
+    <li><strong>Not written to S3.</strong> Evaluation requests/responses, manifests, request/job status, crawler checkpoints, and <code>ProjectSignal</code> rows stay out of S3 for the hackathon. Signals and status live in DynamoDB, failures live in SQS, and logs live in CloudWatch.</li>
+  </ul>
+</section>
+
+<section id="moves">
+  <h2>6 · Code moves — POC → <code>lambda/</code></h2>
+  <p class="sec-note">The POC was built for exactly this migration: local and AWS differ only behind four interfaces, and the AWS adapters (S3, DynamoDB, SQS) already exist with 84–96% coverage. Port only what the slice needs.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>destination</th><th>from</th><th></th><th>notes</th></tr></thead>
+    <tbody>
+      <tr><td class="op">internal/crawler/core</td><td class="desc">crawler/internal/core</td><td><span class="badge b-port">PORT</span></td><td class="desc">the frozen contract — interfaces only, unchanged</td></tr>
+      <tr><td class="op">internal/crawler/fetch</td><td class="desc">crawler/internal/fetch</td><td><span class="badge b-port">PORT</span></td><td class="desc">polite HTTP: rate limit, retry, conditional GET, robots enforced. Set a real <code>CONTACT_EMAIL</code> — the POC's outstanding pre-deploy item; the worker refuses to start without one</td></tr>
+      <tr><td class="op">internal/crawler/parse</td><td class="desc">crawler/internal/parse</td><td><span class="badge b-port">PORT</span></td><td class="desc">only the formats PUCT needs (htmltable / delimited / records)</td></tr>
+      <tr><td class="op">internal/crawler/sources/puct</td><td class="desc">crawler/internal/sources/puct</td><td><span class="badge b-port">PORT</span></td><td class="desc">87.5% cov; register only <code>puct.daily</code> in the worker</td></tr>
+      <tr><td class="op">internal/fetchpipeline</td><td class="desc">crawler AWS adapters</td><td><span class="badge b-port">PORT</span></td><td class="desc">S3 capture + PUCT parse + Google ADK Go evaluation + DynamoDB signal write in one bounded worker invocation.</td></tr>
+      <tr><td class="op">internal/evaluate</td><td class="desc">extract/prompts/03 + canonical-schema.md</td><td><span class="badge b-new">NEW</span></td><td class="desc"><code>ProjectSignal</code> Go structs + a new evaluate job kind + a <code>puct.daily</code> adapter that maps <code>date_filed</code>/<code>filing_party</code> onto prompt 03's docket-filing input contract + bounded OpenAI Responses API calls using JSON-schema structured output.</td></tr>
+      <tr><td class="op">cmd/fetch-dispatch</td><td class="desc">—</td><td><span class="badge b-new">NEW</span></td><td class="desc">stream handler: accept only new req_ rows → derive scope/TTL → version touch with returned value → delayed SQS send. Ignore every job_ stream record.</td></tr>
+      <tr><td class="op">cmd/fetch-worker</td><td class="desc">crawler/cmd/lambda-worker</td><td><span class="badge b-port">PORT</span></td><td class="desc">partial-batch response, <code>job_key</code>/<code>job_version</code> freshness checks, full vertical-slice evaluation, and conditional terminal status.</td></tr>
+      <tr><td class="op">cmd/api</td><td class="desc">—</td><td><span class="badge b-new">EXTEND</span></td><td class="desc">add <code>project_signals</code>, <code>fetch_job</code>, and later the authenticated <code>request_fetch</code> mutation with a registered-source allowlist</td></tr>
+      <tr><td class="op">cmd/ingest</td><td class="desc">—</td><td><span class="badge b-keep">KEEP</span></td><td class="desc">the placeholder binary remains deployable during the hackathon, but its old 15-minute schedule is removed so PUCT has one scheduled trigger</td></tr>
+      <tr><td class="op">POC Terraform</td><td class="desc">crawler/deploy</td><td><span class="badge b-keep">DROP</span></td><td class="desc">superseded by the CloudFormation delta below; its decisions (per-domain throttle, arm64, schedules) carry over as template config</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="cfn">
+  <h2>7 · CloudFormation delta — <code>infra/cloudformation.template</code></h2>
+  <p class="sec-note">Physical names follow <code>{env}-{repo}--{thing}</code> with the <code>repo</code> tag; DynamoDB table suffixes are snake_case. The deploy path adds artifact parameters for both new Go binaries plus the OpenAI secret reference; build and upload scripts change in the same phase so the template is deployable when it lands.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>resource</th><th>type</th><th>notes</th></tr></thead>
+    <tbody>
+      <tr><td class="op">DataBucket</td><td class="desc">AWS::S3::Bucket (reuse)</td><td class="desc"><code>{env}-{repo}--data</code> · existing private bucket; worker writes only <code>raw/</code> and <code>records/</code></td></tr>
+      <tr><td class="op">FetchJobsTable</td><td class="desc">AWS::DynamoDB::Table</td><td class="desc"><code>{env}-{repo}--fetch_jobs</code> · pk (S) only · StreamSpecification NEW_IMAGE · TTL enabled. Stream consumer filters request-shaped rows and ignores job/status rows.</td></tr>
+      <tr><td class="op">FetchQueue / FetchDLQ</td><td class="desc">AWS::SQS::Queue</td><td class="desc"><code>--fetch</code> · visibility 6× worker timeout · redrive maxReceiveCount 3 → <code>--fetch-dlq</code></td></tr>
+      <tr><td class="op">PuctDailySchedule</td><td class="desc">AWS::Scheduler::Schedule</td><td class="desc"><code>cron(0 12 ? * MON-FRI *)</code> UTC → universal target <code>arn:aws:scheduler:::aws-sdk:dynamodb:putItem</code>; execution-id + full scheduled-time input; <code>FlexibleTimeWindow: OFF</code></td></tr>
+      <tr><td class="op">SchedulerRole</td><td class="desc">AWS::IAM::Role</td><td class="desc">assumable by scheduler.amazonaws.com; <code>dynamodb:PutItem</code> on FetchJobsTable only</td></tr>
+      <tr><td class="op">FetchDispatchFunction</td><td class="desc">AWS::Lambda::Function + EventSourceMapping</td><td class="desc"><code>--fetch-dispatch</code> · DDB stream, batch 1, LATEST · FilterCriteria for request rows + handler INSERT/req_ guard · UpdateItem jobs + SendMessage fetch queue</td></tr>
+      <tr><td class="op">FetchWorkerFunction</td><td class="desc">AWS::Lambda::Function + EventSourceMapping</td><td class="desc"><code>--fetch-worker</code> · SQS source, batch 1, <code>ReportBatchItemFailures</code> · timeout 900, memory 512, <b>ReservedConcurrentExecutions: 1</b> · runs fetch → capture → parse → evaluate → write in one invocation · env: TABLE_NAME, FETCH_JOBS_TABLE, DATA_BUCKET, CONTACT_EMAIL, SECRET_NAME, OPENAI_MODEL</td></tr>
+      <tr><td class="op">LambdaRole</td><td class="desc">AWS::IAM::Role (extend)</td><td class="desc">reuse the existing Lambda role for the hackathon; add the table, queue, bucket, and model-secret actions needed by dispatch/worker</td></tr>
+      <tr><td class="op">Build/deploy artifacts</td><td class="desc">parameters + scripts</td><td class="desc"><code>FetchDispatchLambdaKey</code> + <code>FetchWorkerLambdaKey</code>; build, zip, upload, and deploy both binaries alongside api/ingest</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="phases">
+  <h2>8 · Phases &amp; verification</h2>
+  <p class="sec-note">Three implementation slices; they may land together in one hackathon PR. The POC tests come with the packages they cover.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>phase</th><th>lands</th><th>verified by</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="op">1</td><td class="desc"><strong>Walking skeleton.</strong> Table, queue, schedule, dispatch λ, worker λ that only logs + completes the protocol (no fetch yet).</td>
+        <td class="desc">CloudFormation delta + <code>cmd/fetch-dispatch</code> + stub worker</td>
+        <td class="desc"><code>make fetch</code> → watch req_ → one guarded dispatcher path → job_ version bump + SQS → status DONE. Worker RUNNING/DONE writes enqueue nothing. Duplicate/equal and stale versions are acknowledged without fetching; a request burst coalesces without claiming an exact-one guarantee.</td>
+      </tr>
+      <tr>
+        <td class="op">2</td><td class="desc"><strong>Fetch + raw capture.</strong> Port core/fetch/parse/puct + S3, state, and SQS adapters; retain discover → fetch → parse jobs and record counts.</td>
+        <td class="desc"><code>internal/crawler/*</code></td>
+        <td class="desc">Ported unit tests green; source responses follow <code>raw/puct/daily_filing/{yyyy}/{mm}/{dd}/{content_sha256_12}-{filename}</code>; source-only envelopes follow <code>records/puct/daily_filing/dt={observed_date}/{record_id}.json</code>; scheduled requests use checkpoints, manual ranges honor their bounds, and record counts match PUCT's daily list.</td>
+      </tr>
+      <tr>
+        <td class="op">3</td><td class="desc"><strong>OpenAI evaluate + DynamoDB write.</strong> Bounded evaluate jobs read raw record envelopes from S3, request schema-valid <code>ProjectSignal</code> output from OpenAI, write source-keyed signals to <code>{env}-{repo}--projects</code>, and expose them through GraphQL.</td>
+        <td class="desc"><code>internal/evaluate</code></td>
+        <td class="desc">End-to-end demo: choose one <code>records/</code> S3 key → evaluate that record with OpenAI → find a schema-valid row in <code>{env}-{repo}--projects</code> with matching <code>record_id</code>, <code>evaluation_provider = openai</code>, and the same <code>raw_record_s3_key</code>. Re-running overwrites the source-keyed row, not duplicates it; <code>project_signals</code> returns it.</td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="scope">
+  <h2>9 · Out of scope (deliberately)</h2>
+  <ul class="conv">
+    <li><strong>The other ten sources.</strong> Each is later a schedule resource + a registered crawler + an evaluator; a new rate-limit domain also gets its own queue/function boundary. ERCOT additionally needs its drop-directory story (a human upload to <code>--data</code> can create the req_ row via S3 notification — same table, third trigger).</li>
+    <li><strong>Cross-source entity resolution, stage reconciliation, the snapshot/materializer pipeline, and Algolia sync</strong> from ddb-model — this slice writes auditable source-signal rows. A later resolver/projector turns those into canonical project entities.</li>
+    <li><strong>Production hardening.</strong> Per-function IAM roles, Scheduler/stream failure queues, comprehensive alarms, PITR, S3 versioning/lifecycle, raw model request/response archives, manifests, and cost dashboards can wait until the vertical slice wins the demo.</li>
+    <li><strong>Replacing <code>cmd/ingest</code>.</strong> Its placeholder function can be deleted after the demo; it has no schedule and does not participate in this flow.</li>
+    <li><strong>WebSockets / subscriptions.</strong> Per the standing decision: request/response GraphQL only; the web app polls.</li>
+  </ul>
+</section>
+
+</div>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "neutral" });
+</script>
+</html>

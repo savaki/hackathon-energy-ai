@@ -16,8 +16,8 @@ import (
 
 // Project is a single capital project stitched together from one or more sources.
 type Project struct {
-	PK         string    `dynamodbav:"pk" json:"-"`          // PROJECT#<id>
-	SK         string    `dynamodbav:"sk" json:"-"`          // META
+	PK         string    `dynamodbav:"pk" json:"-"` // PROJECT#<id>
+	SK         string    `dynamodbav:"sk" json:"-"` // META
 	ID         string    `dynamodbav:"id" json:"id"`
 	Name       string    `dynamodbav:"name" json:"name"`
 	Company    string    `dynamodbav:"company" json:"company"`
@@ -29,8 +29,14 @@ type Project struct {
 
 // Store provides access to the projects table.
 type Store struct {
-	client *dynamodb.Client
+	client dynamoClient
 	table  string
+	now    func() time.Time
+}
+
+type dynamoClient interface {
+	dynamodb.ScanAPIClient
+	PutItem(context.Context, *dynamodb.PutItemInput, ...func(*dynamodb.Options)) (*dynamodb.PutItemOutput, error)
 }
 
 // New builds a Store from the Lambda environment (TABLE_NAME).
@@ -48,6 +54,7 @@ func New(ctx context.Context) (*Store, error) {
 	return &Store{
 		client: dynamodb.NewFromConfig(cfg),
 		table:  table,
+		now:    time.Now,
 	}, nil
 }
 
@@ -55,7 +62,7 @@ func New(ctx context.Context) (*Store, error) {
 func (s *Store) Put(ctx context.Context, p Project) error {
 	p.PK = "PROJECT#" + p.ID
 	p.SK = "META"
-	p.UpdatedAt = time.Now().UTC()
+	p.UpdatedAt = s.now().UTC()
 
 	item, err := attributevalue.MarshalMap(p)
 	if err != nil {

@@ -1,0 +1,321 @@
+{
+  "data": {
+    "project": {
+      "id": "tolivar-phase-2",
+      "name": "Tolivar Power Plant Phase 2",
+      "stage": {
+        "id": "ia-signed",
+        "label": "IA signed",
+        "shortLabel": "IA",
+        "order": 4,
+        "color": "#5289a0"
+      },
+      "stageConfidence": 0.95,
+      "confidenceLabel": "High confidence",
+      "county": "Reeves",
+      "state": "TX",
+      "capacityMW": 224.5,
+      "techLabel": "Natural gas · reciprocating engines",
+      "queueId": "ERCOT 28INR0413",
+      "sourcesRefreshedAt": "Aug 8, 18:04 CT",
+      "identities": [
+        {
+          "name": "Tolivar Power Plant Phase 2",
+          "color": "#5289a0",
+          "systems": "ERCOT GIS"
+        },
+        {
+          "name": "Pecos Power Plant, LLC",
+          "color": "#a87a58",
+          "systems": "PUCT · TCEQ"
+        },
+        {
+          "name": "27INR0297 (Phase 1)",
+          "color": "#7c6b9a",
+          "systems": "PUCT INTERIM IA"
+        }
+      ],
+      "matchSignals": [
+        "TCEQ air-permit date equals ERCOT permit milestone to the day (Mar 27, 2026)",
+        "IA signed in ERCOT Apr 14 · SGIA stamped at PUCT Apr 15",
+        "same entity across queue, dockets, and permits"
+      ],
+      "stageEvidence": [
+        {
+          "polarity": "+",
+          "text": "ERCOT GIS milestone ia_signed = 2026-04-14; study phase reads “SS Completed, FIS Completed, IA”.",
+          "occurredOn": "2026-04-14",
+          "reference": {
+            "label": "GIS Jun 2026 · 28INR0413",
+            "url": "https://www.ercot.com/gridinfo/resource"
+          }
+        },
+        {
+          "polarity": "+",
+          "text": "SGIA for Tolivar Power Plant Phase 2 stamped at the PUCT one day later — independent corroboration.",
+          "occurredOn": "2026-04-15",
+          "reference": {
+            "label": "PUCT 35077 item 2460",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2460"
+          }
+        },
+        {
+          "polarity": "-",
+          "text": "construction_start is empty in the GIS milestones — rules out Construction.",
+          "occurredOn": null,
+          "reference": null
+        }
+      ],
+      "events": [
+        {
+          "id": "tol-e1",
+          "occurredOn": "2024-11-13",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "Interim IA for the Phase 1 facility (27INR0297)",
+          "summary": "Interim Generation Interconnection Agreement between Texas-New Mexico Power and Pecos Power Plant, LLC — the site's first grid paper, under a different queue number.",
+          "asAlias": "Pecos Power Plant, LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "35077 · item 1979",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1979"
+          }
+        },
+        {
+          "id": "tol-e2",
+          "occurredOn": "2025-07-03",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Site control proof approved for Phase 2",
+          "summary": "Queue entry 28INR0413: 224.5 MW gas reciprocating, POI Tap 138 kV Saltdraw–Cowpen. Screening study starts July 29.",
+          "asAlias": null,
+          "triggeredStage": "FEL-2",
+          "reference": {
+            "label": "GIS Jun 2026",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "tol-e3",
+          "occurredOn": "2025-09-17",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "Hazardous air pollutant permit HAP87 filed",
+          "summary": "Filed by Pecos Power Plant LLC in Reeves County at 31.3817 / −103.4953 — permitting begins while the FIS is still running.",
+          "asAlias": "Pecos Power Plant LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "TCEQ HAP87",
+            "url": null
+          }
+        },
+        {
+          "id": "tol-e4",
+          "occurredOn": "2026-02-25",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Full interconnection study approved",
+          "summary": "FIS approved 7 months after request; screening study completed 2025-10-13.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "GIS Jun 2026",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "tol-e5",
+          "occurredOn": "2026-03-27",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "PSD air permit PSDTX1678 + GHG permit issued",
+          "summary": "ERCOT's GIS reports the air and GHG permits obtained on exactly this date — two systems agreeing to the day.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "TCEQ PSDTX1678 · GHGPSDTX258",
+            "url": null
+          }
+        },
+        {
+          "id": "tol-e6",
+          "occurredOn": "2026-04-14",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Interconnection agreement signed",
+          "summary": "ia_signed milestone lands in the queue; study phase advances to “SS Completed, FIS Completed, IA”.",
+          "asAlias": null,
+          "triggeredStage": "IA signed",
+          "reference": {
+            "label": "GIS Jun 2026 · 28INR0413",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "tol-e7",
+          "occurredOn": "2026-04-15",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "SGIA for Tolivar Power Plant Phase 2 stamped",
+          "summary": "ERCOT Standard Generation Interconnection Agreement between Pecos Power Plant, LLC and Texas-New Mexico Power Company — filed the day after ERCOT recorded it.",
+          "asAlias": "Pecos Power Plant, LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "35077 · item 2460",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2460"
+          }
+        },
+        {
+          "id": "tol-e8",
+          "occurredOn": "2026-06-17",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Water availability milestone obtained",
+          "summary": "The last permit box checked in the GIS report.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "GIS Jun 2026",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "tol-e9",
+          "occurredOn": "2026-07-01",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Projected COD slips two months",
+          "summary": "June→July GIS diff: projected_cod moves 2027-07-30 → 2027-09-29 (class: cod_slip).",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "GIS Jul 2026 diff",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Developer",
+          "value": "Pecos Power Plant, LLC",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 28INR0413",
+            "url": "https://www.ercot.com/gridinfo/resource"
+          }
+        },
+        {
+          "label": "Capacity",
+          "value": "224.5 MW",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 28INR0413",
+            "url": "https://www.ercot.com/gridinfo/resource"
+          }
+        },
+        {
+          "label": "Interconnection point",
+          "value": "Tap 138 kV Saltdraw–Cowpen",
+          "note": "TDU: Texas-New Mexico Power",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT · PUCT 35077",
+            "url": null
+          }
+        },
+        {
+          "label": "Target COD",
+          "value": "Sep 29, 2027",
+          "note": "slipped from Jul 30 in the Jul 2026 GIS",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "GIS Jul 2026",
+            "url": null
+          }
+        },
+        {
+          "label": "Air permits",
+          "value": "PSDTX1678 · GHGPSDTX258 · HAP87",
+          "note": "issued Mar 27, 2026",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "TCEQ Reeves County",
+            "url": null
+          }
+        },
+        {
+          "label": "Phase 1 on site",
+          "value": "27INR0297, interim IA Nov 2024",
+          "note": "same LLC, earlier queue number",
+          "provenance": "INFERRED",
+          "confidence": "HIGH",
+          "citation": {
+            "label": "PUCT 35077 item 1979",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1979"
+          }
+        }
+      ],
+      "stageHistory": [
+        {
+          "occurredOn": "2025-07-01",
+          "fromStage": "Concept",
+          "toStage": "FEL-2 / pre-FEED",
+          "trigger": "ERCOT site control + screening study start",
+          "isCurrent": false
+        },
+        {
+          "occurredOn": "2026-02-01",
+          "fromStage": "FEL-2 / pre-FEED",
+          "toStage": "FEED",
+          "trigger": "FIS approved; PSD air permit issued a month later",
+          "isCurrent": false
+        },
+        {
+          "occurredOn": "2026-04-01",
+          "fromStage": "FEED",
+          "toStage": "IA signed",
+          "trigger": "ia_signed in GIS (Apr 14) + SGIA at PUCT (Apr 15)",
+          "isCurrent": true
+        }
+      ],
+      "coordinate": {
+        "latitude": 31.38165,
+        "longitude": -103.495261
+      }
+    }
+  }
+}

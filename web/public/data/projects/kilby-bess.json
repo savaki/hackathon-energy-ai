@@ -1,0 +1,246 @@
+{
+  "data": {
+    "project": {
+      "id": "kilby-bess",
+      "name": "Kilby Energy Center",
+      "stage": {
+        "id": "feed",
+        "label": "FEED",
+        "shortLabel": "FEED",
+        "order": 3,
+        "color": "#a87a58"
+      },
+      "stageConfidence": 0.55,
+      "confidenceLabel": "Medium confidence",
+      "county": "Reeves",
+      "state": "TX",
+      "capacityMW": 330,
+      "techLabel": "Battery storage + gas, phased campus",
+      "queueId": "ERCOT 28INR0457",
+      "sourcesRefreshedAt": "Aug 8, 18:04 CT",
+      "identities": [
+        {
+          "name": "Energy Forge One LLC",
+          "color": "#5289a0",
+          "systems": "ERCOT · TCEQ · JETI"
+        },
+        {
+          "name": "Kilby1 Part 2 Tier1 BESS",
+          "color": "#a87a58",
+          "systems": "ERCOT GIS"
+        },
+        {
+          "name": "Bechtel Infrastructure (EPC)",
+          "color": "#4a9c6e",
+          "systems": "TCEQ ROCK CRUSHER"
+        }
+      ],
+      "matchSignals": [
+        "same permittee across ERCOT queue, air permits, and JETI",
+        "Bechtel aggregate permit at the Kilby site address",
+        "sibling solar phase shares the Kilby name"
+      ],
+      "stageEvidence": [
+        {
+          "polarity": "+",
+          "text": "PSD air permit issued Oct 2025 — two months before ERCOT even recorded site control. The permit train is ahead of the queue.",
+          "occurredOn": "2025-10-22",
+          "reference": {
+            "label": "TCEQ PSDTX1684",
+            "url": null
+          }
+        },
+        {
+          "polarity": "+",
+          "text": "Bechtel pulled a rock-crusher permit at the site in July — an EPC mobilizing for early works.",
+          "occurredOn": "2026-07-16",
+          "reference": {
+            "label": "TCEQ 184703L001",
+            "url": null
+          }
+        },
+        {
+          "polarity": "-",
+          "text": "ERCOT GIS still says “SS Completed, FIS Started, No IA” and lists permits as required-not-obtained — a direct cross-source contradiction with TCEQ.",
+          "occurredOn": null,
+          "reference": null
+        }
+      ],
+      "events": [
+        {
+          "id": "kb-e1",
+          "occurredOn": "2025-10-17",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "Air-permit application 181895 filed",
+          "summary": "Energy Forge One LLC files in Reeves County; PSDTX1684 and GHGPSDTX260 issue five days later — before the project exists in the ERCOT queue.",
+          "asAlias": "Energy Forge One LLC",
+          "triggeredStage": "FEL-2",
+          "reference": {
+            "label": "TCEQ 181895 · PSDTX1684",
+            "url": null
+          }
+        },
+        {
+          "id": "kb-e2",
+          "occurredOn": "2025-12-17",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Site control approved for 28INR0457",
+          "summary": "Kilby1 Part 2 Tier1 BESS enters the queue at 560 MW, POI Solstice Substation 345 kV. Screening study runs Jan 26 – Mar 12.",
+          "asAlias": "Kilby1 Part 2 Tier1 BESS",
+          "triggeredStage": null,
+          "reference": {
+            "label": "GIS Jun 2026",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "kb-e3",
+          "occurredOn": "2026-07-01",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Capacity revised 560 → 330 MW",
+          "summary": "June→July GIS diff, class capacity_revision — the campus is being resized.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "GIS Jul 2026 diff",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "kb-e4",
+          "occurredOn": "2026-07-06",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Sibling phase “Kilby1 Part 5 Solar” cancelled",
+          "summary": "28INR0460, 500 MW solar, withdrawn the same month the BESS shrank — the campus is consolidating, not dying.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "GIS cancellations Jul 2026",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "kb-e5",
+          "occurredOn": "2026-07-16",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "Bechtel pulls a rock-crusher permit at the Kilby site",
+          "summary": "“KILBY ROCK CRUSHER,” Bechtel Infrastructure And Power Corporation, 1241 E County Road 112, Pecos — the EPC identity revealed by an unrelated aggregate permit.",
+          "asAlias": "Bechtel Infrastructure And Power Corporation",
+          "triggeredStage": "FEED",
+          "reference": {
+            "label": "TCEQ 184703L001",
+            "url": null
+          }
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Developer",
+          "value": "Energy Forge One LLC",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 28INR0457",
+            "url": "https://www.ercot.com/gridinfo/resource"
+          }
+        },
+        {
+          "label": "Capacity",
+          "value": "330 MW",
+          "note": "revised down from 560 MW in Jul 2026",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "GIS Jul 2026",
+            "url": null
+          }
+        },
+        {
+          "label": "Interconnection point",
+          "value": "Solstice Substation 345 kV",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 28INR0457",
+            "url": null
+          }
+        },
+        {
+          "label": "Target COD",
+          "value": "Jan 21, 2028",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 28INR0457",
+            "url": null
+          }
+        },
+        {
+          "label": "EPC contractor",
+          "value": "Bechtel Infrastructure & Power",
+          "note": "revealed by on-site aggregate permit, not announced",
+          "provenance": "INFERRED",
+          "confidence": "HIGH",
+          "citation": {
+            "label": "TCEQ 184703L001",
+            "url": null
+          }
+        },
+        {
+          "label": "School district (JETI)",
+          "value": "Pecos-Barstow-Toyah ISD",
+          "note": "JETI J0022 — statutorily excludes data centers",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "Comptroller JETI J0022",
+            "url": "https://comptroller.texas.gov/economy/development/jeti/"
+          }
+        }
+      ],
+      "stageHistory": [
+        {
+          "occurredOn": "2025-10-01",
+          "fromStage": "Concept",
+          "toStage": "FEL-2 / pre-FEED",
+          "trigger": "PSD air permit filed before queue entry",
+          "isCurrent": false
+        },
+        {
+          "occurredOn": "2026-07-01",
+          "fromStage": "FEL-2 / pre-FEED",
+          "toStage": "FEED",
+          "trigger": "Bechtel EPC mobilization permit at the site",
+          "isCurrent": true
+        }
+      ],
+      "coordinate": {
+        "latitude": 31.134286,
+        "longitude": -103.438308
+      }
+    }
+  }
+}

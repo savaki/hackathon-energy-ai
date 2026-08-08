@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloaded Records by Provider</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241f;
+      --muted: #60716a;
+      --paper: #f5f2e9;
+      --card: #fffdf8;
+      --line: #d9ded8;
+      --green: #145c46;
+      --green-2: #297b60;
+      --mint: #d7eadf;
+      --amber: #9a5b16;
+      --amber-bg: #fff0d6;
+      --red: #943f34;
+      --red-bg: #fae3de;
+      --shadow: 0 12px 32px rgba(31, 54, 45, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(1280px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 64px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #bdc8c1;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .run-stamp {
+      min-width: 190px;
+      padding: 13px 15px;
+      border: 1px solid #b8c5bd;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .45);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .run-stamp strong {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .stat {
+      min-height: 132px;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .stat .value {
+      display: block;
+      margin: 8px 0 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(31px, 3.2vw, 48px);
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .stat small { color: var(--muted); }
+
+    .panel {
+      margin-top: 16px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      gap: 20px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+
+    .panel-heading p, .note { margin: 4px 0 0; color: var(--muted); }
+
+    .bars {
+      display: grid;
+      gap: 11px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 150px minmax(120px, 1fr) 100px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bar-label { font-weight: 700; }
+    .track { height: 10px; overflow: hidden; border-radius: 999px; background: #e3e7e2; }
+    .fill { display: block; width: max(3px, calc(var(--share) * 1%)); height: 100%; border-radius: inherit; background: var(--green-2); }
+    .bar-value { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    input, select {
+      min-height: 40px;
+      border: 1px solid #b9c6be;
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input { width: min(320px, 100%); padding: 8px 12px; }
+    select { padding: 8px 30px 8px 11px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; }
+    table { width: 100%; min-width: 1080px; border-collapse: collapse; background: white; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid #e5e8e4; text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; background: #eef3ef; color: #475a51; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfcf8; }
+    td.number { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .provider { min-width: 150px; }
+    .provider strong { display: block; font-size: 16px; }
+    .provider small, td small { color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #edf0ec;
+      font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .callouts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .callout {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--amber-bg);
+      border: 1px solid #efd2a3;
+    }
+
+    .callout.blocked { background: var(--red-bg); border-color: #edc2b9; }
+    .callout h3 { margin: 0 0 7px; font-size: 15px; }
+    .callout p { margin: 0; color: #6c5945; font-size: 13px; }
+    .callout.blocked p { color: #6d4b46; }
+
+    .storage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .storage-item { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .storage-item strong { display: block; margin-bottom: 6px; }
+    .storage-item code { display: block; overflow-wrap: anywhere; }
+
+    footer { margin-top: 24px; color: var(--muted); font-size: 12px; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr; }
+      .run-stamp { width: fit-content; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .callouts, .storage-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .page { width: min(100% - 20px, 1280px); padding-top: 20px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { min-height: 108px; }
+      .panel { padding: 15px; }
+      .panel-heading { align-items: stretch; flex-direction: column; }
+      .bar-row { grid-template-columns: 105px minmax(70px, 1fr) 78px; gap: 8px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <p class="eyebrow">Energy AI · provider corpus</p>
+        <h1>Downloaded records by provider</h1>
+        <p class="intro">A verified inventory of the source documents and normalized records currently present in the August 8 hackathon backfill. Counts below exclude metadata sidecars and use unique record IDs.</p>
+      </div>
+      <div class="run-stamp">
+        Corpus snapshot
+        <strong>August 8, 2026</strong>
+        Local backfill · 735 MB
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Corpus totals">
+      <article class="stat">
+        <span class="label">Unique records</span>
+        <span class="value">922,693</span>
+        <small>922,711 physical rows; 18 duplicate speaker IDs</small>
+      </article>
+      <article class="stat">
+        <span class="label">Raw documents</span>
+        <span class="value">1,211</span>
+        <small>Original HTML, JSON, CSV, XLSX, XML, and DAT artifacts</small>
+      </article>
+      <article class="stat">
+        <span class="label">Normalized parts</span>
+        <span class="value">1,293</span>
+        <small>Compressed JSONL batches, each with a metadata sidecar</small>
+      </article>
+      <article class="stat">
+        <span class="label">Provider families</span>
+        <span class="value">11</span>
+        <small>Government, grid, municipal, conference, and OEM sources</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Where the records come from</h2>
+          <p>Share of the 922,693-record corpus. RRC and FERC account for almost 90%.</p>
+        </div>
+      </div>
+      <div class="bars" aria-label="Record count by provider">
+        <div class="bar-row"><span class="bar-label">RRC</span><span class="track"><span class="fill" style="--share:53.39"></span></span><span class="bar-value">492,575</span></div>
+        <div class="bar-row"><span class="bar-label">FERC</span><span class="track"><span class="fill" style="--share:36.59"></span></span><span class="bar-value">337,657</span></div>
+        <div class="bar-row"><span class="bar-label">ERCOT</span><span class="track"><span class="fill" style="--share:4.25"></span></span><span class="bar-value">39,255</span></div>
+        <div class="bar-row"><span class="bar-label">Austin</span><span class="track"><span class="fill" style="--share:3.40"></span></span><span class="bar-value">31,406</span></div>
+        <div class="bar-row"><span class="bar-label">Comptroller</span><span class="track"><span class="fill" style="--share:.87"></span></span><span class="bar-value">8,000</span></div>
+        <div class="bar-row"><span class="bar-label">PUCT</span><span class="track"><span class="fill" style="--share:.62"></span></span><span class="bar-value">5,676</span></div>
+        <div class="bar-row"><span class="bar-label">Counties</span><span class="track"><span class="fill" style="--share:.31"></span></span><span class="bar-value">2,864</span></div>
+        <div class="bar-row"><span class="bar-label">Conferences</span><span class="track"><span class="fill" style="--share:.26"></span></span><span class="bar-value">2,371</span></div>
+        <div class="bar-row"><span class="bar-label">TCEQ</span><span class="track"><span class="fill" style="--share:.24"></span></span><span class="bar-value">2,230</span></div>
+        <div class="bar-row"><span class="bar-label">EIA-860M</span><span class="track"><span class="fill" style="--share:.06"></span></span><span class="bar-value">539</span></div>
+        <div class="bar-row"><span class="bar-label">OEM press</span><span class="track"><span class="fill" style="--share:.02"></span></span><span class="bar-value">120</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Provider inventory</h2>
+          <p id="result-count">Showing all 11 captured provider families.</p>
+        </div>
+        <div class="controls">
+          <input id="provider-search" type="search" placeholder="Filter providers or datasets…" aria-label="Filter provider inventory">
+          <select id="provider-sort" aria-label="Sort provider inventory">
+            <option value="records">Most records</option>
+            <option value="raw">Most documents</option>
+            <option value="name">Provider name</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Raw docs</th>
+              <th>Record parts</th>
+              <th>Unique records</th>
+              <th>What we downloaded</th>
+              <th>Coverage note</th>
+            </tr>
+          </thead>
+          <tbody id="provider-body">
+            <tr data-name="RRC" data-records="492575" data-raw="494" data-search="railroad commission texas rrc pipelines drilling permits json dat">
+              <td class="provider"><strong>Texas RRC</strong><small>Railroad Commission</small><span class="pill">Captured</span></td>
+              <td class="number">494<br><small>493 JSON + 1 DAT</small></td>
+              <td class="number">494</td>
+              <td class="number">492,575</td>
+              <td>492,329 pipeline segments and 246 drilling permits. Operator, commodity, diameter, status, permits, wells, dates, and coordinates.</td>
+              <td>Largest source. Pipeline geometry was intentionally excluded; coded fields still need enrichment.</td>
+            </tr>
+            <tr data-name="FERC" data-records="337657" data-raw="8" data-search="ferc form 556 ownership company facilities bulk csv json elibrary">
+              <td class="provider"><strong>FERC</strong><small>Federal Energy Regulatory Commission</small><span class="pill">Captured</span></td>
+              <td class="number">8<br><small>7 JSON + 1 CSV</small></td>
+              <td class="number">36</td>
+              <td class="number">337,657</td>
+              <td>286,492 ownership edges, 44,733 Form 556 facilities, and 6,432 companies from six configured bulk datasets.</td>
+              <td>Form 556 used the public CSV export after the main endpoint returned 502. eLibrary searches returned zero hits.</td>
+            </tr>
+            <tr data-name="ERCOT" data-records="39255" data-raw="25" data-search="ercot gis mora xlsx interconnection grid capacity resources">
+              <td class="provider"><strong>ERCOT</strong><small>Grid and resource outlook</small><span class="pill">Captured</span></td>
+              <td class="number">25<br><small>XLSX workbooks</small></td>
+              <td class="number">102</td>
+              <td class="number">39,255</td>
+              <td>38,913 MORA outlook/capacity/resource records plus 342 GIS project and change records from three supplied workbooks.</td>
+              <td>One July 2025 MORA Resource Details sheet did not match the parser. GIS is limited to three local drops.</td>
+            </tr>
+            <tr data-name="Austin municipal" data-records="31406" data-raw="32" data-search="austin municipal socrata commercial permits construction json">
+              <td class="provider"><strong>Austin municipal</strong><small>Socrata permits</small><span class="pill">Captured</span></td>
+              <td class="number">32<br><small>JSON pages</small></td>
+              <td class="number">32</td>
+              <td class="number">31,406</td>
+              <td>Commercial permits from 2024-01-01 through 2026-08-07: descriptions, values, status, location, applicant, and contractor.</td>
+              <td>One city and one permit dataset. Energy-relevant projects are sparse without downstream classification.</td>
+            </tr>
+            <tr data-name="Texas Comptroller" data-records="8000" data-raw="5" data-search="texas comptroller chapter 312 380 jeti agreements abatements reinvestment zones csv json">
+              <td class="provider"><strong>Texas Comptroller</strong><small>Economic development</small><span class="pill">Captured</span></td>
+              <td class="number">5<br><small>4 CSV + 1 JSON</small></td>
+              <td class="number">5</td>
+              <td class="number">8,000</td>
+              <td>Chapter 312 abatements and zones, Chapter 380 agreements, JETI agreements, and post-abatement valuations.</td>
+              <td>Useful early public-finance signal, but descriptions are text-light and relevance varies by table.</td>
+            </tr>
+            <tr data-name="PUCT" data-records="5676" data-raw="5" data-search="puct public utility commission texas daily filings dockets interconnection agreements html">
+              <td class="provider"><strong>PUCT</strong><small>Texas Interchange</small><span class="pill">Captured</span></td>
+              <td class="number">5<br><small>HTML pages</small></td>
+              <td class="number">7</td>
+              <td class="number">5,676</td>
+              <td>3,292 daily/docket filings and 2,384 derived interconnection-agreement records from configured feeds and dockets.</td>
+              <td>Strong daily signal, but selected dockets are not the whole PUCT universe and descriptions can be noisy.</td>
+            </tr>
+            <tr data-name="Counties" data-records="2864" data-raw="43" data-search="counties legistar harris dallas san antonio agenda events items json">
+              <td class="provider"><strong>Counties &amp; cities</strong><small>Legistar jurisdictions</small><span class="pill">Captured</span></td>
+              <td class="number">43<br><small>JSON responses</small></td>
+              <td class="number">24</td>
+              <td class="number">2,864</td>
+              <td>39 meetings and 2,825 agenda items from Harris County, Dallas, and San Antonio feeds.</td>
+              <td>Coverage windows vary by jurisdiction; linked agenda PDFs have not yet been fully extracted.</td>
+            </tr>
+            <tr data-name="Conferences" data-records="2371" data-raw="464" data-search="conferences gastech clarion powergen distributech speakers sessions events agenda sitemap html xml json">
+              <td class="provider"><strong>Conferences</strong><small>Gastech + Clarion family</small><span class="pill">Captured</span></td>
+              <td class="number">464<br><small>449 pages + 10 sitemaps + 5 agendas</small></td>
+              <td class="number">460</td>
+              <td class="number">2,371</td>
+              <td>1,653 speakers, 709 sessions, and 9 events, including role, employer, biography, topics, timing, and session appearances.</td>
+              <td>Five test pages contained organization-only JSON-LD and were kept as non-data failures.</td>
+            </tr>
+            <tr data-name="TCEQ" data-records="2230" data-raw="12" data-search="tceq permits air nsr coordinates json regulated entities">
+              <td class="provider"><strong>TCEQ</strong><small>Permit Search</small><span class="pill">Captured</span></td>
+              <td class="number">12<br><small>JSON pages</small></td>
+              <td class="number">12</td>
+              <td class="number">2,230</td>
+              <td>Permit-search records with permit/entity IDs, names, program, status, industry, location, and coordinates.</td>
+              <td>All captured rows have coordinates. The broad endpoint cannot pre-filter to high-value power projects.</td>
+            </tr>
+            <tr data-name="EIA-860M" data-records="539" data-raw="1" data-search="eia 860m planned generators texas xlsx capacity technology cod coordinates">
+              <td class="provider"><strong>EIA-860M</strong><small>June 2026 release</small><span class="pill">Captured</span></td>
+              <td class="number">1<br><small>XLSX workbook</small></td>
+              <td class="number">1</td>
+              <td class="number">539</td>
+              <td>Texas planned-generator rows with plant and generator IDs, location, coordinates, capacity, technology, status, and planned operation date.</td>
+              <td>Monthly snapshot filtered to Texas planned generators; excludes facilities below the reporting threshold.</td>
+            </tr>
+            <tr data-name="OEM press" data-records="120" data-raw="122" data-search="oem press ge vernova siemens energy press releases rss xml html equipment awards projects">
+              <td class="provider"><strong>OEM press</strong><small>GE Vernova + Siemens Energy</small><span class="pill">Captured</span></td>
+              <td class="number">122<br><small>120 articles + 2 feed indexes</small></td>
+              <td class="number">120</td>
+              <td class="number">120</td>
+              <td>Parsed press releases with title, dates, summary, article body, location, publisher, URL, and project/order keyword signals.</td>
+              <td>Only two publishers. One article may mention multiple projects, while the current record contract is article-shaped.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Known gaps and zero-record sources</h2>
+          <p>These were attempted or deliberately excluded and are not included in the totals above.</p>
+        </div>
+      </div>
+      <div class="callouts">
+        <article class="callout blocked">
+          <h3>SEC full-text search · 0 records</h3>
+          <p>All five configured searches returned HTTP 403 from the fetch environment. Failed jobs were preserved under <code>work/structured_small/blocked-sec-403</code>.</p>
+        </article>
+        <article class="callout">
+          <h3>FERC eLibrary · 0 hits</h3>
+          <p>QF26 and ER26 searches reported success with zero hits. This does not prove that the web UI has no matching documents.</p>
+        </article>
+        <article class="callout blocked">
+          <h3>Robots-policy exclusions</h3>
+          <p><code>conferences.dcw</code> and <code>tceq.nsr</code> were not fetched because their configured paths disallow this crawler.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Where the corpus lives</h2>
+          <p>The backfill keeps source evidence separate from normalized records and metadata.</p>
+        </div>
+      </div>
+      <div class="storage-grid">
+        <div class="storage-item">
+          <strong>Raw source documents</strong>
+          <code>tmp/energy-hackathon/crawler/fetch-20260808/data/raw/{provider}/{dataset}/…</code>
+        </div>
+        <div class="storage-item">
+          <strong>Normalized records</strong>
+          <code>tmp/energy-hackathon/crawler/fetch-20260808/data/records/{source}/{dataset}/dt=YYYY-MM-DD/part-*.jsonl.gz</code>
+        </div>
+        <div class="storage-item">
+          <strong>Metadata sidecars</strong>
+          <code>{artifact}.meta.json</code>
+        </div>
+      </div>
+      <p class="note">The 1,211 and 1,293 totals count data artifacts only. Each artifact also has a metadata sidecar, so a raw filesystem file count is approximately double.</p>
+    </section>
+
+    <footer>
+      Source: <code>docs/data-fetch-run-2026-08-08.md</code> plus a direct inventory of <code>fetch-20260808/data</code>. This is the configured-seed corpus, not a completeness claim for each provider’s full historical universe.
+    </footer>
+  </main>
+
+  <script>
+    const body = document.querySelector('#provider-body');
+    const rows = [...body.querySelectorAll('tr')];
+    const search = document.querySelector('#provider-search');
+    const sort = document.querySelector('#provider-sort');
+    const resultCount = document.querySelector('#result-count');
+
+    function update() {
+      const query = search.value.trim().toLowerCase();
+      const visible = rows.filter((row) => {
+        const matches = !query || `${row.dataset.name} ${row.dataset.search} ${row.textContent}`.toLowerCase().includes(query);
+        row.hidden = !matches;
+        return matches;
+      });
+
+      const mode = sort.value;
+      visible.sort((a, b) => {
+        if (mode === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+        return Number(b.dataset[mode]) - Number(a.dataset[mode]);
+      }).forEach((row) => body.append(row));
+
+      resultCount.textContent = query
+        ? `Showing ${visible.length} of ${rows.length} provider families.`
+        : `Showing all ${rows.length} captured provider families.`;
+    }
+
+    search.addEventListener('input', update);
+    sort.addEventListener('change', update);
+    update();
+  </script>
+</body>
+</html>

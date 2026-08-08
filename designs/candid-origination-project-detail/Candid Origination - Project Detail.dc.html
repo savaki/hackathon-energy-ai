@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#e9e5df; font-family:'DM Sans',sans-serif; color:#2c2825; -webkit-font-smoothing:antialiased; }
+  a { color:#a87a58; text-decoration:none; }
+  a:hover { color:#c4916a; text-decoration:underline; }
+</style>
+</helmet>
+
+<section style="display:flex; flex-direction:column; gap:40px; padding:56px 64px;">
+  <div style="font-size:13px; color:#7a7268; max-width:900px; line-height:1.5;">Three passes at the project detail screen. Shared: palette, type, header anatomy, source-system color coding, confidence language. Varied: where the timeline sits and where the entity-resolution story lives — <a href="#1a">1a</a> timeline as the spine, aliases in the header; <a href="#1b">1b</a> dossier with a dedicated resolution panel and horizontal stage stepper; <a href="#1c">1c</a> stage inference and evidence merged into one spine, aliases carried on each source card.</div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:56px; align-items:flex-start;">
+
+    <!-- ═══════════════ 1a — TIMELINE AS SPINE ═══════════════ -->
+    <div id="1a" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; background:#2c2825; color:#fff; padding:3px 9px; border-radius:6px;">1a</span>
+        <span style="font-size:14px; font-weight:600;">Timeline as spine</span>
+        <span style="font-size:13px; color:#7a7268;">— aliases resolved in the header; facts &amp; stage history in a rail</span>
+      </div>
+      <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.1); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+        <!-- app bar -->
+        <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); height:52px; display:flex; align-items:center; gap:12px; padding:0 28px;">
+          <div style="width:20px; height:20px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Candid</span>
+          <div style="width:1px; height:18px; background:rgba(0,0,0,0.1); margin:0 4px;"></div>
+          <span style="font-size:13px; color:#7a7268;">Origination</span>
+          <span style="font-size:12px; color:#a39e96;">/</span>
+          <span style="font-size:13px; color:#7a7268;">Projects</span>
+          <span style="font-size:12px; color:#a39e96;">/</span>
+          <span style="font-size:13px; font-weight:500;">Ranger Creek Energy Center</span>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; display:inline-block;"></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">sources refreshed 07:42 CT</span>
+          </div>
+        </div>
+        <!-- project header -->
+        <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:24px 32px 20px;">
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <h1 style="margin:0; font-size:26px; font-weight:700; letter-spacing:-0.02em;">Ranger Creek Energy Center</h1>
+            <span style="display:inline-flex; align-items:center; gap:7px; background:#c4916a; color:#fff; font-size:12px; font-weight:600; letter-spacing:0.04em; padding:5px 14px; border-radius:999px;">STAGE&nbsp;·&nbsp;FEED</span>
+            <span style="position:relative; display:inline-flex;">
+              <button onClick="{{ toggleWhyA }}" style="display:inline-flex; align-items:center; gap:6px; background:rgba(74,156,110,0.08); border:1px solid rgba(74,156,110,0.25); color:#4a9c6e; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; cursor:pointer;" style-hover="background:rgba(74,156,110,0.14)">High confidence <span style="font-weight:400; opacity:0.8; border-bottom:1px dotted #4a9c6e;">why?</span></button>
+              <sc-if value="{{ whyA }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute; top:36px; left:0; width:380px; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,0.12); padding:16px 18px; z-index:40;">
+                  <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#a39e96; margin-bottom:10px;">Why FEED · High</div>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; gap:9px;"><span style="color:#4a9c6e; font-weight:700;">+</span><div style="font-size:13px; line-height:1.45;"><a href="#">TCEQ air permit application 176435</a> <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Sep 24, 2025</span> — PSD-scope permits are filed during or after pre-FEED engineering.</div></div>
+                    <div style="display:flex; gap:9px;"><span style="color:#4a9c6e; font-weight:700;">+</span><div style="font-size:13px; line-height:1.45;"><a href="#">Trade-press FEED award to Halvorsen Engineering</a> <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Apr 8, 2026</span> — direct evidence of an active FEED contract.</div></div>
+                    <div style="display:flex; gap:9px;"><span style="color:#c45a4a; font-weight:700;">−</span><div style="font-size:13px; line-height:1.45;">No executed IA in ERCOT queue <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">25INR0482</span> — rules out Interconnection Agreement stage.</div></div>
+                  </div>
+                </div>
+              </sc-if>
+            </span>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button style="font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer;" style-hover="background:#faf6f1">☆ Watch</button>
+              <button style="font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; padding:7px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer;" style-hover="opacity:0.9">Export brief</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:22px; margin-top:10px; font-size:14px; color:#7a7268;">
+            <span>Bosque County, TX</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px;">620 MW</span>
+            <span>Natural gas · 2×1 combined cycle</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px;">ERCOT 25INR0482</span>
+          </div>
+          <!-- entity resolution strip -->
+          <div style="margin-top:16px; display:flex; align-items:center; gap:10px; background:#faf6f1; border:1px solid rgba(196,145,106,0.25); border-radius:10px; padding:10px 14px;">
+            <span style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#a87a58; white-space:nowrap;">One project, three names</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:7px; padding:4px 10px; font-size:12px;"><span style="width:7px; height:7px; border-radius:50%; background:#5289a0;"></span>Ranger Creek Power Partners LLC <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">ERCOT · PUCT</span></span>
+              <span style="display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:7px; padding:4px 10px; font-size:12px;"><span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e;"></span>RC Energy Holdings LLC <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">TCEQ</span></span>
+              <span style="display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:7px; padding:4px 10px; font-size:12px;"><span style="width:7px; height:7px; border-radius:50%; background:#a87a58;"></span>“the Bosque County power project” <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">COUNTY</span></span>
+            </div>
+            <a href="#" style="margin-left:auto; font-size:12px; font-weight:500; white-space:nowrap;">How we matched these →</a>
+          </div>
+        </div>
+        <!-- body: timeline + rail -->
+        <div style="display:grid; grid-template-columns:1fr 372px; gap:28px; padding:28px 32px 44px;">
+          <!-- timeline spine -->
+          <div>
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:18px;">
+              <h2 style="margin:0; font-size:15px; font-weight:600;">Source record</h2>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">5 events · 4 systems · Mar 2025 – Apr 2026</span>
+            </div>
+            <div style="display:flex; flex-direction:column;">
+              <!-- event 1 -->
+              <div style="display:flex; gap:0;">
+                <div style="width:96px; text-align:right; padding-top:16px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; line-height:1.4;">Mar 12<br>2025</div>
+                <div style="width:44px; display:flex; flex-direction:column; align-items:center;"><div style="width:11px; height:11px; border-radius:50%; background:#5289a0; margin-top:18px; box-shadow:0 0 0 3px rgba(82,137,160,0.15);"></div><div style="width:2px; flex:1; background:rgba(0,0,0,0.08);"></div></div>
+                <div style="flex:1; background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.05em; color:#5289a0; background:rgba(82,137,160,0.08); padding:2px 8px; border-radius:4px;">ERCOT GIS</span>
+                    <span style="font-size:14px; font-weight:600;">Queue entry 25INR0482 accepted</span>
+                    <a href="#" style="margin-left:auto; font-size:12px; font-weight:500;">GIS report ↗</a>
+                  </div>
+                  <div style="font-size:13px; color:#7a7268; margin-top:6px; line-height:1.45;">Ranger Creek Power Partners LLC enters the queue: 620 MW gas CC, POI Oncor Whitney 345 kV, target COD Jun 2028.</div>
+                </div>
+              </div>
+              <!-- event 2 -->
+              <div style="display:flex; gap:0;">
+                <div style="width:96px; text-align:right; padding-top:16px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; line-height:1.4;">Jun 3<br>2025</div>
+                <div style="width:44px; display:flex; flex-direction:column; align-items:center;"><div style="width:2px; height:18px; background:rgba(0,0,0,0.08);"></div><div style="width:11px; height:11px; border-radius:50%; background:#7c6b9a; box-shadow:0 0 0 3px rgba(124,107,154,0.15);"></div><div style="width:2px; flex:1; background:rgba(0,0,0,0.08);"></div></div>
+                <div style="flex:1; background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.05em; color:#7c6b9a; background:rgba(124,107,154,0.08); padding:2px 8px; border-radius:4px;">PUCT</span>
+                    <span style="font-size:14px; font-weight:600;">Docket 56812 — power generation company registration</span>
+                    <a href="#" style="margin-left:auto; font-size:12px; font-weight:500;">Interchange ↗</a>
+                  </div>
+                  <div style="font-size:13px; color:#7a7268; margin-top:6px; line-height:1.45;">Ranger Creek Power Partners LLC registers as a PGC; listed officer matches Meridian Peak Capital principals.</div>
+                </div>
+              </div>
+              <!-- event 3 -->
+              <div style="display:flex; gap:0;">
+                <div style="width:96px; text-align:right; padding-top:16px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; line-height:1.4;">Sep 24<br>2025</div>
+                <div style="width:44px; display:flex; flex-direction:column; align-items:center;"><div style="width:2px; height:18px; background:rgba(0,0,0,0.08);"></div><div style="width:11px; height:11px; border-radius:50%; background:#4a9c6e; box-shadow:0 0 0 3px rgba(74,156,110,0.15);"></div><div style="width:2px; flex:1; background:rgba(0,0,0,0.08);"></div></div>
+                <div style="flex:1; background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.05em; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:2px 8px; border-radius:4px;">TCEQ</span>
+                    <span style="font-size:14px; font-weight:600;">Air permit application 176435 (PSD / NSR)</span>
+                    <span style="font-size:11px; color:#a87a58; background:rgba(196,145,106,0.1); padding:2px 8px; border-radius:4px;">filed as RC Energy Holdings LLC</span>
+                    <a href="#" style="margin-left:auto; font-size:12px; font-weight:500;">TCEQ CID ↗</a>
+                  </div>
+                  <div style="font-size:13px; color:#7a7268; margin-top:6px; line-height:1.45;">Application for a 2×1 combined-cycle unit, 620 MW nominal, Bosque County — coordinates within 0.4 mi of the queue POI.</div>
+                </div>
+              </div>
+              <!-- event 4 -->
+              <div style="display:flex; gap:0;">
+                <div style="width:96px; text-align:right; padding-top:16px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; line-height:1.4;">Jan 13<br>2026</div>
+                <div style="width:44px; display:flex; flex-direction:column; align-items:center;"><div style="width:2px; height:18px; background:rgba(0,0,0,0.08);"></div><div style="width:11px; height:11px; border-radius:50%; background:#a87a58; box-shadow:0 0 0 3px rgba(168,122,88,0.15);"></div><div style="width:2px; flex:1; background:rgba(0,0,0,0.08);"></div></div>
+                <div style="flex:1; background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.05em; color:#a87a58; background:rgba(168,122,88,0.08); padding:2px 8px; border-radius:4px;">COUNTY</span>
+                    <span style="font-size:14px; font-weight:600;">Commissioners’ court agenda, item 7</span>
+                    <span style="font-size:11px; color:#a87a58; background:rgba(196,145,106,0.1); padding:2px 8px; border-radius:4px;">as “the Bosque County power project”</span>
+                    <a href="#" style="margin-left:auto; font-size:12px; font-weight:500;">Agenda packet ↗</a>
+                  </div>
+                  <div style="font-size:13px; color:#7a7268; margin-top:6px; line-height:1.45;">Chapter 312 tax abatement discussion; proposed reinvestment zone references TCEQ permit 176435.</div>
+                </div>
+              </div>
+              <!-- event 5 -->
+              <div style="display:flex; gap:0;">
+                <div style="width:96px; text-align:right; padding-top:16px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; line-height:1.4;">Apr 8<br>2026</div>
+                <div style="width:44px; display:flex; flex-direction:column; align-items:center;"><div style="width:2px; height:18px; background:rgba(0,0,0,0.08);"></div><div style="width:11px; height:11px; border-radius:50%; background:#7a7268; box-shadow:0 0 0 3px rgba(122,114,104,0.15);"></div></div>
+                <div style="flex:1; background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.05em; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 8px; border-radius:4px;">PRESS</span>
+                    <span style="font-size:14px; font-weight:600;">FEED contract awarded to Halvorsen Engineering</span>
+                    <a href="#" style="margin-left:auto; font-size:12px; font-weight:500;">Power Markets Weekly ↗</a>
+                  </div>
+                  <div style="font-size:13px; color:#7a7268; margin-top:6px; line-height:1.45;">Report names Ranger Creek CC and cites a 2028 commercial date; first public confirmation of FEED start.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- right rail -->
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="padding:14px 18px 10px; font-size:13px; font-weight:600;">Key facts</div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:11px 18px; display:flex; flex-direction:column; gap:3px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:12px; color:#a39e96;">Developer</span><span style="font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 7px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:500;">Ranger Creek Power Partners LLC <span style="color:#7a7268; font-weight:400;">(Meridian Peak Capital)</span></div><a href="#" style="font-size:11px;">ERCOT 25INR0482</a></div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:11px 18px; display:flex; flex-direction:column; gap:3px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:12px; color:#a39e96;">Capacity</span><span style="font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 7px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:500; font-family:'JetBrains Mono',monospace;">620 MW</div><a href="#" style="font-size:11px;">ERCOT 25INR0482 · TCEQ 176435</a></div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:11px 18px; display:flex; flex-direction:column; gap:3px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:12px; color:#a39e96;">Interconnection point</span><span style="font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 7px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:500;">Oncor Whitney 345 kV switchyard</div><a href="#" style="font-size:11px;">ERCOT 25INR0482</a></div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:11px 18px; display:flex; flex-direction:column; gap:3px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:12px; color:#a39e96;">Target COD</span><span style="font-size:10px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.1); padding:1px 7px; border-radius:4px;">INFERRED · MED</span></div><div style="font-size:13px; font-weight:500;">Q4 2028 <span style="color:#7a7268; font-weight:400;">(queue states Jun 2028; FEED timing implies slip)</span></div></div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:11px 18px; display:flex; flex-direction:column; gap:3px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:12px; color:#a39e96;">Site control</span><span style="font-size:10px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.1); padding:1px 7px; border-radius:4px;">INFERRED · MED</span></div><div style="font-size:13px; font-weight:500;">~190 ac, likely secured <span style="color:#7a7268; font-weight:400;">(reinvestment-zone boundary)</span></div></div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:11px 18px; display:flex; flex-direction:column; gap:3px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:12px; color:#a39e96;">FEED contractor</span><span style="font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 7px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:500;">Halvorsen Engineering</div><a href="#" style="font-size:11px;">Power Markets Weekly, Apr 2026</a></div>
+            </div>
+            <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="padding:14px 18px 10px; font-size:13px; font-weight:600;">Stage history</div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:12px 18px; display:flex; gap:10px;"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; width:64px; flex-shrink:0;">Mar 2025</span><div><div style="font-size:13px; font-weight:500;">Concept → FEL-1</div><div style="font-size:12px; color:#7a7268;">Trigger: ERCOT queue entry 25INR0482</div></div></div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:12px 18px; display:flex; gap:10px;"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; width:64px; flex-shrink:0;">Sep 2025</span><div><div style="font-size:13px; font-weight:500;">FEL-1 → FEL-2 / pre-FEED</div><div style="font-size:12px; color:#7a7268;">Trigger: TCEQ air permit application 176435</div></div></div>
+              <div style="border-top:1px solid rgba(0,0,0,0.06); padding:12px 18px; display:flex; gap:10px; background:rgba(196,145,106,0.05);"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; width:64px; flex-shrink:0;">Apr 2026</span><div><div style="font-size:13px; font-weight:600;">FEL-2 → FEED <span style="font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 7px; border-radius:4px; margin-left:4px;">CURRENT</span></div><div style="font-size:12px; color:#7a7268;">Trigger: FEED award reported in trade press</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ 1b — DOSSIER ═══════════════ -->
+    <div id="1b" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; background:#2c2825; color:#fff; padding:3px 9px; border-radius:6px;">1b</span>
+        <span style="font-size:14px; font-weight:600;">Dossier</span>
+        <span style="font-size:13px; color:#7a7268;">— entity resolution as a headline panel; horizontal stage stepper; timeline in a side panel</span>
+      </div>
+      <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.1); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+        <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); height:52px; display:flex; align-items:center; gap:12px; padding:0 28px;">
+          <div style="width:20px; height:20px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Candid</span>
+          <div style="width:1px; height:18px; background:rgba(0,0,0,0.1); margin:0 4px;"></div>
+          <span style="font-size:13px; color:#7a7268;">Origination</span>
+          <span style="font-size:12px; color:#a39e96;">/</span>
+          <span style="font-size:13px; color:#7a7268;">Projects</span>
+          <span style="font-size:12px; color:#a39e96;">/</span>
+          <span style="font-size:13px; font-weight:500;">Ranger Creek Energy Center</span>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; display:inline-block;"></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">sources refreshed 07:42 CT</span>
+          </div>
+        </div>
+        <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:24px 32px 0;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <h1 style="margin:0; font-size:26px; font-weight:700; letter-spacing:-0.02em;">Ranger Creek Energy Center</h1>
+            <span style="position:relative; display:inline-flex;">
+              <button onClick="{{ toggleWhyB }}" style="display:inline-flex; align-items:center; gap:6px; background:rgba(74,156,110,0.08); border:1px solid rgba(74,156,110,0.25); color:#4a9c6e; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; cursor:pointer;" style-hover="background:rgba(74,156,110,0.14)">FEED call · High confidence <span style="font-weight:400; opacity:0.8; border-bottom:1px dotted #4a9c6e;">evidence</span></button>
+              <sc-if value="{{ whyB }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute; top:36px; left:0; width:380px; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,0.12); padding:16px 18px; z-index:40;">
+                  <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#a39e96; margin-bottom:10px;">Why FEED · High</div>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; gap:9px;"><span style="color:#4a9c6e; font-weight:700;">+</span><div style="font-size:13px; line-height:1.45;"><a href="#">TCEQ air permit application 176435</a> — PSD scope implies pre-FEED complete.</div></div>
+                    <div style="display:flex; gap:9px;"><span style="color:#4a9c6e; font-weight:700;">+</span><div style="font-size:13px; line-height:1.45;"><a href="#">FEED award to Halvorsen Engineering</a> — direct evidence, Apr 2026.</div></div>
+                    <div style="display:flex; gap:9px;"><span style="color:#c45a4a; font-weight:700;">−</span><div style="font-size:13px; line-height:1.45;">No executed IA in queue 25INR0482 — caps the stage below IA.</div></div>
+                  </div>
+                </div>
+              </sc-if>
+            </span>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button style="font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer;" style-hover="background:#faf6f1">☆ Watch</button>
+              <button style="font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; padding:7px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer;" style-hover="opacity:0.9">Export brief</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:22px; margin-top:8px; font-size:14px; color:#7a7268;">
+            <span>Bosque County, TX</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px;">620 MW</span>
+            <span>Natural gas · 2×1 combined cycle</span>
+          </div>
+          <!-- horizontal stepper -->
+          <div style="display:flex; align-items:flex-start; margin:24px 0 0; padding-bottom:22px;">
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1;"></div><div style="width:14px; height:14px; border-radius:50%; background:#c4916a;"></div><div style="flex:1; height:2px; background:#c4916a;"></div></div><span style="font-size:11px; font-weight:500; color:#2c2825;">Concept</span><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">pre-2025</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1; height:2px; background:#c4916a;"></div><div style="width:14px; height:14px; border-radius:50%; background:#c4916a;"></div><div style="flex:1; height:2px; background:#c4916a;"></div></div><span style="font-size:11px; font-weight:500; color:#2c2825;">FEL-1</span><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">Mar 2025 · queue entry</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1; height:2px; background:#c4916a;"></div><div style="width:14px; height:14px; border-radius:50%; background:#c4916a;"></div><div style="flex:1; height:2px; background:#c4916a;"></div></div><span style="font-size:11px; font-weight:500; color:#2c2825;">FEL-2 / pre-FEED</span><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">Sep 2025 · air permit</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1; height:2px; background:#c4916a;"></div><div style="width:22px; height:22px; border-radius:50%; background:#c4916a; box-shadow:0 0 0 5px rgba(196,145,106,0.2); display:flex; align-items:center; justify-content:center;"><div style="width:8px; height:8px; border-radius:50%; background:#fff;"></div></div><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div></div><span style="font-size:12px; font-weight:700; color:#a87a58;">FEED</span><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a87a58;">Apr 2026 · FEED award</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div><div style="width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid rgba(0,0,0,0.15);"></div><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div></div><span style="font-size:11px; color:#a39e96;">Interconnection Agmt</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div><div style="width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid rgba(0,0,0,0.15);"></div><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div></div><span style="font-size:11px; color:#a39e96;">FID</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div><div style="width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid rgba(0,0,0,0.15);"></div><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div></div><span style="font-size:11px; color:#a39e96;">Construction</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;"><div style="display:flex; align-items:center; width:100%;"><div style="flex:1; height:2px; background:rgba(0,0,0,0.1);"></div><div style="width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid rgba(0,0,0,0.15);"></div><div style="flex:1;"></div></div><span style="font-size:11px; color:#a39e96;">COD</span><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96;">est. Q4 2028</span></div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 500px; gap:24px; padding:24px 32px 40px;">
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <!-- entity resolution headline panel -->
+            <div style="background:#fff; border:1px solid rgba(196,145,106,0.35); border-radius:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04); padding:20px 24px;">
+              <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:16px;">
+                <h2 style="margin:0; font-size:15px; font-weight:600;">One project, three names</h2>
+                <span style="font-size:12px; color:#7a7268;">Candid resolved these public identities into a single project</span>
+                <span style="margin-left:auto; font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:2px 8px; border-radius:4px;">MATCH · HIGH</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 96px 1fr; align-items:center; gap:0;">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:10px 14px; background:#faf6f1;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:7px; height:7px; border-radius:50%; background:#5289a0;"></span><span style="font-size:13px; font-weight:600;">Ranger Creek Power Partners LLC</span></div><div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:3px; margin-left:15px;">ERCOT queue · PUCT docket 56812</div></div>
+                  <div style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:10px 14px; background:#faf6f1;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e;"></span><span style="font-size:13px; font-weight:600;">RC Energy Holdings LLC</span></div><div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:3px; margin-left:15px;">TCEQ permit 176435</div></div>
+                  <div style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:10px 14px; background:#faf6f1;"><div style="display:flex; align-items:center; gap:8px;"><span style="width:7px; height:7px; border-radius:50%; background:#a87a58;"></span><span style="font-size:13px; font-weight:600;">“the Bosque County power project”</span></div><div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:3px; margin-left:15px;">Commissioners’ court agenda, Jan 2026</div></div>
+                </div>
+                <svg viewBox="0 0 96 180" style="width:96px; height:180px; display:block;"><path d="M4 30 C 50 30, 50 90, 92 90" fill="none" stroke="#c4916a" stroke-width="1.5" opacity="0.6"></path><path d="M4 90 L 92 90" fill="none" stroke="#c4916a" stroke-width="1.5" opacity="0.6"></path><path d="M4 150 C 50 150, 50 90, 92 90" fill="none" stroke="#c4916a" stroke-width="1.5" opacity="0.6"></path><circle cx="92" cy="90" r="4" fill="#c4916a"></circle></svg>
+                <div style="border:1.5px solid #c4916a; border-radius:12px; padding:16px 18px; background:rgba(196,145,106,0.06);">
+                  <div style="font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#a87a58;">Canonical project</div>
+                  <div style="font-size:16px; font-weight:700; margin-top:4px;">Ranger Creek Energy Center</div>
+                  <div style="font-size:12px; color:#7a7268; margin-top:2px;">Bosque County, TX · 620 MW gas CC</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:16px; margin-top:16px; padding-top:14px; border-top:1px dashed rgba(0,0,0,0.1); font-size:12px; color:#7a7268;">
+                <span style="font-weight:600; color:#2c2825;">Match signals:</span>
+                <span>shared registered agent (CT Corporation)</span>
+                <span>· site coordinates within 0.4 mi</span>
+                <span>· county agenda cites permit 176435</span>
+                <a href="#" style="margin-left:auto;">Review match ↗</a>
+              </div>
+            </div>
+            <!-- key facts -->
+            <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04); padding:20px 24px;">
+              <h2 style="margin:0 0 14px; font-size:15px; font-weight:600;">Key facts</h2>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;">
+                <div style="border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:12px 14px;"><div style="display:flex; justify-content:space-between;"><span style="font-size:11px; color:#a39e96;">Developer</span><span style="font-size:9px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 6px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:600; margin-top:4px;">Ranger Creek Power Partners</div><a href="#" style="font-size:11px;">ERCOT 25INR0482</a></div>
+                <div style="border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:12px 14px;"><div style="display:flex; justify-content:space-between;"><span style="font-size:11px; color:#a39e96;">Capacity</span><span style="font-size:9px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 6px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:600; margin-top:4px; font-family:'JetBrains Mono',monospace;">620 MW</div><a href="#" style="font-size:11px;">ERCOT · TCEQ</a></div>
+                <div style="border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:12px 14px;"><div style="display:flex; justify-content:space-between;"><span style="font-size:11px; color:#a39e96;">Interconnection</span><span style="font-size:9px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 6px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:600; margin-top:4px;">Oncor Whitney 345 kV</div><a href="#" style="font-size:11px;">ERCOT 25INR0482</a></div>
+                <div style="border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:12px 14px;"><div style="display:flex; justify-content:space-between;"><span style="font-size:11px; color:#a39e96;">Target COD</span><span style="font-size:9px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.1); padding:1px 6px; border-radius:4px;">INFERRED · MED</span></div><div style="font-size:13px; font-weight:600; margin-top:4px;">Q4 2028</div><div style="font-size:11px; color:#7a7268;">queue says Jun 2028; FEED timing implies slip</div></div>
+                <div style="border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:12px 14px;"><div style="display:flex; justify-content:space-between;"><span style="font-size:11px; color:#a39e96;">Site control</span><span style="font-size:9px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.1); padding:1px 6px; border-radius:4px;">INFERRED · MED</span></div><div style="font-size:13px; font-weight:600; margin-top:4px;">~190 ac, likely secured</div><div style="font-size:11px; color:#7a7268;">reinvestment-zone boundary</div></div>
+                <div style="border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:12px 14px;"><div style="display:flex; justify-content:space-between;"><span style="font-size:11px; color:#a39e96;">FEED contractor</span><span style="font-size:9px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 6px; border-radius:4px;">STATED</span></div><div style="font-size:13px; font-weight:600; margin-top:4px;">Halvorsen Engineering</div><a href="#" style="font-size:11px;">Power Markets Weekly</a></div>
+              </div>
+            </div>
+          </div>
+          <!-- source events panel -->
+          <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04); align-self:start;">
+            <div style="padding:16px 20px 12px; display:flex; align-items:baseline; gap:8px; border-bottom:1px solid rgba(0,0,0,0.06);">
+              <h2 style="margin:0; font-size:15px; font-weight:600;">Source events</h2>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">5 · newest first</span>
+              <a href="#" style="margin-left:auto; font-size:12px;">Filter</a>
+            </div>
+            <div style="padding:14px 20px; border-bottom:1px solid rgba(0,0,0,0.06);"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 8px; border-radius:4px;">PRESS</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Apr 8, 2026</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:13px; font-weight:600; margin-top:5px;">FEED contract awarded to Halvorsen Engineering</div><div style="font-size:12px; color:#7a7268; margin-top:2px; line-height:1.4;">First public confirmation of FEED start; cites a 2028 commercial date.</div></div>
+            <div style="padding:14px 20px; border-bottom:1px solid rgba(0,0,0,0.06);"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#a87a58; background:rgba(168,122,88,0.08); padding:2px 8px; border-radius:4px;">COUNTY</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Jan 13, 2026</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:13px; font-weight:600; margin-top:5px;">Commissioners’ court agenda, item 7</div><div style="font-size:12px; color:#7a7268; margin-top:2px; line-height:1.4;">Chapter 312 abatement discussion for “the Bosque County power project.”</div></div>
+            <div style="padding:14px 20px; border-bottom:1px solid rgba(0,0,0,0.06);"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:2px 8px; border-radius:4px;">TCEQ</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Sep 24, 2025</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:13px; font-weight:600; margin-top:5px;">Air permit application 176435 (PSD / NSR)</div><div style="font-size:12px; color:#7a7268; margin-top:2px; line-height:1.4;">Filed as RC Energy Holdings LLC — 2×1 CC, 620 MW nominal, Bosque County.</div></div>
+            <div style="padding:14px 20px; border-bottom:1px solid rgba(0,0,0,0.06);"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#7c6b9a; background:rgba(124,107,154,0.08); padding:2px 8px; border-radius:4px;">PUCT</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Jun 3, 2025</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:13px; font-weight:600; margin-top:5px;">Docket 56812 — PGC registration</div><div style="font-size:12px; color:#7a7268; margin-top:2px; line-height:1.4;">Officer names match Meridian Peak Capital principals.</div></div>
+            <div style="padding:14px 20px;"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#5289a0; background:rgba(82,137,160,0.08); padding:2px 8px; border-radius:4px;">ERCOT GIS</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Mar 12, 2025</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:13px; font-weight:600; margin-top:5px;">Queue entry 25INR0482 accepted</div><div style="font-size:12px; color:#7a7268; margin-top:2px; line-height:1.4;">620 MW gas CC · POI Oncor Whitney 345 kV · target COD Jun 2028.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ 1c — INFERENCE SPINE ═══════════════ -->
+    <div id="1c" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; background:#2c2825; color:#fff; padding:3px 9px; border-radius:6px;">1c</span>
+        <span style="font-size:14px; font-weight:600;">Inference spine</span>
+        <span style="font-size:13px; color:#7a7268;">— stage history and timeline merged; aliases carried on each source card</span>
+      </div>
+      <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.1); border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+        <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); height:52px; display:flex; align-items:center; gap:12px; padding:0 28px;">
+          <div style="width:20px; height:20px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+          <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Candid</span>
+          <div style="width:1px; height:18px; background:rgba(0,0,0,0.1); margin:0 4px;"></div>
+          <span style="font-size:13px; color:#7a7268;">Origination</span>
+          <span style="font-size:12px; color:#a39e96;">/</span>
+          <span style="font-size:13px; color:#7a7268;">Projects</span>
+          <span style="font-size:12px; color:#a39e96;">/</span>
+          <span style="font-size:13px; font-weight:500;">Ranger Creek Energy Center</span>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; display:inline-block;"></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">sources refreshed 07:42 CT</span>
+          </div>
+        </div>
+        <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:24px 32px 18px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <h1 style="margin:0; font-size:26px; font-weight:700; letter-spacing:-0.02em;">Ranger Creek Energy Center</h1>
+            <span style="display:inline-flex; align-items:center; gap:7px; background:#c4916a; color:#fff; font-size:12px; font-weight:600; letter-spacing:0.04em; padding:5px 14px; border-radius:999px;">STAGE&nbsp;·&nbsp;FEED</span>
+            <span style="position:relative; display:inline-flex;">
+              <button onClick="{{ toggleWhyC }}" style="display:inline-flex; align-items:center; gap:6px; background:rgba(74,156,110,0.08); border:1px solid rgba(74,156,110,0.25); color:#4a9c6e; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; cursor:pointer;" style-hover="background:rgba(74,156,110,0.14)">High confidence <span style="font-weight:400; opacity:0.8; border-bottom:1px dotted #4a9c6e;">why?</span></button>
+              <sc-if value="{{ whyC }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute; top:36px; left:0; width:380px; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,0.12); padding:16px 18px; z-index:40;">
+                  <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#a39e96; margin-bottom:10px;">Why FEED · High</div>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; gap:9px;"><span style="color:#4a9c6e; font-weight:700;">+</span><div style="font-size:13px; line-height:1.45;"><a href="#">TCEQ 176435 air permit application</a> — PSD scope implies pre-FEED complete.</div></div>
+                    <div style="display:flex; gap:9px;"><span style="color:#4a9c6e; font-weight:700;">+</span><div style="font-size:13px; line-height:1.45;"><a href="#">FEED award to Halvorsen Engineering</a> — direct evidence, Apr 2026.</div></div>
+                    <div style="display:flex; gap:9px;"><span style="color:#c45a4a; font-weight:700;">−</span><div style="font-size:13px; line-height:1.45;">No executed IA in queue 25INR0482 — caps the stage below IA.</div></div>
+                  </div>
+                </div>
+              </sc-if>
+            </span>
+            <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:#a87a58; background:rgba(196,145,106,0.1); border:1px solid rgba(196,145,106,0.25); padding:5px 12px; border-radius:999px;">⊕ 3 identities resolved <a href="#" style="font-weight:500;">view mapping</a></span>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button style="font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; padding:7px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#fff; cursor:pointer;" style-hover="background:#faf6f1">☆ Watch</button>
+              <button style="font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; padding:7px 14px; border-radius:8px; border:1px solid #c4916a; background:#c4916a; color:#fff; cursor:pointer;" style-hover="opacity:0.9">Export brief</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:22px; margin-top:8px; font-size:14px; color:#7a7268;">
+            <span>Bosque County, TX</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px;">620 MW</span>
+            <span>Natural gas · 2×1 combined cycle</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px;">ERCOT 25INR0482</span>
+          </div>
+        </div>
+        <!-- key facts band -->
+        <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:12px; padding:18px 32px; border-bottom:1px solid rgba(0,0,0,0.06); background:#faf6f1;">
+          <div><div style="font-size:11px; color:#a39e96;">Developer <span style="font-size:9px; font-weight:600; color:#4a9c6e;">✓ stated</span></div><div style="font-size:13px; font-weight:600; margin-top:2px;">Ranger Creek Power Partners</div></div>
+          <div><div style="font-size:11px; color:#a39e96;">Capacity <span style="font-size:9px; font-weight:600; color:#4a9c6e;">✓ stated</span></div><div style="font-size:13px; font-weight:600; margin-top:2px; font-family:'JetBrains Mono',monospace;">620 MW</div></div>
+          <div><div style="font-size:11px; color:#a39e96;">Interconnection <span style="font-size:9px; font-weight:600; color:#4a9c6e;">✓ stated</span></div><div style="font-size:13px; font-weight:600; margin-top:2px;">Oncor Whitney 345 kV</div></div>
+          <div><div style="font-size:11px; color:#a39e96;">Target COD <span style="font-size:9px; font-weight:600; color:#c4916a;">~ inferred · med</span></div><div style="font-size:13px; font-weight:600; margin-top:2px;">Q4 2028</div></div>
+          <div><div style="font-size:11px; color:#a39e96;">Site control <span style="font-size:9px; font-weight:600; color:#c4916a;">~ inferred · med</span></div><div style="font-size:13px; font-weight:600; margin-top:2px;">~190 ac, likely secured</div></div>
+          <div><div style="font-size:11px; color:#a39e96;">FEED contractor <span style="font-size:9px; font-weight:600; color:#4a9c6e;">✓ stated</span></div><div style="font-size:13px; font-weight:600; margin-top:2px;">Halvorsen Engineering</div></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; padding:26px 32px 44px;">
+          <!-- merged stage/evidence spine -->
+          <div>
+            <h2 style="margin:0 0 16px; font-size:15px; font-weight:600;">Stage inference <span style="font-weight:400; font-size:12px; color:#7a7268;">— each move, and the filing that triggered it</span></h2>
+            <div style="display:flex; flex-direction:column;">
+              <div style="display:flex; gap:14px;">
+                <div style="display:flex; flex-direction:column; align-items:center;"><div style="width:13px; height:13px; border-radius:50%; background:#c4916a; margin-top:4px;"></div><div style="width:2px; flex:1; background:rgba(196,145,106,0.4);"></div></div>
+                <div style="padding-bottom:20px; flex:1;">
+                  <div style="display:flex; align-items:baseline; gap:10px;"><span style="font-size:14px; font-weight:600;">Concept → FEL-1</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Mar 12, 2025</span></div>
+                  <div style="margin-top:8px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:10px 14px; box-shadow:0 1px 3px rgba(0,0,0,0.04);"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#5289a0; background:rgba(82,137,160,0.08); padding:2px 8px; border-radius:4px;">ERCOT GIS</span><span style="font-size:12px; font-weight:600;">Queue entry 25INR0482 accepted</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:12px; color:#7a7268; margin-top:4px;">Filed as <strong style="color:#2c2825;">Ranger Creek Power Partners LLC</strong> · 620 MW · POI Oncor Whitney 345 kV</div></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:14px;">
+                <div style="display:flex; flex-direction:column; align-items:center;"><div style="width:13px; height:13px; border-radius:50%; background:#c4916a; margin-top:4px;"></div><div style="width:2px; flex:1; background:rgba(196,145,106,0.4);"></div></div>
+                <div style="padding-bottom:20px; flex:1;">
+                  <div style="display:flex; align-items:baseline; gap:10px;"><span style="font-size:14px; font-weight:600;">FEL-1 → FEL-2 / pre-FEED</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Sep 24, 2025</span></div>
+                  <div style="margin-top:8px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:10px 14px; box-shadow:0 1px 3px rgba(0,0,0,0.04);"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:2px 8px; border-radius:4px;">TCEQ</span><span style="font-size:12px; font-weight:600;">Air permit application 176435</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:12px; color:#7a7268; margin-top:4px;">Filed as <strong style="color:#2c2825;">RC Energy Holdings LLC</strong> — matched by agent + coordinates</div></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:14px;">
+                <div style="display:flex; flex-direction:column; align-items:center;"><div style="width:19px; height:19px; border-radius:50%; background:#c4916a; box-shadow:0 0 0 4px rgba(196,145,106,0.2); display:flex; align-items:center; justify-content:center; margin-top:2px;"><div style="width:7px; height:7px; border-radius:50%; background:#fff;"></div></div><div style="width:2px; flex:1; background:rgba(0,0,0,0.08);"></div></div>
+                <div style="padding-bottom:20px; flex:1;">
+                  <div style="display:flex; align-items:baseline; gap:10px;"><span style="font-size:14px; font-weight:700; color:#a87a58;">FEL-2 → FEED</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Apr 8, 2026</span><span style="font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:1px 7px; border-radius:4px;">CURRENT · HIGH</span></div>
+                  <div style="margin-top:8px; background:#fff; border:1px solid rgba(196,145,106,0.35); border-radius:10px; padding:10px 14px; box-shadow:0 1px 3px rgba(0,0,0,0.04);"><div style="display:flex; align-items:center; gap:8px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 8px; border-radius:4px;">PRESS</span><span style="font-size:12px; font-weight:600;">FEED contract awarded to Halvorsen Engineering</span><a href="#" style="margin-left:auto; font-size:11px;">↗</a></div><div style="font-size:12px; color:#7a7268; margin-top:4px;">Corroborated by TCEQ 176435 filing scope</div></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:14px;">
+                <div style="display:flex; flex-direction:column; align-items:center;"><div style="width:13px; height:13px; border-radius:50%; background:#fff; border:2px solid rgba(0,0,0,0.15); margin-top:4px;"></div></div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:baseline; gap:10px;"><span style="font-size:14px; font-weight:500; color:#a39e96;">Next: Interconnection Agreement</span></div>
+                  <div style="font-size:12px; color:#a39e96; margin-top:4px;">Watching queue 25INR0482 for a signed IA — typical lag from FEED start: 6–14 months.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- sources grouped by system -->
+          <div>
+            <h2 style="margin:0 0 16px; font-size:15px; font-weight:600;">Source records <span style="font-weight:400; font-size:12px; color:#7a7268;">— grouped by system, with the name each used</span></h2>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="display:flex; align-items:center; gap:10px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#5289a0; background:rgba(82,137,160,0.08); padding:2px 8px; border-radius:4px;">ERCOT GIS</span><span style="font-size:13px; font-weight:600;">Queue 25INR0482</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Mar 12, 2025</span><a href="#" style="margin-left:auto; font-size:12px;">GIS report ↗</a></div>
+                <div style="font-size:12px; color:#7a7268; margin-top:5px;">620 MW gas CC · POI Oncor Whitney 345 kV · target COD Jun 2028</div>
+                <div style="margin-top:7px; font-size:11px; color:#a87a58;">Known here as: <strong>Ranger Creek Power Partners LLC</strong></div>
+              </div>
+              <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="display:flex; align-items:center; gap:10px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#7c6b9a; background:rgba(124,107,154,0.08); padding:2px 8px; border-radius:4px;">PUCT</span><span style="font-size:13px; font-weight:600;">Docket 56812</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Jun 3, 2025</span><a href="#" style="margin-left:auto; font-size:12px;">Interchange ↗</a></div>
+                <div style="font-size:12px; color:#7a7268; margin-top:5px;">Power generation company registration; officers match Meridian Peak Capital</div>
+                <div style="margin-top:7px; font-size:11px; color:#a87a58;">Known here as: <strong>Ranger Creek Power Partners LLC</strong></div>
+              </div>
+              <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="display:flex; align-items:center; gap:10px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.08); padding:2px 8px; border-radius:4px;">TCEQ</span><span style="font-size:13px; font-weight:600;">Air permit 176435</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Sep 24, 2025</span><a href="#" style="margin-left:auto; font-size:12px;">TCEQ CID ↗</a></div>
+                <div style="font-size:12px; color:#7a7268; margin-top:5px;">PSD / NSR application, 2×1 combined cycle, Bosque County</div>
+                <div style="margin-top:7px; font-size:11px; color:#a87a58;">Known here as: <strong>RC Energy Holdings LLC</strong> <span style="color:#7a7268;">· matched via shared agent + site coordinates</span></div>
+              </div>
+              <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="display:flex; align-items:center; gap:10px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#a87a58; background:rgba(168,122,88,0.08); padding:2px 8px; border-radius:4px;">COUNTY</span><span style="font-size:13px; font-weight:600;">Commissioners’ court, item 7</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Jan 13, 2026</span><a href="#" style="margin-left:auto; font-size:12px;">Agenda ↗</a></div>
+                <div style="font-size:12px; color:#7a7268; margin-top:5px;">Chapter 312 tax abatement; reinvestment zone cites permit 176435</div>
+                <div style="margin-top:7px; font-size:11px; color:#a87a58;">Known here as: <strong>“the Bosque County power project”</strong> <span style="color:#7a7268;">· matched via permit reference</span></div>
+              </div>
+              <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="display:flex; align-items:center; gap:10px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#7a7268; background:rgba(0,0,0,0.05); padding:2px 8px; border-radius:4px;">PRESS</span><span style="font-size:13px; font-weight:600;">FEED award coverage</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">Apr 8, 2026</span><a href="#" style="margin-left:auto; font-size:12px;">Article ↗</a></div>
+                <div style="font-size:12px; color:#7a7268; margin-top:5px;">Power Markets Weekly names Ranger Creek CC; cites 2028 commercial date</div>
+                <div style="margin-top:7px; font-size:11px; color:#a87a58;">Known here as: <strong>Ranger Creek CC</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showEvidence&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;}}">
+class Component extends DCLogic {
+  state = {};
+  renderVals() {
+    const open = (k) => this.state[k] ?? (this.props.showEvidence ?? false);
+    const toggle = (k) => () => this.setState(s => ({ [k]: !open(k) }));
+    return {
+      whyA: open('whyA'), whyB: open('whyB'), whyC: open('whyC'),
+      toggleWhyA: toggle('whyA'), toggleWhyB: toggle('whyB'), toggleWhyC: toggle('whyC'),
+    };
+  }
+}
+</script>
+</body>
+</html>
+

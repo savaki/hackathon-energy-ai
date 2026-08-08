@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candid Origination — Data Readiness Gap</title>
+<style>
+  :root {
+    --paper:#f5f3ee; --surface:#fffefa; --ink:#24221f; --soft:#6f6a62; --faint:#9a948b;
+    --rule:#ddd8cf; --copper:#9b6644; --copper-wash:#f1e3d7; --blue:#477d95;
+    --blue-wash:#dceaf0; --green:#347454; --green-wash:#dfece3; --amber:#8c671d;
+    --amber-wash:#f5ead0; --red:#9a443f; --red-wash:#f3dfdc; --slate:#5f5a75;
+    --slate-wash:#e9e5f0; --code:#292d30;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --paper:#181b1d; --surface:#202427; --ink:#ece8e1; --soft:#b4afa7; --faint:#88837c;
+      --rule:#393e41; --copper:#d49b73; --copper-wash:#3a2b22; --blue:#84bad0;
+      --blue-wash:#20323a; --green:#81c49b; --green-wash:#20352a; --amber:#e2bd6a;
+      --amber-wash:#3b3220; --red:#e28a82; --red-wash:#3b2726; --slate:#bbb0dc;
+      --slate-wash:#302b3d; --code:#141718; }
+  }
+  * { box-sizing:border-box }
+  html { scroll-behavior:smooth }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+  .wrap { max-width:1180px; margin:auto; padding:44px 28px 90px }
+  header { border-bottom:3px solid var(--ink); padding-bottom:26px }
+  .eyebrow, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace }
+  .eyebrow { color:var(--soft); letter-spacing:.12em; text-transform:uppercase; font-size:11px }
+  h1 { font:700 clamp(30px,4vw,48px)/1.08 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:-.035em; margin:11px 0 14px; max-width:900px }
+  .lede { color:var(--soft); font-size:18px; max-width:78ch; margin:0 }
+  nav { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:22px; padding:13px 16px; border:1px solid var(--rule); border-radius:8px; background:var(--surface) }
+  nav a { color:var(--soft); text-decoration:none; font:12px ui-monospace,SFMono-Regular,Menlo,monospace }
+  nav a:hover { color:var(--ink); text-decoration:underline }
+  section { margin-top:58px }
+  h2 { border-top:2px solid var(--ink); padding-top:13px; margin:0 0 7px; font:700 21px ui-monospace,SFMono-Regular,Menlo,monospace }
+  h3 { margin:28px 0 10px; font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase }
+  .note { color:var(--soft); max-width:82ch; margin:0 0 20px }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+  .card { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:18px }
+  .card .kicker { color:var(--faint); font:10px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase }
+  .big { font:700 27px ui-monospace,SFMono-Regular,Menlo,monospace; margin:5px 0 }
+  .card p { margin:0; color:var(--soft) }
+  .truth { border-left:5px solid var(--red) }
+  .supply { border-left:5px solid var(--green) }
+  .bridge { border-left:5px solid var(--amber) }
+  .flow { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:12px; align-items:stretch; margin-top:20px }
+  .node { padding:16px; border:1px solid var(--rule); background:var(--surface); border-radius:9px }
+  .node b { display:block; font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace; margin-bottom:5px }
+  .node span { color:var(--soft); font-size:13px }
+  .arrow { align-self:center; color:var(--faint); font:20px ui-monospace,SFMono-Regular,Menlo,monospace }
+  .missing-node { border-color:var(--red); background:var(--red-wash) }
+  .tablewrap { overflow:auto; border:1px solid var(--rule); border-radius:9px; background:var(--surface) }
+  table { width:100%; border-collapse:collapse; min-width:850px }
+  th { position:sticky; top:0; z-index:1; background:color-mix(in srgb,var(--surface) 88%,var(--rule)); color:var(--faint); font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.09em; text-transform:uppercase; text-align:left; padding:10px 12px; border-bottom:2px solid var(--rule) }
+  td { padding:11px 12px; border-bottom:1px solid var(--rule); vertical-align:top }
+  tr:last-child td { border-bottom:0 }
+  td small { display:block; color:var(--soft); margin-top:3px }
+  code { font:12px ui-monospace,SFMono-Regular,Menlo,monospace; background:color-mix(in srgb,var(--surface) 68%,var(--rule)); padding:1px 5px; border-radius:4px }
+  .tag { display:inline-block; border-radius:4px; padding:2px 7px; font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.04em; white-space:nowrap }
+  .yes { background:var(--green-wash); color:var(--green) }
+  .partial { background:var(--amber-wash); color:var(--amber) }
+  .no { background:var(--red-wash); color:var(--red) }
+  .planned { background:var(--slate-wash); color:var(--slate) }
+  .manual { background:var(--blue-wash); color:var(--blue) }
+  .bar { min-width:130px; height:8px; background:var(--rule); border-radius:9px; overflow:hidden; margin-top:7px }
+  .bar i { display:block; height:100%; background:var(--green); border-radius:9px }
+  .bar i.amber { background:var(--amber) } .bar i.red { background:var(--red) }
+  .metric { font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace }
+  .callout { padding:16px 18px; border-radius:9px; background:var(--amber-wash); border:1px solid color-mix(in srgb,var(--amber) 45%,var(--rule)); margin:18px 0 }
+  .callout strong { color:var(--amber) }
+  .steps { counter-reset:steps; display:grid; gap:10px; padding:0; list-style:none }
+  .steps li { counter-increment:steps; display:grid; grid-template-columns:36px 1fr; gap:13px; background:var(--surface); border:1px solid var(--rule); border-radius:9px; padding:14px 16px }
+  .steps li:before { content:counter(steps); width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:var(--paper); font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace }
+  .steps b { font-family:ui-monospace,SFMono-Regular,Menlo,monospace }
+  .steps p { margin:3px 0 0; color:var(--soft) }
+  .evidence { color:var(--faint); font:11px ui-monospace,SFMono-Regular,Menlo,monospace }
+  footer { margin-top:58px; border-top:1px solid var(--rule); padding-top:15px; color:var(--faint); font-size:12px }
+  @media(max-width:800px) { .grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.wrap{padding:28px 16px 70px} }
+</style>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Candid Hackathon · evidence-first review · 2026-08-08</div>
+    <h1>What the source data can actually make live</h1>
+    <p class="lede">A reverse trace from captured public-source records to the designed screens. This report separates data that exists in the crawler POC, data integrated into the main app, and the transformation or enrichment still required.</p>
+    <nav>
+      <a href="#truth">1 · Current truth</a><a href="#inventory">2 · Source inventory</a><a href="#fields">3 · Field coverage</a><a href="#screens">4 · Screen readiness</a><a href="#gaps">5 · Binding gaps</a><a href="#path">6 · Shortest path live</a>
+    </nav>
+  </header>
+
+  <section id="truth">
+    <h2>1 · Current truth</h2>
+    <p class="note">There is meaningful raw supply, but it is not yet the application dataset. The important boundary is between source-shaped observations and the canonical entities the UI expects.</p>
+    <div class="grid">
+      <div class="card truth"><div class="kicker">Main application today</div><div class="big">1 placeholder</div><p>The scheduled ingest writes a hard-coded sample project. Executable GraphQL exposes only project list/detail, and the Svelte app is still the starter screen.</p></div>
+      <div class="card supply"><div class="kicker">Separate crawler POC</div><div class="big">~19K rows</div><p>Real captures exist across PUCT, TCEQ, EIA, Texas Comptroller, ERCOT samples, and conference publishers, with raw provenance and replayable artifacts.</p></div>
+      <div class="card bridge"><div class="kicker">Missing middle</div><div class="big">signals → entities</div><p>No production pipeline currently resolves observations into canonical projects, companies, people, histories, opportunities, sequences, or funnel journeys.</p></div>
+    </div>
+    <div class="flow">
+      <div class="node"><b>Captured source records</b><span>filings · queue rows · permits · generator rows · sessions · speakers</span></div><div class="arrow">→</div>
+      <div class="node missing-node"><b>Not operational</b><span>evaluate · deduplicate · entity-resolve · stage-merge · geocode · company-join</span></div><div class="arrow">→</div>
+      <div class="node"><b>Designed entities</b><span>Project · SourceEvent · Person · Conference · Opportunity · Sequence · FunnelJourney</span></div>
+    </div>
+    <div class="callout"><strong>Bottom line.</strong> The static project and speaker screens are plausible from the POC data after a real normalization/join pipeline. The sequence, funnel, and combined origination screens require entirely new operational data sources and state, not just a better DynamoDB schema.</div>
+  </section>
+
+  <section id="inventory">
+    <h2>2 · Data we actually have</h2>
+    <p class="note">Counts below were measured directly from <code>/Users/matt/projects/hackathon/energy-hackathon/crawler/content/records</code>. “Captured” does not mean integrated into the app.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>System</th><th>Captured data</th><th>Useful fields already present</th><th>Acquisition reality</th><th>Main limitation</th></tr></thead>
+      <tbody>
+        <tr><td><b>PUCT Interchange</b></td><td><span class="metric">496</span> daily filings<br><span class="metric">2,837</span> docket filings<br><span class="metric">2,381</span> parsed IAs</td><td>control/item IDs, filed date, party, description, document URL; IA generator, TDU, amendment, confidence</td><td><span class="tag yes">LIVE-CAPABLE</span><small>Allowed, native daily change feed.</small></td><td>Descriptions are noisy; most daily filings are irrelevant. No county, coordinates, MW, or canonical project ID.</td></tr>
+        <tr><td><b>TCEQ Permit Search</b></td><td><span class="metric">2,232</span> pending Air NSR records</td><td>facility/operator names, RN/CN, county, city, ZIP, lat/lng, NAICS, permit ID/status</td><td><span class="tag yes">LIVE-CAPABLE</span><small>Allowed public JSON endpoint.</small></td><td>The permitted endpoint cannot select power projects; only 1 of 8 evaluated samples was relevant. The high-value unit-filter feed is robots-blocked.</td></tr>
+        <tr><td><b>EIA-860M</b></td><td><span class="metric">539</span> ERCOT-area generator rows</td><td>plant/entity IDs and names, county, lat/lng, capacity, technology, status ladder, planned operation date</td><td><span class="tag yes">LIVE-CAPABLE</span><small>Monthly public workbook.</small></td><td>Later-stage reality signal, not the earliest discovery source. Generator rows are not canonical projects.</td></tr>
+        <tr><td><b>Texas Comptroller</b></td><td><span class="metric">7,993</span> rows across Ch. 312/380/JETI</td><td>zone/agreement names, entity and government, counties/CAD, dates, acreage, scope, amounts, weak type hints</td><td><span class="tag yes">LIVE-CAPABLE</span><small>Daily/free structured endpoints.</small></td><td>Text is thin and relevance is low. In evaluation, 2 of 14 samples were usable; Ch. 380 produced 0 of 8 positives.</td></tr>
+        <tr><td><b>ERCOT GIS</b></td><td><span class="metric">111</span> large-gen rows<br><span class="metric">24</span> small-gen rows<br><span class="metric">146</span> changes</td><td>INR, project/developer, county, POI, MW, fuel/technology, study phase, COD, detailed milestones and permits</td><td><span class="tag manual">MANUAL DROP</span><small>Monthly workbook ingestion works; automated GIS URLs are robots-restricted.</small></td><td>The held corpus is a small sample, not the full archive. No coordinates. Ongoing liveness needs monthly operator download or written bulk-data access.</td></tr>
+        <tr><td><b>Conference publishers</b></td><td><span class="metric">9</span> events<br><span class="metric">708</span> sessions<br><span class="metric">1,469</span> speakers</td><td>name/title/company almost complete; dates, sessions, rooms, tracks, bios; LinkedIn on 438 speakers</td><td><span class="tag partial">MIXED</span><small>Gastech + Clarion captured; some publishers blocked or unavailable.</small></td><td>No event has venue/city in captured event records. Clarion has no session-speaker join. No email/phone data at all.</td></tr>
+        <tr><td><b>FERC</b></td><td><span class="metric">0</span> real captured rows</td><td>Crawler code and synthetic fixtures describe ownership/asset joins.</td><td><span class="tag planned">NOT RUNNABLE YET</span><small>API key required for the implemented route.</small></td><td>Corporate ownership graph is not currently evidenced by captured real data.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="evidence">Evidence: crawler/STATUS.md · crawler/docs/SOURCES.md · measured JSONL records · extract/coverage.json · extract/validation.json.</p>
+  </section>
+
+  <section id="fields">
+    <h2>3 · What fields the sources can supply</h2>
+    <p class="note">This is the useful product projection—not whether some source contains a similarly named column, but whether the field can be populated credibly for the intended entity.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Product field</th><th>Supply</th><th>Best source</th><th>What remains</th></tr></thead>
+      <tbody>
+        <tr><td>Project name / source aliases</td><td><span class="tag yes">STRONG</span></td><td>ERCOT, EIA, PUCT, TCEQ, Comptroller</td><td>Normalize names and distinguish phase/unit aliases from genuinely identical projects.</td></tr>
+        <tr><td>Developer / filing entity</td><td><span class="tag yes">STRONG</span></td><td>ERCOT and EIA; PUCT IA parties</td><td>Company entity resolution and ownership hierarchy.</td></tr>
+        <tr><td>County / state</td><td><span class="tag yes">STRONG</span></td><td>ERCOT, EIA, TCEQ, Comptroller</td><td>Resolve contradictions and attach a single canonical location.</td></tr>
+        <tr><td>Latitude / longitude</td><td><span class="tag partial">PARTIAL</span></td><td>EIA and TCEQ</td><td>ERCOT queue rows have none. Match or geocode POIs before the full radar can be mapped.</td></tr>
+        <tr><td>Technology / MW</td><td><span class="tag yes">STRONG</span></td><td>ERCOT and EIA</td><td>Reconcile generator units, split INRs, hybrids, and net-vs-nameplate capacity.</td></tr>
+        <tr><td>Stage evidence</td><td><span class="tag yes">STRONG</span></td><td>ERCOT milestones, EIA status, PUCT IAs</td><td>Merge multiple signals into one monotonic project assessment with explainable conflicts.</td></tr>
+        <tr><td>Source timeline</td><td><span class="tag partial">RAW EVENTS EXIST</span></td><td>ERCOT diffs + PUCT daily/docket + dated EIA/TCEQ/Comptroller records</td><td>Cross-source entity resolution and a single event vocabulary/order.</td></tr>
+        <tr><td>Early BTM/data-center focus</td><td><span class="tag no">WEAK</span></td><td>TCEQ/PUCT string anchors + Comptroller hints</td><td>ERCOT publishes no large-load project data. The current 253 co-location inferences are correlations, not proof; even “high” can mean merely 12 km apart.</td></tr>
+        <tr><td>Stage confidence percentage</td><td><span class="tag partial">BANDS ONLY</span></td><td>Extraction emits high/medium/low</td><td>Either redesign to bands or define/calibrate a score. The source evidence does not justify fake precision.</td></tr>
+        <tr><td>Conference / sessions</td><td><span class="tag partial">GOOD CORE</span></td><td>Gastech and Clarion</td><td>Venue/city metadata, automatic event discovery, blocked publisher alternatives, and year-safe event identity.</td></tr>
+        <tr><td>Speaker name / title / company</td><td><span class="tag yes">STRONG</span></td><td>Conference publishers</td><td>Deduplicate people across events and normalize companies.</td></tr>
+        <tr><td>Speaker ↔ session</td><td><span class="tag partial">84% BY PUBLISHER</span></td><td>All 1,237 Gastech speakers; not the 232 Clarion speakers</td><td>Clarion session pages expose no performer relation; another join or source is needed.</td></tr>
+        <tr><td>ICP score / topic heat</td><td><span class="tag partial">PROVEN ON SAMPLES</span></td><td>LLM evaluation: 72 speakers and 8 sessions in validated outputs</td><td>Run the evaluator over the full corpus, version the rules, and persist scores/reasons.</td></tr>
+        <tr><td>Email / phone</td><td><span class="tag no">0%</span></td><td>None</td><td>A compliant contact-enrichment source is required. LinkedIn exists for 438 of 1,469 speakers.</td></tr>
+        <tr><td>Opens / replies / bounces / meetings</td><td><span class="tag no">NONE</span></td><td>None</td><td>Email delivery provider, webhook ingestion, calendar/CRM events, identity correlation, and suppression state.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="screens">
+    <h2>4 · What can be made live, screen by screen</h2>
+    <p class="note">“Now” means after integrating the POC records and doing bounded normalization—not after inventing new external data.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Screen</th><th>Readiness from actual data</th><th>Can show now</th><th>Cannot honestly show yet</th></tr></thead>
+      <tbody>
+        <tr><td><b>Home / TX Radar</b><div class="bar"><i class="amber" style="width:55%"></i></div></td><td><span class="tag partial">PARTIAL</span></td><td>Queue projects, stage/MW/type/county, real PUCT filing tape, sampled ERCOT changes, EIA/TCEQ map points.</td><td>A complete mapped ERCOT queue; reliable BTM/DC lens; canonical project counts; unattended ERCOT liveness.</td></tr>
+        <tr><td><b>Project detail</b><div class="bar"><i class="amber" style="width:45%"></i></div></td><td><span class="tag partial">PARTIAL</span></td><td>Rich ERCOT milestones, PUCT filing links, permit/generator facts, dated evidence and source provenance.</td><td>“One project, three names,” a trustworthy stitched timeline, merged stage call, key-fact citations, linked people.</td></tr>
+        <tr><td><b>Conference calendar</b><div class="bar"><i class="amber" style="width:50%"></i></div></td><td><span class="tag partial">PARTIAL</span></td><td>Nine configured events, session/speaker counts, dates, parse timestamps, prior-event records.</td><td>Venue/city from captured records, reliable new-event discovery, CERAWeek/Reuters/DCW coverage, production heat totals.</td></tr>
+        <tr><td><b>Conference roster</b><div class="bar"><i class="amber" style="width:65%"></i></div></td><td><span class="tag partial">BEST FIT</span></td><td>Name, title, company, bios, many sessions/tracks/rooms; explainable scoring works on samples.</td><td>Full-corpus scoring, Clarion session joins, email enrichment, reliable “Enriched” and “In sequence” states.</td></tr>
+        <tr><td><b>Sequence screen</b><div class="bar"><i class="red" style="width:10%"></i></div></td><td><span class="tag no">NOT DATA-READY</span></td><td>Potential recipients and event dates.</td><td>Email addresses, generated drafts in production, sending, opens, replies, bounces, meetings, opt-out enforcement.</td></tr>
+        <tr><td><b>Funnel</b><div class="bar"><i class="red" style="width:5%"></i></div></td><td><span class="tag no">NOT DATA-READY</span></td><td>Identified speaker count after scoring.</td><td>Every downstream stage and all conference-specific journeys. No operational events exist to calculate conversion or leakage.</td></tr>
+        <tr><td><b>Origination join</b><div class="bar"><i class="red" style="width:15%"></i></div></td><td><span class="tag no">JOIN MISSING</span></td><td>Company strings appear independently on projects and speakers.</td><td>Canonical companies, person→company→project edges, opportunity scoring, speaking-soon reverse lookup, deduped ranked rows.</td></tr>
+        <tr><td><b>System / liveness</b><div class="bar"><i class="amber" style="width:55%"></i></div></td><td><span class="tag partial">POC ONLY</span></td><td>Raw fetch timestamps, source URLs, artifacts, crawl status architecture, record counts.</td><td>Main-app integration, deployed fetch jobs/status, production schedules for conferences, FERC credentials, ERCOT automation.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="gaps">
+    <h2>5 · The binding gaps</h2>
+    <p class="note">These are the smallest set of missing capabilities that explain most of the blank or fictional UI states.</p>
+    <div class="grid">
+      <div class="card"><div class="kicker">Gap 01 · Integration</div><div class="big">POC is isolated</div><p>The main Lambda never reads the real record lake. Its fetch-pipeline document is a plan, not deployed code.</p></div>
+      <div class="card"><div class="kicker">Gap 02 · Project identity</div><div class="big">No golden project</div><p>Each filing/generator/permit is still an observation. No durable resolver combines aliases, INRs, RNs, plant IDs, names and geography.</p></div>
+      <div class="card"><div class="kicker">Gap 03 · Geography</div><div class="big">Queue has no pins</div><p>ERCOT supplies county and POI but no coordinates. EIA/TCEQ supply coordinates only after a credible entity match.</p></div>
+      <div class="card"><div class="kicker">Gap 04 · Conference identity</div><div class="big">Configured, not discovered</div><p>The event list is mostly configuration. Several showcase conferences cannot currently be acquired, and venue/city are absent from captures.</p></div>
+      <div class="card"><div class="kicker">Gap 05 · Contacts</div><div class="big">No email source</div><p>The conference payloads deliberately contain no contact fields. A sequence cannot become real without compliant enrichment.</p></div>
+      <div class="card"><div class="kicker">Gap 06 · Behavioral events</div><div class="big">No GTM telemetry</div><p>There is no mail provider, webhook stream, calendar signal, meeting state, or suppression ledger to power sequences and funnel conversion.</p></div>
+      <div class="card"><div class="kicker">Gap 07 · Company graph</div><div class="big">Strings, not entities</div><p>The valuable join exists only as company-name text from unrelated sources. FERC has no captured real records and no canonical company service exists.</p></div>
+      <div class="card"><div class="kicker">Gap 08 · Data-center lens</div><div class="big">Correlation ≠ proof</div><p>The current co-location heuristic generates 253 candidate links, but distance within a county does not establish project ownership or BTM supply.</p></div>
+      <div class="card"><div class="kicker">Gap 09 · Operations</div><div class="big">User state absent</div><p>Watches, saved views, alert rules, enrollment, approvals, unsubscribe, and analyst merge decisions are not source data; the product must create and persist them.</p></div>
+    </div>
+  </section>
+
+  <section id="path">
+    <h2>6 · Shortest evidence-first path to live pages</h2>
+    <p class="note">This sequence deliberately starts with the strongest captured data and postpones screens that require unavailable operational telemetry.</p>
+    <ol class="steps">
+      <li><div><b>Integrate the existing lake before adding sources.</b><p>Port the POC record envelope, PUCT daily fetch, EIA monthly fetch, TCEQ Permit Search, Comptroller pulls, and conference crawlers into the main stack—or make the main API read their durable outputs. Replace the placeholder ingest immediately.</p></div></li>
+      <li><div><b>Ship a source-event viewer first.</b><p>Expose normalized source observations with provenance, relevance, and parsed stage signals. This makes the live feed and evidence panels real without pretending entity resolution is finished.</p></div></li>
+      <li><div><b>Build canonical project resolution as an auditable product feature.</b><p>Create deterministic source identities, candidate-match edges, analyst decisions, and a golden project projection. Preserve rejected/uncertain edges instead of silently merging.</p></div></li>
+      <li><div><b>Make Radar honest about geography.</b><p>Plot EIA/TCEQ-backed projects immediately. Label county-centroid or inferred ERCOT positions distinctly; do not render inferred pins as source coordinates. Add the monthly ERCOT drop workflow as visible ops state.</p></div></li>
+      <li><div><b>Run full speaker/session scoring.</b><p>The extraction contract already works on samples. Batch it across the 1,469 captured speakers and 708 sessions, version the scoring rules, and persist reasons. This is the fastest route to a genuinely live roster.</p></div></li>
+      <li><div><b>Fill conference metadata and acquisition holes.</b><p>Add a small curated event registry for venue/city/timezone, detect editions within permitted publisher sites, and show explicit coverage status for blocked publishers rather than fabricated rows.</p></div></li>
+      <li><div><b>Add contact enrichment only when the roster is useful.</b><p>Choose a compliant provider/source, persist provenance and freshness, implement global suppression, then add sending and provider webhooks. Until this lands, keep Sequence and Funnel visibly in “data not connected” mode.</p></div></li>
+      <li><div><b>Create the company graph and opportunity materialization last.</b><p>Normalize company identities across project developers and speaker employers, attach confidence/evidence to edges, then calculate person × project × speaking-slot opportunities. This turns the joined screen from a mock into a defensible signal.</p></div></li>
+    </ol>
+  </section>
+
+  <footer>
+    Read-only analysis. No source sites were contacted during this review. Counts came from existing local captures; production integration was assessed from the executable Go, CloudFormation, and Svelte code in <code>hackathon-energy-ai</code>.
+  </footer>
+</div>
+</html>

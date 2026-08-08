@@ -6,8 +6,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../lambda"
 
-# Embed the built web app so the Lambda serves it same-origin (session
-# cookies require this). `make build` creates this output first; failing here
+# Embed the built web app so the Lambda serves the unified application from a
+# single artifact. `scripts/build.sh` creates this output first; failing here
 # prevents a deployable API artifact from silently containing only the
 # committed placeholder.
 if [ ! -f ../web/dist/index.html ]; then
@@ -23,7 +23,7 @@ touch internal/webapp/dist/.keep
 go vet ./...
 go test ./...
 
-for fn in api ingest; do
+for fn in api ingest fetch-dispatch fetch-worker; do
   echo "building $fn (linux/arm64)"
   CGO_ENABLED=0 GOOS=linux GOARCH=arm64 \
     go build -buildvcs=false -tags lambda.norpc -trimpath -ldflags='-s -w' \

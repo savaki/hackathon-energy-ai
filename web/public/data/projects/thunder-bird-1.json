@@ -1,0 +1,208 @@
+{
+  "data": {
+    "project": {
+      "id": "thunder-bird-1",
+      "name": "Thunder Bird 1 Gas",
+      "stage": {
+        "id": "fel-1",
+        "label": "FEL-1",
+        "shortLabel": "FEL-1",
+        "order": 1,
+        "color": "#cc9a5f"
+      },
+      "stageConfidence": 0.55,
+      "confidenceLabel": "Medium confidence",
+      "county": "Jack",
+      "state": "TX",
+      "capacityMW": 1272.8,
+      "techLabel": "Natural gas · combined cycle",
+      "queueId": "ERCOT 30INR0110",
+      "sourcesRefreshedAt": "Aug 8, 18:04 CT",
+      "identities": [
+        {
+          "name": "Kalnin Ventures, LLC",
+          "color": "#5289a0",
+          "systems": "ERCOT GIS"
+        },
+        {
+          "name": "BKV Corporation",
+          "color": "#c45a4a",
+          "systems": "CONFERENCE"
+        },
+        {
+          "name": "BKV Barnett, LLC / BKV Barnett II, LLC",
+          "color": "#4a9c6e",
+          "systems": "TCEQ"
+        }
+      ],
+      "matchSignals": [
+        "Kalnin Ventures is BKV's founding entity (Banpu Kalnin Ventures)",
+        "BKV Barnett gas position sits in adjacent Wise County",
+        "match flagged MEDIUM — needs a human eyeball"
+      ],
+      "stageEvidence": [
+        {
+          "polarity": "+",
+          "text": "appeared in the July 2026 GIS diff — a brand-new 1.27 GW entry.",
+          "occurredOn": "2026-07-01",
+          "reference": {
+            "label": "GIS Jul 2026 · 30INR0110",
+            "url": "https://www.ercot.com/gridinfo/resource"
+          }
+        },
+        {
+          "polarity": "+",
+          "text": "study phase “SS Started, FIS Started” — screening under way.",
+          "occurredOn": null,
+          "reference": null
+        },
+        {
+          "polarity": "-",
+          "text": "no IA, no air permits on file at TCEQ for the plant itself — everything upstream of FEL-2.",
+          "occurredOn": null,
+          "reference": null
+        }
+      ],
+      "events": [
+        {
+          "id": "tb-e1",
+          "occurredOn": "2025-10-24",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "BKV Barnett II permits Katie Lee Unit 3H Pad",
+          "summary": "Upstream gas activity in Wise County, one county over — the fuel position that would feed a Jack County plant.",
+          "asAlias": "BKV Barnett II, LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "TCEQ RN112308572",
+            "url": null
+          }
+        },
+        {
+          "id": "tb-e2",
+          "occurredOn": "2026-05-14",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "BKV Barnett permits Sewell Ranch B 1 Pad",
+          "summary": "More Barnett drilling under the BKV name — the gas-to-power thesis assembling in public records.",
+          "asAlias": "BKV Barnett, LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "TCEQ RN112449186",
+            "url": null
+          }
+        },
+        {
+          "id": "tb-e3",
+          "occurredOn": "2026-07-01",
+          "source": {
+            "id": "ERCOT",
+            "label": "ERCOT GIS",
+            "color": "#5289a0"
+          },
+          "title": "Thunder Bird 1 Gas appears in the queue: 1,272.8 MW",
+          "summary": "New entry 30INR0110 by Kalnin Ventures, LLC — gas combined cycle, Jack County, projected COD Jun 2030, no IA.",
+          "asAlias": "Kalnin Ventures, LLC",
+          "triggeredStage": "FEL-1",
+          "reference": {
+            "label": "GIS Jul 2026 · 30INR0110",
+            "url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD"
+          }
+        },
+        {
+          "id": "tb-e4",
+          "occurredOn": "2026-08-08",
+          "source": {
+            "id": "CONF",
+            "label": "CONFERENCE",
+            "color": "#c45a4a"
+          },
+          "title": "Chris Kalnin (CEO, BKV Corporation) confirmed at Gastech 2026",
+          "summary": "The founder whose name is on the interconnection request speaks in Milan Sep 14–17 — five weeks after this project surfaced.",
+          "asAlias": "BKV Corporation",
+          "triggeredStage": null,
+          "reference": {
+            "label": "Gastech 2026 agenda",
+            "url": "https://www.gastechevent.com"
+          }
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Developer",
+          "value": "Kalnin Ventures, LLC",
+          "note": "BKV Corporation founding entity",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 30INR0110",
+            "url": "https://www.ercot.com/gridinfo/resource"
+          }
+        },
+        {
+          "label": "Capacity",
+          "value": "1,272.8 MW",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 30INR0110",
+            "url": null
+          }
+        },
+        {
+          "label": "Target COD",
+          "value": "Jun 14, 2030",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "ERCOT 30INR0110",
+            "url": null
+          }
+        },
+        {
+          "label": "Fuel position",
+          "value": "BKV Barnett shale acreage",
+          "note": "active pad permits in Wise County, 2025–2026",
+          "provenance": "INFERRED",
+          "confidence": "MED",
+          "citation": {
+            "label": "TCEQ RN112449186 · RN112308572",
+            "url": null
+          }
+        },
+        {
+          "label": "Who to meet",
+          "value": "Chris Kalnin, CEO — Gastech 2026, Sep 14–17",
+          "note": "see /meet",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "Gastech 2026 speakers",
+            "url": "https://www.gastechevent.com"
+          }
+        }
+      ],
+      "stageHistory": [
+        {
+          "occurredOn": "2026-07-01",
+          "fromStage": "Concept",
+          "toStage": "FEL-1",
+          "trigger": "Queue entry 30INR0110 appears in Jul 2026 GIS",
+          "isCurrent": true
+        }
+      ],
+      "coordinate": {
+        "latitude": 33.2185,
+        "longitude": -98.1587
+      }
+    }
+  }
+}

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#eceae5; font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:#a87a58; } a:hover { color:#c4916a; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+</style>
+</helmet>
+
+<section style="display:flex; gap:64px; align-items:flex-start; padding:56px;">
+
+  <!-- ═══════════════ 1a · Dense register ═══════════════ -->
+  <div id="1a" style="flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; background:#2c2825; color:#f7f5f2; padding:3px 10px; border-radius:6px;">1a</span>
+      <span style="font-size:13px; color:#7a7268;">Dense register — two-line rows, score as a rail, reason as the second line</span>
+    </div>
+    <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:10px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.08); color:#2c2825;">
+      <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:0 32px; height:52px; display:flex; align-items:center; gap:12px;">
+        <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+        <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Candid</span>
+        <div style="width:1px; height:18px; background:rgba(0,0,0,0.1);"></div>
+        <span style="font-size:13px; color:#7a7268;">Events</span>
+        <span style="font-size:12px; color:#a39e96;">/</span>
+        <span style="font-size:13px; font-weight:500;">DTECH Data Centers &amp; AI</span>
+        <span style="margin-left:auto; display:flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;"><span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; animation:pulse 2.4s ease infinite;"></span>monitoring agenda · last crawl 2h ago</span>
+      </div>
+      <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:24px 32px; display:flex; align-items:flex-start; gap:40px;">
+        <div style="flex:1;">
+          <div style="font-size:23px; font-weight:600; letter-spacing:-0.02em;">DTECH Data Centers &amp; AI</div>
+          <div style="font-size:14px; color:#7a7268; margin-top:3px;">Sep 15–17, 2026 · Kay Bailey Hutchison Center, Dallas, TX</div>
+        </div>
+        <div style="display:flex; gap:36px; align-items:center;">
+          <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#a87a58;">39</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em;">days out</div></div>
+          <div style="width:1px; height:36px; background:rgba(0,0,0,0.08);"></div>
+          <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">214</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em;">speakers parsed</div></div>
+          <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#4a9c6e;">31</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em;">ICP fits ≥80</div></div>
+          <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">162</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em;">enriched</div></div>
+        </div>
+      </div>
+      <div style="background:#faf6f1; border-bottom:1px solid rgba(0,0,0,0.06); padding:10px 32px; display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">{{ thrLabel }} <span style="color:#a39e96;">▾</span></span>
+        <span style="font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Company type: All <span style="color:#a39e96;">▾</span></span>
+        <span style="font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Track: All <span style="color:#a39e96;">▾</span></span>
+        <span onClick="{{ toggleEnriched }}" style="{{ enrChipStyle }}" style-hover="border-color:#c4916a;">{{ enrChipLabel }}</span>
+        <span style="margin-left:auto; font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Sort: {{ sortLabel }} <span style="color:#a39e96;">▾</span></span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">showing {{ shown }} / 214</span>
+      </div>
+      <div style="background:#fff;">
+        <div style="display:grid; grid-template-columns:70px 250px 1fr 156px 128px 152px; gap:0 16px; padding:9px 32px; border-bottom:1px solid rgba(0,0,0,0.06); font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#a39e96;">
+          <div>Score</div><div>Speaker</div><div>Session</div><div>When</div><div>Enrichment</div><div></div>
+        </div>
+        <sc-for list="{{ speakers }}" as="s" hint-placeholder-count="8">
+          <div style="display:grid; grid-template-columns:70px 250px 1fr 156px 128px 152px; gap:2px 16px; padding:13px 32px 12px; border-bottom:1px solid rgba(0,0,0,0.05); align-items:start;" style-hover="background:rgba(196,145,106,0.04);">
+            <div style="grid-row:span 2;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:600;"><span style="{{ s.tint }}">{{ s.score }}</span></div>
+              <div style="width:44px; height:3px; border-radius:2px; background:rgba(0,0,0,0.07); margin-top:5px;"><div style="{{ s.barStyle }}"></div></div>
+            </div>
+            <div>
+              <div style="font-size:14px; font-weight:600; letter-spacing:-0.01em;">{{ s.name }}</div>
+              <div style="font-size:12px; color:#7a7268; margin-top:1px;">{{ s.title }} · {{ s.company }}</div>
+            </div>
+            <div>
+              <div style="font-size:13.5px; display:flex; align-items:baseline; gap:8px;">
+                <span style="{{ s.sessionTint }}">{{ s.session }}</span>
+                <sc-if value="{{ s.heatHot }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#a87a58; background:rgba(196,145,106,0.12); padding:2px 7px; border-radius:4px; white-space:nowrap;">hot topic</span></sc-if>
+                <sc-if value="{{ s.heatWarm }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#d4a057; background:rgba(212,160,87,0.12); padding:2px 7px; border-radius:4px; white-space:nowrap;">adjacent</span></sc-if>
+              </div>
+              <div style="font-size:11px; color:#a39e96; margin-top:1px;">{{ s.track }}</div>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268; padding-top:2px;">{{ s.time }}</div>
+            <div style="padding-top:1px;">
+              <sc-if value="{{ s.enriched }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:#4a9c6e;"><span style="width:6px; height:6px; border-radius:50%; background:#4a9c6e;"></span>Enriched</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:2px;">email · linkedin</div>
+              </sc-if>
+              <sc-if value="{{ s.pending }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:#d4a057;"><span style="width:6px; height:6px; border-radius:50%; background:#d4a057; animation:pulse 1.6s ease infinite;"></span>Enriching…</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:2px;">queued</div>
+              </sc-if>
+            </div>
+            <div><button onClick="{{ s.onAdd }}" style="{{ s.addStyle }}" style-hover="opacity:0.88;">{{ s.addLabel }}</button></div>
+            <div style="grid-column:2/-1; font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268; display:flex; gap:8px; align-items:baseline; margin-top:2px;"><span style="font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#a39e96; flex-shrink:0;">why</span><span>{{ s.reason }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 1b · Score-first cards ═══════════════ -->
+  <div id="1b" style="flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; background:#2c2825; color:#f7f5f2; padding:3px 10px; border-radius:6px;">1b</span>
+      <span style="font-size:13px; color:#7a7268;">Card list — score as a left block, reason as a labeled footer strip</span>
+    </div>
+    <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:10px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.08); color:#2c2825;">
+      <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:0 32px; height:52px; display:flex; align-items:center; gap:12px;">
+        <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+        <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Candid</span>
+        <div style="width:1px; height:18px; background:rgba(0,0,0,0.1);"></div>
+        <span style="font-size:13px; color:#7a7268;">Events</span>
+        <span style="font-size:12px; color:#a39e96;">/</span>
+        <span style="font-size:13px; font-weight:500;">DTECH Data Centers &amp; AI</span>
+        <span style="margin-left:auto; display:flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;"><span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; animation:pulse 2.4s ease infinite;"></span>monitoring agenda · last crawl 2h ago</span>
+      </div>
+      <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:24px 32px; display:flex; align-items:center; gap:24px;">
+        <div style="text-align:center; background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:12px 20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:#a87a58; line-height:1.1;">39</div>
+          <div style="font-size:10px; color:#a39e96; text-transform:uppercase; letter-spacing:0.06em;">days out</div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:23px; font-weight:600; letter-spacing:-0.02em;">DTECH Data Centers &amp; AI</div>
+          <div style="font-size:14px; color:#7a7268; margin-top:3px;">Sep 15–17, 2026 · Kay Bailey Hutchison Center, Dallas, TX</div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:10px 16px;"><span style="font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:600;">214</span><span style="font-size:12px; color:#a39e96;"> parsed</span></div>
+          <div style="background:rgba(74,156,110,0.08); border:1px solid rgba(74,156,110,0.15); border-radius:10px; padding:10px 16px;"><span style="font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:600; color:#4a9c6e;">31</span><span style="font-size:12px; color:#4a9c6e;"> ICP fits</span></div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:10px 16px;"><span style="font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:600;">162</span><span style="font-size:12px; color:#a39e96;"> enriched</span></div>
+        </div>
+      </div>
+      <div style="padding:14px 32px 10px; display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">{{ thrLabel }} <span style="color:#a39e96;">▾</span></span>
+        <span style="font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Company type: All <span style="color:#a39e96;">▾</span></span>
+        <span style="font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Track: All <span style="color:#a39e96;">▾</span></span>
+        <span onClick="{{ toggleEnriched }}" style="{{ enrChipStyle }}" style-hover="border-color:#c4916a;">{{ enrChipLabel }}</span>
+        <span style="margin-left:auto; font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Sort: {{ sortLabel }} <span style="color:#a39e96;">▾</span></span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">showing {{ shown }} / 214</span>
+      </div>
+      <div style="padding:6px 32px 32px; display:flex; flex-direction:column; gap:10px;">
+        <sc-for list="{{ speakers }}" as="s" hint-placeholder-count="6">
+          <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04); overflow:hidden;">
+            <div style="display:flex; align-items:center; gap:20px; padding:16px 20px;">
+              <div style="width:88px; flex-shrink:0; text-align:center; border-right:1px solid rgba(0,0,0,0.06); padding-right:20px;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:600; line-height:1;"><span style="{{ s.tint }}">{{ s.score }}</span></div>
+                <div style="font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-top:4px;"><span style="{{ s.tint }}">{{ s.bandLabel }}</span></div>
+                <div style="width:56px; height:3px; border-radius:2px; background:rgba(0,0,0,0.07); margin:6px auto 0;"><div style="{{ s.barStyle }}"></div></div>
+              </div>
+              <div style="width:290px; flex-shrink:0;">
+                <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">{{ s.name }}</div>
+                <div style="font-size:13px; color:#7a7268; margin-top:2px;">{{ s.title }}</div>
+                <div style="font-size:12px; color:#a39e96;">{{ s.company }}</div>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <sc-if value="{{ s.heatHot }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#fff; background:#c4916a; padding:3px 8px; border-radius:4px; white-space:nowrap;">hot topic</span></sc-if>
+                  <sc-if value="{{ s.heatWarm }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#d4a057; background:rgba(212,160,87,0.14); padding:3px 8px; border-radius:4px; white-space:nowrap;">adjacent</span></sc-if>
+                  <span style="font-size:14.5px; font-weight:500;"><span style="{{ s.sessionTint }}">{{ s.session }}</span></span>
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96; margin-top:4px;">{{ s.time }} · {{ s.track }}</div>
+              </div>
+              <div style="width:110px; flex-shrink:0;">
+                <sc-if value="{{ s.enriched }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:#4a9c6e;"><span style="width:6px; height:6px; border-radius:50%; background:#4a9c6e;"></span>Enriched</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:2px;">email · linkedin</div>
+                </sc-if>
+                <sc-if value="{{ s.pending }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:#d4a057;"><span style="width:6px; height:6px; border-radius:50%; background:#d4a057; animation:pulse 1.6s ease infinite;"></span>Enriching…</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:2px;">queued</div>
+                </sc-if>
+              </div>
+              <div style="flex-shrink:0;"><button onClick="{{ s.onAdd }}" style="{{ s.addStyle }}" style-hover="opacity:0.88;">{{ s.addLabel }}</button></div>
+            </div>
+            <div style="background:#faf6f1; border-top:1px solid rgba(0,0,0,0.05); padding:8px 20px; display:flex; gap:10px; align-items:baseline;">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#a87a58; flex-shrink:0;">why {{ s.score }}</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;">{{ s.reason }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 1c · Signal-first, banded ═══════════════ -->
+  <div id="1c" style="flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; background:#2c2825; color:#f7f5f2; padding:3px 10px; border-radius:6px;">1c</span>
+      <span style="font-size:13px; color:#7a7268;">Signal-first — session topic leads, roster grouped into score bands</span>
+    </div>
+    <div style="width:1440px; background:#f7f5f2; border:1px solid rgba(0,0,0,0.08); border-radius:10px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.08); color:#2c2825;">
+      <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:0 32px; height:52px; display:flex; align-items:center; gap:12px;">
+        <div style="width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58);"></div>
+        <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">Candid</span>
+        <div style="width:1px; height:18px; background:rgba(0,0,0,0.1);"></div>
+        <span style="font-size:13px; color:#7a7268;">Events</span>
+        <span style="font-size:12px; color:#a39e96;">/</span>
+        <span style="font-size:13px; font-weight:500;">DTECH Data Centers &amp; AI</span>
+        <span style="margin-left:auto; display:flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a7268;"><span style="width:7px; height:7px; border-radius:50%; background:#4a9c6e; animation:pulse 2.4s ease infinite;"></span>monitoring agenda · last crawl 2h ago</span>
+      </div>
+      <div style="background:#fff; border-bottom:1px solid rgba(0,0,0,0.06); padding:24px 32px; display:flex; align-items:flex-start; gap:40px;">
+        <div style="flex:1;">
+          <div style="font-size:23px; font-weight:600; letter-spacing:-0.02em;">DTECH Data Centers &amp; AI</div>
+          <div style="font-size:14px; color:#7a7268; margin-top:3px;">Sep 15–17, 2026 · Kay Bailey Hutchison Center, Dallas, TX · <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a87a58; font-weight:500;">T−39 days</span></div>
+        </div>
+        <div style="display:flex; gap:36px; align-items:center;">
+          <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">214</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em;">speakers parsed</div></div>
+          <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#4a9c6e;">31</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em;">ICP fits ≥80</div></div>
+          <div style="text-align:right;"><div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600;">162</div><div style="font-size:11px; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em;">enriched</div></div>
+        </div>
+      </div>
+      <div style="background:#faf6f1; border-bottom:1px solid rgba(0,0,0,0.06); padding:10px 32px; display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">{{ thrLabel }} <span style="color:#a39e96;">▾</span></span>
+        <span style="font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Company type: All <span style="color:#a39e96;">▾</span></span>
+        <span style="font-size:13px; font-weight:500; background:#fff; border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:5px 12px; cursor:pointer;">Track: All <span style="color:#a39e96;">▾</span></span>
+        <span onClick="{{ toggleEnriched }}" style="{{ enrChipStyle }}" style-hover="border-color:#c4916a;">{{ enrChipLabel }}</span>
+        <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">showing {{ shown }} / 214</span>
+      </div>
+      <div style="padding:8px 32px 36px;">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+          <div style="display:flex; align-items:center; gap:10px; margin:22px 0 10px;">
+            <span style="{{ g.dotStyle }}"></span>
+            <span style="font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;"><span style="{{ g.tint }}">{{ g.label }}</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#a39e96;">{{ g.count }}</span>
+            <div style="flex:1; height:1px; background:rgba(0,0,0,0.07);"></div>
+          </div>
+          <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:14px; box-shadow:0 1px 3px rgba(0,0,0,0.04); overflow:hidden;">
+            <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="4">
+              <div style="display:grid; grid-template-columns:1fr 350px 118px 150px; gap:0 24px; padding:14px 22px; border-bottom:1px solid rgba(0,0,0,0.05); align-items:start;" style-hover="background:rgba(196,145,106,0.04);">
+                <div style="min-width:0;">
+                  <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                    <span style="font-size:15px; font-weight:600; letter-spacing:-0.01em;"><span style="{{ s.sessionTint }}">{{ s.session }}</span></span>
+                    <sc-if value="{{ s.heatHot }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#fff; background:#c4916a; padding:2px 8px; border-radius:4px; white-space:nowrap; position:relative; top:-1px;">hot topic</span></sc-if>
+                    <sc-if value="{{ s.heatWarm }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:#d4a057; background:rgba(212,160,87,0.14); padding:2px 8px; border-radius:4px; white-space:nowrap; position:relative; top:-1px;">adjacent</span></sc-if>
+                  </div>
+                  <div style="font-size:13px; color:#2c2825; margin-top:4px;"><span style="font-weight:600;">{{ s.name }}</span><span style="color:#7a7268;"> — {{ s.title }}, {{ s.company }}</span></div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a39e96; margin-top:2px;">{{ s.time }} · {{ s.track }}</div>
+                </div>
+                <div style="display:flex; gap:10px; align-items:flex-start; padding-top:2px;">
+                  <span style="{{ s.scorePill }}">{{ s.score }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; line-height:1.55; color:#7a7268;">{{ s.reason }}</span>
+                </div>
+                <div style="padding-top:3px;">
+                  <sc-if value="{{ s.enriched }}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:#4a9c6e;"><span style="width:6px; height:6px; border-radius:50%; background:#4a9c6e;"></span>Enriched</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:2px;">email · linkedin</div>
+                  </sc-if>
+                  <sc-if value="{{ s.pending }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:#d4a057;"><span style="width:6px; height:6px; border-radius:50%; background:#d4a057; animation:pulse 1.6s ease infinite;"></span>Enriching…</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a39e96; margin-top:2px;">queued</div>
+                  </sc-if>
+                </div>
+                <div style="padding-top:2px;"><button onClick="{{ s.onAdd }}" style="{{ s.addStyle }}" style-hover="opacity:0.88;">{{ s.addLabel }}</button></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;scoreThreshold&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 30, &quot;min&quot;: 0, &quot;max&quot;: 100, &quot;step&quot;: 5, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Roster filters&quot;},
+  &quot;enrichedOnly&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Roster filters&quot;},
+  &quot;sortBy&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;ICP score&quot;, &quot;Session time&quot;], &quot;default&quot;: &quot;ICP score&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Roster filters&quot;}
+}">
+class Component extends DCLogic {
+  state = { added: {}, enrichedOnly: false };
+
+  data() {
+    return [
+      { id:'dw', name:'Dana Whitfield', title:'VP Engineering', company:'Crusoe Energy', session:'Powering AI Campuses Behind the Meter', time:'Sep 15 · 10:30 AM', track:'Data Center Power', score:94, heat:'hot', enriched:true, t:1,
+        reason:'Title match: VP Engineering · Session: BTM power for AI campuses — hot topic · Company: lean owner-operator' },
+      { id:'lc', name:'Luis Camacho', title:'VP, Project Delivery', company:'Prometheus Hyperscale', session:'Speed to Power: Compressing the Energization Timeline', time:'Sep 16 · 9:00 AM', track:'Project Delivery', score:91, heat:'hot', enriched:true, t:6,
+        reason:'Title match: VP Project Delivery · Session: speed-to-power delivery — hot topic · Company: developer, lean team' },
+      { id:'mo', name:'Marcus Osei', title:'Director of Project Delivery', company:'Aligned Data Centers', session:'Fast-Track Substations: 18 Months to Energization', time:'Sep 15 · 2:00 PM', track:'Project Delivery', score:89, heat:'hot', enriched:false, t:2,
+        reason:'Title match: Director, Project Delivery · Session: substation fast-tracking — hot topic · Company: owner-operator' },
+      { id:'pr', name:'Priya Raghavan', title:'Head of Development', company:'Silverpeak Power', session:'BTM Gas + Storage for Hyperscale Load', time:'Sep 16 · 11:15 AM', track:'Data Center Power', score:87, heat:'hot', enriched:true, t:7,
+        reason:'Title match: Head of Development · Session: BTM generation for hyperscale — hot topic · Company: energy developer' },
+      { id:'rn', name:'Rachel Nguyen', title:'VP Engineering', company:'Catalyze', session:'Onsite Generation for Industrial Loads', time:'Sep 17 · 9:45 AM', track:'Data Center Power', score:84, heat:'warm', enriched:true, t:10,
+        reason:'Title match: VP Engineering · Session: onsite generation — adjacent to BTM thesis · Company: owner-operator' },
+      { id:'sk', name:'Sarah Kessler', title:'Director of Engineering', company:'Rowan Digital Infrastructure', session:'Designing Power for 300MW+ Campuses', time:'Sep 15 · 4:15 PM', track:'Data Center Power', score:82, heat:'hot', enriched:false, t:3,
+        reason:'Title match: Director of Engineering · Session: 300MW+ campus power — hot topic · Company: developer' },
+      { id:'es', name:'Emily Sandoval', title:'Head of Development', company:'Longroad Energy', session:'Colocation Load: What Developers Get Wrong', time:'Sep 16 · 3:30 PM', track:'Development', score:78, heat:'warm', enriched:false, t:8,
+        reason:'Title match: Head of Development · Session: colocation load — adjacent topic · Company: energy developer' },
+      { id:'tb', name:'Tom Brandt', title:'VP, Engineering & Construction', company:'NextEra Energy Resources', session:'Utility-Scale Interconnection Queues in 2026', time:'Sep 15 · 11:45 AM', track:'Grid & Interconnection', score:71, heat:'warm', enriched:true, t:4,
+        reason:'Title match: VP E&C · Session: interconnection queues — adjacent · Company: utility-scale major, not lean' },
+      { id:'jm', name:'Jenna Malloy', title:'Chief Development Officer', company:'Bluestem Energy Partners', session:'The Future of Sustainable Energy', time:'Sep 17 · 1:00 PM', track:'Sustainability', score:58, heat:null, enriched:true, t:11,
+        reason:'Title adjacent: CDO, above ICP seniority · Session: generic sustainability panel · Company: energy developer' },
+      { id:'do', name:'David Okafor', title:'Sr. Manager, Grid Interconnection', company:'Duke Energy', session:'Grid Readiness for Large Loads', time:'Sep 16 · 10:00 AM', track:'Grid & Interconnection', score:44, heat:null, enriched:false, t:9,
+        reason:'Title below ICP: senior manager level · Session: grid readiness — adjacent · Company: regulated utility' },
+      { id:'gh', name:'Greg Halloran', title:'Director of Sustainability', company:'Iron Mountain Data Centers', session:'The Future of Sustainable Energy', time:'Sep 17 · 1:00 PM', track:'Sustainability', score:39, heat:null, enriched:true, t:12,
+        reason:'Title mismatch: sustainability, not delivery · Session: generic panel · Company: owner-operator (only match)' },
+      { id:'af', name:'Alan Fitch', title:'CEO', company:'GridUnity', session:'Software for the Modern Grid', time:'Sep 15 · 3:00 PM', track:'Grid & Interconnection', score:33, heat:null, enriched:false, t:5,
+        reason:'Title mismatch: CEO of software vendor · Session: grid software — off-profile · Company: not owner or developer' },
+    ];
+  }
+
+  renderVals() {
+    const thr = this.props.scoreThreshold ?? 30;
+    const enrOnly = this.state.enrichedOnly || (this.props.enrichedOnly ?? false);
+    const sortBy = this.props.sortBy ?? 'ICP score';
+    let list = this.data().filter(s => s.score >= thr && (!enrOnly || s.enriched));
+    list.sort(sortBy === 'Session time' ? (a,b) => a.t - b.t : (a,b) => b.score - a.score);
+
+    const color = s => s.score >= 80 ? '#4a9c6e' : s.score >= 60 ? '#d4a057' : '#a39e96';
+    const soft  = s => s.score >= 80 ? 'rgba(74,156,110,0.1)' : s.score >= 60 ? 'rgba(212,160,87,0.12)' : 'rgba(0,0,0,0.05)';
+    const band  = s => s.score >= 80 ? 'Strong fit' : s.score >= 60 ? 'Possible' : 'Low fit';
+
+    const speakers = list.map(s => {
+      const added = !!this.state.added[s.id];
+      const c = color(s);
+      return { ...s,
+        pending: !s.enriched,
+        heatHot: s.heat === 'hot',
+        heatWarm: s.heat === 'warm',
+        bandLabel: band(s),
+        tint: { color: c },
+        sessionTint: s.heat === 'hot' ? { color: '#a87a58' } : {},
+        barStyle: { width: s.score + '%', height: '3px', borderRadius: '2px', background: c },
+        scorePill: { fontFamily: "'JetBrains Mono',monospace", fontSize: '13px', fontWeight: 600, color: c, background: soft(s), padding: '2px 9px', borderRadius: '6px', flexShrink: 0 },
+        addLabel: added ? '✓ In sequence' : 'Add to sequence',
+        addStyle: added
+          ? { fontFamily: "'DM Sans',sans-serif", fontSize: '12px', fontWeight: 600, padding: '7px 13px', borderRadius: '8px', cursor: 'pointer', border: '1px solid rgba(74,156,110,0.3)', background: 'rgba(74,156,110,0.1)', color: '#4a9c6e', whiteSpace: 'nowrap' }
+          : { fontFamily: "'DM Sans',sans-serif", fontSize: '12px', fontWeight: 600, padding: '7px 13px', borderRadius: '8px', cursor: 'pointer', border: '1px solid #c4916a', background: '#c4916a', color: '#fff', whiteSpace: 'nowrap' },
+        onAdd: () => this.setState(st => ({ added: { ...st.added, [s.id]: !st.added[s.id] } })),
+      };
+    });
+
+    const mk = (label, c, items) => ({ label, count: items.length + (items.length === 1 ? ' speaker' : ' speakers'), items,
+      tint: { color: c }, dotStyle: { width: '8px', height: '8px', borderRadius: '50%', background: c, display: 'inline-block' } });
+    const groups = [
+      mk('Strong fit · 80+', '#4a9c6e', speakers.filter(s => s.score >= 80)),
+      mk('Worth a look · 60–79', '#d4a057', speakers.filter(s => s.score >= 60 && s.score < 80)),
+      mk('Below threshold', '#a39e96', speakers.filter(s => s.score < 60)),
+    ].filter(g => g.items.length > 0);
+
+    return {
+      speakers, groups,
+      shown: speakers.length,
+      thrLabel: 'Score ≥ ' + thr,
+      sortLabel: sortBy,
+      enrChipLabel: enrOnly ? '✓ Enriched only' : 'Enriched only',
+      enrChipStyle: enrOnly
+        ? { fontSize: '13px', fontWeight: 500, background: 'rgba(74,156,110,0.1)', border: '1px solid rgba(74,156,110,0.3)', color: '#4a9c6e', borderRadius: '8px', padding: '5px 12px', cursor: 'pointer' }
+        : { fontSize: '13px', fontWeight: 500, background: '#fff', border: '1px solid rgba(0,0,0,0.1)', color: '#7a7268', borderRadius: '8px', padding: '5px 12px', cursor: 'pointer' },
+      toggleEnriched: () => this.setState(st => ({ enrichedOnly: !st.enrichedOnly })),
+    };
+  }
+}
+</script>
+</body>
+</html>

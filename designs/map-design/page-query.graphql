@@ -1,0 +1,134 @@
+query TxRadarPage(
+  $pageId: ID! = "tx-radar"
+  $lensId: ID
+  $stageId: ID
+  $includeProjects: Boolean! = false
+) {
+  radarPage(id: $pageId) {
+    schemaVersion
+    generatedAt
+    freshnessWindowDays
+
+    page {
+      id
+      title
+      subtitle
+      defaultLensId
+      scheduleUrl
+    }
+
+    map {
+      center {
+        longitude
+        latitude
+      }
+      zoom
+      pitch
+      styleUrl
+    }
+
+    stages {
+      id
+      label
+      shortLabel
+      order
+      color
+    }
+
+    sources {
+      id
+      label
+      color
+      homepageUrl
+    }
+
+    projectTypes {
+      id
+      label
+    }
+
+    lenses {
+      id
+      label
+      projectTypeIds
+    }
+
+    summary(filter: { lensId: $lensId, stageId: $stageId }) {
+      projectCount
+      totalCapacityMW
+      preFeedCount
+      newProjectCount
+      lastSuccessfulSyncAt
+    }
+
+    stageBuckets(filter: { lensId: $lensId }) {
+      stage {
+        id
+        label
+        shortLabel
+        order
+        color
+      }
+      projectCount
+      newProjectCount
+      totalCapacityMW
+      averageConfidence
+    }
+
+    projects(
+      filter: { lensId: $lensId, stageId: $stageId }
+      orderBy: CAPACITY_DESC
+    ) @include(if: $includeProjects) {
+      id
+      name
+      aliases
+      capacityMW
+      stageConfidence
+      latestActivityAt
+      isNew
+
+      projectType {
+        id
+        label
+      }
+
+      stage {
+        id
+        label
+        shortLabel
+        order
+        color
+      }
+
+      location {
+        county
+        state
+        postalCode
+        coordinate {
+          longitude
+          latitude
+        }
+      }
+
+      events {
+        id
+        occurredOn
+        title
+        summary
+        confidence
+        source {
+          id
+          label
+          color
+        }
+        reference {
+          label
+          url
+          documentId
+          mimeType
+          publishedAt
+        }
+      }
+    }
+  }
+}

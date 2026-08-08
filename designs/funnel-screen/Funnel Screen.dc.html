@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#eae6e0; font-family:'DM Sans',-apple-system,sans-serif; color:#2c2825; -webkit-font-smoothing:antialiased; }
+  a { color:#a87a58; } a:hover { color:#c4916a; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+</style>
+</helmet>
+<section style="display:flex;gap:72px;padding:56px;align-items:flex-start;">
+
+  <!-- ═══════════ 1a · Classic funnel ═══════════ -->
+  <div id="1a" style="flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <span style="display:inline-flex;padding:3px 11px;border-radius:7px;background:#2c2825;color:#ffffff;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;">1a</span>
+      <span style="font-size:14px;font-weight:600;color:#2c2825;">Classic funnel</span>
+      <span style="font-size:13px;color:#7a7268;">filter by conference · leak wedges between bars</span>
+    </div>
+    <div data-screen-label="1a Classic funnel" style="width:1440px;background:#f7f5f2;border-radius:16px;border:1px solid rgba(0,0,0,0.08);box-shadow:0 24px 60px rgba(0,0,0,0.10);overflow:hidden;">
+      <div style="height:56px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:14px;padding:0 28px;">
+        <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58);flex-shrink:0;"></div>
+        <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;">Candid <span style="font-weight:500;color:#a39e96;">Origination</span></div>
+        <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);"></div>
+        <div style="display:flex;gap:4px;">
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Signals</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">People</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Sequences</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#a87a58;font-weight:600;background:rgba(196,145,106,0.12);">Funnel</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Conferences</div>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
+          <div style="display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#4a9c6e;"><span style="width:7px;height:7px;border-radius:50%;background:#4a9c6e;animation:pulse 2s ease-in-out infinite;"></span>LIVE · synced 2m ago</div>
+          <div style="font-size:12.5px;border:1px solid rgba(0,0,0,0.1);border-radius:8px;padding:5px 12px;background:#ffffff;font-weight:500;">Aug 1 – 31, 2026 ▾</div>
+        </div>
+      </div>
+      <div style="padding:26px 36px 36px;">
+        <div style="display:flex;align-items:flex-end;gap:16px;">
+          <div>
+            <div style="font-size:20px;font-weight:600;letter-spacing:-0.02em;">Origination funnel</div>
+            <div style="font-size:13.5px;color:#7a7268;margin-top:3px;">128 people tracked across 3 conferences · Identified → Conversation booked</div>
+          </div>
+          <sc-if value="{{ showD }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;background:rgba(74,156,110,0.08);border-radius:8px;padding:5px 12px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#2c2825;">4.7%</span>
+              <span style="font-size:12px;color:#7a7268;">end-to-end</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#4a9c6e;">▲ +2.0pt vs Jul</span>
+            </div>
+          </sc-if>
+          <div style="margin-left:auto;display:flex;gap:2px;background:rgba(0,0,0,0.045);border-radius:9px;padding:3px;">
+            <sc-for list="{{ aChips }}" as="ch" hint-placeholder-count="4">
+              <div onClick="{{ ch.sel }}" style="padding:6px 13px;border-radius:7px;font-size:12.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;color:{{ ch.css }};background:{{ ch.bg }};box-shadow:{{ ch.sh }};">
+                <sc-if value="{{ ch.dot }}" hint-placeholder-val="{{ true }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ ch.dot }};"></span></sc-if>
+                {{ ch.label }}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:22px;margin-top:22px;align-items:start;">
+          <div>
+            <div style="background:#ffffff;border:1px solid rgba(0,0,0,0.06);border-radius:14px;padding:26px 28px 22px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <sc-for list="{{ aRows }}" as="r" hint-placeholder-count="7">
+                <div>
+                  <div style="display:grid;grid-template-columns:158px 1fr 148px;align-items:center;gap:18px;">
+                    <div style="text-align:right;font-size:13px;font-weight:500;color:#7a7268;">{{ r.name }}</div>
+                    <div>
+                      <div onClick="{{ r.sel }}" style-hover="filter:brightness(1.06);" style="margin:0 auto;width:{{ r.pct }}%;min-width:36px;height:44px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:{{ r.barBg }};box-shadow:{{ r.ring }};transition:box-shadow 0.12s ease;">
+                        <span style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:#ffffff;">{{ r.count }}</span>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:1px;">
+                      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#2c2825;">{{ r.conv }}</span>
+                      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:{{ r.convDCol }};">{{ r.convD }}</span>
+                    </div>
+                  </div>
+                  <sc-if value="{{ r.drop }}" hint-placeholder-val="{{ true }}">
+                    <div style="display:grid;grid-template-columns:158px 1fr 148px;align-items:center;gap:18px;height:30px;">
+                      <div></div>
+                      <div><div style="margin:0 auto;width:{{ r.pct }}%;min-width:36px;height:30px;clip-path:{{ r.drop.clip }};background:{{ r.drop.bg }};"></div></div>
+                      <div style="display:flex;align-items:center;gap:7px;">
+                        <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:{{ r.drop.col }};">{{ r.drop.lost }} · {{ r.drop.pct }}</span>
+                        <sc-if value="{{ r.drop.worst }}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#c45a4a;background:rgba(196,90,74,0.10);border-radius:4px;padding:1px 6px;">worst leak</span></sc-if>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <div style="margin-top:12px;font-size:12px;color:#a39e96;">Click any stage to inspect who's sitting in it</div>
+            </div>
+            <div style="background:#ffffff;border:1px solid rgba(0,0,0,0.06);border-radius:14px;padding:18px 24px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;margin-bottom:12px;">By conference — where each motion leaks</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ aMini }}" as="m" hint-placeholder-count="3">
+                  <div onClick="{{ m.sel }}" style-hover="background:rgba(0,0,0,0.02);" style="display:grid;grid-template-columns:130px 130px 60px 1fr;align-items:center;gap:16px;cursor:pointer;border-radius:8px;padding:5px 8px;">
+                    <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:50%;background:{{ m.color }};"></span><span style="font-size:13px;font-weight:600;">{{ m.id }}</span></div>
+                    <div style="display:flex;align-items:flex-end;gap:4px;height:28px;">
+                      <sc-for list="{{ m.bars }}" as="b" hint-placeholder-count="7">
+                        <div style="width:11px;border-radius:2px 2px 0 0;background:{{ m.color }};opacity:0.75;height:{{ b.h }}px;"></div>
+                      </sc-for>
+                    </div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#7a7268;">{{ m.total }}</div>
+                    <div style="font-size:12px;color:#7a7268;">worst leak: <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:#c45a4a;">{{ m.worst }}</span></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="background:#ffffff;border:1px solid rgba(0,0,0,0.06);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,0.04);overflow:hidden;">
+            <div style="padding:16px 20px 14px;border-bottom:1px solid rgba(0,0,0,0.06);background:#faf6f1;">
+              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">At stage</div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:3px;">
+                <span style="font-size:16px;font-weight:600;">{{ aPanel.name }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#7a7268;">{{ aPanel.count }} people</span>
+              </div>
+              <div style="display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:10px;">
+                <sc-for list="{{ aPanel.mix }}" as="mx" hint-placeholder-count="3">
+                  <div style="background:{{ mx.color }};width:{{ mx.w }}%;"></div>
+                </sc-for>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:7px;">
+                <sc-for list="{{ aPanel.mix }}" as="mx" hint-placeholder-count="3">
+                  <span style="font-size:10.5px;color:#7a7268;display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:50%;background:{{ mx.color }};"></span>{{ mx.label }} {{ mx.n }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="padding:8px 10px;">
+              <sc-for list="{{ aPanel.people }}" as="p" hint-placeholder-count="5">
+                <div style-hover="background:rgba(0,0,0,0.02);" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;cursor:pointer;">
+                  <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:{{ p.col }};background:{{ p.col }}22;">{{ p.init }}</div>
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:13px;font-weight:600;">{{ p.n }}</div>
+                    <div style="font-size:11.5px;color:#7a7268;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.t }}</div>
+                  </div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268;background:rgba(0,0,0,0.04);border-radius:5px;padding:2px 7px;flex-shrink:0;">{{ p.d }}</span>
+                </div>
+              </sc-for>
+              <div style="padding:10px 10px 8px;font-size:12.5px;font-weight:500;"><a href="#1a" style="text-decoration:none;">View all {{ aPanel.count }} in People →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 1b · Stage columns ═══════════ -->
+  <div id="1b" style="flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <span style="display:inline-flex;padding:3px 11px;border-radius:7px;background:#2c2825;color:#ffffff;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;">1b</span>
+      <span style="font-size:14px;font-weight:600;">Stage columns</span>
+      <span style="font-size:13px;color:#7a7268;">conference stack always visible · drill-down expands below</span>
+    </div>
+    <div data-screen-label="1b Stage columns" style="width:1440px;background:#f7f5f2;border-radius:16px;border:1px solid rgba(0,0,0,0.08);box-shadow:0 24px 60px rgba(0,0,0,0.10);overflow:hidden;">
+      <div style="height:56px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:14px;padding:0 28px;">
+        <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58);flex-shrink:0;"></div>
+        <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;">Candid <span style="font-weight:500;color:#a39e96;">Origination</span></div>
+        <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);"></div>
+        <div style="display:flex;gap:4px;">
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Signals</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">People</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Sequences</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#a87a58;font-weight:600;background:rgba(196,145,106,0.12);">Funnel</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Conferences</div>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
+          <div style="display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#4a9c6e;"><span style="width:7px;height:7px;border-radius:50%;background:#4a9c6e;animation:pulse 2s ease-in-out infinite;"></span>LIVE · synced 2m ago</div>
+          <div style="font-size:12.5px;border:1px solid rgba(0,0,0,0.1);border-radius:8px;padding:5px 12px;background:#ffffff;font-weight:500;">Aug 1 – 31, 2026 ▾</div>
+        </div>
+      </div>
+      <div style="padding:26px 36px 36px;">
+        <div style="display:flex;align-items:flex-end;gap:16px;">
+          <div>
+            <div style="font-size:20px;font-weight:600;letter-spacing:-0.02em;">Origination funnel</div>
+            <div style="font-size:13.5px;color:#7a7268;margin-top:3px;">128 people tracked · stacked by conference</div>
+          </div>
+          <sc-if value="{{ showD }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;background:rgba(74,156,110,0.08);border-radius:8px;padding:5px 12px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;">4.7%</span>
+              <span style="font-size:12px;color:#7a7268;">end-to-end</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#4a9c6e;">▲ +2.0pt vs Jul</span>
+            </div>
+          </sc-if>
+          <div style="margin-left:auto;display:flex;gap:16px;align-items:center;">
+            <sc-for list="{{ legend }}" as="lg" hint-placeholder-count="3">
+              <span style="font-size:12.5px;color:#7a7268;display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:{{ lg.color }};"></span>{{ lg.id }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;align-items:stretch;margin-top:24px;">
+          <sc-for list="{{ bCols }}" as="col" hint-placeholder-count="7">
+            <div style="display:flex;flex:1;min-width:0;">
+              <div onClick="{{ col.sel }}" style-hover="border-color:#c4916a;" style="flex:1;min-width:0;background:#ffffff;border:1.5px solid {{ col.border }};border-radius:12px;padding:14px 13px 13px;cursor:pointer;box-shadow:{{ col.sh }};transition:all 0.12s ease;">
+                <div style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#a39e96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ col.full }}</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;line-height:1.15;margin-top:4px;">{{ col.count }}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:4px;height:18px;">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#a87a58;background:rgba(196,145,106,0.12);border-radius:4px;padding:1px 6px;">{{ col.conv }}</span>
+                </div>
+                <div style="position:relative;height:150px;margin-top:12px;background:#faf6f1;border-radius:6px;overflow:hidden;">
+                  <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column-reverse;">
+                    <sc-for list="{{ col.segs }}" as="sg" hint-placeholder-count="3">
+                      <div style="background:{{ sg.color }};height:{{ sg.h }}px;"></div>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a9c6e;margin-top:9px;height:13px;">{{ col.d }}</div>
+              </div>
+              <sc-if value="{{ col.conn }}" hint-placeholder-val="{{ true }}">
+                <div style="width:52px;flex-shrink:0;display:flex;flex-direction:column;">
+                  <div style="height:96px;"></div>
+                  <div style="position:relative;height:150px;">
+                    <div style="position:absolute;inset:0;background:rgba(196,145,106,0.18);clip-path:polygon(0% {{ col.conn.prevTop }}%,100% {{ col.conn.nextTop }}%,100% 100%,0% 100%);"></div>
+                    <div style="position:absolute;inset:0;background:rgba(196,90,74,0.13);clip-path:polygon(0% {{ col.conn.prevTop }}%,100% {{ col.conn.prevTop }}%,100% {{ col.conn.nextTop }}%);"></div>
+                  </div>
+                  <div style="text-align:center;margin-top:8px;">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:{{ col.conn.col }};">{{ col.conn.lost }}</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:{{ col.conn.col }};">{{ col.conn.pct }}</div>
+                    <sc-if value="{{ col.conn.worst }}" hint-placeholder-val="{{ false }}"><div style="font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#c45a4a;margin-top:2px;">worst</div></sc-if>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#ffffff;border:1px solid rgba(0,0,0,0.06);border-radius:14px;margin-top:22px;box-shadow:0 1px 3px rgba(0,0,0,0.04);overflow:hidden;">
+          <div style="padding:14px 22px;border-bottom:1px solid rgba(0,0,0,0.06);background:#faf6f1;display:flex;align-items:baseline;gap:10px;">
+            <span style="font-size:14.5px;font-weight:600;">People at {{ bPanel.name }}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#7a7268;">{{ bPanel.count }} total · sorted by days at stage</span>
+            <span style="margin-left:auto;font-size:12.5px;font-weight:500;"><a href="#1b" style="text-decoration:none;">Open in People →</a></span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:16px 22px 20px;">
+            <sc-for list="{{ bPanel.people }}" as="p" hint-placeholder-count="5">
+              <div style-hover="border-color:#c4916a;" style="border:1px solid rgba(0,0,0,0.07);border-radius:10px;padding:12px;cursor:pointer;transition:border-color 0.12s ease;">
+                <div style="display:flex;align-items:center;gap:9px;">
+                  <div style="width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;color:{{ p.col }};background:{{ p.col }}22;">{{ p.init }}</div>
+                  <div style="font-size:13px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.n }}</div>
+                </div>
+                <div style="font-size:11.5px;color:#7a7268;margin-top:8px;line-height:1.35;min-height:31px;">{{ p.t }}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:9px;">
+                  <span style="width:7px;height:7px;border-radius:50%;background:{{ p.col }};"></span>
+                  <span style="font-size:10.5px;color:#7a7268;">{{ p.conf }}</span>
+                  <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268;background:rgba(0,0,0,0.04);border-radius:5px;padding:2px 7px;">{{ p.d }} at stage</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 1c · Flow ═══════════ -->
+  <div id="1c" style="flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <span style="display:inline-flex;padding:3px 11px;border-radius:7px;background:#2c2825;color:#ffffff;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;">1c</span>
+      <span style="font-size:14px;font-weight:600;">Flow</span>
+      <span style="font-size:13px;color:#7a7268;">conference ribbons through stages · leaks drip out</span>
+    </div>
+    <div data-screen-label="1c Flow" style="width:1440px;background:#f7f5f2;border-radius:16px;border:1px solid rgba(0,0,0,0.08);box-shadow:0 24px 60px rgba(0,0,0,0.10);overflow:hidden;">
+      <div style="height:56px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:14px;padding:0 28px;">
+        <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58);flex-shrink:0;"></div>
+        <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;">Candid <span style="font-weight:500;color:#a39e96;">Origination</span></div>
+        <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);"></div>
+        <div style="display:flex;gap:4px;">
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Signals</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">People</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Sequences</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#a87a58;font-weight:600;background:rgba(196,145,106,0.12);">Funnel</div>
+          <div style="padding:6px 12px;border-radius:7px;font-size:13px;color:#7a7268;cursor:pointer;">Conferences</div>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
+          <div style="display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#4a9c6e;"><span style="width:7px;height:7px;border-radius:50%;background:#4a9c6e;animation:pulse 2s ease-in-out infinite;"></span>LIVE · synced 2m ago</div>
+          <div style="font-size:12.5px;border:1px solid rgba(0,0,0,0.1);border-radius:8px;padding:5px 12px;background:#ffffff;font-weight:500;">Aug 1 – 31, 2026 ▾</div>
+        </div>
+      </div>
+      <div style="padding:26px 36px 36px;">
+        <div style="display:flex;align-items:flex-end;gap:16px;">
+          <div>
+            <div style="font-size:20px;font-weight:600;letter-spacing:-0.02em;">Origination funnel</div>
+            <div style="font-size:13.5px;color:#7a7268;margin-top:3px;">128 people flowing toward booked conversations · red drips are drop-off</div>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:16px;align-items:center;">
+            <sc-for list="{{ legend }}" as="lg" hint-placeholder-count="3">
+              <span style="font-size:12.5px;color:#7a7268;display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:{{ lg.color }};"></span>{{ lg.id }}</span>
+            </sc-for>
+            <span style="font-size:12.5px;color:#7a7268;display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:rgba(196,90,74,0.35);"></span>drop-off</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:20px;align-items:start;">
+          <div style="background:#ffffff;border:1px solid rgba(0,0,0,0.06);border-radius:14px;padding:18px 8px 6px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+            <svg viewBox="0 0 1240 440" style="width:100%;height:auto;display:block;">
+              <sc-for list="{{ cLeaks }}" as="lk" hint-placeholder-count="6">
+                <g>
+                  <path d="{{ lk.d }}" style="fill:{{ lk.fill }};"></path>
+                  <text x="{{ lk.lx }}" y="{{ lk.ly }}" style="text-anchor:middle;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;fill:{{ lk.col }};">{{ lk.lost }}</text>
+                  <text x="{{ lk.lx }}" y="{{ lk.ly2 }}" style="text-anchor:middle;font-family:'JetBrains Mono',monospace;font-size:10px;fill:{{ lk.col }};">{{ lk.pct }}</text>
+                  <sc-if value="{{ lk.worst }}" hint-placeholder-val="{{ false }}">
+                    <text x="{{ lk.lx }}" y="{{ lk.ly3 }}" style="text-anchor:middle;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.05em;fill:#c45a4a;">WORST LEAK</text>
+                  </sc-if>
+                </g>
+              </sc-for>
+              <sc-for list="{{ cRibbons }}" as="rb" hint-placeholder-count="18">
+                <path d="{{ rb.d }}" style="fill:{{ rb.fill }};opacity:0.32;"></path>
+              </sc-for>
+              <sc-for list="{{ cNodes }}" as="n" hint-placeholder-count="7">
+                <g onClick="{{ n.sel }}" style="cursor:pointer;">
+                  <text x="{{ n.cx }}" y="20" style="text-anchor:middle;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;fill:#2c2825;">{{ n.label }}</text>
+                  <text x="{{ n.cx }}" y="40" style="text-anchor:middle;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;fill:#2c2825;">{{ n.count }}</text>
+                  <text x="{{ n.cx }}" y="55" style="text-anchor:middle;font-family:'JetBrains Mono',monospace;font-size:10.5px;fill:#a87a58;">{{ n.conv }}</text>
+                  <sc-for list="{{ n.segs }}" as="sg" hint-placeholder-count="3">
+                    <rect x="{{ sg.x }}" y="{{ sg.y }}" width="16" height="{{ sg.h }}" style="fill:{{ sg.color }};"></rect>
+                  </sc-for>
+                  <sc-if value="{{ n.isSel }}" hint-placeholder-val="{{ false }}">
+                    <rect x="{{ n.ringX }}" y="{{ n.ringY }}" width="24" height="{{ n.ringH }}" rx="5" style="fill:none;stroke:#a87a58;stroke-width:1.5;"></rect>
+                  </sc-if>
+                  <rect x="{{ n.hitX }}" y="8" width="56" height="424" style="fill:transparent;"></rect>
+                </g>
+              </sc-for>
+            </svg>
+            <div style="display:flex;align-items:center;gap:18px;border-top:1px solid rgba(0,0,0,0.06);margin:6px 18px 0;padding:14px 4px;">
+              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">End-to-end conversion · Mar – Aug</div>
+              <svg viewBox="0 0 240 56" style="width:240px;height:56px;">
+                <polyline points="{{ trendPts }}" style="fill:none;stroke:#a87a58;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;"></polyline>
+                <circle cx="{{ trendCx }}" cy="{{ trendCy }}" r="3.5" style="fill:#a87a58;"></circle>
+              </svg>
+              <sc-if value="{{ showD }}" hint-placeholder-val="{{ true }}">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#4a9c6e;">4.7% ▲</span>
+                <span style="font-size:12px;color:#7a7268;">best month since tracking began — the leak is still Contacted → Replied</span>
+              </sc-if>
+            </div>
+          </div>
+          <div style="background:#ffffff;border:1px solid rgba(0,0,0,0.06);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,0.04);overflow:hidden;">
+            <div style="padding:16px 20px 14px;border-bottom:1px solid rgba(0,0,0,0.06);background:#faf6f1;">
+              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;">At stage</div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:3px;">
+                <span style="font-size:16px;font-weight:600;">{{ cPanel.name }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#7a7268;">{{ cPanel.count }} people</span>
+              </div>
+            </div>
+            <div style="padding:8px 10px;">
+              <sc-for list="{{ cPanel.people }}" as="p" hint-placeholder-count="5">
+                <div style-hover="background:rgba(0,0,0,0.02);" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;cursor:pointer;">
+                  <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:{{ p.col }};background:{{ p.col }}22;">{{ p.init }}</div>
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:13px;font-weight:600;">{{ p.n }}</div>
+                    <div style="font-size:11.5px;color:#7a7268;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.t }}</div>
+                  </div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7268;background:rgba(0,0,0,0.04);border-radius:5px;padding:2px 7px;flex-shrink:0;">{{ p.d }}</span>
+                </div>
+              </sc-for>
+              <div style="padding:10px 10px 8px;font-size:12.5px;font-weight:500;"><a href="#1c" style="text-decoration:none;">View all {{ cPanel.count }} in People →</a></div>
+              <div style="padding:0 10px 12px;font-size:11.5px;color:#a39e96;">Click a stage column in the flow to switch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showDeltas&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Display&quot;,&quot;description&quot;:&quot;Show vs-last-month trend deltas&quot;},&quot;highlightWorstLeak&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Display&quot;,&quot;description&quot;:&quot;Flag the biggest drop-off in red&quot;}}">
+class Component extends DCLogic {
+  state = { aConf: 'all', aStage: 2, bStage: 2, cStage: 3 };
+  renderVals() {
+    const showD = this.props.showDeltas ?? true;
+    const hi = this.props.highlightWorstLeak ?? true;
+    const S = ['Identified','Contacted','Replied','Meeting scheduled','Met at event','Follow-up sent','Conversation booked'];
+    const SHORT = ['Identified','Contacted','Replied','Meeting','Met','Follow-up','Booked'];
+    const C = { all:[128,96,31,14,11,11,6], DTECH:[54,42,15,7,6,6,4], POWERGEN:[46,35,10,4,3,3,1], CERAWeek:[28,19,6,3,2,2,1] };
+    const LAST = [112,81,22,9,7,7,3];
+    const CONF = [{id:'DTECH',color:'#c4916a'},{id:'POWERGEN',color:'#5289a0'},{id:'CERAWeek',color:'#4a9c6e'}];
+    const CCOL = {DTECH:'#c4916a',POWERGEN:'#5289a0',CERAWeek:'#4a9c6e'};
+    const POOL = [
+      ['Dana Whitfield','Dir. Grid Modernization','Oncor','DTECH'],
+      ['Marcus Osei','VP Transmission Planning','AEP','POWERGEN'],
+      ['Priya Raghavan','Principal Engineer, Substations','NextEra Energy','CERAWeek'],
+      ['Tom Kaczmarek','Sr. Manager, Protection & Control','Xcel Energy','DTECH'],
+      ['Elena Vasquez','Head of Interconnection','Invenergy','POWERGEN'],
+      ['Robert Lindqvist','Chief Engineer, T&D','Duke Energy','DTECH'],
+      ['Aisha Bello','Dir. Capital Projects','Dominion Energy','CERAWeek'],
+      ['Greg Tanaka','VP Asset Management','Sempra Infrastructure','POWERGEN'],
+      ['Marta Silva','Grid Planning Lead','National Grid','DTECH'],
+      ['Chen Wei','Dir. System Operations','Entergy','CERAWeek'],
+      ['Sofia Marchetti','VP Engineering','Grid United','DTECH'],
+      ['James Okafor','Sr. Dir. Transmission Dev.','Pattern Energy','POWERGEN'],
+    ];
+    const peopleFor = (si) => {
+      const out = [];
+      for (let k = 0; k < 5; k++) {
+        const p = POOL[(si * 3 + k) % POOL.length];
+        out.push({ n: p[0], t: p[1] + ', ' + p[2], conf: p[3], col: CCOL[p[3]],
+          init: p[0].split(' ').map(w => w[0]).join(''), d: ((k * 3 + si * 2) % 11 + 1) + 'd' });
+      }
+      return out;
+    };
+    const conv = (arr, i) => i === 0 ? null : Math.round(arr[i] / arr[i-1] * 100);
+    const worstIdx = (arr) => { let wi = 0, wp = 0; for (let i = 0; i < arr.length - 1; i++) { const p = (arr[i] - arr[i+1]) / arr[i]; if (p > wp) { wp = p; wi = i; } } return wi; };
+    const convD = S.map((_, i) => i === 0 ? null : Math.round(C.all[i]/C.all[i-1]*100) - Math.round(LAST[i]/LAST[i-1]*100));
+
+    // — 1a —
+    const aConf = this.state.aConf, aArr = C[aConf], aBase = aArr[0], aW = worstIdx(aArr);
+    const aRows = aArr.map((c, i) => {
+      const isSel = this.state.aStage === i;
+      const next = aArr[i+1], hasDrop = i < 6;
+      const ratio = hasDrop ? next / c * 100 : 0;
+      const lost = hasDrop ? c - next : 0;
+      const isWorst = hi && hasDrop && i === aW;
+      return {
+        name: S[i], count: c, pct: Math.max(c / aBase * 100, 3.2),
+        conv: i === 0 ? '—' : conv(aArr, i) + '%',
+        convD: (showD && aConf === 'all' && i > 0 && convD[i] !== 0) ? ((convD[i] > 0 ? '▲ +' : '▼ ') + convD[i] + 'pt vs Jul') : '',
+        convDCol: (convD[i] || 0) > 0 ? '#4a9c6e' : '#c45a4a',
+        isSel, sel: () => this.setState({ aStage: i }),
+        barBg: isSel ? 'linear-gradient(180deg,#b3835f,#a87a58)' : 'linear-gradient(180deg,#cd9d77,#c4916a)',
+        ring: isSel ? '0 0 0 2px #ffffff,0 0 0 4px #a87a58' : '0 1px 2px rgba(0,0,0,0.08)',
+        drop: hasDrop ? { lost: '−' + lost, pct: Math.round(lost / c * 100) + '%',
+          clip: 'polygon(0% 0%,100% 0%,' + (50 + ratio/2) + '% 100%,' + (50 - ratio/2) + '% 100%)',
+          bg: isWorst ? 'rgba(196,90,74,0.18)' : 'rgba(196,90,74,0.07)',
+          col: isWorst ? '#c45a4a' : '#b08a7e', worst: isWorst } : null,
+      };
+    });
+    const aChips = [{id:'all',label:'All conferences'}].concat(CONF.map(c => ({id:c.id,label:c.id}))).map(c => ({
+      label: c.label, dot: c.id === 'all' ? null : CCOL[c.id],
+      css: aConf === c.id ? '#2c2825' : '#7a7268',
+      bg: aConf === c.id ? '#ffffff' : 'transparent',
+      sh: aConf === c.id ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+      sel: () => this.setState({ aConf: c.id }),
+    }));
+    const aMini = CONF.map(cf => {
+      const arr = C[cf.id], wi = worstIdx(arr);
+      const wp = Math.round((arr[wi] - arr[wi+1]) / arr[wi] * 100);
+      return { id: cf.id, color: cf.color, total: arr[0],
+        bars: arr.map(v => ({ h: Math.max(v / arr[0] * 26, 2) })),
+        worst: SHORT[wi] + ' → ' + SHORT[wi+1] + ' (−' + wp + '%)',
+        sel: () => this.setState({ aConf: cf.id }) };
+    });
+    const aSt = this.state.aStage;
+    const aPanel = { name: S[aSt], count: aArr[aSt], people: peopleFor(aSt),
+      mix: CONF.map(cf => ({ color: cf.color, w: C[cf.id][aSt] / C.all[aSt] * 100, label: cf.id, n: C[cf.id][aSt] })) };
+
+    // — 1b —
+    const all = C.all, bW = worstIdx(all);
+    const bCols = all.map((c, i) => {
+      const isSel = this.state.bStage === i;
+      return { name: SHORT[i], full: S[i], count: c,
+        conv: i === 0 ? 'baseline' : conv(all, i) + '% from prev',
+        d: showD ? ('▲ +' + (c - LAST[i]) + ' vs Jul') : '',
+        segs: CONF.map(cf => ({ color: cf.color, h: Math.max(C[cf.id][i] / 128 * 150, 2) })),
+        isSel, sel: () => this.setState({ bStage: i }),
+        border: isSel ? '#a87a58' : 'rgba(0,0,0,0.07)',
+        sh: isSel ? '0 6px 16px rgba(168,122,88,0.18)' : '0 1px 3px rgba(0,0,0,0.04)',
+        conn: i < 6 ? { prevTop: (1 - c/128) * 100, nextTop: (1 - all[i+1]/128) * 100,
+          lost: '−' + (c - all[i+1]), pct: Math.round((c - all[i+1]) / c * 100) + '%',
+          worst: hi && i === bW, col: (hi && i === bW) ? '#c45a4a' : '#a39e96' } : null };
+    });
+    const bSel = this.state.bStage;
+    const bPanel = { name: S[bSel], count: all[bSel], people: peopleFor(bSel) };
+
+    // — 1c —
+    const topY = 66, scale = 270 / 128, nodeW = 16, X = i => 24 + i * 196;
+    const segTop = (i, cfId) => { let y = topY; for (const c2 of CONF) { if (c2.id === cfId) break; y += C[c2.id][i] * scale; } return y; };
+    const cW = worstIdx(all);
+    const cNodes = all.map((c, i) => {
+      let y = topY;
+      const segs = CONF.map(cf => { const h = Math.max(C[cf.id][i] * scale, 1.5); const s = { y, h, color: cf.color, x: X(i) }; y += h; return s; });
+      return { x: X(i), cx: X(i) + 8, hitX: X(i) - 20, label: SHORT[i], count: c,
+        conv: i === 0 ? '' : conv(all, i) + '%', segs,
+        isSel: this.state.cStage === i, sel: () => this.setState({ cStage: i }),
+        ringX: X(i) - 4, ringY: topY - 4, ringH: (y - topY) + 8 };
+    });
+    const cRibbons = [], cLeaks = [];
+    for (let i = 0; i < 6; i++) {
+      const x1 = X(i) + nodeW, x2 = X(i+1), mid = (x1 + x2) / 2;
+      CONF.forEach(cf => {
+        const hN = C[cf.id][i+1] * scale; if (hN < 0.8) return;
+        const sT = segTop(i, cf.id), tT = segTop(i+1, cf.id);
+        cRibbons.push({ fill: cf.color,
+          d: 'M' + x1 + ',' + sT + ' C' + mid + ',' + sT + ' ' + mid + ',' + tT + ' ' + x2 + ',' + tT +
+             ' L' + x2 + ',' + (tT + hN) + ' C' + mid + ',' + (tT + hN) + ' ' + mid + ',' + (sT + hN) + ' ' + x1 + ',' + (sT + hN) + ' Z' });
+      });
+      const lost = all[i] - all[i+1];
+      if (lost > 0) {
+        const yA = topY + all[i+1] * scale, yB = topY + all[i] * scale;
+        const tipX = x1 + 64, tipY = Math.min(392, yB + 64 + lost * 0.35);
+        const worst = hi && i === cW;
+        cLeaks.push({ worst, fill: worst ? 'rgba(196,90,74,0.30)' : 'rgba(196,90,74,0.13)',
+          d: 'M' + x1 + ',' + yA + ' C' + (x1+30) + ',' + (yA+4) + ' ' + tipX + ',' + (yA+22) + ' ' + tipX + ',' + tipY +
+             ' L' + (tipX-11) + ',' + tipY + ' C' + (tipX-24) + ',' + (yA+26) + ' ' + (x1+16) + ',' + (yB+2) + ' ' + x1 + ',' + yB + ' Z',
+          lx: tipX - 5, ly: tipY + 16, ly2: tipY + 30, ly3: tipY + 43,
+          lost: '−' + lost, pct: '−' + Math.round(lost / all[i] * 100) + '%',
+          col: worst ? '#c45a4a' : '#b08a7e' });
+      }
+    }
+    const trendVals = [1.9, 2.3, 2.1, 2.7, 3.6, 4.7];
+    const trendPts = trendVals.map((v, i) => (i * 44 + 6) + ',' + (50 - v/5*44)).join(' ');
+    const cSel = this.state.cStage;
+    const cPanel = { name: S[cSel], count: all[cSel], people: peopleFor(cSel) };
+
+    return { showD, aRows, aChips, aMini, aPanel, bCols, bPanel, cNodes, cRibbons, cLeaks, cPanel,
+      trendPts, trendCx: 5 * 44 + 6, trendCy: 50 - 4.7/5*44,
+      legend: CONF.map(c => ({ id: c.id, color: c.color })) };
+  }
+}
+</script>
+</body>
+</html>
