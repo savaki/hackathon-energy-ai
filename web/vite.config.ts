@@ -10,9 +10,6 @@ export default defineConfig({
     proxy: {
       '/graphql': goApp,
       '/health': goApp,
-      '/login': goApp,
-      '/callback': goApp,
-      '/logout': goApp,
     },
   },
 })

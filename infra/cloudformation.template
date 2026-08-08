@@ -104,10 +104,6 @@ Resources:
                 Action:
                   - s3:ListBucket
                 Resource: !GetAtt DataBucket.Arn
-              - Effect: Allow
-                Action:
-                  - secretsmanager:GetSecretValue
-                Resource: !Sub 'arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${Env}/hackathon-energy-ai-*'
       Tags:
         - Key: repo
           Value: hackathon-energy-ai
@@ -116,7 +112,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${Env}-hackathon-energy-ai--api'
-      Description: Serves the web app and GraphQL API with server-side Auth0 login
+      Description: Serves the embedded web app and GraphQL API
       Runtime: provided.al2023
       Handler: bootstrap
       Architectures: [arm64]
@@ -132,8 +128,6 @@ Resources:
           version: !Ref Version
           TABLE_NAME: !Ref ProjectsTable
           DATA_BUCKET: !Ref DataBucket
-          SECRET_NAME: !Sub '${Env}/hackathon-energy-ai'
-          BASE_URL: !Sub 'https://${DomainName}'
       Tags:
         - Key: repo
           Value: hackathon-energy-ai

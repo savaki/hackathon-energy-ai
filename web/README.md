@@ -4,9 +4,8 @@
 
 From the repository root, run `make dev` and open
 `http://localhost:5173`. Vite serves the Svelte app with HMR and proxies
-`/graphql`, `/health`, `/login`, `/callback`, and `/logout` to the local Go
-server on port 8080. Set `GO_APP_URL` before starting Vite to use a different
-Go server URL.
+`/graphql` and `/health` to the local Go server on port 8080. Set
+`GO_APP_URL` before starting Vite to use a different Go server URL.
 
 `make build` creates the production Svelte bundle first, copies it into the
 Go embed tree, runs the Go checks, and compiles the Lambda artifacts. The

@@ -6,10 +6,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../lambda"
 
-# Embed the built web app so the Lambda serves it same-origin (session
-# cookies require this). `make build` creates this output first; failing here
-# prevents a deployable API artifact from silently containing only the
-# committed placeholder.
+# Embed the built web app so the Lambda serves the unified application from a
+# single artifact. `make build` creates this output first; failing here prevents
+# a deployable API artifact from silently containing only the committed
+# placeholder.
 if [ ! -f ../web/dist/index.html ]; then
   echo "web/dist/index.html is missing; run scripts/build-web.sh first" >&2
   exit 1
