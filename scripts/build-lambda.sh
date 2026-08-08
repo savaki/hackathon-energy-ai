@@ -23,7 +23,7 @@ touch internal/webapp/dist/.keep
 go vet ./...
 go test ./...
 
-for fn in api ingest fetch-dispatch fetch-worker; do
+for fn in api; do
   echo "building $fn (linux/arm64)"
   CGO_ENABLED=0 GOOS=linux GOARCH=arm64 \
     go build -buildvcs=false -tags lambda.norpc -trimpath -ldflags='-s -w' \
