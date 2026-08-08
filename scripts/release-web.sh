@@ -11,6 +11,11 @@ build="${GITHUB_RUN_NUMBER:?GITHUB_RUN_NUMBER is not set}"
 sha="$(git -C "$root" rev-parse HEAD)"
 tag="${build}.${sha:0:6}"
 
+if gh release view "$tag" >/dev/null 2>&1; then
+  echo "release $tag already exists; skipping"
+  exit 0
+fi
+
 archive="$root/web-$tag.zip"
 (cd "$root/web/dist" && zip -r "$archive" .)
 
