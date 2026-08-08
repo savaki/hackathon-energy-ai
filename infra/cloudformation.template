@@ -28,6 +28,8 @@ Resources:
       Tags:
         - Key: repo
           Value: hackathon-energy-ai
+        - Key: version
+          Value: !Ref Version
 
 Outputs:
   DataBucketName:
