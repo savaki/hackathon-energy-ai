@@ -12,6 +12,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 
 bucket="${BUCKET:?BUCKET is not set}"
 repo="${REPO:-hackathon-energy-ai}"
+env="${ENV:-dev}"
 
 build="${GITHUB_RUN_NUMBER:?GITHUB_RUN_NUMBER is not set}"
 sha="${GITHUB_SHA:?GITHUB_SHA is not set}"
@@ -26,7 +27,7 @@ aws s3 cp "$root/infra/cloudformation.template" \
 params="$(mktemp)"
 cat > "$params" <<EOF
 {
-  "Env": "dev"
+  "Env": "${env}"
 }
 EOF
 aws s3 cp "$params" "s3://${bucket}/${prefix}/cloudformation-params.json"
