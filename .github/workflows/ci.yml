@@ -22,16 +22,13 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Build web
-        run: scripts/build-web.sh
-
       - uses: actions/setup-go@v5
         with:
           go-version-file: lambda/go.mod
           cache-dependency-path: lambda/go.sum
 
-      - name: Build lambda
-        run: scripts/build-lambda.sh
+      - name: Build application
+        run: make build
 
       - name: Configure AWS credentials
         if: github.ref == 'refs/heads/main'

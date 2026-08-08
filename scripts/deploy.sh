@@ -10,6 +10,13 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 
+# This project is deployed exclusively in us-west-2. Export both variables so
+# every AWS CLI call uses the project region even when a developer's default
+# profile points somewhere else.
+deploy_region="us-west-2"
+export AWS_REGION="$deploy_region"
+export AWS_DEFAULT_REGION="$deploy_region"
+
 bucket="${BUCKET:?BUCKET is not set}"
 repo="${REPO:-hackathon-energy-ai}"
 env="${ENV:-dev}"
@@ -21,7 +28,7 @@ sha="${GITHUB_SHA:?GITHUB_SHA is not set}"
 version="${build}.${sha:0:6}"
 prefix="${repo}/${GITHUB_REF_NAME:?GITHUB_REF_NAME is not set}/${version}"
 
-echo "Uploading s3://${bucket}/${prefix}/ -> stack ${env}-${repo}"
+echo "Uploading s3://${bucket}/${prefix}/ -> stack ${env}-${repo} in ${deploy_region}"
 
 aws s3 cp "$root/lambda/build/api.zip" "s3://${bucket}/${prefix}/api.zip"
 aws s3 cp "$root/lambda/build/ingest.zip" "s3://${bucket}/${prefix}/ingest.zip"

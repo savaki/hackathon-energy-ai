@@ -1,0 +1,13 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -o ./tmp/server ./cmd/server"
+bin = "./tmp/server"
+include_ext = ["go", "mod"]
+exclude_dir = ["build", "tmp"]
+exclude_regex = ["_test\\.go"]
+delay = 200
+
+[misc]
+clean_on_exit = true
