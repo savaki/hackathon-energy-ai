@@ -1,0 +1,215 @@
+<title>Extraction Eval — Round 3: Gap-Closing Sources</title>
+<style>
+:root{
+  --paper:#F7F6F2; --ink:#20262B; --muted:#5C646B; --rule:#E2DFD7;
+  --accent:#B36A12; --accent-ink:#8A5510; --keep:#1E7C4B;
+  --card:#FFFFFF; --rail:#ECE9E1;
+  --h1:#F3E4CC; --h2:#E3C193; --h3:#CE9A55; --h4:#B36A12; --h5:#8A5510;
+  --hm-ink-hi:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#171B1F; --ink:#E8E6E0; --muted:#9AA1A8; --rule:#2C3238;
+    --accent:#E09B3D; --accent-ink:#E8B96A; --keep:#3BAA6E;
+    --card:#1E2429; --rail:#262C32;
+    --h1:#3A2C17; --h2:#5C431F; --h3:#8A5F24; --h4:#C08A38; --h5:#E8B96A;
+    --hm-ink-hi:#14100A;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#171B1F; --ink:#E8E6E0; --muted:#9AA1A8; --rule:#2C3238;
+  --accent:#E09B3D; --accent-ink:#E8B96A; --keep:#3BAA6E;
+  --card:#1E2429; --rail:#262C32;
+  --h1:#3A2C17; --h2:#5C431F; --h3:#8A5F24; --h4:#C08A38; --h5:#E8B96A;
+  --hm-ink-hi:#14100A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+main{max-width:920px;margin:0 auto;padding:40px 24px 80px}
+h1,h2,h3{font-family:"Avenir Next Condensed","Helvetica Neue",("Arial Narrow"),Arial,sans-serif;
+  font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:2.1rem;line-height:1.15}
+h2{font-size:1.35rem;margin:56px 0 6px;border-top:2px solid var(--ink);padding-top:14px}
+h3{font-size:1.05rem;margin:22px 0 4px}
+p{max-width:68ch;margin:.5em 0}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent-ink);font-weight:600}
+.sub{color:var(--muted);max-width:70ch}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;
+  font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0 0}
+.stat{background:var(--card);border:1px solid var(--rule);padding:14px 16px}
+.stat b{display:block;font-size:1.7rem;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+/* source rows with kept-bars */
+table{border-collapse:collapse;width:100%;margin:14px 0}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+  text-align:left;font-weight:600;padding:6px 10px;border-bottom:1px solid var(--rule)}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{position:relative;height:14px;background:var(--rail);border-radius:0 4px 4px 0;min-width:120px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--keep);border-radius:0 4px 4px 0}
+.scroll{overflow-x:auto}
+/* heatmap */
+.hm td{padding:0;border:2px solid var(--paper)}
+.hm .cell{display:block;padding:7px 0;text-align:center;min-width:64px;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;font-size:.82rem}
+.hm th{border-bottom:none}
+.hm td.rowlabel{padding:7px 10px;border:none;white-space:nowrap;font-size:.88rem}
+.q1{background:var(--h1)} .q2{background:var(--h2)} .q3{background:var(--h3)}
+.q4{background:var(--h4);color:var(--hm-ink-hi)} .q5{background:var(--h5);color:var(--hm-ink-hi)}
+.newrow td.rowlabel::after{content:"NEW";font-size:.6rem;letter-spacing:.1em;color:var(--accent-ink);
+  border:1px solid var(--accent-ink);padding:1px 4px;margin-left:8px;vertical-align:2px}
+/* stage ladder */
+.ladder{display:grid;grid-template-columns:max-content repeat(5,1fr);gap:2px;margin:14px 0;font-size:.85rem}
+.ladder>div{padding:7px 10px;background:var(--card);border:1px solid var(--rule)}
+.ladder .hd{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+  background:none;border:none;padding-bottom:2px}
+.ladder .hit{background:var(--keep);color:#fff;border-color:var(--keep);text-align:center;
+  font-family:ui-monospace,Menlo,monospace}
+:root[data-theme="dark"] .ladder .hit{color:#14100A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ladder .hit{color:#14100A}}
+.ladder .miss{text-align:center;color:var(--muted)}
+/* gap cards */
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}
+.gap{background:var(--card);border:1px solid var(--rule);padding:12px 14px}
+.gap b{font-size:.95rem}
+.gap p{font-size:.88rem;margin:.3em 0 0;color:var(--muted)}
+ul{max-width:72ch}li{margin:.35em 0}
+.foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--rule);font-size:.8rem;color:var(--muted)}
+</style>
+<main>
+<p class="eyebrow">Project Radar · Extraction Eval · Round 3 · 2026-08-08</p>
+<h1>Six gap-closing sources, run through the same ruler</h1>
+<p class="sub">The Track 1 sources the brief asked for and the corpus lacked — MORA, Railroad
+Commission, county agendas, municipal permits, SEC filings, OEM press — were crawled live,
+sampled, and extracted against <b>canonical-schema v2 unchanged</b>, so every fill-rate below is
+comparable with the existing seven project sources. Where a source carries information the
+schema cannot hold, that became the v3 proposal instead of a silent loss.</p>
+
+<div class="stats">
+  <div class="stat"><b>64,158</b><span>records live-crawled</span></div>
+  <div class="stat"><b>7</b><span>new datasets</span></div>
+  <div class="stat"><b>78</b><span>records sampled</span></div>
+  <div class="stat"><b>0 / 0</b><span>issues / ungrounded</span></div>
+  <div class="stat"><b>19</b><span>schema gaps filed</span></div>
+</div>
+
+<h2>What each source keeps, and what it adds</h2>
+<p class="sub">Kept counts are honest, not padded: unbiased samples of ground-level sources are
+mostly noise, and the prompts are built to say so. The green bar is kept-of-sampled.</p>
+<div class="scroll"><table>
+<tr><th>Source</th><th>Kept</th><th style="min-width:130px">Precision</th><th>Unique contribution</th></tr>
+<tr><td><span class="mono">11 ercot.mora</span></td><td class="num">8/8</td>
+  <td><div class="bar"><i style="width:100%"></i></div></td>
+  <td>Monthly operational reality-check with an <b>INR join to the GIS queue</b>; caught a
+  synchronized-but-not-COD unit and a planned unit whose section header attests an executed SGIA.</td></tr>
+<tr><td><span class="mono">15 sec.fts</span></td><td class="num">7/10</td>
+  <td><div class="bar"><i style="width:70%"></i></div></td>
+  <td>Company-level signals with <b>CIK identity</b> and counterparty edges; two data-center-linked
+  AI/crypto filers surfaced; stage honestly <span class="mono">unknown</span> — a hit proves a mention, not a milestone.</td></tr>
+<tr><td><span class="mono">14b municipal (tagged)</span></td><td class="num">2/10</td>
+  <td><div class="bar"><i style="width:20%"></i></div></td>
+  <td>The corpus's first <b>behind-the-meter</b> signal (1.7&nbsp;MW rooftop PV, stage
+  <span class="mono">construction</span>/high) — and every designed decoy fired on the other eight.</td></tr>
+<tr><td><span class="mono">16 oempress</span></td><td class="num">1/8</td>
+  <td><div class="bar"><i style="width:12.5%"></i></div></td>
+  <td>The corpus's first <span class="mono">fid</span> stage call — a firm HVDC equipment order
+  (NeuConnect, 1,400&nbsp;MW parsed from prose). Vendor→buyer edges no other source carries.</td></tr>
+<tr><td><span class="mono">12 rrc</span></td><td class="num">1/16</td>
+  <td><div class="bar"><i style="width:6.25%"></i></div></td>
+  <td>Gas-to-power <b>enabler signals</b>: NGT transmission trunk lines kept; upstream wells rejected
+  by definition. Refused to name counties from numeric codes — that is enrichment work.</td></tr>
+<tr><td><span class="mono">13/13b counties</span></td><td class="num">0/11</td>
+  <td><div class="bar"><i style="width:0"></i></div></td>
+  <td>100% precision on noise, including the transit-TIF keyword false positive the trap rule
+  exists for. The gap is corpus composition, not the prompt — see operational findings.</td></tr>
+</table></div>
+
+<h2>Field coverage against the incumbents</h2>
+<p class="sub">Mean fill per canonical field group, kept rows only. The new sources slot into the
+same bands as the incumbents — provenance and stage always full, identity and location varying
+by what the publisher actually prints.</p>
+<div class="scroll"><table class="hm">
+<tr><th></th><th>project</th><th>location</th><th>asset</th><th>stage</th><th>dates</th><th>prov.</th></tr>
+<tr><td class="rowlabel">01 ercot.gis</td><td><span class="cell q3">60</span></td><td><span class="cell q4">80</span></td><td><span class="cell q3">60</span></td><td><span class="cell q5">100</span></td><td><span class="cell q5">100</span></td><td><span class="cell q5">100</span></td></tr>
+<tr><td class="rowlabel">02 ercot.gis Δ</td><td><span class="cell q2">43</span></td><td><span class="cell q3">60</span></td><td><span class="cell q3">57</span></td><td><span class="cell q5">100</span></td><td><span class="cell q2">44</span></td><td><span class="cell q5">100</span></td></tr>
+<tr><td class="rowlabel">03 puct.daily</td><td><span class="cell q5">93</span></td><td><span class="cell q1">22</span></td><td><span class="cell q2">36</span></td><td><span class="cell q5">100</span></td><td><span class="cell q3">67</span></td><td><span class="cell q5">100</span></td></tr>
+<tr><td class="rowlabel">04 puct.sgia</td><td><span class="cell q5">92</span></td><td><span class="cell q1">20</span></td><td><span class="cell q2">32</span></td><td><span class="cell q5">100</span></td><td><span class="cell q3">67</span></td><td><span class="cell q5">100</span></td></tr>
+<tr><td class="rowlabel">05 tceq</td><td><span class="cell q2">40</span></td><td><span class="cell q4">80</span></td><td><span class="cell q2">40</span></td><td><span class="cell q5">100</span></td><td><span class="cell q1">0</span></td><td><span class="cell q5">100</span></td></tr>
+<tr><td class="rowlabel">06 txcomptroller</td><td><span class="cell q4">80</span></td><td><span class="cell q4">80</span></td><td><span class="cell q2">40</span></td><td><span class="cell q5">100</span></td><td><span class="cell q2">33</span></td><td><span class="cell q5">100</span></td></tr>
+<tr><td class="rowlabel">07 eia.860m</td><td><span class="cell q3">60</span></td><td><span class="cell q3">60</span></td><td><span class="cell q3">63</span></td><td><span class="cell q5">100</span></td><td><span class="cell q5">94</span></td><td><span class="cell q5">100</span></td></tr>
+<tr class="newrow"><td class="rowlabel">11 ercot.mora</td><td><span class="cell q2">38</span></td><td><span class="cell q3">60</span></td><td><span class="cell q3">58</span></td><td><span class="cell q5">100</span></td><td><span class="cell q2">33</span></td><td><span class="cell q5">100</span></td></tr>
+<tr class="newrow"><td class="rowlabel">12 rrc</td><td><span class="cell q3">60</span></td><td><span class="cell q1">20</span></td><td><span class="cell q2">40</span></td><td><span class="cell q5">100</span></td><td><span class="cell q2">33</span></td><td><span class="cell q5">100</span></td></tr>
+<tr class="newrow"><td class="rowlabel">14b municipal</td><td><span class="cell q1">20</span></td><td><span class="cell q4">80</span></td><td><span class="cell q4">70</span></td><td><span class="cell q5">100</span></td><td><span class="cell q3">67</span></td><td><span class="cell q5">100</span></td></tr>
+<tr class="newrow"><td class="rowlabel">15 sec.fts</td><td><span class="cell q4">71</span></td><td><span class="cell q2">40</span></td><td><span class="cell q2">32</span></td><td><span class="cell q5">100</span></td><td><span class="cell q3">52</span></td><td><span class="cell q5">100</span></td></tr>
+<tr class="newrow"><td class="rowlabel">16 oempress</td><td><span class="cell q4">80</span></td><td><span class="cell q1">0</span></td><td><span class="cell q3">60</span></td><td><span class="cell q5">100</span></td><td><span class="cell q3">67</span></td><td><span class="cell q5">100</span></td></tr>
+</table></div>
+<p class="muted" style="font-size:.8rem">Sequential scale: 0–24 / 25–49 / 50–69 / 70–89 / 90–100 percent.
+Municipal location is 80 because the dataset is Austin-scoped (city, county, geocoded centroid);
+oempress location is 0 because its one kept project is international — a v3 gap.</p>
+
+<h2>Stage-ladder coverage widened</h2>
+<p class="sub">The incumbents cluster in the middle of the ladder (feed, IA). The new sources
+land on rungs the corpus barely touched — the first <span class="mono">fid</span>, prose-derived
+<span class="mono">construction</span>, and monthly <span class="mono">cod</span> confirmations.</p>
+<div class="scroll"><div class="ladder">
+  <div class="hd"></div><div class="hd">interconn._agreement</div><div class="hd">fid</div><div class="hd">construction</div><div class="hd">cod</div><div class="hd">unknown (honest)</div>
+  <div class="mono">11 mora</div><div class="hit">1</div><div class="miss">—</div><div class="hit">1</div><div class="hit">6</div><div class="miss">—</div>
+  <div class="mono">12 rrc</div><div class="miss">—</div><div class="miss">—</div><div class="miss">—</div><div class="miss">—</div><div class="hit">1</div>
+  <div class="mono">14b municipal</div><div class="miss">—</div><div class="miss">—</div><div class="hit">1</div><div class="miss">—</div><div class="hit">1</div>
+  <div class="mono">15 sec.fts</div><div class="miss">—</div><div class="miss">—</div><div class="miss">—</div><div class="miss">—</div><div class="hit">7</div>
+  <div class="mono">16 oempress</div><div class="miss">—</div><div class="hit">1</div><div class="miss">—</div><div class="miss">—</div><div class="miss">—</div>
+</div></div>
+
+<h2>What the schema cannot hold yet — the v3 proposal</h2>
+<p class="sub">Nineteen gaps filed across six sources, every one hit by a real record.
+Full detail in <span class="mono">extract/canonical-schema.v3-proposal.md</span> and
+<span class="mono">extract/gaps/*.md</span>. The themes:</p>
+<div class="gaps">
+  <div class="gap"><b>Identity &amp; joining</b><p>Typed <span class="mono">source_keys</span>
+  (matter ids, unit codes, accessions); first-class CIK/ticker/parcel; street address + zip —
+  the only key that resolves a site across permits, TCEQ coordinates, and agenda prose.</p></div>
+  <div class="gap"><b>Signal semantics</b><p><span class="mono">signal_level</span> company|project;
+  <span class="mono">signal_subject</span> project|zone|agreement; an enabler kind for gas
+  pipelines that have no generation lifecycle.</p></div>
+  <div class="gap"><b>Magnitude beyond MW</b><p>Permit valuation ($3.0M on a rejected switchgear
+  job), order values, MORA's expected-availability forecast, pipeline diameter/miles.</p></div>
+  <div class="gap"><b>Stage machinery</b><p>Attested-milestone bundles (an SGIA + air + GHG header
+  collapses to one rung today); a deliberation block so "abatement denied" stops being unencodable.</p></div>
+  <div class="gap"><b>Location</b><p><span class="mono">country</span> for international projects;
+  linear two-endpoint assets; NAD27 datum handling; a county-code join table so RRC rows stop
+  being county-null.</p></div>
+  <div class="gap"><b>One-to-many</b><p>The biggest structural change: a rejected corporate article
+  contained a dated SMR construction start and a 740&nbsp;MW project — one-signal-per-record
+  discarded both. Propose <span class="mono">signals: []</span> per input.</p></div>
+</div>
+
+<h2>Operational findings</h2>
+<ul>
+  <li><b>Harris County's agenda API is a ~30-day rolling window.</b> Deal items age out of API
+  reach; the crawler checkpoints correctly, so scheduled polling suffices — but backfill is
+  impossible. Liveness is not optional for this source.</li>
+  <li><b>MORA edition 2025-07 reshaped its Resource Details sheet</b> — the parser skipped it
+  loudly (21/22 editions parsed); needs a second header variant.</li>
+  <li><b>EDGAR serves <span class="mono">sequence</span> as both number and string</b> — the first
+  live run failed on it; fixed and pinned in the crawler the same day.</li>
+  <li><b>The validator's numeric grounding assumed capacity is its own field</b> — a 1.7&nbsp;MW
+  figure inside permit prose was flagged; fixed with word-boundary matching plus a per-result
+  source-facts allowlist (Austin→Travis) so grounding stays strict everywhere else.</li>
+  <li><b>Next crawler feature by evidence: EDGAR document fetch.</b> Half the kept SEC rows quote a
+  company name because the only source prose is an exhibit title; the real sentence is one GET
+  away at a robots-allowed path.</li>
+</ul>
+
+<p class="foot">Method: live crawl 2026-08-08 (bounded, robots-verified) → evenly-spaced sampling
+plus a tagged-positives complement (<span class="mono">sample_tagged.py</span>) → extraction
+prompts 11–16 against canonical-schema v2 → geocode + data-center enrichment →
+<span class="mono">coverage.py</span> / <span class="mono">validate.py</span> (0 issues,
+0 ungrounded across 17 result files; incumbents unchanged 128→128) → gaps consolidated into the
+v3 proposal. Sources: ercot.mora · rrc.permits · rrc.pipelines · counties.legistar ·
+municipal.socrata · sec.fts · oempress.</p>
+</main>

@@ -1,0 +1,112 @@
+[
+  {
+    "relevant": false,
+    "reject_reason": "Historic-district Certificate of Appropriateness for window replacement and a rear addition on a residence at 3503 Meyers Street (Wheatley Place Historic District); residential preservation case before the Landmark Commission, not energy infrastructure.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "9ba2baf4e80af3817f8a00a5ab5d52f385615964091bc9954397270683beac0d",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4209/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "A Certificate of Appropriateness to replace windows (total 23) on all four elevations and to restore window fenestration on front facade."
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Residential Board of Adjustment case: front-yard, side-yard and parking variances plus visibility-obstruction special exceptions for a house at 1420 Canada Drive; land-use noise, not energy infrastructure.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "a7ec04ccd03051c2d4939d68b0dfaaf4d936d0054c4f97ac1a213e51f74c6dd1",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4507/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "Application of Bharathi Pinninty for (1) a variance to the front yard setback regulations, (2) a variance to the side yard setback regulations"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Acceptance and administration of an EPA Brownfields Revolving Loan Fund grant for assessment and cleanup of contaminated properties; environmental remediation finance, not an energy-infrastructure or large-load project.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "1159a55fe4f5986cbde104f6adc7faef7d499d47c07c9745952746279a4531eb",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4265/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "acceptance of supplemental funding in an amount not to exceed $250,000.00 from the U.S. Environmental Protection Agency (EPA) under the FY 2023 Brownfields Revolving Loan Fund (RLF) Cooperative Agreement"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Historic-district Certificate of Appropriateness for a rear covered porch and front-porch windows on a residence at 5714 Swiss Avenue; residential preservation case before the Landmark Commission, not energy infrastructure.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "5518259c242de7b1b9bf629dbb0d3c156ec411fd2b37acd404fd10d4d4caf48a",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4209/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "A Certificate of Appropriateness to construct a rear one-story covered porch."
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Residential fence special exceptions (height, opacity, driveway visibility triangle) at 6632 Churchill Way; Board of Adjustment land-use noise, not energy infrastructure.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "3d34297e45e35b0e46f3ca34c9066160166cadad6ec1a033476efbd4c9109070",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4495/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "Application of Scott Clements for (1) a special exception to the fence height regulations, for (2) a special exception to the fence opacity regulations"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Procedural agenda label with no substantive content; a meeting call to order carries no project signal.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "e78138d61b0c8eedcc57d7408c20c880db7b83dcbfef7586c49261e4992df9a7",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4740/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "Call to Order"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Parks and Recreation briefing on an advertising signage revenue opportunity; municipal revenue business, not energy infrastructure.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "a757403303f8035258472246a9ddd4df7dd64a4cb1905e93dc123ddc9dc82414",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4265/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "Advertising Signage Revenue Opportunity"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Zoning case: amendment and expansion of a Specific Use Permit for a commercial parking lot or garage in the South Dallas/Fair Park district; ordinary land-use business, not energy infrastructure.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "701d114f98c5fe0fb064a6f91df43f9fdb5d21e7979f8c11ffccef2ffa325ab9",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4472/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "an amendment to and expansion of Specific Use Permit No. 2530 for a commercial parking lot or garage use"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Procedural agenda label with no substantive content; a public-testimony slot carries no project signal.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "02e6ba3bc1e572d9ce4cf8f68292942e25f79f8c18f0ab19ceca003bb97f412d",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4507/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "Public Testimony"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Subdivision plat creating 34 residential lots between Bonnie View Road and Dalview Avenue; residential land development, not energy infrastructure.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "da4ac798c18d71f03c024356acce58d7b30b2160a16964b29205ef1aa6d584aa",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4471/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "An application to create 34 residential lots ranging in size from 7,500 square feet to 16,600 square feet"
+    }
+  }
+]

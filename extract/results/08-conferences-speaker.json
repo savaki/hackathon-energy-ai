@@ -1,0 +1,432 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Bassam Mohamed El-zanaty Sherait",
+   "job_title": "General Manager",
+   "company": "Egyptian Natural Gas Holding Company (EGAS)",
+   "seniority": "vp",
+   "function": "development"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "General Manager sits at vp per the seniority table",
+    "Bio: EGAS remit since 2015 is 'Prosecution for Planning, Gas Projects and Business Development'",
+    "EGAS plans and owns national gas infrastructure, so right side of the market"
+   ],
+   "disqualifiers": [
+    "Egyptian Natural Gas Holding Company is the state gas holding company; state_owned fails the lean test at step 2",
+    "Career history is corrosion control and pipeline integrity, not engineering-delivery leadership",
+    "Bio is a CV of qualifications and papers; it never states team size or delivery accountability"
+   ],
+   "company_type": "state_owned",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "EGYPES 2026",
+   "event_slug": "egypes-2026",
+   "session_title": "Session 32 : Sustainable biofuel advancement technologies",
+   "topic_tags": ["renewables"],
+   "topic_tags_basis": "bio",
+   "starts_at": "2026-03-31T15:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "782dd57890792a382402bb0828c0019070430ba89eab13e6febd7fe8532b2184",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=egypes-2026",
+   "quote": "Egyptian Natural Gas Holding Company (EGAS) - Prosecution for Planning, Gas Projects and Business Development. (2015- Now)"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Sara Bowers Appl",
+   "job_title": "VP - HR",
+   "company": "KBR",
+   "seniority": "vp",
+   "function": "hr_talent"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "KBR Sustainable Technology Solutions delivers 'end-to-end solutions across the asset lifecycle' — a services provider",
+    "Function is human resources, not engineering or project delivery",
+    "epc_services is disqualified regardless of title per the band table"
+   ],
+   "disqualifiers": [
+    "Engineering and services contractor; sells the capacity we sell",
+    "Entire bio is human-capital strategy with no asset ownership or delivery remit"
+   ],
+   "company_type": "epc_services",
+   "company_type_basis": "bio",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Gastech 2025",
+   "event_slug": "gastech-2025",
+   "session_title": "Bridging the talent gap to build the future global energy ecosystem’s workforce",
+   "topic_tags": [],
+   "topic_tags_basis": "none",
+   "starts_at": "2025-09-12T10:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "c2a2770a30fe699bb5a06ebeed95e740e0369f31f28df88a08c0f45b14772d3a",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2025",
+   "quote": "As Vice President of Human Resources at KBR Sustainable Technology Solutions, Sara leads a high-impact, globally dispersed HR team."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Dr. Harald Link",
+   "job_title": "Group President",
+   "company": "B.Grimm Power",
+   "seniority": "c_suite",
+   "function": "general_management"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "B.Grimm Power is a listed private power producer; bio notes he chairs the Association of Private Power Producers (APPP)",
+    "ipp is lean under the operational test, and Group President is c_suite",
+    "Bio spans energy, building and industrial systems, healthcare, lifestyle and real estate — conglomerate leadership, so general_management",
+    "Group-level leadership does not reach strong: he owns the company, not engineering delivery"
+   ],
+   "disqualifiers": [
+    "Diversified conglomerate remit; no single functional or delivery accountability",
+    "Bio evidences ownership, joint ventures and philanthropy, never project execution",
+    "Chairman of B.Grimm the group as well as Group President of the power arm — the power business is one line of several"
+   ],
+   "company_type": "ipp",
+   "company_type_basis": "bio",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Gastech 2026",
+   "event_slug": "gastech-2026",
+   "session_title": "The future of molecules: Reimagining LNG’s strategic role in a multi-fuel system",
+   "topic_tags": ["lng"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-09-14T13:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "42cb1103ca3f7e2d398342f7ef581ca5c6a494e2f4d24378e566b318a3fc0783",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+   "quote": "Since 1988, under Harald Link’s leadership, B.Grimm evolved, forming joint ventures with world leading corporations and building B.Grimm’s own businesses in energy, building and industrial systems, healthcare, lifestyle and real estate."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "John Defterios",
+   "job_title": "Board Member",
+   "company": "Sustainable Energy for All (SEforAll)",
+   "seniority": "board",
+   "function": "media_analyst"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Sustainable Energy for All is a UN-affiliated non-profit initiative, not an asset owner",
+    "public_body is disqualified regardless of title per the band table",
+    "Bio is a 30-year broadcast journalism and moderation career; he is press, not a buyer"
+   ],
+   "disqualifiers": [
+    "Non-executive board seat at a non-profit; no operating remit",
+    "Also Senior Advisor at APCO Worldwide and a WEF fellow — advisory and media, both disqualifying",
+    "Moderates all four of his sessions, so the session topics describe the panels, not him"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Gastech 2025",
+   "event_slug": "gastech-2025",
+   "session_title": "Onstage interview: Leveraging portfolios, investments, and technology for a secure and low carbon energy future",
+   "topic_tags": ["finance", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2025-09-09T11:10:00Z",
+   "role": "moderator"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "b85ed8644d0411c7c97d4753c44c8c03a6a102a93b5c8aa9928dc14f673895ff",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2025",
+   "quote": "He is a Board Member for Sustainability Energy for All (SEforAll), Senior Energy Fellow at the Centre for Energy & Materials at the World Economic Forum, Senior Advisor at APCO Worldwide and Board Member for the Stern Stewart Institute in Germany."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Francis Alabo Ogaree",
+   "job_title": "Executive Director",
+   "company": "Nigerian Midstream & Downstream Petroleum Regulatory Authority",
+   "seniority": "board",
+   "function": "policy_regulatory"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Company name ends in 'Regulatory Authority'; NMDPRA is the statutory midstream and downstream regulator",
+    "Executive Director at a regulator is a board-level statutory appointment per the seniority table",
+    "public_body is disqualified regardless of title per the band table"
+   ],
+   "disqualifiers": [
+    "Regulator: does not procure engineering execution capacity",
+    "Presidential appointment to a statutory office, reappointed January 2026",
+    "His delivery track record (Brass LNG, Bonga, Agbami) is historic, at NNPC, and ended in 2013"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Gastech 2026",
+   "event_slug": "gastech-2026",
+   "session_title": "Integrating hydrogen into existing energy systems",
+   "topic_tags": ["lng", "renewables"],
+   "topic_tags_basis": "bio",
+   "starts_at": "2026-09-14T15:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "d9f17a40c7088fccbfb6ca224dceae98cd9296ec894d059aa69e9c027ac296c0",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+   "quote": "He was appointed Executive Director, Hydrocarbon Processing Plants, Installations & Transportation Infrastructure (HPPITI) by the President and Commander in Chief."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Tom McDonnell",
+   "job_title": "Sr. Director, Energy Solutions",
+   "company": "HOLT Group",
+   "seniority": "director",
+   "function": "sales_marketing"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "HOLT Group is a Caterpillar equipment dealership group; sell-side, not an asset owner",
+    "Bio convicts independently of that recall: he exists to 'provide clients with best-in-class solutions'",
+    "vendor is disqualified regardless of title per the band table"
+   ],
+   "disqualifiers": [
+    "Client- and solutions-facing language throughout the bio marks a sell-side role",
+    "'Sr. Director, Energy Solutions' is the exact perfect-sounding vendor title the ICP warns about",
+    "Prior career at 'global engineering and automation companies' — also sell-side"
+   ],
+   "company_type": "vendor",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "POWERGEN International",
+   "event_slug": "powergen",
+   "session_title": null,
+   "topic_tags": ["renewables", "storage", "gas_to_power"],
+   "topic_tags_basis": "bio",
+   "starts_at": null,
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "8bedd45db75fe6412156ec91d4ab1a82ed18074a51deea164a11da993ead5f94",
+   "source_url": "https://www.powergen.com/speakers/tom-mcdonnell",
+   "quote": "An extensive background in sales, project execution and strategy, Tom incorporates his passion for client focus into his job responsibility to provide clients with best-in-class solutions."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Brian Essner",
+   "job_title": "VP - LNG Origination & Commercial",
+   "company": "Chevron",
+   "seniority": "vp",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Chevron is a supermajor; major fails the lean test at step 2",
+    "Vice President is within the possible seniority range",
+    "Remit is LNG origination and long-term commercial negotiation, an adjacent function"
+   ],
+   "disqualifiers": [
+    "Function is commercial and trading, not engineering or project delivery",
+    "Remit is the integrated parent's worldwide LNG portfolio, so the development-arm carve-out does not apply",
+    "Chevron employs engineering execution at scale rather than buying it"
+   ],
+   "company_type": "major",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Gastech 2026",
+   "event_slug": "gastech-2026",
+   "session_title": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption",
+   "topic_tags": ["lng"],
+   "topic_tags_basis": "bio",
+   "starts_at": "2026-09-15T10:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "897064aa22fcf8b849cdfed65c8af18c3e11f682c2864c7c0c701c8a5863be44",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+   "quote": "In this role, Brian leads Chevron’s global origination and long-term commercial negotiations for liquefied natural gas (LNG), directing a team responsible for originating, negotiating, structuring, and executing transactions across Chevron’s worldwide LNG portfolio."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Moataz Nady",
+   "job_title": "Exploration Technical Advisor",
+   "company": "Eni",
+   "seniority": "advisor",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "Eni is a large-cap integrated energy company; major fails the lean test at step 2",
+    "Advisor sits below the seniority floor that possible now requires",
+    "Exploration is upstream subsurface work, not generation asset delivery"
+   ],
+   "disqualifiers": [
+    "Technical advisor grade; no stated reports, budget or delivery accountability",
+    "No bio in the record — seniority and function are read from the job title alone",
+    "Upstream exploration is outside power and energy infrastructure delivery"
+   ],
+   "company_type": "major",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "EGYPES 2026",
+   "event_slug": "egypes-2026",
+   "session_title": "Session 31 : Beyond the image: innovations in seismic interpretation and integration",
+   "topic_tags": [],
+   "topic_tags_basis": "none",
+   "starts_at": "2026-03-31T15:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "af1ff48b4e1a26233aa060f107f107054b0744ac0b6a84782e2e29c89eb2140c",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=egypes-2026",
+   "quote": "Exploration Technical Advisor"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "James Pierce",
+   "job_title": "Head of UAS, Robotics and Inspections",
+   "company": "Ameren",
+   "seniority": "vp",
+   "function": "operations"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "'Head of' sits at vp per the seniority table",
+    "Bio describes a 'top-tier utility UAS and inspections program'; Ameren is a rate-regulated Missouri and Illinois utility",
+    "regulated_utility owns and builds assets but is not lean, so it caps at possible"
+   ],
+   "disqualifiers": [
+    "Rate-regulated utility: fails the lean test at step 2 despite genuinely owning assets",
+    "Function is asset inspection and robotics operations, not engineering delivery or development",
+    "Departmental remit (UAS and robotics) is narrow relative to capital project execution"
+   ],
+   "company_type": "regulated_utility",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "DISTRIBUTECH International",
+   "event_slug": "distributech",
+   "session_title": null,
+   "topic_tags": ["ai_digital"],
+   "topic_tags_basis": "bio",
+   "starts_at": null,
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "3f558a753856b1ea4196e0cbe11eb6581ed738f5b3c535bf8f052852692abcc7",
+   "source_url": "https://www.distributech.com/speakers/james-pierce",
+   "quote": "James Pierce is the Head of UAS Operations and Inspection Services at Ameren."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Michalis Thomadakis",
+   "job_title": "Chief Officer - Strategy & Development",
+   "company": "DESFA",
+   "seniority": "c_suite",
+   "function": "development"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Title ends in 'Officer', so it is a genuine officer title and reaches c_suite",
+    "DESFA is the Hellenic Gas Transmission System Operator, a national TSO",
+    "A TSO builds and owns assets but is explicitly not lean, so the band caps at possible"
+   ],
+   "disqualifiers": [
+    "Regulated network operator; fails the lean test at step 2",
+    "No bio in the record — company type rests on recognising the DESFA acronym",
+    "Strategy and development at a TSO is network planning, not merchant project development"
+   ],
+   "company_type": "regulated_utility",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Gastech 2025",
+   "event_slug": "gastech-2025",
+   "session_title": "LNG demand outlook scenarios: A new era for consumer-producer engagement",
+   "topic_tags": ["lng"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2025-09-10T11:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "b5312f0ad2687fc1cfee389d6af4d63d877b039b773d2485f91390e0bd490f92",
+   "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2025",
+   "quote": "Chief Officer - Strategy & Development"
+  }
+ }
+]

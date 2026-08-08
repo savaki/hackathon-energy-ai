@@ -1,0 +1,1851 @@
+{
+ "Anderson": {
+  "clusters": 1,
+  "lat": 31.71398,
+  "lon": -95.64556,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0943
+ },
+ "Andrews": {
+  "clusters": 1,
+  "lat": 32.29675,
+  "lon": -102.48417,
+  "n": 22,
+  "reliable": true,
+  "spread_deg": 0.3012
+ },
+ "Angelina": {
+  "clusters": 1,
+  "lat": 31.33665,
+  "lon": -94.71056,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.4282
+ },
+ "Archer": {
+  "clusters": 1,
+  "lat": 33.56494,
+  "lon": -98.612,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.101
+ },
+ "Armstrong": {
+  "clusters": 1,
+  "lat": 35.0175,
+  "lon": -101.31201,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0479
+ },
+ "Atascosa": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 28.74495,
+    "lon": -98.53834,
+    "n": 5
+   },
+   {
+    "lat": 28.71024,
+    "lon": -96.63254,
+    "n": 1
+   }
+  ],
+  "lat": 28.7276,
+  "lon": -98.50528,
+  "n": 6,
+  "reliable": false,
+  "spread_deg": 0.707
+ },
+ "Austin": {
+  "clusters": 1,
+  "lat": 29.76892,
+  "lon": -96.1414,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1734
+ },
+ "Bailey": {
+  "clusters": 1,
+  "lat": 34.06141,
+  "lon": -102.91231,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Bandera": {
+  "clusters": 1,
+  "lat": 29.78201,
+  "lon": -99.17496,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0797
+ },
+ "Bastrop": {
+  "clusters": 1,
+  "lat": 30.14639,
+  "lon": -97.41806,
+  "n": 11,
+  "reliable": true,
+  "spread_deg": 0.0926
+ },
+ "Baylor": {
+  "clusters": 1,
+  "lat": 33.64683,
+  "lon": -99.14143,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.1532
+ },
+ "Bee": {
+  "clusters": 1,
+  "lat": 28.28824,
+  "lon": -97.84019,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.2282
+ },
+ "Bell": {
+  "clusters": 1,
+  "lat": 31.03798,
+  "lon": -97.33883,
+  "n": 10,
+  "reliable": true,
+  "spread_deg": 0.206
+ },
+ "Bexar": {
+  "clusters": 1,
+  "lat": 29.4265,
+  "lon": -98.43864,
+  "n": 18,
+  "reliable": true,
+  "spread_deg": 0.1536
+ },
+ "Blanco": {
+  "clusters": 1,
+  "lat": 30.0782,
+  "lon": -98.4125,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Borden": {
+  "clusters": 1,
+  "lat": 32.69719,
+  "lon": -101.5159,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1418
+ },
+ "Bosque": {
+  "clusters": 1,
+  "lat": 31.73184,
+  "lon": -97.52027,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1218
+ },
+ "Bowie": {
+  "clusters": 1,
+  "lat": 33.35684,
+  "lon": -94.26,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Brazoria": {
+  "clusters": 1,
+  "lat": 29.13878,
+  "lon": -95.37108,
+  "n": 37,
+  "reliable": true,
+  "spread_deg": 0.198
+ },
+ "Brazos": {
+  "clusters": 1,
+  "lat": 30.66083,
+  "lon": -96.34333,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.1426
+ },
+ "Brown": {
+  "clusters": 1,
+  "lat": 31.67056,
+  "lon": -98.85746,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0937
+ },
+ "Burleson": {
+  "clusters": 1,
+  "lat": 30.53097,
+  "lon": -96.71581,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Burnet": {
+  "clusters": 1,
+  "lat": 30.68306,
+  "lon": -98.24639,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0882
+ },
+ "Caldwell": {
+  "clusters": 1,
+  "lat": 29.9091,
+  "lon": -97.74181,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0941
+ },
+ "Calhoun": {
+  "clusters": 1,
+  "lat": 28.6888,
+  "lon": -96.5472,
+  "n": 31,
+  "reliable": true,
+  "spread_deg": 0.138
+ },
+ "Callahan": {
+  "clusters": 1,
+  "lat": 32.37649,
+  "lon": -99.52099,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1666
+ },
+ "Cameron": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 26.02426,
+    "lon": -97.38279,
+    "n": 22
+   },
+   {
+    "lat": 25.97056,
+    "lon": -95.38208,
+    "n": 1
+   }
+  ],
+  "lat": 26.0224,
+  "lon": -97.38278,
+  "n": 23,
+  "reliable": false,
+  "spread_deg": 0.4564
+ },
+ "Carson": {
+  "clusters": 1,
+  "lat": 35.28376,
+  "lon": -101.569,
+  "n": 167,
+  "reliable": true,
+  "spread_deg": 0.0203
+ },
+ "Castro": {
+  "clusters": 1,
+  "lat": 34.59041,
+  "lon": -102.2018,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1499
+ },
+ "Chambers": {
+  "clusters": 1,
+  "lat": 29.85859,
+  "lon": -94.90964,
+  "n": 18,
+  "reliable": true,
+  "spread_deg": 0.1329
+ },
+ "Cherokee": {
+  "clusters": 1,
+  "lat": 31.93268,
+  "lon": -95.23784,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Childress": {
+  "clusters": 1,
+  "lat": 34.37088,
+  "lon": -100.04628,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.0869
+ },
+ "Clay": {
+  "clusters": 1,
+  "lat": 33.76697,
+  "lon": -98.11926,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0737
+ },
+ "Cochran": {
+  "clusters": 1,
+  "lat": 33.61561,
+  "lon": -102.92732,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0379
+ },
+ "Coke": {
+  "clusters": 1,
+  "lat": 31.8625,
+  "lon": -100.2926,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.2534
+ },
+ "Coleman": {
+  "clusters": 1,
+  "lat": 31.86824,
+  "lon": -99.45018,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1779
+ },
+ "Collin": {
+  "clusters": 1,
+  "lat": 33.1672,
+  "lon": -96.60141,
+  "n": 15,
+  "reliable": true,
+  "spread_deg": 0.3284
+ },
+ "Colorado": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 29.56701,
+    "lon": -96.53675,
+    "n": 12
+   },
+   {
+    "lat": 29.5378,
+    "lon": -98.3233,
+    "n": 1
+   }
+  ],
+  "lat": 29.55068,
+  "lon": -96.53675,
+  "n": 13,
+  "reliable": false,
+  "spread_deg": 0.4885
+ },
+ "Comal": {
+  "clusters": 1,
+  "lat": 29.655,
+  "lon": -98.24115,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.0677
+ },
+ "Comanche": {
+  "clusters": 1,
+  "lat": 31.92853,
+  "lon": -98.4241,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Concho": {
+  "clusters": 1,
+  "lat": 31.46549,
+  "lon": -99.93435,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.0897
+ },
+ "Cooke": {
+  "clusters": 1,
+  "lat": 33.61621,
+  "lon": -97.39407,
+  "n": 13,
+  "reliable": true,
+  "spread_deg": 0.1463
+ },
+ "Coryell": {
+  "clusters": 1,
+  "lat": 31.53576,
+  "lon": -97.79874,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Cottle": {
+  "clusters": 1,
+  "lat": 34.24305,
+  "lon": -100.06278,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Crane": {
+  "clusters": 1,
+  "lat": 31.52502,
+  "lon": -102.59565,
+  "n": 14,
+  "reliable": true,
+  "spread_deg": 0.1285
+ },
+ "Crockett": {
+  "clusters": 1,
+  "lat": 30.96731,
+  "lon": -101.45762,
+  "n": 9,
+  "reliable": true,
+  "spread_deg": 0.2522
+ },
+ "Crosby": {
+  "clusters": 1,
+  "lat": 33.8093,
+  "lon": -101.3424,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Culberson": {
+  "clusters": 1,
+  "lat": 31.80297,
+  "lon": -104.14662,
+  "n": 18,
+  "reliable": true,
+  "spread_deg": 0.1008
+ },
+ "Dallas": {
+  "clusters": 1,
+  "lat": 32.65227,
+  "lon": -96.70222,
+  "n": 33,
+  "reliable": true,
+  "spread_deg": 0.1401
+ },
+ "Dawson": {
+  "clusters": 1,
+  "lat": 32.6533,
+  "lon": -101.80494,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Deaf Smith": {
+  "clusters": 1,
+  "lat": 34.9992,
+  "lon": -102.58472,
+  "n": 8,
+  "reliable": true,
+  "spread_deg": 0.1231
+ },
+ "Delta": {
+  "clusters": 1,
+  "lat": 33.43326,
+  "lon": -95.57444,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Denton": {
+  "clusters": 1,
+  "lat": 33.17204,
+  "lon": -97.2868,
+  "n": 82,
+  "reliable": true,
+  "spread_deg": 0.1051
+ },
+ "Dewitt": {
+  "clusters": 1,
+  "lat": 29.10369,
+  "lon": -97.52437,
+  "n": 57,
+  "reliable": true,
+  "spread_deg": 0.1337
+ },
+ "Dickens": {
+  "clusters": 1,
+  "lat": 33.79625,
+  "lon": -100.8728,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Dimmit": {
+  "clusters": 1,
+  "lat": 28.46252,
+  "lon": -99.85507,
+  "n": 14,
+  "reliable": true,
+  "spread_deg": 0.2696
+ },
+ "Duval": {
+  "clusters": 1,
+  "lat": 27.5494,
+  "lon": -98.70705,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.0991
+ },
+ "Eastland": {
+  "clusters": 1,
+  "lat": 32.39684,
+  "lon": -98.77996,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0154
+ },
+ "Ector": {
+  "clusters": 1,
+  "lat": 31.90829,
+  "lon": -102.5125,
+  "n": 27,
+  "reliable": true,
+  "spread_deg": 0.1308
+ },
+ "El Paso": {
+  "clusters": 1,
+  "lat": 31.66954,
+  "lon": -106.19124,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.1036
+ },
+ "Ellis": {
+  "clusters": 1,
+  "lat": 32.45654,
+  "lon": -96.9886,
+  "n": 20,
+  "reliable": true,
+  "spread_deg": 0.153
+ },
+ "Erath": {
+  "clusters": 1,
+  "lat": 32.1824,
+  "lon": -98.09186,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1526
+ },
+ "Falls": {
+  "clusters": 1,
+  "lat": 31.46124,
+  "lon": -96.82493,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Fannin": {
+  "clusters": 1,
+  "lat": 33.44519,
+  "lon": -96.30872,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0823
+ },
+ "Fayette": {
+  "clusters": 1,
+  "lat": 30.02432,
+  "lon": -96.74901,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.0986
+ },
+ "Fisher": {
+  "clusters": 1,
+  "lat": 32.73829,
+  "lon": -100.236,
+  "n": 13,
+  "reliable": true,
+  "spread_deg": 0.1722
+ },
+ "Foard": {
+  "clusters": 1,
+  "lat": 33.99196,
+  "lon": -99.69277,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Fort Bend": {
+  "clusters": 1,
+  "lat": 29.5485,
+  "lon": -95.61996,
+  "n": 15,
+  "reliable": true,
+  "spread_deg": 0.1481
+ },
+ "Franklin": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 30.30338,
+    "lon": -95.25692,
+    "n": 4
+   },
+   {
+    "lat": 33.3015,
+    "lon": -95.2548,
+    "n": 1
+   }
+  ],
+  "lat": 30.30338,
+  "lon": -95.25692,
+  "n": 5,
+  "reliable": false,
+  "spread_deg": 1.1992
+ },
+ "Freestone": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 31.6264,
+    "lon": -96.2104,
+    "n": 11
+   },
+   {
+    "lat": 30.21706,
+    "lon": -95.81602,
+    "n": 1
+   }
+  ],
+  "lat": 31.62614,
+  "lon": -96.2093,
+  "n": 12,
+  "reliable": false,
+  "spread_deg": 0.4271
+ },
+ "Frio": {
+  "clusters": 1,
+  "lat": 28.6871,
+  "lon": -98.88854,
+  "n": 9,
+  "reliable": true,
+  "spread_deg": 0.0891
+ },
+ "Gaines": {
+  "clusters": 1,
+  "lat": 32.70687,
+  "lon": -103.03947,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.1333
+ },
+ "Galveston": {
+  "clusters": 1,
+  "lat": 29.3772,
+  "lon": -94.92783,
+  "n": 9,
+  "reliable": true,
+  "spread_deg": 0.1239
+ },
+ "Garza": {
+  "clusters": 1,
+  "lat": 33.25752,
+  "lon": -101.47517,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.043
+ },
+ "Glasscock": {
+  "clusters": 1,
+  "lat": 31.81158,
+  "lon": -101.62688,
+  "n": 49,
+  "reliable": true,
+  "spread_deg": 0.1507
+ },
+ "Goliad": {
+  "clusters": 1,
+  "lat": 28.42004,
+  "lon": -97.70934,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.098
+ },
+ "Gonzales": {
+  "clusters": 1,
+  "lat": 29.32639,
+  "lon": -97.50457,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.1718
+ },
+ "Gray": {
+  "clusters": 1,
+  "lat": 35.56755,
+  "lon": -100.73857,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1032
+ },
+ "Grayson": {
+  "clusters": 1,
+  "lat": 33.53817,
+  "lon": -96.65409,
+  "n": 16,
+  "reliable": true,
+  "spread_deg": 0.1225
+ },
+ "Gregg": {
+  "clusters": 1,
+  "lat": 32.48418,
+  "lon": -94.8527,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.057
+ },
+ "Grimes": {
+  "clusters": 1,
+  "lat": 30.59803,
+  "lon": -96.06046,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.0668
+ },
+ "Hall": {
+  "clusters": 1,
+  "lat": 34.33818,
+  "lon": -100.89287,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0038
+ },
+ "Hamilton": {
+  "clusters": 1,
+  "lat": 31.73818,
+  "lon": -98.21374,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Hansford": {
+  "clusters": 1,
+  "lat": 36.4925,
+  "lon": -101.46722,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Hardeman": {
+  "clusters": 1,
+  "lat": 34.2655,
+  "lon": -99.87214,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.1218
+ },
+ "Hardin": {
+  "clusters": 1,
+  "lat": 30.36889,
+  "lon": -94.18055,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.2684
+ },
+ "Harris": {
+  "clusters": 1,
+  "lat": 29.7463,
+  "lon": -95.18621,
+  "n": 102,
+  "reliable": true,
+  "spread_deg": 0.2163
+ },
+ "Harrison": {
+  "clusters": 1,
+  "lat": 32.4625,
+  "lon": -94.48278,
+  "n": 13,
+  "reliable": true,
+  "spread_deg": 0.2534
+ },
+ "Hartley": {
+  "clusters": 1,
+  "lat": 35.67191,
+  "lon": -102.47463,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Haskell": {
+  "clusters": 1,
+  "lat": 33.14101,
+  "lon": -99.56283,
+  "n": 14,
+  "reliable": true,
+  "spread_deg": 0.0921
+ },
+ "Hays": {
+  "clusters": 1,
+  "lat": 30.04889,
+  "lon": -97.86,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0613
+ },
+ "Hemphill": {
+  "clusters": 1,
+  "lat": 35.93862,
+  "lon": -100.367,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Henderson": {
+  "clusters": 1,
+  "lat": 32.16995,
+  "lon": -95.9397,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.1839
+ },
+ "Hidalgo": {
+  "clusters": 1,
+  "lat": 26.23741,
+  "lon": -98.16582,
+  "n": 12,
+  "reliable": true,
+  "spread_deg": 0.1389
+ },
+ "Hill": {
+  "clusters": 1,
+  "lat": 32.0324,
+  "lon": -97.11104,
+  "n": 39,
+  "reliable": true,
+  "spread_deg": 0.2135
+ },
+ "Hockley": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 33.65988,
+    "lon": -102.30114,
+    "n": 2
+   },
+   {
+    "lat": 31.5652,
+    "lon": -102.398,
+    "n": 1
+   }
+  ],
+  "lat": 33.57142,
+  "lon": -102.398,
+  "n": 3,
+  "reliable": false,
+  "spread_deg": 0.9901
+ },
+ "Hood": {
+  "clusters": 1,
+  "lat": 32.38095,
+  "lon": -97.7172,
+  "n": 20,
+  "reliable": true,
+  "spread_deg": 0.0576
+ },
+ "Hopkins": {
+  "clusters": 1,
+  "lat": 33.06974,
+  "lon": -95.77401,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.053
+ },
+ "Houston": {
+  "clusters": 1,
+  "lat": 31.37065,
+  "lon": -95.51967,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1316
+ },
+ "Howard": {
+  "clusters": 1,
+  "lat": 32.35196,
+  "lon": -101.46694,
+  "n": 30,
+  "reliable": true,
+  "spread_deg": 0.1582
+ },
+ "Hunt": {
+  "clusters": 1,
+  "lat": 33.12166,
+  "lon": -96.11093,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.153
+ },
+ "Hutchinson": {
+  "clusters": 1,
+  "lat": 35.69667,
+  "lon": -101.35972,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.1027
+ },
+ "Irion": {
+  "clusters": 1,
+  "lat": 31.19317,
+  "lon": -101.04566,
+  "n": 8,
+  "reliable": true,
+  "spread_deg": 0.1747
+ },
+ "Jack": {
+  "clusters": 1,
+  "lat": 33.19808,
+  "lon": -98.14629,
+  "n": 85,
+  "reliable": true,
+  "spread_deg": 0.0785
+ },
+ "Jackson": {
+  "clusters": 1,
+  "lat": 29.013,
+  "lon": -96.55642,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.1651
+ },
+ "Jefferson": {
+  "clusters": 1,
+  "lat": 29.9575,
+  "lon": -93.9888,
+  "n": 30,
+  "reliable": true,
+  "spread_deg": 0.2679
+ },
+ "Johnson": {
+  "clusters": 1,
+  "lat": 32.42072,
+  "lon": -97.29973,
+  "n": 60,
+  "reliable": true,
+  "spread_deg": 0.1528
+ },
+ "Jones": {
+  "clusters": 1,
+  "lat": 32.79493,
+  "lon": -99.95597,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.0996
+ },
+ "Karnes": {
+  "clusters": 1,
+  "lat": 28.93858,
+  "lon": -97.80373,
+  "n": 48,
+  "reliable": true,
+  "spread_deg": 0.1477
+ },
+ "Kaufman": {
+  "clusters": 1,
+  "lat": 32.72444,
+  "lon": -96.20638,
+  "n": 10,
+  "reliable": true,
+  "spread_deg": 0.1392
+ },
+ "Kendall": {
+  "clusters": 1,
+  "lat": 29.94,
+  "lon": -98.8725,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Kenedy": {
+  "clusters": 1,
+  "lat": 31.91305,
+  "lon": -100.92778,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0
+ },
+ "Kent": {
+  "clusters": 1,
+  "lat": 33.37156,
+  "lon": -100.9758,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "King": {
+  "clusters": 1,
+  "lat": 33.49313,
+  "lon": -100.06236,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Kinney": {
+  "clusters": 1,
+  "lat": 29.26997,
+  "lon": -100.1975,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.0058
+ },
+ "Kleberg": {
+  "clusters": 1,
+  "lat": 27.55335,
+  "lon": -97.67528,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.1249
+ },
+ "Knox": {
+  "clusters": 1,
+  "lat": 33.47993,
+  "lon": -99.67475,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "La Salle": {
+  "clusters": 1,
+  "lat": 28.35949,
+  "lon": -99.1344,
+  "n": 52,
+  "reliable": true,
+  "spread_deg": 0.1938
+ },
+ "Lamar": {
+  "clusters": 1,
+  "lat": 33.63124,
+  "lon": -95.39811,
+  "n": 10,
+  "reliable": true,
+  "spread_deg": 0.1505
+ },
+ "Lamb": {
+  "clusters": 1,
+  "lat": 34.18151,
+  "lon": -102.56637,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0218
+ },
+ "Lampasas": {
+  "clusters": 1,
+  "lat": 31.07472,
+  "lon": -98.03417,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Lasalle": {
+  "clusters": 1,
+  "lat": 28.09361,
+  "lon": -99.05627,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0011
+ },
+ "Lavaca": {
+  "clusters": 1,
+  "lat": 29.4348,
+  "lon": -97.09125,
+  "n": 11,
+  "reliable": true,
+  "spread_deg": 0.163
+ },
+ "Lee": {
+  "clusters": 1,
+  "lat": 30.41944,
+  "lon": -97.19124,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Leon": {
+  "clusters": 1,
+  "lat": 31.13718,
+  "lon": -96.22328,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.1976
+ },
+ "Liberty": {
+  "clusters": 1,
+  "lat": 30.35363,
+  "lon": -94.92533,
+  "n": 8,
+  "reliable": true,
+  "spread_deg": 0.2179
+ },
+ "Limestone": {
+  "clusters": 1,
+  "lat": 31.5713,
+  "lon": -96.77961,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.1291
+ },
+ "Lipscomb": {
+  "clusters": 1,
+  "lat": 36.26833,
+  "lon": -100.35561,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1701
+ },
+ "Live Oak": {
+  "clusters": 1,
+  "lat": 28.64472,
+  "lon": -98.13465,
+  "n": 37,
+  "reliable": true,
+  "spread_deg": 0.1644
+ },
+ "Loving": {
+  "clusters": 1,
+  "lat": 31.9275,
+  "lon": -103.67412,
+  "n": 49,
+  "reliable": true,
+  "spread_deg": 0.1743
+ },
+ "Lubbock": {
+  "clusters": 1,
+  "lat": 33.60083,
+  "lon": -101.81756,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.0579
+ },
+ "Lynn": {
+  "clusters": 1,
+  "lat": 32.952,
+  "lon": -101.737,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.0458
+ },
+ "Madison": {
+  "clusters": 1,
+  "lat": 30.99615,
+  "lon": -96.04322,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0656
+ },
+ "Martin": {
+  "clusters": 1,
+  "lat": 32.32216,
+  "lon": -101.92109,
+  "n": 38,
+  "reliable": true,
+  "spread_deg": 0.1599
+ },
+ "Matagorda": {
+  "clusters": 1,
+  "lat": 28.86383,
+  "lon": -95.9944,
+  "n": 14,
+  "reliable": true,
+  "spread_deg": 0.105
+ },
+ "Maverick": {
+  "clusters": 1,
+  "lat": 28.53982,
+  "lon": -100.30548,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.2251
+ },
+ "Mcculloch": {
+  "clusters": 1,
+  "lat": 31.10685,
+  "lon": -99.56517,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1159
+ },
+ "Mclennan": {
+  "clusters": 1,
+  "lat": 31.50829,
+  "lon": -97.17667,
+  "n": 19,
+  "reliable": true,
+  "spread_deg": 0.1136
+ },
+ "Mcmullen": {
+  "clusters": 1,
+  "lat": 28.40322,
+  "lon": -98.63483,
+  "n": 48,
+  "reliable": true,
+  "spread_deg": 0.1306
+ },
+ "Medina": {
+  "clusters": 1,
+  "lat": 29.46019,
+  "lon": -99.10595,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1297
+ },
+ "Midland": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 31.8988,
+    "lon": -102.01028,
+    "n": 49
+   },
+   {
+    "lat": 31.64558,
+    "lon": -104.03613,
+    "n": 1
+   }
+  ],
+  "lat": 31.89859,
+  "lon": -102.01028,
+  "n": 50,
+  "reliable": false,
+  "spread_deg": 0.326
+ },
+ "Milam": {
+  "clusters": 1,
+  "lat": 30.96115,
+  "lon": -96.85798,
+  "n": 8,
+  "reliable": true,
+  "spread_deg": 0.1885
+ },
+ "Mitchell": {
+  "clusters": 1,
+  "lat": 32.39779,
+  "lon": -100.901,
+  "n": 13,
+  "reliable": true,
+  "spread_deg": 0.1108
+ },
+ "Montague": {
+  "clusters": 1,
+  "lat": 33.60549,
+  "lon": -97.74164,
+  "n": 19,
+  "reliable": true,
+  "spread_deg": 0.1262
+ },
+ "Montgomery": {
+  "clusters": 1,
+  "lat": 30.3186,
+  "lon": -95.39227,
+  "n": 14,
+  "reliable": true,
+  "spread_deg": 0.1417
+ },
+ "Moore": {
+  "clusters": 1,
+  "lat": 35.98452,
+  "lon": -101.89573,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.1371
+ },
+ "Morris": {
+  "clusters": 1,
+  "lat": 33.22249,
+  "lon": -94.70323,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.0
+ },
+ "Motley": {
+  "clusters": 2,
+  "contested": [
+   {
+    "lat": 34.06306,
+    "lon": -100.86464,
+    "n": 1
+   },
+   {
+    "lat": 32.01889,
+    "lon": -100.98667,
+    "n": 1
+   }
+  ],
+  "lat": 33.04097,
+  "lon": -100.92565,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 1.0221
+ },
+ "Nacogdoches": {
+  "clusters": 1,
+  "lat": 31.626,
+  "lon": -94.389,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.3769
+ },
+ "Navarro": {
+  "clusters": 1,
+  "lat": 32.07028,
+  "lon": -96.3684,
+  "n": 14,
+  "reliable": true,
+  "spread_deg": 0.176
+ },
+ "Newton": {
+  "clusters": 1,
+  "lat": 30.90093,
+  "lon": -93.67839,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.2299
+ },
+ "Nolan": {
+  "clusters": 1,
+  "lat": 32.35927,
+  "lon": -100.26759,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.1556
+ },
+ "Nueces": {
+  "clusters": 1,
+  "lat": 27.81236,
+  "lon": -97.49243,
+  "n": 18,
+  "reliable": true,
+  "spread_deg": 0.1773
+ },
+ "Ochiltree": {
+  "clusters": 1,
+  "lat": 36.45521,
+  "lon": -100.55021,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Oldham": {
+  "clusters": 1,
+  "lat": 35.4554,
+  "lon": -102.69219,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.2305
+ },
+ "Orange": {
+  "clusters": 1,
+  "lat": 30.08362,
+  "lon": -93.82797,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.0952
+ },
+ "Palo Pinto": {
+  "clusters": 1,
+  "lat": 32.8529,
+  "lon": -98.23586,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.1592
+ },
+ "Panola": {
+  "clusters": 1,
+  "lat": 32.16543,
+  "lon": -94.46208,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.1243
+ },
+ "Parker": {
+  "clusters": 1,
+  "lat": 32.78598,
+  "lon": -97.62389,
+  "n": 33,
+  "reliable": true,
+  "spread_deg": 0.1467
+ },
+ "Pecos": {
+  "clusters": 1,
+  "lat": 31.05506,
+  "lon": -103.0571,
+  "n": 43,
+  "reliable": true,
+  "spread_deg": 0.307
+ },
+ "Polk": {
+  "clusters": 1,
+  "lat": 30.97639,
+  "lon": -94.82667,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Potter": {
+  "clusters": 1,
+  "lat": 35.2204,
+  "lon": -101.74384,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.1621
+ },
+ "Rains": {
+  "clusters": 1,
+  "lat": 32.87041,
+  "lon": -95.74785,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Randall": {
+  "clusters": 1,
+  "lat": 35.16057,
+  "lon": -101.97276,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Reagan": {
+  "clusters": 1,
+  "lat": 31.43767,
+  "lon": -101.56713,
+  "n": 49,
+  "reliable": true,
+  "spread_deg": 0.1447
+ },
+ "Real": {
+  "clusters": 1,
+  "lat": 29.68101,
+  "lon": -99.76172,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Red River": {
+  "clusters": 1,
+  "lat": 33.63482,
+  "lon": -95.02213,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Reeves": {
+  "clusters": 1,
+  "lat": 31.34769,
+  "lon": -103.59777,
+  "n": 125,
+  "reliable": true,
+  "spread_deg": 0.245
+ },
+ "Refugio": {
+  "clusters": 1,
+  "lat": 28.41666,
+  "lon": -97.03519,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Roberts": {
+  "clusters": 1,
+  "lat": 35.87474,
+  "lon": -100.82968,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1778
+ },
+ "Robertson": {
+  "clusters": 1,
+  "lat": 31.10306,
+  "lon": -96.58139,
+  "n": 9,
+  "reliable": true,
+  "spread_deg": 0.1468
+ },
+ "Rockwall": {
+  "clusters": 1,
+  "lat": 32.92251,
+  "lon": -96.34031,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.0614
+ },
+ "Rusk": {
+  "clusters": 1,
+  "lat": 32.01694,
+  "lon": -94.62,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Sabine": {
+  "clusters": 1,
+  "lat": 31.44778,
+  "lon": -93.97785,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "San Augustine": {
+  "clusters": 1,
+  "lat": 31.58004,
+  "lon": -94.09917,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "San Patricio": {
+  "clusters": 1,
+  "lat": 27.88305,
+  "lon": -97.26917,
+  "n": 24,
+  "reliable": true,
+  "spread_deg": 0.1594
+ },
+ "San Saba": {
+  "clusters": 1,
+  "lat": 31.29941,
+  "lon": -98.64029,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Schleicher": {
+  "clusters": 1,
+  "lat": 31.0234,
+  "lon": -100.9717,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Scurry": {
+  "clusters": 1,
+  "lat": 32.63019,
+  "lon": -100.91696,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.0917
+ },
+ "Shackelford": {
+  "clusters": 1,
+  "lat": 32.54861,
+  "lon": -99.55635,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.1449
+ },
+ "Shelby": {
+  "clusters": 1,
+  "lat": 31.76506,
+  "lon": -93.87102,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Sherman": {
+  "clusters": 1,
+  "lat": 36.06373,
+  "lon": -101.87686,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Smith": {
+  "clusters": 1,
+  "lat": 32.35437,
+  "lon": -95.37398,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1172
+ },
+ "Somervell": {
+  "clusters": 1,
+  "lat": 32.2675,
+  "lon": -97.6906,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.0757
+ },
+ "Starr": {
+  "clusters": 1,
+  "lat": 26.3821,
+  "lon": -98.61666,
+  "n": 5,
+  "reliable": true,
+  "spread_deg": 0.1578
+ },
+ "Sterling": {
+  "clusters": 1,
+  "lat": 31.8908,
+  "lon": -100.93907,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.1517
+ },
+ "Stonewall": {
+  "clusters": 1,
+  "lat": 33.0818,
+  "lon": -100.20215,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1322
+ },
+ "Swisher": {
+  "clusters": 1,
+  "lat": 34.48341,
+  "lon": -101.9699,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.0031
+ },
+ "Tarrant": {
+  "clusters": 1,
+  "lat": 32.73573,
+  "lon": -97.3259,
+  "n": 54,
+  "reliable": true,
+  "spread_deg": 0.2482
+ },
+ "Taylor": {
+  "clusters": 1,
+  "lat": 32.4395,
+  "lon": -99.81813,
+  "n": 20,
+  "reliable": true,
+  "spread_deg": 0.2063
+ },
+ "Throckmorton": {
+  "clusters": 1,
+  "lat": 33.12459,
+  "lon": -99.25175,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1706
+ },
+ "Titus": {
+  "clusters": 1,
+  "lat": 33.11151,
+  "lon": -94.98125,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1407
+ },
+ "Tom Green": {
+  "clusters": 1,
+  "lat": 31.33417,
+  "lon": -100.63364,
+  "n": 9,
+  "reliable": true,
+  "spread_deg": 0.1692
+ },
+ "Travis": {
+  "clusters": 1,
+  "lat": 30.22154,
+  "lon": -97.64181,
+  "n": 16,
+  "reliable": true,
+  "spread_deg": 0.0927
+ },
+ "Trinity": {
+  "clusters": 1,
+  "lat": 31.02493,
+  "lon": -95.30967,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.063
+ },
+ "Upton": {
+  "clusters": 1,
+  "lat": 31.44129,
+  "lon": -102.11602,
+  "n": 34,
+  "reliable": true,
+  "spread_deg": 0.1434
+ },
+ "Uvalde": {
+  "clusters": 1,
+  "lat": 29.24898,
+  "lon": -99.74766,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.0505
+ },
+ "Val Verde": {
+  "clusters": 1,
+  "lat": 29.9898,
+  "lon": -101.2521,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.2438
+ },
+ "Van Zandt": {
+  "clusters": 1,
+  "lat": 32.47935,
+  "lon": -96.0321,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Victoria": {
+  "clusters": 1,
+  "lat": 28.84667,
+  "lon": -96.95472,
+  "n": 7,
+  "reliable": true,
+  "spread_deg": 0.359
+ },
+ "Walker": {
+  "clusters": 1,
+  "lat": 30.70693,
+  "lon": -95.51092,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Waller": {
+  "clusters": 1,
+  "lat": 30.0088,
+  "lon": -95.90895,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.1414
+ },
+ "Ward": {
+  "clusters": 3,
+  "contested": [
+   {
+    "lat": 31.575,
+    "lon": -103.23701,
+    "n": 67
+   },
+   {
+    "lat": 32.30083,
+    "lon": -101.40777,
+    "n": 1
+   },
+   {
+    "lat": 33.52639,
+    "lon": -103.12986,
+    "n": 1
+   }
+  ],
+  "lat": 31.58332,
+  "lon": -103.22322,
+  "n": 69,
+  "reliable": false,
+  "spread_deg": 0.2621
+ },
+ "Washington": {
+  "clusters": 1,
+  "lat": 30.28887,
+  "lon": -96.53616,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.0573
+ },
+ "Webb": {
+  "clusters": 1,
+  "lat": 27.72086,
+  "lon": -99.49152,
+  "n": 18,
+  "reliable": true,
+  "spread_deg": 0.2712
+ },
+ "Wharton": {
+  "clusters": 1,
+  "lat": 29.2404,
+  "lon": -96.01154,
+  "n": 11,
+  "reliable": true,
+  "spread_deg": 0.166
+ },
+ "Wheeler": {
+  "clusters": 1,
+  "lat": 35.54317,
+  "lon": -100.26265,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1549
+ },
+ "Wichita": {
+  "clusters": 1,
+  "lat": 33.9677,
+  "lon": -98.51477,
+  "n": 4,
+  "reliable": true,
+  "spread_deg": 0.1442
+ },
+ "Wilbarger": {
+  "clusters": 1,
+  "lat": 34.07962,
+  "lon": -99.19931,
+  "n": 10,
+  "reliable": true,
+  "spread_deg": 0.0701
+ },
+ "Williamson": {
+  "clusters": 1,
+  "lat": 30.61109,
+  "lon": -97.6782,
+  "n": 11,
+  "reliable": true,
+  "spread_deg": 0.1485
+ },
+ "Wilson": {
+  "clusters": 1,
+  "lat": 29.26256,
+  "lon": -97.93727,
+  "n": 6,
+  "reliable": true,
+  "spread_deg": 0.1572
+ },
+ "Winkler": {
+  "clusters": 1,
+  "lat": 31.75703,
+  "lon": -103.2352,
+  "n": 21,
+  "reliable": true,
+  "spread_deg": 0.1418
+ },
+ "Wise": {
+  "clusters": 1,
+  "lat": 33.13264,
+  "lon": -97.55094,
+  "n": 91,
+  "reliable": true,
+  "spread_deg": 0.1161
+ },
+ "Wood": {
+  "clusters": 1,
+  "lat": 32.67282,
+  "lon": -95.51753,
+  "n": 1,
+  "reliable": false,
+  "spread_deg": 0.0
+ },
+ "Yoakum": {
+  "clusters": 1,
+  "lat": 33.02611,
+  "lon": -102.85448,
+  "n": 3,
+  "reliable": true,
+  "spread_deg": 0.184
+ },
+ "Zapata": {
+  "clusters": 1,
+  "lat": 27.09192,
+  "lon": -99.34618,
+  "n": 2,
+  "reliable": false,
+  "spread_deg": 0.1931
+ },
+ "Zavala": {
+  "clusters": 1,
+  "lat": 28.77444,
+  "lon": -99.67248,
+  "n": 8,
+  "reliable": true,
+  "spread_deg": 0.1607
+ }
+}

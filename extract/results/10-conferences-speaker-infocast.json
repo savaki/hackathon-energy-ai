@@ -1,0 +1,2176 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Nate Miller",
+   "job_title": "Senior Director",
+   "company": "E3",
+   "seniority": "director",
+   "function": "other"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "E3 (Energy and Environmental Economics) is an energy consulting and modelling firm",
+    "Consultancies advise on the work we would execute; they do not buy execution capacity",
+    "Title 'Senior Director' is unresolvable — the source carries no bio"
+   ],
+   "disqualifiers": [
+    "Advisory / consultancy employer",
+    "Company string 'E3' is a two-character abbreviation; identification rests on context, not the record"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Renewables & Storage to Meet RA: Separating Politics from the Policies",
+   "topic_tags": ["renewables", "storage", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T09:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "a46fe23af0c0e66fb04e2a2fef4fbb8955870336e5add30374af5bdece0389e7",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Director"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Rob Farrell",
+   "job_title": "Director R&D and Engineering",
+   "company": "NOARK Electric USA",
+   "seniority": "director",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "NOARK Electric manufactures low-voltage electrical products (breakers, switchgear components)",
+    "An 'R&D and Engineering' remit at an equipment maker is product engineering, not asset delivery",
+    "Equipment OEM — sells into the same projects we would serve"
+   ],
+   "disqualifiers": [
+    "OEM / equipment vendor",
+    "The vendor trap: an engineering title at a manufacturer is not an owner-side engineering leader"
+   ],
+   "company_type": "vendor",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Networking Reception Welcome Remarks",
+   "topic_tags": [],
+   "topic_tags_basis": "none",
+   "starts_at": "2026-08-19T17:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "d4c37c7f59b20e6e0a9e37b71fff0c94d355f482e82833294d82f9d58b22169b",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director R&D and Engineering"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Ivan E. Terez, Ph.D.",
+   "job_title": "Chief Executive Officer",
+   "company": "Renascent Energy",
+   "seniority": "c_suite",
+   "function": "development"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Chief Executive Officer, a c-suite seniority",
+    "Renascent Energy reads as a small single-line-of-business clean energy developer; pure-play c-suite rule maps the function to development",
+    "Source carries no bios, so the company call rests entirely on recall"
+   ],
+   "disqualifiers": [
+    "Renascent Energy could not be placed confidently — company_type_confidence is low, which caps the band at possible and blocks strong",
+    "Nothing in the record states the company develops or owns assets"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "low"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Building the Other Technologies: The Markets & Investment Needs of Nuclear, Geothermal, RNG, Hydrogen & Derivatives",
+   "topic_tags": ["nuclear", "hydrogen", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T11:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "4e68b3cdbc9af09755e0fbae8ab727096eb55437e8bbd6076a097fd47dcd1eab",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Chief Executive Officer"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Raul Villa",
+   "job_title": "Vice President",
+   "company": "EXPEDITION INFRASTRUCTURE PARTNERS (\"XIP\")",
+   "seniority": "vp",
+   "function": "finance"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'...Infrastructure Partners' names an investment/advisory partnership, not an asset developer",
+    "Firm's other speaker holds a Managing Partner title, consistent with an investment house",
+    "Seated on the clean energy investing and financing panel"
+   ],
+   "disqualifiers": [
+    "Advisory / investment firm — does not buy engineering execution",
+    "Bare title 'Vice President' with no bio gives no functional remit"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Building the Other Technologies: The Markets & Investment Needs of Nuclear, Geothermal, RNG, Hydrogen & Derivatives",
+   "topic_tags": ["nuclear", "hydrogen", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T11:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "8786b942f187c3cdd73bd2a5913b0ae03dc67f6900971f41426875deab5bdce5",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Vice President"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Clay Williams",
+   "job_title": "Senior Director, Industrial Customers",
+   "company": "X-Energy",
+   "seniority": "director",
+   "function": "sales_marketing"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "X-energy designs and supplies the Xe-100 small modular reactor and TRISO fuel",
+    "'Industrial Customers' in the title is an explicit sell-side remit",
+    "Reactor OEM — sells equipment into the projects we would serve"
+   ],
+   "disqualifiers": [
+    "Technology / equipment vendor",
+    "Customer-facing commercial role"
+   ],
+   "company_type": "vendor",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Building the Other Technologies: The Markets & Investment Needs of Nuclear, Geothermal, RNG, Hydrogen & Derivatives",
+   "topic_tags": ["nuclear", "hydrogen", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T11:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "7081ad04a1a5c805c639aa2d544cf18237474bd35e0fbc6b7c0eef354bb63599",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Director, Industrial Customers"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Juan Meza",
+   "job_title": "Engineering Manager",
+   "company": "ATMA ENERGY",
+   "seniority": "manager",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "Engineering function at what appears to be a renewable developer/IPP",
+    "'Engineering Manager' sits below the director seniority floor for possible",
+    "Source carries no bios; the company call rests on recall"
+   ],
+   "disqualifiers": [
+    "Fails the seniority floor — manager, not director/VP/c-suite",
+    "ATMA Energy could not be placed confidently (company_type_confidence low)"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "low"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: DERs & VPPs: Policies, Progress & Positioning",
+   "topic_tags": ["behind_the_meter", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T16:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "a2fdb398abb9b2bd844869096f82a654798a56adc23d935d6353a87e824d664c",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Engineering Manager"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Tuan Pham",
+   "job_title": "President",
+   "company": "POWERFIN PARTNERS",
+   "seniority": "c_suite",
+   "function": "development"
+  },
+  "icp": {
+   "band": "strong",
+   "reasons": [
+    "Powerfin Partners is an Austin-based solar and storage developer — a private, single-line-of-business shop, therefore lean",
+    "President of a pure-play developer; the pure-play c-suite rule sets function to the company's primary activity, development",
+    "This source has empty bios for every speaker, so the call rests on company recognition rather than evidence in the record"
+   ],
+   "disqualifiers": [
+    "No bio: nothing in the record states his remit covers engineering or project delivery specifically",
+    "Function assignment depends on the pure-play c-suite rule; a reader mapping presidents to general_management would band this possible"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: DERs & VPPs: Policies, Progress & Positioning",
+   "topic_tags": ["behind_the_meter", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T16:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "d34d17ccad41ea71d25360623c28ec4c2faa4d7f31be32866581f235a9b16802",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "President"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Tori Villarreal",
+   "job_title": "Head of Public Policy & Government Affairs",
+   "company": "Base Power",
+   "seniority": "vp",
+   "function": "policy_regulatory"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Base Power installs and owns distributed home batteries aggregated into a Texas VPP — an owner of generation/storage assets",
+    "'Head of' sits at VP seniority",
+    "Policy and government affairs, not engineering or project delivery"
+   ],
+   "disqualifiers": [
+    "Adjacent function — regulatory affairs does not commission outside engineering execution"
+   ],
+   "company_type": "ipp",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: DERs & VPPs: Policies, Progress & Positioning",
+   "topic_tags": ["behind_the_meter", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T16:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "94c83b9abe77e6d14bcce9f1bd09ba6ea7e869d9c6b9ba02a7fc008a61c95b40",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Head of Public Policy & Government Affairs"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "John K. Larkey",
+   "job_title": "Senior Director, Strategic Business Development",
+   "company": "GERONIMO POWER",
+   "seniority": "director",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Geronimo Power (formerly National Grid Renewables) develops and owns utility-scale wind, solar and storage",
+    "Senior Director meets the seniority floor",
+    "'Strategic Business Development' is origination/commercial, not project development"
+   ],
+   "disqualifiers": [
+    "Commercial function, not engineering or project delivery",
+    "No bio to distinguish corporate BD from project development"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Developer Perspectives on Utility-Scale Solar & Wind Projects in TX",
+   "topic_tags": ["renewables"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T13:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "2fc208b0c8082e3458a6cc7674d84d026d8073d9e646d5543072a7a1b524b8e4",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Director, Strategic Business Development"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Adam Renz",
+   "job_title": "Director, Project Development",
+   "company": "PATTERN ENERGY",
+   "seniority": "director",
+   "function": "development"
+  },
+  "icp": {
+   "band": "strong",
+   "reasons": [
+    "Pattern Energy develops, builds and owns utility-scale wind, solar and transmission; privately held, not rate-regulated or state-owned, therefore lean",
+    "'Director, Project Development' is an explicit development remit at the director grade",
+    "This source has empty bios for every speaker, so the call rests on company recognition rather than evidence in the record"
+   ],
+   "disqualifiers": [
+    "Pattern is a large developer with substantial in-house capability; 'lean' here follows the schema test, not headcount",
+    "No bio confirming responsibility for engineering execution scope"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Developer Perspectives on Utility-Scale Solar & Wind Projects in TX",
+   "topic_tags": ["renewables"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T13:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "8ea0a17d3337d7a30dae79a089cb32c65054302ac0a18b7ac28da734b335715c",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director, Project Development"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "David Rogers",
+   "job_title": "Vice President of Development",
+   "company": "SOLARIANT CAPITAL",
+   "seniority": "vp",
+   "function": "development"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "'Vice President of Development' is an explicit development remit at VP grade",
+    "Solariant Capital appears to be a solar development and investment firm, but the 'Capital' token leaves developer-versus-investor genuinely open",
+    "Source carries no bios; the company call rests on recall"
+   ],
+   "disqualifiers": [
+    "Company could not be placed confidently — company_type_confidence low caps the band at possible and blocks strong",
+    "If Solariant is primarily an investment vehicle the correct type is advisory, which would disqualify"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "low"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Developer Perspectives on Utility-Scale Solar & Wind Projects in TX",
+   "topic_tags": ["renewables"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T13:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "708a63d4f89a29eeabce349c1215a2957a8c5117c837500abaa2d44bec365e3b",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Vice President of Development"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Matthew Boms",
+   "job_title": "Executive Director",
+   "company": "Texas Advanced Energy Business Alliance (TAEBA)",
+   "seniority": "c_suite",
+   "function": "general_management"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Business Alliance' names a trade association — a membership advocacy body",
+    "Executive Director of a non-profit is its chief executive, hence c_suite",
+    "Trade bodies do not own or build assets and do not buy engineering execution"
+   ],
+   "disqualifiers": [
+    "Public body / trade association — disqualified regardless of title"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Executing Projects Under Current State & Federal Policy",
+   "topic_tags": ["project_delivery", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T09:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "280d35b4d5b324ddc74d13199f6ddf16671d6a8c6797b95a4d3dd12582d9111b",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Executive Director"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Casey Kelley",
+   "job_title": "Vice President State Government Affairs - South",
+   "company": "CONSTELLATION",
+   "seniority": "vp",
+   "function": "policy_regulatory"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Constellation Energy is a large-cap integrated generation and retail supply company with a deep in-house engineering organisation",
+    "Right side of the market — owns and operates generation — but not lean",
+    "Government affairs function, not engineering or delivery"
+   ],
+   "disqualifiers": [
+    "Not lean: large-cap integrated energy company",
+    "Adjacent function"
+   ],
+   "company_type": "major",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Executing Projects Under Current State & Federal Policy",
+   "topic_tags": ["project_delivery", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T09:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "a5ba9342173221708d396e36921b1d3523c8c56b563ee479497fd330f5ffd3d0",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Vice President State Government Affairs - South"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Resmi Surendran",
+   "job_title": "Head of Regulatory Affairs",
+   "company": "SHELL ENERGY NORTH AMERICA",
+   "seniority": "vp",
+   "function": "policy_regulatory"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Shell Energy North America is Shell's wholesale power and gas trading and retail supply arm, not a generation development subsidiary",
+    "The development-arm rule was applied and does not fire: the subsidiary does not develop, build and own generation, so the classification stays with the supermajor parent",
+    "'Head of' sits at VP; regulatory affairs is an adjacent function"
+   ],
+   "disqualifiers": [
+    "Not lean: supermajor",
+    "Regulatory function, not engineering or delivery"
+   ],
+   "company_type": "major",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Executing Projects Under Current State & Federal Policy",
+   "topic_tags": ["project_delivery", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T09:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "f647caebcc238c31c8467b10984eb9600af950ad8272393cf20a717b15e38cf7",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Head of Regulatory Affairs"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Martin Anderson",
+   "job_title": "Head of Research, USA",
+   "company": "Aurora",
+   "seniority": "vp",
+   "function": "media_analyst"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Head of Research' at Aurora indicates Aurora Energy Research, a power-market modelling and analytics house",
+    "Research and analysis firm — advises the market, does not own or build assets",
+    "Analyst function"
+   ],
+   "disqualifiers": [
+    "Advisory / analyst employer — disqualified regardless of title",
+    "Company string 'Aurora' is ambiguous on its own; identification leans on the title"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: FEOC, Tariffs & LoneStar Protection Act: Procurement Woes & Ways Forward",
+   "topic_tags": ["policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T11:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "8e14c7a4f759a7bfa06d93263ea70297da09f5e4b47f3c3c9b30e0caee5986f2",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Head of Research, USA"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Mariana Fulan de Souza",
+   "job_title": "Head of Renewable Energy Origination",
+   "company": "SERENA",
+   "seniority": "vp",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Serena is a renewables generator that develops, owns and operates wind and solar",
+    "'Head of' sits at VP seniority",
+    "Origination is a commercial function, not engineering or project delivery"
+   ],
+   "disqualifiers": [
+    "Commercial function",
+    "Source company value carried a trailing narrow no-break space and was normalised to 'SERENA'"
+   ],
+   "company_type": "ipp",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: FEOC, Tariffs & LoneStar Protection Act: Procurement Woes & Ways Forward",
+   "topic_tags": ["policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T11:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "10c4895600a4f0825f0897bef8756d659a820695fc4b8c984f8dc8c548c08977",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Head of Renewable Energy Origination"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Daniel Varnell",
+   "job_title": "Procurement Senior Specialist",
+   "company": "EDP",
+   "seniority": "ic",
+   "function": "procurement"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "EDP is a large-cap integrated European energy group with regulated networks and a renewables arm",
+    "The record names the parent 'EDP', not the development subsidiary, so the development-arm rule does not apply",
+    "'Senior Specialist' is an individual-contributor grade"
+   ],
+   "disqualifiers": [
+    "Fails the seniority floor for possible",
+    "Procurement function; at a large-cap group, not lean",
+    "Ambiguity: at a Texas event 'EDP' may in practice mean EDP Renewables North America, which would classify as developer"
+   ],
+   "company_type": "major",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: FEOC, Tariffs & LoneStar Protection Act: Procurement Woes & Ways Forward",
+   "topic_tags": ["policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T11:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "10e31212518be16c58d00bbdb553ea8187c093533515f3660e8e0552c36c7b6d",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Procurement Senior Specialist"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Jonathan M. Gross",
+   "job_title": "Director, Renewable Energy",
+   "company": "MONARCH PRIVATE CAPITAL",
+   "seniority": "director",
+   "function": "finance"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Private Capital' names a tax-equity and investment firm",
+    "Capital providers finance projects; they do not commission engineering execution",
+    "Seated on the investing and financing panel"
+   ],
+   "disqualifiers": [
+    "Advisory / capital provider — disqualified regardless of title"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+   "topic_tags": ["finance", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T11:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "69ac32fa5597e228bd79e227b54b6382ea8ed85f087808082da512909b5e6806",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director, Renewable Energy"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "David Haug",
+   "job_title": "Chief Executive Officer",
+   "company": "BILDMORE",
+   "seniority": "c_suite",
+   "function": "finance"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Bildmore is a clean-energy tax-credit and project finance platform",
+    "Pure-play c-suite rule sets function to the company's primary activity, which here is finance",
+    "Firm's second speaker holds an 'Head of Investments' title, consistent with an investment house"
+   ],
+   "disqualifiers": [
+    "Advisory / finance provider — disqualified regardless of title"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+   "topic_tags": ["finance", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T11:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "68c26ff8be37196b7c115fc3b3e275415bd47cf3405f8621e4844577c01ca6d4",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Chief Executive Officer"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Joe Ritter",
+   "job_title": "Chief Development Officer & Principal",
+   "company": "SEMINOLE FINANCIAL SERVICES",
+   "seniority": "c_suite",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Financial Services' names a lender, not an asset owner",
+    "'Chief Development Officer' at a lender means business development, not project development",
+    "Seated on the investing and financing panel"
+   ],
+   "disqualifiers": [
+    "Advisory / lender — disqualified regardless of title",
+    "Title is a false friend: 'Development' here is commercial origination"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+   "topic_tags": ["finance", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T11:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "d65e48d2350252d2f27c39015868774774337f4db7d3f7726fba5da6fc80b4d9",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Chief Development Officer & Principal"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Jacob Sandry",
+   "job_title": "Chief Executive Officer",
+   "company": "Euclid Power",
+   "seniority": "c_suite",
+   "function": "other"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Euclid Power supplies project-data software and development-support services to renewables developers",
+    "Its customers are the developers we target — it sells into the same budget line",
+    "Pure-play c-suite rule maps function to the company's primary activity, which is software/services and has no enum member"
+   ],
+   "disqualifiers": [
+    "Technology / software supplier — disqualified regardless of title",
+    "Borderline between vendor and epc_services; either way non-lean"
+   ],
+   "company_type": "vendor",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+   "topic_tags": ["finance", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T11:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "4e932914c8941b24db22512e9fea166fe9aa39031e8be8577b362b78408f573b",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Chief Executive Officer"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Robert Sternthal",
+   "job_title": "Managing Partner",
+   "company": "EXPEDITION INFRASTRUCTURE PARTNERS (\"XIP\")",
+   "seniority": "c_suite",
+   "function": "finance"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'...Infrastructure Partners' plus a Managing Partner title names an investment/advisory partnership",
+    "Managing Partner sits at c_suite per the seniority table",
+    "Seated on the investing and financing panel"
+   ],
+   "disqualifiers": [
+    "Advisory / investment firm — disqualified regardless of title"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+   "topic_tags": ["finance", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T11:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "dc1f524b40f21464cfac0eb753d486c4b31ccf652a7a9968aa9193b192bcdff6",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Managing Partner"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Mark Henry",
+   "job_title": "Chief Engineer & Director of Reliability Outreach",
+   "company": "Texas Reliability Entity, Inc. (Texas RE)",
+   "seniority": "director",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Texas RE is the NERC regional entity for the ERCOT interconnection — a reliability oversight body",
+    "'Chief Engineer' is a senior technical staff title, not an officer title, so it does not reach c_suite; the paired 'Director of Reliability Outreach' fixes the grade at director",
+    "Oversight bodies do not own assets or buy engineering execution"
+   ],
+   "disqualifiers": [
+    "Public body / regulatory entity — disqualified regardless of title"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Beyond Batch Zero & SB6: The Future of Large Load Development in Texas",
+   "topic_tags": ["interconnection", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T10:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "9c8066a9575dfac7bfca317d31cae66358c0394a5a15925a9d9fe5b28847df8c",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Chief Engineer & Director of Reliability Outreach"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Evan Neel",
+   "job_title": "Sr. Director, Regulatory & Power Services",
+   "company": "LANCIUM",
+   "seniority": "director",
+   "function": "policy_regulatory"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Lancium builds and operates controllable large-load campuses in ERCOT — a corporate owner of its own energy infrastructure",
+    "Senior Director meets the seniority floor",
+    "Regulatory and power services, not engineering or delivery"
+   ],
+   "disqualifiers": [
+    "Adjacent function",
+    "Large flexible load rather than a generation developer — an imperfect fit for asset_owner"
+   ],
+   "company_type": "asset_owner",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Beyond Batch Zero & SB6: The Future of Large Load Development in Texas",
+   "topic_tags": ["interconnection", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T10:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "b24b10017b5c268c8c56d98c5b505e5f6c7082e6311a70d85365737b07af9384",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Sr. Director, Regulatory & Power Services"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Agee Springer",
+   "job_title": "Director of Grid Interconnections",
+   "company": "ERCOT",
+   "seniority": "director",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "ERCOT is the Texas grid and market operator — a network operator under the regulated_utility bucket",
+    "The regulated-utility rule caps network operators at possible even with an engineering title at director grade",
+    "Interconnection engineering remit stated in the title"
+   ],
+   "disqualifiers": [
+    "Not lean: network operator",
+    "ERCOT operates the market rather than owning transmission assets, so public_body is an arguable alternative classification which would disqualify"
+   ],
+   "company_type": "regulated_utility",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Beyond Batch Zero & SB6: The Future of Large Load Development in Texas",
+   "topic_tags": ["interconnection", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T10:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "63d47dff211ee57831930897739844bf789357950db402b644fd26adb64f4e91",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director of Grid Interconnections"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Carolyn Comer",
+   "job_title": "Director of Permitting and Entitlements",
+   "company": "Black Mountain Energy Storage",
+   "seniority": "director",
+   "function": "development"
+  },
+  "icp": {
+   "band": "strong",
+   "reasons": [
+    "Black Mountain Energy Storage develops and owns utility-scale battery projects in Texas; private and single-line-of-business, therefore lean",
+    "Permitting and entitlements is a core project-development remit at director grade",
+    "This source has empty bios for every speaker, so the call rests on company recognition rather than evidence in the record"
+   ],
+   "disqualifiers": [
+    "Permitting is upstream of construction execution; no bio confirms involvement in engineering scope decisions",
+    "Company identification is from recall, not from the record"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Moving through Permitting & Interconnection Issues",
+   "topic_tags": ["interconnection", "project_delivery"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T17:05:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "f849dba140a7dfee620e97d6e3cebbe53af02df266afe40a7b21a5513f459f1f",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director of Permitting and Entitlements"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Amanda Hargrave",
+   "job_title": "Senior Project Manager - Renewables",
+   "company": "TETRA TECH",
+   "seniority": "manager",
+   "function": "project_delivery"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Tetra Tech is a global engineering and environmental consultancy",
+    "It sells the engineering execution capacity we sell",
+    "Project management delivered to clients, not to an owned portfolio"
+   ],
+   "disqualifiers": [
+    "EPC / engineering services — disqualified regardless of title",
+    "Also fails the seniority floor"
+   ],
+   "company_type": "epc_services",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Moving through Permitting & Interconnection Issues",
+   "topic_tags": ["interconnection", "project_delivery"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T17:05:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "dcbb076055daa03624301bc45ce040756aec31d2fec7e7069eaa084cdb8be0b2",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Project Manager - Renewables"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Barrett Thomas",
+   "job_title": "Development Manager",
+   "company": "APEX CLEAN ENERGY",
+   "seniority": "manager",
+   "function": "development"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "Apex Clean Energy is a private utility-scale wind, solar and storage developer — lean under the schema test",
+    "Development function is in scope",
+    "'Development Manager' sits below the director seniority floor"
+   ],
+   "disqualifiers": [
+    "Fails the seniority floor for possible and strong"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Moving through Permitting & Interconnection Issues",
+   "topic_tags": ["interconnection", "project_delivery"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T17:05:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "af9c891cef5a44a67f1344b55f7d2c4cd4d551650e877f5f84d4f4bcd4bc3e03",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Development Manager"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Daniel Giese",
+   "job_title": "Director, State Affairs, Texas",
+   "company": "SEIA",
+   "seniority": "director",
+   "function": "policy_regulatory"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "SEIA is the Solar Energy Industries Association, a national trade body",
+    "State affairs is a lobbying remit",
+    "Trade associations own no assets and buy no engineering execution"
+   ],
+   "disqualifiers": [
+    "Public body / trade association — disqualified regardless of title"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Renewables & Storage to Meet RA: Separating Politics from the Policies",
+   "topic_tags": ["renewables", "storage", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T09:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "41355bfcfec84c4d2b47e30e60d74718e91e0cedc25e76809048e5b394c486ed",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director, State Affairs, Texas"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Caitlin Smith",
+   "job_title": "Senior Vice President, Federal & Regulatory Affairs",
+   "company": "JUPITER POWER",
+   "seniority": "vp",
+   "function": "policy_regulatory"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Jupiter Power develops, owns and operates utility-scale battery storage, heavily concentrated in ERCOT — lean under the schema test",
+    "SVP meets the seniority bar",
+    "Federal and regulatory affairs is an adjacent function, not engineering or delivery"
+   ],
+   "disqualifiers": [
+    "Adjacent function blocks strong",
+    "Source company value carried a trailing space and was normalised to 'JUPITER POWER'"
+   ],
+   "company_type": "ipp",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Renewables & Storage to Meet RA: Separating Politics from the Policies",
+   "topic_tags": ["renewables", "storage", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T09:15:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "c9009929b4f07d4fe3fec5c4899cca28dbcbd95db1b2513187137ae6a386acbd",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Vice President, Federal & Regulatory Affairs"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Campbell Faulkner",
+   "job_title": "Senior Vice President",
+   "company": "OTC GLOBAL HOLDINGS",
+   "seniority": "vp",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "OTC Global Holdings is an interdealer commodity brokerage",
+    "Brokerages intermediate trades; they own no generation and buy no engineering",
+    "Seated on the ERCOT market-design panel"
+   ],
+   "disqualifiers": [
+    "Advisory / brokerage — disqualified regardless of title",
+    "Bare 'Senior Vice President' title with no bio gives no functional remit"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: RTC+B: Moving Forward in the New Market Design Landscape",
+   "topic_tags": ["grid_reliability", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T13:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "c379995399d2129740039da947bd969ec9a0b4b87e971d919b1dcace35788677",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Vice President"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Brandt Vermillion",
+   "job_title": "Head of Market, ERCOT",
+   "company": "Modo Energy",
+   "seniority": "vp",
+   "function": "media_analyst"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Modo Energy is a battery-storage benchmarking and market-analytics provider",
+    "'Head of Market, ERCOT' is a research and coverage remit, not an operating one",
+    "'Head of' sits at VP seniority"
+   ],
+   "disqualifiers": [
+    "Advisory / analytics provider — disqualified regardless of title",
+    "The company string 'Modo Energy' could be misread as an operator"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: RTC+B: Moving Forward in the New Market Design Landscape",
+   "topic_tags": ["grid_reliability", "policy"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T13:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "c396bb90c65f987dd1bf542fa2a5afdcb491e4a60a5f0fed7f8eead609cc06df",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Head of Market, ERCOT"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Tyler Goodall",
+   "job_title": "Director of Project Development",
+   "company": "OCI ENERGY",
+   "seniority": "director",
+   "function": "development"
+  },
+  "icp": {
+   "band": "strong",
+   "reasons": [
+    "OCI Energy is a San Antonio-based utility-scale solar and storage developer; under the development-arm rule it is classified on what the subsidiary does, not on the Korean parent group's balance sheet",
+    "'Director of Project Development' is an explicit development remit at director grade",
+    "This source has empty bios for every speaker, so the call rests on company recognition rather than evidence in the record"
+   ],
+   "disqualifiers": [
+    "Parent group is a large industrial conglomerate; the lean call depends on the development-arm rule",
+    "No bio confirming responsibility for engineering execution scope"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+   "topic_tags": ["storage", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T15:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "e860c09a042acd76268556ddbd3d031daddcb1c81dd76fefa32cac816120c045",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director of Project Development"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Andrea Hu-Bianco",
+   "job_title": "Senior Vice President of Engineering",
+   "company": "RWE CLEAN ENERGY",
+   "seniority": "vp",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "strong",
+   "reasons": [
+    "RWE Clean Energy is RWE's dedicated US onshore development business: it develops, builds and owns solar, wind and storage, so the development-arm rule classifies it as developer on the subsidiary's own activity rather than on the large-cap parent",
+    "'Senior Vice President of Engineering' is exactly the title and grade the ICP names — VP-level ownership of engineering",
+    "This source has empty bios for every speaker, so the call rests on company recognition rather than evidence in the record"
+   ],
+   "disqualifiers": [
+    "Parent RWE AG is a large-cap integrated utility; a reader classifying on the parent would type this major and band it possible",
+    "As a large development platform it may employ engineering at scale rather than buying it — the lean test is passed on company_type, not on observed headcount",
+    "No bio: the scope of the engineering remit is not stated in the record"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+   "topic_tags": ["storage", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T15:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "e3ad56340a522514e2e24d3f9ca64697a50da95af004be5d404d14f0e7e47125",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Vice President of Engineering"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Casey Keller",
+   "job_title": "Managing Partner - Asset Optimization, Development, and Structured Origination",
+   "company": "CAERUS COMMODITIES",
+   "seniority": "c_suite",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Commodities' names a trading and structured-origination house",
+    "Asset optimisation here means merchant revenue management for third parties, not asset ownership",
+    "Managing Partner sits at c_suite per the seniority table"
+   ],
+   "disqualifiers": [
+    "Advisory / trading house — disqualified regardless of title",
+    "The word 'Development' in the title is a false friend"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+   "topic_tags": ["storage", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T15:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "85db4f3d30bed564e1d8008f222b5dd76ab99ceb0b1a6154070d2bc4a4cd485d",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Managing Partner - Asset Optimization, Development, and Structured Origination"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Cedric Tiu",
+   "job_title": "Executive Vice President & Head of Investments",
+   "company": "BILDMORE",
+   "seniority": "vp",
+   "function": "finance"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "Bildmore is a clean-energy tax-credit and project finance platform",
+    "'Head of Investments' is an explicit capital-deployment remit",
+    "Capital providers do not commission engineering execution"
+   ],
+   "disqualifiers": [
+    "Advisory / finance provider — disqualified regardless of title"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "title",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+   "topic_tags": ["storage", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T15:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "159595dc2fa8028de1365471733cf5456b4f6218d906c5f294f863cb679ac6d7",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Executive Vice President & Head of Investments"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Ruby Nahan",
+   "job_title": "Researcher",
+   "company": "NATIONAL LABORATORY OF THE ROCKIES",
+   "seniority": "ic",
+   "function": "academic"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'National Laboratory' names a federally funded research institution",
+    "Research institutions do not own or build merchant generation",
+    "'Researcher' is an individual-contributor grade"
+   ],
+   "disqualifiers": [
+    "Public body / academia — disqualified regardless of title",
+    "Also fails the seniority floor"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+   "topic_tags": ["behind_the_meter", "renewables"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T10:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "57c7c7dea9cd34d5252348bd0a7b42bff0aafeb9516649999c3ab5194ac0c620",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Researcher"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Valerie Paxton",
+   "job_title": "Solar Program Manager",
+   "company": "AUSTIN ENERGY",
+   "seniority": "manager",
+   "function": "operations"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "Austin Energy is the City of Austin's municipally owned electric utility",
+    "It owns and builds assets but is a rate-regulated public utility, so it is not lean",
+    "'Program Manager' sits below the director seniority floor"
+   ],
+   "disqualifiers": [
+    "Fails the seniority floor",
+    "Not lean: municipal utility"
+   ],
+   "company_type": "regulated_utility",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+   "topic_tags": ["behind_the_meter", "renewables"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T10:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "3bb0c8aea48ed5d2dad9c6891c788013756ed9f6d7b82d28435471cf0cc532fe",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Solar Program Manager"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Dub Taylor",
+   "job_title": "Chief Executive Officer",
+   "company": "TEXAS PACE AUTHORITY",
+   "seniority": "c_suite",
+   "function": "finance"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Authority' names a statutory programme administrator; Texas PACE Authority administers the state's PACE financing programme",
+    "Pure-play c-suite rule sets function to the organisation's primary activity, which is financing administration",
+    "Programme administrators own no assets"
+   ],
+   "disqualifiers": [
+    "Public body — disqualified regardless of title"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+   "topic_tags": ["behind_the_meter", "renewables"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T10:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "ccba66eba76f6c238772ce7490e28f7f02eeab2a79d749cedbecb50abb07e0da",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Chief Executive Officer"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Margo Weisz",
+   "job_title": "Executive Director",
+   "company": "Texas Energy Poverty Research Institute",
+   "seniority": "c_suite",
+   "function": "academic"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Research Institute' names a non-profit research organisation",
+    "Executive Director of a non-profit is its chief executive, hence c_suite",
+    "Research bodies own no assets and buy no engineering execution"
+   ],
+   "disqualifiers": [
+    "Public body / academia — disqualified regardless of title"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+   "topic_tags": ["behind_the_meter", "renewables"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T10:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "ca3f7a63fa455fe8e07c57627fd05409b31199213ba4800d096e03987693491d",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Executive Director"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Jordyn Kreucher",
+   "job_title": "Energy Procurement Lead",
+   "company": "GENERAL MOTORS",
+   "seniority": "manager",
+   "function": "procurement"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "General Motors is an industrial corporate energy buyer contracting clean power for its own operations",
+    "'Lead' sits at manager grade, below the seniority floor",
+    "Procurement function, not engineering or delivery"
+   ],
+   "disqualifiers": [
+    "Fails the seniority floor",
+    "GM contracts offtake more than it owns generation, so asset_owner is a loose fit"
+   ],
+   "company_type": "asset_owner",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+   "topic_tags": ["finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T09:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "0bedc3ebfb47e443d6b1cda9094ff79b42a2a14609cb3177932d38ae3caf936f",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Energy Procurement Lead"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Doug Lewin",
+   "job_title": "Energy Market Development Texas Lead",
+   "company": "GOOGLE",
+   "seniority": "manager",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "Google is a corporate data-centre operator that contracts and part-owns clean generation for its own load",
+    "'Lead' sits at manager grade, below the seniority floor",
+    "Market development is a commercial function"
+   ],
+   "disqualifiers": [
+    "Fails the seniority floor",
+    "A hyperscaler is not lean in the sense the ICP means, and asset_owner is a loose fit"
+   ],
+   "company_type": "asset_owner",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+   "topic_tags": ["finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T09:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "6f9480f96ba7d1bed2f24a5562b515b09e550de06dae80b482871f66802b0d3a",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Energy Market Development Texas Lead"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Spencer Marr",
+   "job_title": "President",
+   "company": "Sangha Renewables",
+   "seniority": "c_suite",
+   "function": "development"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "President of what appears to be a small single-line-of-business solar developer/financier",
+    "Pure-play c-suite rule maps the function to the company's primary activity, development",
+    "Source carries no bios; the company call rests on recall"
+   ],
+   "disqualifiers": [
+    "Sangha Renewables could not be placed confidently — company_type_confidence low caps the band at possible and blocks strong",
+    "If the firm is primarily a project financier the correct type is advisory, which would disqualify"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "low"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+   "topic_tags": ["finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T09:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "3eff9764398415934c1964d9096343631aaba2c403bff4e0b3136b5a3b422621",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "President"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "David Pressman",
+   "job_title": "Vice President Commercial Structuring",
+   "company": "SCOUT CLEAN ENERGY",
+   "seniority": "vp",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "possible",
+   "reasons": [
+    "Scout Clean Energy develops, builds and owns utility-scale wind, solar and storage; the development-arm rule keeps the classification on the subsidiary, not on its infrastructure-fund owner",
+    "VP meets the seniority bar",
+    "Commercial structuring is a deal function, not engineering or project delivery"
+   ],
+   "disqualifiers": [
+    "Adjacent function blocks strong"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+   "topic_tags": ["finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T09:00:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "13be3ebf032e389f6dea4d7a4902c68a2349f33b3775519adff36d7489281a0e",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Vice President Commercial Structuring"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Alex Shattuck",
+   "job_title": "Director, Grid Transformation",
+   "company": "ENERGY SYSTEMS INTEGRATION GROUP (ESIG)",
+   "seniority": "director",
+   "function": "academic"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "ESIG is a non-profit technical education and research organisation for grid integration",
+    "It publishes guidance; it owns no assets and buys no engineering execution",
+    "Director grade meets the floor but the organisation type overrides"
+   ],
+   "disqualifiers": [
+    "Public body / non-profit technical body — disqualified regardless of title",
+    "Source company value carried a trailing non-breaking space and was normalised"
+   ],
+   "company_type": "public_body",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Transmission is Everything: Expanding & Upgrading for Future Load Growth",
+   "topic_tags": ["grid_reliability", "interconnection"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T15:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "5aa6893b4f7c8a16606aa425dfe07f746167e6972819215266fda9122767f5c1",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director, Grid Transformation"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Brad Schwarz",
+   "job_title": "Director of System Planning",
+   "company": "Hunt Utility Services",
+   "seniority": "director",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Utility Services' names a services organisation; Hunt Utility Services provides management and technical services to affiliated Texas utility operations",
+    "System planning delivered as a service is sell-side engineering",
+    "Director grade meets the floor but the company type overrides"
+   ],
+   "disqualifiers": [
+    "Engineering / utility services provider — disqualified regardless of title",
+    "If Hunt Utility Services is in fact an asset-owning utility affiliate rather than a services company this call flips to possible"
+   ],
+   "company_type": "epc_services",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Transmission is Everything: Expanding & Upgrading for Future Load Growth",
+   "topic_tags": ["grid_reliability", "interconnection"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T15:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "b5dd585defa0387321752194efe5e5f128f571d3f1d8d9e614cde832a5a3ab65",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Director of System Planning"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Aaron Stoll",
+   "job_title": "Manager, Transmission",
+   "company": "GRID UNITED",
+   "seniority": "manager",
+   "function": "engineering"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "Grid United is an independent developer of large interregional transmission lines — it develops and will own the assets",
+    "Transmission engineering remit stated in the title",
+    "'Manager' sits below the director seniority floor"
+   ],
+   "disqualifiers": [
+    "Fails the seniority floor for possible and strong",
+    "The developer bucket is defined on generation assets; a transmission-only developer is an imperfect fit"
+   ],
+   "company_type": "developer",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Panel Discussion: Transmission is Everything: Expanding & Upgrading for Future Load Growth",
+   "topic_tags": ["grid_reliability", "interconnection"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T15:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "2d5c54118de98987574efb6fff86fbdd8513736fb40220d450ccca645c8f2b22",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Manager, Transmission"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Michael Huisenga",
+   "job_title": "Senior Managing Director of Bid Optimization",
+   "company": "ASCEND ANALYTICS",
+   "seniority": "vp",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Analytics' names a software and market-modelling supplier; Ascend Analytics sells portfolio and bid-optimisation platforms",
+    "Bid optimisation is a product line sold to owners, not an owner-side remit",
+    "Managing Director sits at VP seniority"
+   ],
+   "disqualifiers": [
+    "Technology / software vendor — disqualified regardless of title",
+    "Presentation slot is a vendor product pitch"
+   ],
+   "company_type": "vendor",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Presentation: Smarter Bidding Isn’t Enough: Revenue Stacking Beyond the DA & RT Market",
+   "topic_tags": ["finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T16:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "ac9d39227989135f404067dfd94ada94058f6fe4219399da85a2c6765c795ba3",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Senior Managing Director of Bid Optimization"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Rishi Diwan",
+   "job_title": "Business Development Director, Consulting - North America",
+   "company": "Customized Energy Solutions",
+   "seniority": "director",
+   "function": "sales_marketing"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "The title contains 'Consulting', naming the employer's line of business directly",
+    "Customized Energy Solutions provides market participation services and software to energy clients",
+    "Business development is a sell-side remit"
+   ],
+   "disqualifiers": [
+    "Advisory / services provider — disqualified regardless of title",
+    "The vendor trap: 'Solutions' plus a client-facing BD title"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "title",
+   "company_type_confidence": "high"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Presentation: Stop Guessing, Start Knowing: Understand How CoMETS Platform Analysis Creates Smarter Energy Storage/RE Project Decisions",
+   "topic_tags": ["storage", "renewables", "ai_digital"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-19T14:30:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "10cbe413d2bfe2b59d802f2b63651e3ecf2d5b5a5b9b9dc6e57d5c64d3ed02b2",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Business Development Director, Consulting - North America"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Amy Barthelemy",
+   "job_title": "Founder",
+   "company": "Govparti",
+   "seniority": "c_suite",
+   "function": "other"
+  },
+  "icp": {
+   "band": "weak",
+   "reasons": [
+    "Founder is a c_suite grade, but the record gives no bio and the company could not be identified",
+    "'Govparti' suggests a government-facing software or advisory venture rather than an asset owner",
+    "Presenting a load-flexibility case study, which is consistent with a service or tooling provider"
+   ],
+   "disqualifiers": [
+    "Company could not be placed at all — company_type_confidence is low, which caps the band at possible and therefore blocks the disqualified verdict this classification would otherwise produce",
+    "The residual band is weak because a non-lean company_type does not satisfy the possible row either",
+    "No evidence the company develops or owns generation"
+   ],
+   "company_type": "vendor",
+   "company_type_basis": "world_knowledge",
+   "company_type_confidence": "low"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Presentation: The Missing Load Details That Affect Grid-Edge Flexibility: A West Texas Case Study",
+   "topic_tags": ["grid_reliability", "behind_the_meter"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-18T14:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "80fa2f89cfeca0925cedfd0a4b8fcbde814079ae02f1c85f7d1a56833ec84225",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Founder"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Marina Garcia",
+   "job_title": "Energy Efficiency & Partnerships Officer",
+   "company": "Clean Energy Fund of Texas",
+   "seniority": "ic",
+   "function": "commercial"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Fund' names a capital and programme vehicle, not an asset developer",
+    "Efficiency and partnerships is an outreach remit",
+    "'Officer' here is a staff title, not a corporate officer, so the grade is individual contributor"
+   ],
+   "disqualifiers": [
+    "Advisory / capital provider — disqualified regardless of title",
+    "Also fails the seniority floor"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Presentation: The Missing Infrastructure Behind Small-Scale Clean Energy: What It Takes to Move from Policy and Capital to Completed Projects",
+   "topic_tags": ["project_delivery", "policy", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T09:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "4bf63cee9c24551a84802925b3f6526008af5d370f0a36e91cebcdb2336dd0e3",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "Energy Efficiency & Partnerships Officer"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "person": {
+   "full_name": "Shahara Wright",
+   "job_title": "SVP, Chief Operating Officer, & General Counsel",
+   "company": "Clean Energy Fund of Texas",
+   "seniority": "c_suite",
+   "function": "general_management"
+  },
+  "icp": {
+   "band": "disqualified",
+   "reasons": [
+    "'Fund' names a capital and programme vehicle, not an asset developer",
+    "Chief Operating Officer is an officer title, hence c_suite",
+    "Combined COO and General Counsel remit is corporate management, not engineering delivery"
+   ],
+   "disqualifiers": [
+    "Advisory / capital provider — disqualified regardless of title"
+   ],
+   "company_type": "advisory",
+   "company_type_basis": "company_name",
+   "company_type_confidence": "medium"
+  },
+  "speaking": {
+   "event_name": "Infocast Texas Clean Energy Summit 2026",
+   "event_slug": "texas-clean-energy-2026",
+   "session_title": "Presentation: The Missing Infrastructure Behind Small-Scale Clean Energy: What It Takes to Move from Policy and Capital to Completed Projects",
+   "topic_tags": ["project_delivery", "policy", "finance"],
+   "topic_tags_basis": "sessions",
+   "starts_at": "2026-08-20T09:45:00Z",
+   "role": "speaker"
+  },
+  "provenance": {
+   "source": "conferences",
+   "dataset": "speaker",
+   "record_id": "acad9790a85c19f036110446efe2885fe7e41a74cc4ee31b2338225a4d357322",
+   "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+   "quote": "SVP, Chief Operating Officer, & General Counsel"
+  }
+ }
+]

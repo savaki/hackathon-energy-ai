@@ -1,0 +1,258 @@
+{
+ "ListDocsByRptTypeRes": {
+  "DocumentList": [
+   {
+    "Document": {
+     "ExpiredDate": "2027-06-28T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "381268",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_April_2020",
+     "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518694.GIS_Report_April_2020.xlsx",
+     "DocID": "721696787",
+     "PublishDate": "2020-06-29T15:45:17-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2027-06-28T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "360808",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_July_2019",
+     "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518693.GIS_Report_July_2019.xlsx",
+     "DocID": "721696920",
+     "PublishDate": "2020-06-29T15:45:17-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2027-06-28T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "427950",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_December_2018",
+     "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518692.GIS_Report_December_2018.xlsx",
+     "DocID": "721696919",
+     "PublishDate": "2020-06-29T15:45:17-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2027-06-28T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "344060",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_January_2019",
+     "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518650.GIS_Report_January_2019.xlsx",
+     "DocID": "721696918",
+     "PublishDate": "2020-06-29T15:45:17-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2027-08-03T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "403158",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_July_2020_CORRECTION",
+     "ConstructedName": "RPT.00015933.0000000000000000.20200804.091017925.GIS_Report_July_2020_CORRECTION.xlsx",
+     "DocID": "727392249",
+     "PublishDate": "2020-08-04T09:10:16-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2027-08-05T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "403621",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_July_2020_CORRECTION2",
+     "ConstructedName": "RPT.00015933.0000000000000000.20200806.140248919.GIS_Report_July_2020_CORRECTION2.xlsx",
+     "DocID": "727752682",
+     "PublishDate": "2020-08-06T14:02:47-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2029-05-02T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "471180",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_April_2022_Corrected",
+     "ConstructedName": "RPT.00015933.0000000000000000.20220504.092614719.GIS_Report_April_2022_Corrected.xlsx",
+     "DocID": "837644903",
+     "PublishDate": "2022-05-04T09:26:13-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2030-07-05T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "564361",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_June_2023_Corrected",
+     "ConstructedName": "RPT.00015933.0000000000000000.20230707.165928212.GIS_Report_June_2023_Corrected.xlsx",
+     "DocID": "927713161",
+     "PublishDate": "2023-07-07T16:59:27-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2033-04-29T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "685461",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_April2026",
+     "ConstructedName": "RPT.00015933.0000000000000000.20260501.135353679.GIS_Report_April2026.xlsx",
+     "DocID": "1221842626",
+     "PublishDate": "2026-05-01T13:53:52-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2033-05-30T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "676810",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_May2026",
+     "ConstructedName": "RPT.00015933.0000000000000000.20260601.175354118.GIS_Report_May2026.xlsx",
+     "DocID": "1233678977",
+     "PublishDate": "2026-06-01T17:53:53-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2033-06-03T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "473090",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "Co-located_Battery_Identification_Report_May_2026",
+     "ConstructedName": "RPT.00015933.0000000000000000.20260605.102542274.Co-located_Battery_Identification_Report_May_2026.xlsx",
+     "DocID": "1235102479",
+     "PublishDate": "2026-06-05T10:25:41-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2033-06-29T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "678702",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_Jun2026",
+     "ConstructedName": "RPT.00015933.0000000000000000.20260701.151514224.GIS_Report_Jun2026.xlsx",
+     "DocID": "1245185620",
+     "PublishDate": "2026-07-01T15:15:13-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2033-07-05T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "530149",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "Co-located_Battery_Identification_Report_June_2026",
+     "ConstructedName": "RPT.00015933.0000000000000000.20260707.142640686.Co-located_Battery_Identification_Report_June_2026.xlsx",
+     "DocID": "1247488953",
+     "PublishDate": "2026-07-07T14:26:39-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   },
+   {
+    "Document": {
+     "ExpiredDate": "2033-08-01T23:59:59-05:00",
+     "ILMStatus": "EXT",
+     "SecurityStatus": "P",
+     "ContentSize": "678920",
+     "Extension": "xlsx",
+     "ReportTypeID": "15933",
+     "Prefix": "RPT",
+     "FriendlyName": "GIS_Report_July2026",
+     "ConstructedName": "RPT.00015933.0000000000000000.20260803.153950829.GIS_Report_July2026.xlsx",
+     "DocID": "1258020955",
+     "PublishDate": "2026-08-03T15:39:49-05:00",
+     "ReportName": "GIS Report",
+     "DUNS": "0000000000000000",
+     "DocCount": "0"
+    }
+   }
+  ]
+ }
+}

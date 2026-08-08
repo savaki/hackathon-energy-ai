@@ -1,0 +1,288 @@
+[
+  {
+    "session": {
+      "title": "Harnessing Japanese energy diplomacy at a global inflection point: Strengthening supply resilience, diversification, and strategic partnerships",
+      "session_id": "8679",
+      "event_slug": "gastech-2026",
+      "event_series": "gastech",
+      "event_name": "Gastech 2026",
+      "event_edition": "2026",
+      "starts_at": "2026-09-15T11:30:00Z",
+      "room": "Japan Energy Theatre",
+      "speaker_count": 0
+    },
+    "topic": {
+      "tags": ["policy"],
+      "heat": "cold",
+      "evidence_from": "title",
+      "rationale": "The title alone settles it: energy diplomacy, supply resilience and strategic partnerships. The abstract only deepens the same reading — the 7th Strategic Energy Plan, AZEC, POWERR Asia, investment frameworks, balancing security/affordability/decarbonisation. There is no asset anywhere in the record: no plant, no terminal, no interconnection, no project. This is a ministerial geopolitics panel, which the cold bucket names explicitly. Note the track list includes 'Natural Gas & LNG'; that is agenda placement, not a topic claim, and it is used for nothing here."
+    },
+    "keyword_check": {
+      "agrees": true,
+      "keyword_matched": [],
+      "missed": [],
+      "false_positive": [],
+      "proposed_rule": [
+        "Add a policy/geopolitics class matching 'diplomacy', 'ministerial', 'energy security', 'strategic energy plan', 'cross-border cooperation' and map it to canonical `policy` with a heat ceiling of cold-unless-an-asset-term-also-fires. Keyword-v1 returning [] is the right heat answer here but by accident — it has no vocabulary for this session at all, so it cannot distinguish this from an unparsed row."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "8a6e27ed8253161125ceb9038938a8278d74a4e9e3579cb39294b8be32d4106d",
+      "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+      "quote": "Harnessing Japanese energy diplomacy at a global inflection point: Strengthening supply resilience, diversification, and strategic partnerships"
+    }
+  },
+  {
+    "session": {
+      "title": "Overcoming regulatory, commercial and operational challenges to advance the development of a cross-border biomethane and renewable gases market",
+      "session_id": "3195",
+      "event_slug": "gastech-2025",
+      "event_series": "gastech",
+      "event_name": "Gastech 2025",
+      "event_edition": "2025",
+      "starts_at": "2025-09-11T15:30:00Z",
+      "room": "Energy Impact Theatre",
+      "speaker_count": 5
+    },
+    "topic": {
+      "tags": ["renewables", "policy"],
+      "heat": "warm",
+      "evidence_from": "abstract",
+      "rationale": "The title is market-structure shaped — 'regulatory, commercial and operational challenges' to 'a market' — and on the title alone this would be cold. The abstract wins and lifts it: biomethane as a real produced molecule for power generation, fertiliser and vehicle fuel, 35 bcm of production capacity, ready-to-market infrastructure, and financing models to scale production and distribution. Biomethane is named in the warm bucket as a real technology, and the content is about producing and moving it, not merely about the sector. Heat therefore rests on the abstract, not the title. The 'Hydrogen & Low Carbon Fuels' track was ignored: there is no hydrogen in this session, which is exactly the failure mode the track rule warns about."
+    },
+    "keyword_check": {
+      "agrees": false,
+      "keyword_matched": [],
+      "missed": ["renewables"],
+      "false_positive": [],
+      "proposed_rule": [
+        "Add 'biomethane', 'renewable gas', 'renewable gases', 'RNG', 'landfill gas' and 'anaerobic digestion' to the renewables class. Keyword-v1 returned [] on a session whose title contains 'biomethane' verbatim.",
+        "Never derive a keyword class from `tracks`. This session sits under 'Hydrogen & Low Carbon Fuels' and contains no hydrogen; a track-derived pass would emit a hydrogen tag that is flatly wrong."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "48bbdba5928bbb3f6e41d4f531d078b916aa5a8396e46c748b99d88096f8ee18",
+      "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2025",
+      "quote": "Biomethane offers a sustainable solution for power generation, fertiliser production, and vehicle fuel, making it a cornerstone of the circular economy."
+    }
+  },
+  {
+    "session": {
+      "title": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption",
+      "session_id": "8669",
+      "event_slug": "gastech-2026",
+      "event_series": "gastech",
+      "event_name": "Gastech 2026",
+      "event_edition": "2026",
+      "starts_at": "2026-09-15T10:00:00Z",
+      "room": "Exchange Theatre",
+      "speaker_count": 5
+    },
+    "topic": {
+      "tags": ["lng", "project_delivery"],
+      "heat": "warm",
+      "evidence_from": "abstract",
+      "rationale": "Gas hot/warm test applied and it is decisive. The abstract names AI once — 'Asia's industrialisation, decarbonisation and AI-led power growth' — purely as a demand driver. The asset the session is actually about is liquefaction, terminals, FSRUs, pipelines and ports, plus how EPC delivers them: modular construction, permitting delays, inflation, labour shortages. That is LNG infrastructure delivery, so warm, not hot. Without the test the single AI clause would have carried this to hot and it would have outranked the genuine gas-to-power session in this same sample. Heat rests on the abstract; the title says 'LNG infrastructure' but not what kind of work."
+    },
+    "keyword_check": {
+      "agrees": false,
+      "keyword_matched": ["ai_compute"],
+      "missed": ["lng", "project_delivery"],
+      "false_positive": ["ai_compute"],
+      "proposed_rule": [
+        "Require the AI token to co-occur in the same sentence with a load or generation term ('MW', 'data centre', 'power plant', 'behind-the-meter', 'interconnection', 'load growth') before emitting ai_compute. 'AI-led power growth' inside a list of demand drivers must not fire it.",
+        "Add an lng class matching 'liquefaction', 'FSRU', 'regasification', 'LNG terminal', 'MTPA'. Keyword-v1 emitted only ai_compute on a session whose title and abstract are about LNG infrastructure end to end.",
+        "Add a project_delivery class matching 'EPC', 'modular construction', 'permitting delays', 'commissioning', 'schedule risk' — this is the single most under-detected canonical tag in the sample."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "6617dedb32f270af22b36b1fe813794ffd91f5b2d7b9778a20d9d255e36c2733",
+      "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+      "quote": "Over 170 MT of new supply is needed by 2030, spanning liquefaction, terminals, FSRUs, pipelines, and ports."
+    }
+  },
+  {
+    "session": {
+      "title": "The ascendency of natural gas as a reliable and flexible energy source to advance decarbonisation goals and meet rising global demand",
+      "session_id": "3164",
+      "event_slug": "gastech-2025",
+      "event_series": "gastech",
+      "event_name": "Gastech 2025",
+      "event_edition": "2025",
+      "starts_at": "2025-09-09T14:45:00Z",
+      "room": "Energy Impact Theatre",
+      "speaker_count": 5
+    },
+    "topic": {
+      "tags": ["gas_to_power", "data_center_power", "policy"],
+      "heat": "hot",
+      "evidence_from": "abstract",
+      "rationale": "Gas hot/warm test applied, and this is the other side of it. The asset is gas-fired power generation, not LNG logistics: 'a market ready solution for stabilising power grids', coal displacement in emerging markets, and new projects built to serve 'growing demand from the power sector and artificial intelligence datacentres'. Gas-to-power plus explicitly named datacentre load is the brief's priority lens, so hot. The title alone is generic advocacy ('the ascendency of natural gas… to advance decarbonisation goals') and would have scored cold; the abstract carries the entire call, so this ranks below a session that announces data-centre power in its title. A policy tag is included because the abstract's closing question is squarely about advocacy and mobilising financing, but the policy framing did not set the heat — the generation content did."
+    },
+    "keyword_check": {
+      "agrees": false,
+      "keyword_matched": ["ai_compute", "data_centre"],
+      "missed": ["gas_to_power"],
+      "false_positive": [],
+      "proposed_rule": [
+        "Emit gas_to_power when a gas token ('natural gas', 'gas-fired', 'CCGT', 'turbine') co-occurs in the same sentence with a generation or grid token ('power sector', 'power generation', 'stabilising power grids', 'baseload', 'dispatchable'). Keyword-v1 found the AI demand driver here but not the generating asset, which is the thing that makes the session hot — the pass currently detects why the room is full and not what is being sold.",
+        "Note for the ai_compute rewrite: this record and gastech-2026/8669 both contain an AI token, and it is a true positive here and a false positive there. Any rule that treats the bare token as evidence will be wrong on one of them, so the co-occurrence window is mandatory rather than a refinement."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "026ac3a80616ab7ac39065e75c5a18e20187526c27bfdcd7ce1f8aa2e9964e20",
+      "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2025",
+      "quote": "Global gas demand is set to grow to 4.73tcm by 2050 creating an urgent need to develop new projects to link supply volumes with new consumption centres and service growing demand from the power sector and artificial intelligence datacentres."
+    }
+  },
+  {
+    "session": {
+      "title": "Cold-Proofing the Fleet: Weatherization Strategies for Critical Generation",
+      "session_id": "2026-conference-sessions/cold-proofing-the-fleet-weatherization-strategies-for-critical-generation",
+      "event_slug": "powergen",
+      "event_series": "powergen",
+      "event_name": "POWERGEN International",
+      "event_edition": "2026",
+      "starts_at": "2026-01-22T11:30:00Z",
+      "room": "301A",
+      "speaker_count": 0
+    },
+    "topic": {
+      "tags": ["grid_reliability"],
+      "heat": "warm",
+      "evidence_from": "title",
+      "rationale": "No abstract is available — this is a POWERGEN row and the publisher supplies none — so the call is made on the title alone and heat has not been inflated to compensate. The title is still unambiguous asset content: weatherization of a generating fleet is physical work on real plant aimed at cold-weather availability, which is grid reliability. Warm, not hot: reliability of existing assets is not the data-centre/large-load lens."
+    },
+    "keyword_check": {
+      "agrees": false,
+      "keyword_matched": [],
+      "missed": ["grid_reliability"],
+      "false_positive": [],
+      "proposed_rule": [
+        "Add a reliability class matching 'weatherization', 'winterization', 'cold weather', 'resilience', 'outage', 'forced outage', 'availability', 'fleet reliability' → grid_reliability. An empty match on a title containing both 'Weatherization' and 'Critical Generation' means the pass has no coverage of the O&M vocabulary that dominates POWERGEN's agenda.",
+        "Because POWERGEN and EGYPES rows carry no abstract, the keyword pass is scoring maybe 15 words per record there versus 150 at Gastech. Weight or flag publisher-level abstract absence so an empty `matched` is not read downstream as evidence of a cold session."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "290ed7f2dcb4604e0fdb61aa8c4a5fa4ccf5918a9f889b5c26a4ff82b737d86e",
+      "source_url": "https://www.powergen.com/2026-conference-sessions/cold-proofing-the-fleet-weatherization-strategies-for-critical-generation",
+      "quote": "Cold-Proofing the Fleet: Weatherization Strategies for Critical Generation"
+    }
+  },
+  {
+    "session": {
+      "title": "Digitising supply chains for complexity: Where is AI delivering impact?",
+      "session_id": "8668",
+      "event_slug": "gastech-2026",
+      "event_series": "gastech",
+      "event_name": "Gastech 2026",
+      "event_edition": "2026",
+      "starts_at": "2026-09-15T10:00:00Z",
+      "room": "Supply Chain & Procurement Hub (Show floor)",
+      "speaker_count": 4
+    },
+    "topic": {
+      "tags": ["ai_digital"],
+      "heat": "cold",
+      "evidence_from": "abstract",
+      "rationale": "This is the corporate-function case the prompt predicts by name. The title reads hot at an energy conference — 'Where is AI delivering impact?' — and the abstract flatly contradicts it: supplier visibility, demand forecasting, multi-tier supplier transparency, data fragmentation, enterprise-wide deployment, governance, cybersecurity, workforce capability. Every one of those is enterprise digital, supply chain and procurement, i.e. running a company rather than an asset. No plant, no load, no megawatt. The abstract wins over the title and the result is cold. The tag ai_digital is correct as a subject label and carries no heat."
+    },
+    "keyword_check": {
+      "agrees": false,
+      "keyword_matched": ["ai_compute"],
+      "missed": ["ai_digital"],
+      "false_positive": ["ai_compute"],
+      "proposed_rule": [
+        "Split keyword-v1's ai_compute into two classes: ai_compute (AI as electrical load — requires co-occurrence with 'data centre', 'MW', 'load', 'power', 'interconnection') mapping to canonical data_center_power/ai_digital, and ai_enterprise (AI as business software — 'analytics', 'forecasting', 'supply chain', 'procurement', 'governance', 'adoption') mapping to canonical ai_digital only. As one class it cannot separate this session from gastech-2025/3164, and those two belong at opposite ends of the ranking.",
+        "Add a corporate-function suppressor list ('supply chain', 'procurement', 'HR', 'talent', 'cyber', 'enterprise deployment', 'workforce') that can only demote, never promote. Demotion-only matters: it keeps the rule from becoming a track/room-driven heat signal by the back door."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "2e2248cd2cb4e680756eac23dd4a89fd39750c08cb9b563a96b8f3ece2c30ccc",
+      "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+      "quote": "Moving beyond digital tools to embed AI and advanced analytics as strategic capabilities across complex energy supply chains."
+    }
+  },
+  {
+    "session": {
+      "title": "Session 33 : Transformative pathways in CCS and CCUS",
+      "session_id": "4365",
+      "event_slug": "egypes-2026",
+      "event_series": "egypes",
+      "event_name": "EGYPES 2026",
+      "event_edition": "2026",
+      "starts_at": "2026-03-31T15:30:00Z",
+      "room": "Room 3",
+      "speaker_count": 2
+    },
+    "topic": {
+      "tags": ["ccs"],
+      "heat": "warm",
+      "evidence_from": "title",
+      "rationale": "No abstract — EGYPES rows carry none — so this is scored on the title alone and heat is not inflated to compensate. CCS/CCUS is named in the warm bucket as a real technology, and session_type 'Technical Conference' is consistent with technical content, so warm. It is not hot: nothing connects it to data-centre power or large-load interconnection. The title is thin ('Session 33', 'Transformative pathways') and a fuller abstract could plausibly move this either way, but on the evidence present warm is the honest call."
+    },
+    "keyword_check": {
+      "agrees": false,
+      "keyword_matched": [],
+      "missed": ["ccs"],
+      "false_positive": [],
+      "proposed_rule": [
+        "Add a ccs class matching 'CCS', 'CCUS', 'carbon capture', 'carbon storage', 'sequestration', 'CO2 injection'. Keyword-v1 returned [] on a title that is literally 'CCS and CCUS' — this is a missing dictionary entry, not a judgment failure, and it is the cheapest fix in this batch."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "a43a29f93055ff211d0d3b4e104be4a94ded6007fa0060e67794f2fcf355fd60",
+      "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=egypes-2026",
+      "quote": "Session 33 : Transformative pathways in CCS and CCUS"
+    }
+  },
+  {
+    "session": {
+      "title": "Registration Open",
+      "session_id": "2027-event-agenda/registration-open-3",
+      "event_slug": "powergen",
+      "event_series": "powergen",
+      "event_name": "POWERGEN International",
+      "event_edition": "2027",
+      "starts_at": "2027-01-21T08:00:00Z",
+      "room": "Main Lobby",
+      "speaker_count": 0
+    },
+    "topic": {
+      "tags": [],
+      "heat": "cold",
+      "evidence_from": "title",
+      "rationale": "Administrative agenda item — registration desk in the main lobby, no speakers, four-hour block. No topic content of any kind, so tags is [] rather than a stretched 'other'. Cold. Note the edition: the slug 'powergen' carries no year, but starts_at is 2027, so this row is the 2027 edition while the weatherization row on the same slug is 2026 — grouping on event_series plus event_edition keeps them apart."
+    },
+    "keyword_check": {
+      "agrees": true,
+      "keyword_matched": [],
+      "missed": [],
+      "false_positive": [],
+      "proposed_rule": [
+        "Add a hard cold-list that short-circuits scoring on administrative titles: 'Registration', 'Lunch', 'Coffee Break', 'Networking Reception', 'Welcome Remarks', 'Awards', 'Exhibition Open', 'Doors Open'. Keyword-v1 is correct here, but only because it matched nothing; an explicit terminal cold verdict is cheaper than an LLM call and removes a large fraction of any agenda from the model's input."
+      ]
+    },
+    "provenance": {
+      "source": "conferences",
+      "dataset": "session",
+      "record_id": "0136e5cddb29e1b790dfe773bbf2ba24bd2fbfa07167b6a783e4a8dd7c0edae5",
+      "source_url": "https://www.powergen.com/2027-event-agenda/registration-open-3",
+      "quote": "Registration Open"
+    }
+  }
+]

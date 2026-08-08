@@ -1,0 +1,6 @@
+Form556_ID,Submission_ID,Docket_Number,Facility_Name,Sequence,Upstream_Owner_Name,Upstream_Percent_Equity
+101,9001,QF23-1234-000,Blue Ridge Solar Holdings LLC,1,"Blue Ridge Renewables, L.L.C.",100
+101,9001,QF23-1234-000,Blue Ridge Renewables LLC,2,Meridian Infrastructure Partners LP,80
+101,9001,QF23-1234-000,Meridian Infrastructure Partners LP,3,Meridian Global Holdings Inc.,100
+102,9002,QF24-0555-000,Permian Wind HoldCo LLC,1,Permian Midstream Group Inc,55
+103,9003,QF25-0777-000,Kent Peaker Holdings LLC,1,Anonymous Sponsor Fund IV LP,

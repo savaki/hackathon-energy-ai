@@ -1,0 +1,6 @@
+{
+  "Message": "An error has occurred.",
+  "ExceptionMessage": "LegistarConnectionString setting is not set up in InSite for client: traviscountytx",
+  "ExceptionType": "System.Exception",
+  "StackTrace": "   at LegistarWebAPI.Code.Common.GetClientSettingOrError(String client, InSiteSetting setting)"
+}

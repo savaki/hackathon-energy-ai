@@ -1,0 +1,572 @@
+[
+ {
+  "record_id": "a7abec9eed92836e7a81892bb2d66baa1bff5619f553ed363a12bc84e11e69b4",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K%2C10-K%2C10-Q&q=%22interconnection+agreement%22&startdt=2026-05-10",
+  "observed_at": "2026-07-09T00:00:00Z",
+  "payload": {
+   "query": "interconnection-agreement",
+   "query_version": 1,
+   "phrase": "interconnection agreement",
+   "forms": [
+    "8-K",
+    "10-K",
+    "10-Q"
+   ],
+   "hit_id": "0001213900-26-076740:ea029747101ex10-2.htm",
+   "accession_number": "0001213900-26-076740",
+   "document": "ea029747101ex10-2.htm",
+   "ciks": [
+    "0001956741"
+   ],
+   "companies": [
+    {
+     "cik": "0001956741",
+     "name": "CleanCore Solutions, Inc.",
+     "ticker": "ZONE"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-10.2",
+   "file_description": "LIMITED LIABILITY COMPANY AGREEMENT OF JV COMPANY, DATED AS OF JULY 2, 2026, BY AND BETWEEN PLATFORM CO AND ZONE",
+   "file_date": "2026-07-09",
+   "period_ending": "2026-07-02",
+   "items": [
+    "1.01",
+    "8.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "NE"
+   ],
+   "biz_locations": [
+    "Omaha, NE"
+   ],
+   "inc_states": [
+    "NV"
+   ],
+   "file_nums": [
+    "001-42033"
+   ],
+   "sics": [
+    "2842"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1956741/000121390026076740/ea029747101ex10-2.htm"
+  }
+ },
+ {
+  "record_id": "ea130695e026c16ae924fec413313b54d3cc6c37f62f7bcb7ee57d9707d88044",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K&q=%22power+purchase+agreement%22&startdt=2026-05-10",
+  "observed_at": "2026-07-09T00:00:00Z",
+  "payload": {
+   "query": "power-purchase-agreement",
+   "query_version": 1,
+   "phrase": "power purchase agreement",
+   "forms": [
+    "8-K"
+   ],
+   "hit_id": "0001213900-26-076740:ea029747101ex10-2.htm",
+   "accession_number": "0001213900-26-076740",
+   "document": "ea029747101ex10-2.htm",
+   "ciks": [
+    "0001956741"
+   ],
+   "companies": [
+    {
+     "cik": "0001956741",
+     "name": "CleanCore Solutions, Inc.",
+     "ticker": "ZONE"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-10.2",
+   "file_description": "LIMITED LIABILITY COMPANY AGREEMENT OF JV COMPANY, DATED AS OF JULY 2, 2026, BY AND BETWEEN PLATFORM CO AND ZONE",
+   "file_date": "2026-07-09",
+   "period_ending": "2026-07-02",
+   "items": [
+    "1.01",
+    "8.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "NE"
+   ],
+   "biz_locations": [
+    "Omaha, NE"
+   ],
+   "inc_states": [
+    "NV"
+   ],
+   "file_nums": [
+    "001-42033"
+   ],
+   "sics": [
+    "2842"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1956741/000121390026076740/ea029747101ex10-2.htm"
+  }
+ },
+ {
+  "record_id": "f7111d58f3efee77a908aeb3451006151c615aa24c3bf7b5c46984e653974262",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K&q=%22power+purchase+agreement%22&startdt=2026-05-10",
+  "observed_at": "2026-06-29T00:00:00Z",
+  "payload": {
+   "query": "power-purchase-agreement",
+   "query_version": 1,
+   "phrase": "power purchase agreement",
+   "forms": [
+    "8-K"
+   ],
+   "hit_id": "0001683168-26-005143:edgemode_ex1001.htm",
+   "accession_number": "0001683168-26-005143",
+   "document": "edgemode_ex1001.htm",
+   "ciks": [
+    "0001652958"
+   ],
+   "companies": [
+    {
+     "cik": "0001652958",
+     "name": "Edgemode, Inc.",
+     "ticker": "EDGM"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-10.1",
+   "file_description": "NON-BINDING OFFER BY AND BETWEEN EDGEMODE, INC. AND SPARK AI FOUNDRY HOLDINGS LLC DATED JUNE 24, 2026",
+   "file_date": "2026-06-29",
+   "period_ending": "2026-06-24",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "FL"
+   ],
+   "biz_locations": [
+    "Ft. Lauderdale, FL"
+   ],
+   "inc_states": [
+    "NV"
+   ],
+   "file_nums": [
+    "000-55647"
+   ],
+   "sics": [
+    "8082"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1652958/000168316826005143/edgemode_ex1001.htm"
+  }
+ },
+ {
+  "record_id": "5c7b740e75505f82a2ad869808ced7552d9671c2b651675e803a84c0c76781ca",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K%2C10-K%2C10-Q&q=%22data+center+campus%22&startdt=2026-05-10",
+  "observed_at": "2026-06-29T00:00:00Z",
+  "payload": {
+   "query": "data-center-campus",
+   "query_version": 1,
+   "phrase": "data center campus",
+   "forms": [
+    "8-K",
+    "10-K",
+    "10-Q"
+   ],
+   "hit_id": "0001683168-26-005143:edgemode_ex1001.htm",
+   "accession_number": "0001683168-26-005143",
+   "document": "edgemode_ex1001.htm",
+   "ciks": [
+    "0001652958"
+   ],
+   "companies": [
+    {
+     "cik": "0001652958",
+     "name": "Edgemode, Inc.",
+     "ticker": "EDGM"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-10.1",
+   "file_description": "NON-BINDING OFFER BY AND BETWEEN EDGEMODE, INC. AND SPARK AI FOUNDRY HOLDINGS LLC DATED JUNE 24, 2026",
+   "file_date": "2026-06-29",
+   "period_ending": "2026-06-24",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "FL"
+   ],
+   "biz_locations": [
+    "Ft. Lauderdale, FL"
+   ],
+   "inc_states": [
+    "NV"
+   ],
+   "file_nums": [
+    "000-55647"
+   ],
+   "sics": [
+    "8082"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1652958/000168316826005143/edgemode_ex1001.htm"
+  }
+ },
+ {
+  "record_id": "5d611044b8b9ebf48b065645d9e043ba206dcac6fdeb9f52802d31884aa2de84",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K&q=%22power+purchase+agreement%22&startdt=2026-05-10",
+  "observed_at": "2026-06-02T00:00:00Z",
+  "payload": {
+   "query": "power-purchase-agreement",
+   "query_version": 1,
+   "phrase": "power purchase agreement",
+   "forms": [
+    "8-K"
+   ],
+   "hit_id": "0001213900-26-063832:ea029312701ex10-1.htm",
+   "accession_number": "0001213900-26-063832",
+   "document": "ea029312701ex10-1.htm",
+   "ciks": [
+    "0001970622"
+   ],
+   "companies": [
+    {
+     "cik": "0001970622",
+     "name": "USA Rare Earth, Inc.",
+     "ticker": "USAR"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-10.1",
+   "file_description": "LEASE AGREEMENT, DATED JUNE 1, 2026, BETWEEN TC LIBERTY DEVELOPMENT, LLC AND USA RARE EARTH, INC",
+   "file_date": "2026-06-02",
+   "period_ending": "2026-06-01",
+   "items": [
+    "1.01",
+    "2.03",
+    "7.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "OK"
+   ],
+   "biz_locations": [
+    "Stillwater, OK"
+   ],
+   "inc_states": [
+    "E9"
+   ],
+   "file_nums": [
+    "001-41711"
+   ],
+   "sics": [
+    "1000"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026063832/ea029312701ex10-1.htm"
+  }
+ },
+ {
+  "record_id": "43e2f5d4b136fc463d6c6208042d3cb2768379b30328c3d75e3b3d9f956322c8",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K%2C10-K%2C10-Q&q=%22behind-the-meter%22&startdt=2026-05-10",
+  "observed_at": "2026-06-04T00:00:00Z",
+  "payload": {
+   "query": "behind-the-meter",
+   "query_version": 1,
+   "phrase": "behind-the-meter",
+   "forms": [
+    "8-K",
+    "10-K",
+    "10-Q"
+   ],
+   "hit_id": "0001520138-26-000205:fngr-06042026_8kex99z1.htm",
+   "accession_number": "0001520138-26-000205",
+   "document": "fngr-06042026_8kex99z1.htm",
+   "ciks": [
+    "0001602409"
+   ],
+   "companies": [
+    {
+     "cik": "0001602409",
+     "name": "FingerMotion, Inc.",
+     "ticker": "FNGR"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-99",
+   "file_description": "EX-99",
+   "file_date": "2026-06-04",
+   "period_ending": "2026-06-04",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "U0"
+   ],
+   "biz_locations": [
+    "Singapore, U0"
+   ],
+   "inc_states": [
+    "DE"
+   ],
+   "file_nums": [
+    "001-41187"
+   ],
+   "sics": [
+    "7372"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1602409/000152013826000205/fngr-06042026_8kex99z1.htm"
+  }
+ },
+ {
+  "record_id": "48fd15ef13e65e75cab5f6ed4ef3be806bb1ac0e0c9c985c0c40270faa6c2411",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K%2C10-K%2C10-Q&q=%22behind-the-meter%22&startdt=2026-05-10",
+  "observed_at": "2026-06-18T00:00:00Z",
+  "payload": {
+   "query": "behind-the-meter",
+   "query_version": 1,
+   "phrase": "behind-the-meter",
+   "forms": [
+    "8-K",
+    "10-K",
+    "10-Q"
+   ],
+   "hit_id": "0001193125-26-274479:d100514dex991.htm",
+   "accession_number": "0001193125-26-274479",
+   "document": "d100514dex991.htm",
+   "ciks": [
+    "0002023730"
+   ],
+   "companies": [
+    {
+     "cik": "0002023730",
+     "name": "Hadron Energy, Inc. (HDRN, HDRNW)"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-99.1",
+   "file_description": "EX-99.1",
+   "file_date": "2026-06-18",
+   "period_ending": "2026-06-18",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "CA"
+   ],
+   "biz_locations": [
+    "Redwood City, CA"
+   ],
+   "inc_states": [
+    "DE"
+   ],
+   "file_nums": [
+    "001-42262"
+   ],
+   "sics": [
+    "4911"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/2023730/000119312526274479/d100514dex991.htm"
+  }
+ },
+ {
+  "record_id": "36b3dde4f582192d9027738b0d6246d2d0291d6ededdb04a13d39abe22c42776",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K%2C10-K%2C10-Q&q=%22behind-the-meter%22&startdt=2026-05-10",
+  "observed_at": "2026-06-15T00:00:00Z",
+  "payload": {
+   "query": "behind-the-meter",
+   "query_version": 1,
+   "phrase": "behind-the-meter",
+   "forms": [
+    "8-K",
+    "10-K",
+    "10-Q"
+   ],
+   "hit_id": "0001437749-26-020545:alce20241231_10k.htm",
+   "accession_number": "0001437749-26-020545",
+   "document": "alce20241231_10k.htm",
+   "ciks": [
+    "0001883984"
+   ],
+   "companies": [
+    {
+     "cik": "0001883984",
+     "name": "Alternus Clean Energy, Inc."
+    }
+   ],
+   "root_forms": [
+    "10-K"
+   ],
+   "form": "10-K",
+   "file_type": "10-K",
+   "file_description": "FORM 10-K",
+   "file_date": "2026-06-15",
+   "period_ending": "2025-12-31",
+   "biz_states": [
+    "NY"
+   ],
+   "biz_locations": [
+    "New York City, NY"
+   ],
+   "inc_states": [
+    "DE"
+   ],
+   "file_nums": [
+    "001-41306"
+   ],
+   "sics": [
+    "4931"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1883984/000143774926020545/alce20241231_10k.htm"
+  }
+ },
+ {
+  "record_id": "250bd475c84caf93a88d0838f8d3ea3ad4da4922a95c7c194affa7d96672817d",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K&q=%22combined-cycle%22&startdt=2026-05-10",
+  "observed_at": "2026-05-12T00:00:00Z",
+  "payload": {
+   "query": "combined-cycle",
+   "query_version": 1,
+   "phrase": "combined-cycle",
+   "forms": [
+    "8-K"
+   ],
+   "hit_id": "0001171843-26-003268:exh_992.htm",
+   "accession_number": "0001171843-26-003268",
+   "document": "exh_992.htm",
+   "ciks": [
+    "0001120370"
+   ],
+   "companies": [
+    {
+     "cik": "0001120370",
+     "name": "BROADWIND, INC.",
+     "ticker": "BWEN"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-99.2",
+   "file_description": "EXHIBIT 99.2",
+   "file_date": "2026-05-12",
+   "period_ending": "2026-05-12",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "biz_states": [
+    "IL"
+   ],
+   "biz_locations": [
+    "Cicero, IL"
+   ],
+   "inc_states": [
+    "DE"
+   ],
+   "file_nums": [
+    "001-34278"
+   ],
+   "sics": [
+    "3360"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/1120370/000117184326003268/exh_992.htm"
+  }
+ },
+ {
+  "record_id": "b6cf0f287224b3342e03e4c3c0eacf652e263f8a9f888d0defbfa3ef4d2bbc57",
+  "source": "sec.fts",
+  "dataset": "fts_hits",
+  "source_url": "https://efts.sec.gov/LATEST/search-index?dateRange=custom&enddt=2026-08-08&forms=8-K%2C10-K%2C10-Q&q=%22data+center+campus%22&startdt=2026-05-10",
+  "observed_at": "2026-07-29T00:00:00Z",
+  "payload": {
+   "query": "data-center-campus",
+   "query_version": 1,
+   "phrase": "data center campus",
+   "forms": [
+    "8-K",
+    "10-K",
+    "10-Q"
+   ],
+   "hit_id": "0001214659-26-009158:ex99_1.htm",
+   "accession_number": "0001214659-26-009158",
+   "document": "ex99_1.htm",
+   "ciks": [
+    "0000896493"
+   ],
+   "companies": [
+    {
+     "cik": "0000896493",
+     "name": "Hyperscale Data, Inc. (GPUS, GPUS-PD)"
+    }
+   ],
+   "root_forms": [
+    "8-K"
+   ],
+   "form": "8-K",
+   "file_type": "EX-99.1",
+   "file_description": "EXHIBIT 99.1",
+   "file_date": "2026-07-29",
+   "period_ending": "2026-07-29",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "biz_states": [
+    "NV"
+   ],
+   "biz_locations": [
+    "Las Vegas, NV"
+   ],
+   "inc_states": [
+    "DE"
+   ],
+   "file_nums": [
+    "001-12711"
+   ],
+   "sics": [
+    "3533"
+   ],
+   "archive_url": "https://www.sec.gov/Archives/edgar/data/896493/000121465926009158/ex99_1.htm"
+  }
+ }
+]

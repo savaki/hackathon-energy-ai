@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extraction prompts — v2 applied and verified</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --line:#2a2f3a;
+    --ink:#e8eaf0; --dim:#9aa3b2; --accent:#5eead4; --warn:#fbbf24; --bad:#f87171; --good:#4ade80;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 110px}
+  h1{font-size:31px;margin:0 0 6px;letter-spacing:-.022em}
+  .sub{color:var(--dim);margin:0 0 32px;font-size:14px}
+  h2{font-size:20px;margin:52px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.012em}
+  h3{font-size:15px;margin:28px 0 10px;color:var(--accent);font-weight:600}
+  p{margin:0 0 14px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.87em;
+    background:#232733;padding:1px 5px;border-radius:4px;color:#cbd5e1}
+  pre{background:#12151b;border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+    overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:24px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .n{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+  .card .n .was{color:var(--dim);font-weight:500;font-size:18px}
+  .card .l{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:13.5px}
+  th{text-align:left;color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:8px 10px;border-bottom:1px solid #21242d;vertical-align:top}
+  tr:hover td{background:#1a1e26}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tfoot td{font-weight:650;border-top:1px solid var(--line);border-bottom:none}
+  .pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.03em}
+  .ok{background:rgba(74,222,128,.14);color:var(--good)}
+  .warnp{background:rgba(251,191,36,.14);color:var(--warn)}
+  .badp{background:rgba(248,113,113,.14);color:var(--bad)}
+  .note{background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+  .note.warn{border-left-color:var(--warn)}
+  .note.bad{border-left-color:var(--bad)}
+  .note.good{border-left-color:var(--good)}
+  .note b{color:#fff}
+  ul{margin:0 0 14px;padding-left:20px} li{margin:5px 0}
+  .scroll{overflow-x:auto}
+  .muted{color:var(--dim)}
+  .arrow{color:var(--good);font-weight:700}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Extraction prompts — v2 applied and verified</h1>
+<p class="sub">energy-hackathon · 2026-08-07 · 81 defects fixed, all nine prompts re-run against identical samples, 41 further defects found and the severe ones fixed</p>
+
+<div class="cards">
+  <div class="card"><div class="n"><span class="was">40</span> → 0</div><div class="l">validator issues</div></div>
+  <div class="card"><div class="n"><span class="was">20</span> → 0</div><div class="l">contract violations</div></div>
+  <div class="card"><div class="n"><span class="was">0</span> → 11</div><div class="l">amendment ordinals</div></div>
+  <div class="card"><div class="n"><span class="was">0</span> → 5</div><div class="l">knowledge audited</div></div>
+  <div class="card"><div class="n">0</div><div class="l">ungrounded values</div></div>
+</div>
+
+<p>All 81 defects from the first round are applied. Every prompt was then re-run against the
+<b>identical samples</b> — same harness, same inputs, only the prompts changed — so each
+difference is attributable to a fix rather than to model variance. The v1 output was
+snapshotted first, which is what makes this a regression test rather than a re-roll.</p>
+
+<h2>1. Before / after</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Measure</th><th class="num">v1</th><th class="num">v2</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Validator issues</td><td class="num">40</td><td class="num"><span class="arrow">0</span></td><td>Measured with the <i>same</i> v2 validator against both runs</td></tr>
+<tr><td>Rejected rows carrying a stage</td><td class="num">20</td><td class="num"><span class="arrow">0</span></td><td>Golf-cart retailers can no longer appear in a pipeline query</td></tr>
+<tr><td>Amendment ordinals captured</td><td class="num">0</td><td class="num"><span class="arrow">11</span></td><td>Repeated amendment is the brief's "capacity or COD is moving" signal</td></tr>
+<tr><td>Outside knowledge recorded</td><td class="num">0</td><td class="num"><span class="arrow">5</span></td><td>Half of all company classifications — now auditable</td></tr>
+<tr><td>Sentinel dates emitted</td><td class="num">0</td><td class="num">0</td><td>v1 got this right; the rule now guarantees it</td></tr>
+<tr><td>Ungrounded values</td><td class="num">0</td><td class="num">0</td><td>No hallucinated values in either round</td></tr>
+<tr><td>Records extracted</td><td class="num">76</td><td class="num">76</td><td>Same samples throughout</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>2. The twelve P0 fixes, verified individually</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Fix</th><th>Verified by</th></tr></thead>
+<tbody>
+<tr><td><b>EIA <code>T</code>/<code>L</code> transposition</b></td><td>The <code>T</code> row now emits <code>fid</code> at high confidence and agrees with its own <code>status_text</code>. v1 had it at <code>feed</code> — understating a de-risked 169.6 MW project by two rungs. <code>status_rank</code> independently confirms it.</td></tr>
+<tr><td><b>Rejected-row contract</b></td><td>20 → 0 fat rejects. Three v1 runs had diverged three ways on the same rule.</td></tr>
+<tr><td><b>ch312 location recovery</b></td><td><code>"Grayson CAD"</code> → Grayson / <code>"Sherman City"</code> → Sherman; <code>"Chambers CAD"</code> → Chambers / <code>"MONT BELVIEU CITY"</code> → Mont Belvieu. <b>Both relevant records are now joinable</b>; in v1 they were orphaned.</td></tr>
+<tr><td><b>PUCT 255-char truncation guard</b></td><td>Five rows are exactly 255 chars, three visibly cut. <b>No fragment was promoted to <code>canonical_name</code>.</b> One row's cut name was a principal while a complete <code>dba</code> existed elsewhere — canonical came out clean.</td></tr>
+<tr><td><b>Phase-label guard</b></td><td>Fired once on <code>(Solar Phase 1)</code> and correctly <i>did not</i> over-fire on the real name <code>(Eastbell Milam Solar II)</code>.</td></tr>
+<tr><td><b>ERCOT <code>milestone_date</code></b></td><td>A 2019 synchronization approval was being stamped <code>2026-07-01</code>; it now reads <code>2019-12-12</code>.</td></tr>
+<tr><td><b>ERCOT developer recovery</b></td><td>The <code>interconnecting_entity</code> rename row now yields <code>"McCrae Wind Energy II, LLC"</code> with the old SPV aliased — v1 discarded the highest-value link in the sample.</td></tr>
+<tr><td><b>ICP gate contradiction</b></td><td>Regulated utilities and state-owned entities now land at <code>possible</code> by a rule with no competing reading. See §4 — this one has a twist.</td></tr>
+<tr><td><b>"Lean" defined</b></td><td>Three-step operational test. Nine of ten speakers are now <i>structurally</i> incapable of <code>strong</code>.</td></tr>
+<tr><td><b>Session <code>abstract</code> added</b></td><td><code>evidence_from</code> came out title 5 / abstract 3 / tracks 0. <b>The abstract flipped the heat on 3 of 8 rows, two of them in opposite directions.</b></td></tr>
+<tr><td><b>Prompt 04's hallucinating example</b></td><td>The Wolf Ridge row emits <code>technology: null</code>, not the fabricated "Wolf Ridge Wind".</td></tr>
+<tr><td><b>TCEQ sentinel dates</b></td><td>Zero occurrences of <code>0001-01-01</code> in the output. The affected row is the <i>only relevant one</i> in its sample.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note good">
+<b>The midstream veto earned its place.</b> Two TCEQ records would have survived a naive
+keyword read: a crude-oil pipeline facility held by <i>Plains Eagle Ford <b>Energy</b> LLC</i>
+and permitted as <code>GARDENDALE <b>STATION</b></code>, and a compressor station whose
+location prose reads <code>ENERGY TRANSFER … STATION</code>. Both are precisely the bare
+<code>energy</code>+<code>station</code> trap the decoy table was written for.
+</div>
+
+<h2>3. The verification round found 41 more</h2>
+
+<p>Re-running is not a formality. The v2 prompts produced <b>41 further defects</b> — five of
+them P0 — and three were <b>introduced by the v2 fixes themselves</b>. Those are the ones
+worth reading.</p>
+
+<div class="note bad">
+<b>Fixing sibling prompts independently created a cross-stream contradiction.</b> Adding the
+<code>cod</code> rule to prompt 01 without adding it to prompt 02 meant a synchronization-approval
+row emitted <code>cod</code> from the snapshot stream and <code>construction</code> from the
+change stream — <b>same project, same edition, two answers</b>. Downstream entity resolution
+would have seen it moving backwards. Locally correct, globally wrong. Now fixed in both.
+</div>
+
+<div class="note bad">
+<b>The <code>Transmission</code> override was one careless reading from poisoning the dataset.</b>
+Flagged independently by two runs as the highest-severity latent defect. Read literally
+against the whole filing text, every row whose <i>counterparty</i> is "Electric Transmission
+Texas, LLC" becomes <code>technology: "transmission"</code> — six of nine rows in one sample,
+three of eight in another, including a battery project. It is only correct as a per-entity
+test on the party placed in <code>developer</code>. Now scoped explicitly.
+</div>
+
+<div class="note bad">
+<b>Two schema rules I wrote were in direct conflict.</b> The schema said <code>stage.evidence</code>
+carries stage reasoning <i>only</i>; three prompts required entity knowledge to be recorded
+there. Every knowledge-driven call violated one rule or the other. Resolved by adding a
+dedicated <code>knowledge_basis</code> field — outside knowledge can now be recorded without
+corrupting the stage audit trail.
+</div>
+
+<div class="note warn">
+<b>The same confidence ambiguity was raised independently by three runs.</b> The stage tables'
+ceilings contradict the schema's confidence definition, and each run resolved it differently —
+v1 and v2 disagree on the same record. Every <code>construction</code> row in the corpus hinges
+on it. Resolved by making the table authoritative: it encodes source-specific knowledge the
+general rule cannot.
+</div>
+
+<h2>4. What the fixes did <i>not</i> resolve</h2>
+
+<div class="note warn">
+<b>Track 2 still returns zero <code>strong</code> speakers — but it is now a confident zero.</b>
+Nine of ten records are <i>structurally</i> incapable of <code>strong</code>: they fail the
+lean test before function or seniority is consulted. Only one company in the sample is lean at
+all, so the count is bounded above by 1.
+<br><br>
+The v1 contradiction is genuinely dead. But <b>the instability moved rather than vanished</b>:
+the entire count now rests on one <code>function</code> call for one person — a Group President
+at a private IPP, whose bio spans energy, healthcare and real estate. Reading that as
+<code>development</code> gives 1; as general management, 0. v2 traded a regulated-utility
+contradiction for a function-enum gap on the same record class.
+<br><br>
+Fixed in v3 by adding <code>general_management</code> and stating that a c-suite generalist at
+a lean owner-operator does <b>not</b> reach <code>strong</code> — the target is the person who
+owns engineering delivery, not the person who owns the company.
+</div>
+
+<div class="note warn">
+<b>Heat quality is a function of publisher.</b> POWERGEN and EGYPES sessions carry
+<b>no abstract at all</b>. Since the abstract is what rescues a policy-shaped title, those rows
+are scored on the title alone — and the only <code>hot</code> call in the sample rests
+entirely on an abstract. This is a source limitation, not a prompt defect, and the prompt now
+says so rather than letting the model compensate by inflating heat.
+</div>
+
+<div class="note">
+<b>Paths still untested after two rounds.</b> Honest gaps, not silent ones:
+COD slippage (two paragraphs of prompt, zero matching sample rows), the Expired-<i>and</i>-relevant
+ch312 branch, the <code>turbine</code>/<code>battery</code> decoys, parenthetical aliases in
+ERCOT GIS, and <code>cancelled</code> outside the vanished case. These need adversarial
+sampling before they can be trusted.
+</div>
+
+<h2>5. Bonus: the deterministic pass got a free upgrade</h2>
+
+<p>The structured <code>keyword_check</code> confirmed the crawler's existing keyword-v1 rule
+set is badly under-firing: <b>zero matches on 5 of 8 sessions</b>, three of which scored
+warm or hot, and <b>both</b> of its non-empty results were false positives. The run emitted
+six concrete, implementable rules — no model required to apply them:</p>
+
+<ul>
+<li><b>Split the AI token.</b> <code>ai_compute</code> currently fires on any bare "AI" — two false positives in three firings, including an enterprise-procurement panel with no power content. Require co-occurrence <i>in the same sentence</i> with a load term.</li>
+<li><b>Acronyms are missed entirely</b> — <code>CCS</code>/<code>CCUS</code> in a title matched nothing. Add word-boundary matching and strip <code>"Session NN : "</code> prefixes first.</li>
+<li><b>No reliability lexicon</b> — weatherization, winterization, cold-proofing, forced outage.</li>
+<li><b>No renewable-gas or finance lexicon</b> — biomethane, RNG, biogas; offtake, de-risk, FID.</li>
+<li><b>No EPC lexicon</b> — EPC, modular construction, liquefaction, FSRU, permitting delay.</li>
+<li><b>Weight titles above abstracts</b> — every miss was a title token, every false positive an abstract token.</li>
+</ul>
+
+<h2>6. Where this stands</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Artifact</th><th>State</th></tr></thead>
+<tbody>
+<tr><td><code>canonical-schema.md</code> v2</td><td><span class="pill ok">applied</span> Thin reject stub, one date format with three named sentinels, never-composed <code>quote</code>, <code>knowledge_basis</code>, <code>data_quality_flags</code>, rewritten ICP with an operational lean test</td></tr>
+<tr><td><code>prompts/01…09</code></td><td><span class="pill ok">applied</span> All 81 v1 defects plus the severe half of the 41 verification-round findings</td></tr>
+<tr><td><code>validate.py</code></td><td><span class="pill ok">enforcing</span> Shape, enums, grounding, stub contract, date format, ICP band derivation</td></tr>
+<tr><td><code>compare.py</code></td><td><span class="pill ok">new</span> v1↔v2 regression diff on the metrics the fixes targeted</td></tr>
+<tr><td><code>FIXES.md</code></td><td><span class="pill ok">current</span> All 122 defects with evidence and fix, severity-ranked</td></tr>
+<tr><td><code>results.v1/</code>, <code>prompts.v1/</code></td><td><span class="pill ok">snapshotted</span> The baseline that makes the comparison meaningful</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Next, in order: re-run once more to verify the v3 fixes the way v2 was verified; then
+adversarially sample the five untested paths above; then the join layer, which is what all of
+this canonical shape exists to serve.</p>
+
+<hr>
+<p class="muted">Every number here is measured from real model output over real sampled records.
+The v1 baseline is preserved in <code>results.v1/</code> so any claim can be re-derived by
+running <code>compare.py</code>.</p>
+
+</div>
+</body>
+</html>

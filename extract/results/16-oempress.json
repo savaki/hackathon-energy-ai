@@ -1,0 +1,135 @@
+[
+  {
+    "relevant": false,
+    "reject_reason": "Corporate M&A announcement: voluntary cash tender offer by Siemens Energy for all outstanding Siemens Gamesa shares, with delisting and integration plans. Financial/governance news; no energy-infrastructure project is named. Crawler 'order' tag fired on transaction language, not an equipment order.",
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "0b1e8fb11120e390149ca03ef83eb823dfbb2e2df50d415793d4d5f31229df01",
+      "source_url": "https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-ag-announces-voluntary-cash-tender-offer-all-outstanding-shares-siemens-gamesa.html",
+      "quote": "Today, Siemens Energy AG (“Siemens Energy”) announced a voluntary cash tender offer to acquire all outstanding shares in Siemens Gamesa Renewable Energy, S.A. (“SGRE”), i.e., approx. 32.9 percent of SGRE’s share capital, which it does not already own."
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Corporate sustainability-report release; the headline concerns the report, not a project, so there is no primary project to elect. Body name-drops 4 projects as portfolio illustrations — GE Vernova Hitachi BWRX-300 SMR at OPG's Darlington site (construction started May 2025), Net Zero Teesside Power (construction began 2025, over 740 MW), Deep Sky Alpha DAC hub in Alberta, and the Niskayuna DAC pilot — which the one-signal-per-record contract cannot carry; see gaps/16-oempress.md. All GW figures (26 GW online, 68 GW transformers) are fleet totals, not project capacities.",
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "81f3f3fd6fbdc918f4baf7966f80ebf6db4fc392a44cb099473ce6cdfbfcec58",
+      "source_url": "https://www.gevernova.com/news/news/press-releases/ge-vernova-releases-2025-sustainability-report",
+      "quote": "GE Vernova Inc. (NYSE: GEV) today released its 2025 Sustainability Report , demonstrating continued progress toward its mission to electrify the world to thrive and decarbonize"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Quarterly/annual earnings release (Q4 FY 2022). The crawler 'order' tag reflects order-intake and order-backlog financials (€12.2bn orders, €97.4bn backlog), not an equipment order; no project is named as the subject. The SGRE wind-farm development portfolio sale in Southern Europe is a portfolio transaction, not an identifiable project signal.",
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "018d44c23260cfddc5a0c8cd21169b68b59959ff92dd484e35e8f95f7fb20c4d",
+      "source_url": "https://www.siemens-energy.com/global/en/home/press-releases/earnings-release-q4-fy-2022.html",
+      "quote": "Siemens Energy operated in a challenging environment during fiscal 2022."
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Quarterly earnings release (Q2 2026) with raised guidance. All capacity figures are fleet aggregates — '125 GW of gas equipment under contract', '20 GW of annual gas turbine output', backlog of $176 billion, '$5 billion' of data-center orders year-to-date — not a project; crawler tags (contract, data_center, gas_turbine, order) and its capacity_mw candidates are all financial-aggregate lures. No project named.",
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "bba3e54d691f64df8cb113792695d1380e915a1042e869d62d1b5d89c24549fa",
+      "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial",
+      "quote": "GE Vernova Inc. (NYSE: GEV), a unique industry leader enabling the world to electrify to thrive and decarbonize, today reported financial results for the second quarter ending June 30, 2026."
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Trade-show marketing piece for the Africa Energy Forum: portfolio showcase and two whitepaper launches, no project transaction. The only customer engagement named is Tunisian utility STEG evaluating the CERius emissions-management software platform, validated at the existing Sousse B power plant — a digital pilot at an existing asset, not new energy infrastructure.",
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "742a132aaa8d5268271255f61389723f60ac119078b26f8a0a55ccc1d59838e8",
+      "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-powers-africas-industrialisation-integrated",
+      "quote": "GE Vernova Inc. (NYSE: GEV) today showcased its comprehensive portfolio of technologies engineered to translate large-scale infrastructure ambitions into operational reality."
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "NeuConnect Interconnector",
+      "aliases": [
+        "NeuConnect",
+        "NeuConnect power link"
+      ],
+      "developer": "NeuConnect Consortium",
+      "counterparty": "Siemens Energy",
+      "counterparty_role": null,
+      "amendment_ordinal": null,
+      "phase": null
+    },
+    "location": {
+      "state": null,
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "transmission",
+      "capacity_mw": 1400,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "fid",
+      "confidence": "medium",
+      "evidence": "Signed turnkey supply contract: 'Siemens Energy and the NeuConnect consortium have signed a contract for the supply of a turnkey High-Voltage Direct Current (HVDC) transmission system', with the order value booked for the current fiscal year. A firm equipment order sits on ladder row 6 (notice to proceed / FID) — an owner does not sign a turnkey HVDC supply contract before FID — but FID itself is not stated, hence medium."
+    },
+    "dates": {
+      "observed_at": "2022-04-11",
+      "projected_cod": null,
+      "milestone_date": "2022-04-11"
+    },
+    "knowledge_basis": "Counterparty Siemens Energy is the equipment supplier (OEM); the counterparty_role enum has no vendor/EPC member, so the role is null.",
+    "data_quality_flags": [
+      "International project (Great Britain–Germany); the location schema has no country field",
+      "Point-to-point link with two converter-station endpoints (Isle of Grain, England; Wilhelmshaven region, Germany); no single city emitted — endpoints recorded here instead",
+      "Source states completion 'expected to be completed by the middle of this decade'; too coarse for projected_cod",
+      "Order value 'in the high three-digit million euro range' has no schema field",
+      "Capacity 1,400 MW converted from '1.4 gigawatts' stated for this project; submarine cable system is supplied by Prysmian, a second vendor the schema cannot record"
+    ],
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "18db18005ff7361c3067c9ec0a5c5d58bbac1125ffae3addb19f43b82b3e0104",
+      "source_url": "https://www.siemens-energy.com/global/en/home/press-releases/less-waste-more-security-supply-siemens-energy-receives-major-order-first-power.html",
+      "quote": "Siemens Energy and the NeuConnect consortium have signed a contract for the supply of a turnkey High-Voltage Direct Current (HVDC) transmission system for the first power link between Great Britain and Germany (“NeuConnect Interconnector”)."
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Preliminary quarterly results announcement (Q1 FY 2023) with adjusted full-year outlook; order-intake and margin figures throughout are financial aggregates. The crawler 'order' tag fired on 'order intake'/'order backlog'. No project is named.",
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "424e9ef648a8da36b1f2754d6c05e2c3cb52fcfe1d593b1b6828451aed4ddbf8",
+      "source_url": "https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-ag-announces-preliminary-q1-results-strong-underlying-performance.html",
+      "quote": "During the first quarter of fiscal year 2023 Siemens Energy delivered strong order and revenue growth and better than expected cash flow."
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "The OEM's own R&D facility expansion (Advanced Research Center Frontier Campus, Niskayuna NY, $110 million with New York State support): corporate capital investment and lab space, not an energy-infrastructure project — not generation, storage, wires, or a qualifying large industrial load. The DAC pilot and data-center power simulation mentioned are research demonstrations at the campus.",
+    "provenance": {
+      "source": "oempress",
+      "dataset": "press_release",
+      "record_id": "7370c7cfbca1e5ddb960c7a8408addd6172fd494213abcfe2f4829d3c8eb5f91",
+      "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-expands-advanced-research-center-accelerate-future-energy-innovation",
+      "quote": "GE Vernova Inc. (NYSE: GEV) today hosted the grand opening of its expanded Advanced Research Center Frontier Campus in Niskayuna, New York"
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "_comment": [
+    "Slug -> display name for conference events. Config, not prompt text: a new",
+    "publisher previously required editing two prompt files, and the documented",
+    "fallback ('title-case the slug') produced 'Texas Clean Energy 2026' for",
+    "Infocast rather than 'Infocast Texas Clean Energy Summit 2026'.",
+    "",
+    "`series` is the slug with any year stripped and is the stable grouping key;",
+    "slugs are inconsistent about carrying a year (gastech-2025 does, powergen",
+    "does not), so grouping on the slug alone either merges or splits editions",
+    "depending on publisher."
+  ],
+  "events": {
+    "powergen": { "name": "POWERGEN International", "series": "powergen", "publisher": "clarion" },
+    "distributech": { "name": "DISTRIBUTECH International", "series": "distributech", "publisher": "clarion" },
+    "dtech-data-ai": { "name": "DTECH Data & AI", "series": "dtech-data-ai", "publisher": "clarion" },
+    "gastech-2025": { "name": "Gastech 2025", "series": "gastech", "publisher": "gastech" },
+    "gastech-2026": { "name": "Gastech 2026", "series": "gastech", "publisher": "gastech" },
+    "egypes-2026": { "name": "EGYPES 2026", "series": "egypes", "publisher": "gastech" },
+    "adipec-2025": { "name": "ADIPEC 2025", "series": "adipec", "publisher": "gastech" },
+    "aixenergy-2026": { "name": "AIX Energy 2026", "series": "aixenergy", "publisher": "gastech" },
+    "texas-clean-energy-2026": {
+      "name": "Infocast Texas Clean Energy Summit 2026",
+      "series": "texas-clean-energy",
+      "publisher": "infocast"
+    }
+  },
+  "unknown_slug_rule": [
+    "Emit event_name as null rather than guessing, and add the slug to this file.",
+    "A guessed display name is worse than a missing one: it silently creates a",
+    "second event identity that will not join with the real one."
+  ]
+}

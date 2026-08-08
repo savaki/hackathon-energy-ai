@@ -1,0 +1,483 @@
+[
+ {
+  "record_id": "0c6aaef6158c884020c7ca5d2315be6063efa04da0768bab41bb93af77314072",
+  "source": "ercot",
+  "dataset": "gis_large_gen",
+  "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_December2018.xlsx",
+  "observed_at": "2019-01-01T17:00:00Z",
+  "payload": {
+   "inr": "08INR0019B",
+   "base_inr": "08INR0019",
+   "split_suffix": "b",
+   "project_name": "Grandview 5 W",
+   "interconnecting_entity": "Eon",
+   "county": "Gray",
+   "cdr_reporting_zone": "PANHANDLE",
+   "study_phase": "SS Completed, FIS Started, No IA",
+   "projected_cod": "2020-12-15T00:00:00Z",
+   "fuel": "WIN",
+   "technology": "WT",
+   "class": "wind",
+   "capacity_mw": 249,
+   "capacity_stated": true,
+   "poi": {
+    "raw": "79005 Railhead 345kV",
+    "normalized": "79005 Railhead 345kV",
+    "kv": 345,
+    "is_tap": false,
+    "substation": "Railhead",
+    "bus_numbers": [
+     79005
+    ],
+    "parsed": true
+   },
+   "milestones": {
+    "site_control_proof_approved": "0001-01-01T00:00:00Z",
+    "screening_study_started": "2006-07-21T00:00:00Z",
+    "screening_study_complete": "2006-10-02T00:00:00Z",
+    "fis_requested": "2006-07-21T00:00:00Z",
+    "fis_approved": "0001-01-01T00:00:00Z",
+    "ia_signed": "0001-01-01T00:00:00Z",
+    "construction_start": "0001-01-01T00:00:00Z",
+    "construction_end": "0001-01-01T00:00:00Z",
+    "approved_for_energization": "0001-01-01T00:00:00Z",
+    "approved_for_synchronization": "0001-01-01T00:00:00Z",
+    "model_ready_date": "0001-01-01T00:00:00Z"
+   },
+   "planning_guide": {
+    "section_6_9_1": "0001-01-01T00:00:00Z",
+    "section_6_9_all": "0001-01-01T00:00:00Z",
+    "qsa_section_5_9": "0001-01-01T00:00:00Z"
+   },
+   "permits": {
+    "air": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "ghg": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "water": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    }
+   },
+   "financial_security_and_ntp": "No",
+   "edition": {
+    "period": "2018-12",
+    "publish_date": "2019-01-01T12:00:00-05:00",
+    "friendly_name": "GIS_Report_December2018",
+    "layout": "legacy",
+    "sheet": "Project Details",
+    "row_number": 26
+   }
+  }
+ },
+ {
+  "record_id": "9e3cbac0f42dea496df9725957ae2f6af358dfd3581450174d12e5a24a2a2585",
+  "source": "ercot",
+  "dataset": "gis_large_gen",
+  "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_December2018.xlsx",
+  "observed_at": "2019-01-01T17:00:00Z",
+  "payload": {
+   "inr": "15INR0044",
+   "base_inr": "15INR0044",
+   "project_name": "Corazon Solar",
+   "interconnecting_entity": "Enerverse",
+   "county": "Webb",
+   "cdr_reporting_zone": "SOUTH",
+   "study_phase": "SS Completed, FIS Started, No IA",
+   "projected_cod": "2019-12-31T00:00:00Z",
+   "fuel": "SOL",
+   "technology": "PV",
+   "class": "solar",
+   "capacity_mw": 200,
+   "capacity_stated": true,
+   "poi": {
+    "raw": "80219 Lobo 345kV",
+    "normalized": "80219 Lobo 345kV",
+    "kv": 345,
+    "is_tap": false,
+    "substation": "Lobo",
+    "bus_numbers": [
+     80219
+    ],
+    "parsed": true
+   },
+   "milestones": {
+    "site_control_proof_approved": "0001-01-01T00:00:00Z",
+    "screening_study_started": "2013-09-06T00:00:00Z",
+    "screening_study_complete": "2013-09-16T00:00:00Z",
+    "fis_requested": "2013-08-20T00:00:00Z",
+    "fis_approved": "0001-01-01T00:00:00Z",
+    "ia_signed": "0001-01-01T00:00:00Z",
+    "construction_start": "0001-01-01T00:00:00Z",
+    "construction_end": "0001-01-01T00:00:00Z",
+    "approved_for_energization": "0001-01-01T00:00:00Z",
+    "approved_for_synchronization": "0001-01-01T00:00:00Z",
+    "model_ready_date": "0001-01-01T00:00:00Z"
+   },
+   "planning_guide": {
+    "section_6_9_1": "0001-01-01T00:00:00Z",
+    "section_6_9_all": "0001-01-01T00:00:00Z",
+    "qsa_section_5_9": "0001-01-01T00:00:00Z"
+   },
+   "permits": {
+    "air": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "ghg": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "water": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    }
+   },
+   "financial_security_and_ntp": "No",
+   "edition": {
+    "period": "2018-12",
+    "publish_date": "2019-01-01T12:00:00-05:00",
+    "friendly_name": "GIS_Report_December2018",
+    "layout": "legacy",
+    "sheet": "Project Details",
+    "row_number": 45
+   }
+  }
+ },
+ {
+  "record_id": "dec36a9fb41354be9d6948f9d58483f87b1ece25ff8422c09124eff60a7f0d67",
+  "source": "ercot",
+  "dataset": "gis_large_gen",
+  "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+  "observed_at": "2026-07-01T17:00:00Z",
+  "payload": {
+   "inr": "21INR0413",
+   "base_inr": "21INR0413",
+   "project_name": "Big Star Solar",
+   "interconnecting_entity": "RWE Solar Development, LLC",
+   "county": "Bastrop",
+   "cdr_reporting_zone": "SOUTH",
+   "study_phase": "SS Completed, FIS Completed, IA",
+   "projected_cod": "2026-01-31T00:00:00Z",
+   "fuel": "SOL",
+   "technology": "PV",
+   "class": "solar",
+   "capacity_mw": 203.1,
+   "capacity_stated": true,
+   "poi": {
+    "raw": "Tap 345kV 9074 Lytton - 9073 Holman",
+    "normalized": "Tap 345kV 9074 Lytton - 9073 Holman",
+    "kv": 345,
+    "is_tap": true,
+    "bus_numbers": [
+     9074,
+     9073
+    ],
+    "endpoints": [
+     {
+      "name": "Lytton",
+      "bus": 9074
+     },
+     {
+      "name": "Holman",
+      "bus": 9073
+     }
+    ],
+    "parsed": true
+   },
+   "milestones": {
+    "site_control_proof_approved": "2020-01-02T00:00:00Z",
+    "screening_study_started": "2019-08-27T00:00:00Z",
+    "screening_study_complete": "2019-11-08T00:00:00Z",
+    "fis_requested": "2019-12-20T00:00:00Z",
+    "fis_approved": "2021-07-19T00:00:00Z",
+    "ia_signed": "2020-10-02T00:00:00Z",
+    "construction_start": "0001-01-01T00:00:00Z",
+    "construction_end": "0001-01-01T00:00:00Z",
+    "approved_for_energization": "2022-12-06T00:00:00Z",
+    "approved_for_synchronization": "2022-12-19T00:00:00Z",
+    "model_ready_date": "0001-01-01T00:00:00Z"
+   },
+   "planning_guide": {
+    "section_6_9_1": "2020-12-04T00:00:00Z",
+    "section_6_9_all": "2021-07-19T00:00:00Z",
+    "qsa_section_5_9": "2021-07-30T00:00:00Z"
+   },
+   "permits": {
+    "air": {
+     "state": "required_not_obtained",
+     "date": "0001-01-01T00:00:00Z"
+    },
+    "ghg": {
+     "state": "required_not_obtained",
+     "date": "0001-01-01T00:00:00Z"
+    },
+    "water": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    }
+   },
+   "financial_security_and_ntp": "Yes",
+   "edition": {
+    "period": "2026-06",
+    "publish_date": "2026-07-01T12:00:00-05:00",
+    "friendly_name": "GIS_Report_June2026",
+    "layout": "modern",
+    "sheet": "Project Details - Large Gen",
+    "row_number": 43
+   }
+  }
+ },
+ {
+  "record_id": "6f9f338d6ee9b2dd0d75d56a665da692c12d4d72c4ff275fd673d4fc9bb12303",
+  "source": "ercot",
+  "dataset": "gis_large_gen",
+  "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+  "observed_at": "2026-07-01T17:00:00Z",
+  "payload": {
+   "inr": "27INR0351",
+   "base_inr": "27INR0351",
+   "project_name": "Saddle Horn Station Solar SLF",
+   "interconnecting_entity": "Saddle Horn Station LLC",
+   "county": "Comanche",
+   "cdr_reporting_zone": "NORTH",
+   "study_phase": "SS Completed, FIS Started, No IA",
+   "projected_cod": "2028-09-11T00:00:00Z",
+   "fuel": "SOL",
+   "technology": "PV",
+   "class": "solar",
+   "capacity_mw": 174.64,
+   "capacity_stated": true,
+   "poi": {
+    "raw": "1650 COMANCHE_T8 - 290 SHILOHC 138 kV Line",
+    "normalized": "1650 COMANCHE_T8 - 290 SHILOHC 138 kV Line",
+    "kv": 138,
+    "is_tap": false,
+    "substation": "COMANCHE_T8 - SHILOHC",
+    "bus_numbers": [
+     1650,
+     290
+    ],
+    "parsed": true
+   },
+   "milestones": {
+    "site_control_proof_approved": "2024-09-03T00:00:00Z",
+    "screening_study_started": "2024-09-04T00:00:00Z",
+    "screening_study_complete": "2024-11-13T00:00:00Z",
+    "fis_requested": "2024-09-03T00:00:00Z",
+    "fis_approved": "0001-01-01T00:00:00Z",
+    "ia_signed": "0001-01-01T00:00:00Z",
+    "construction_start": "0001-01-01T00:00:00Z",
+    "construction_end": "0001-01-01T00:00:00Z",
+    "approved_for_energization": "0001-01-01T00:00:00Z",
+    "approved_for_synchronization": "0001-01-01T00:00:00Z",
+    "model_ready_date": "0001-01-01T00:00:00Z"
+   },
+   "planning_guide": {
+    "section_6_9_1": "0001-01-01T00:00:00Z",
+    "section_6_9_all": "0001-01-01T00:00:00Z",
+    "qsa_section_5_9": "0001-01-01T00:00:00Z"
+   },
+   "permits": {
+    "air": {
+     "state": "required_not_obtained",
+     "date": "0001-01-01T00:00:00Z"
+    },
+    "ghg": {
+     "state": "required_not_obtained",
+     "date": "0001-01-01T00:00:00Z"
+    },
+    "water": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    }
+   },
+   "financial_security_and_ntp": "No",
+   "edition": {
+    "period": "2026-06",
+    "publish_date": "2026-07-01T12:00:00-05:00",
+    "friendly_name": "GIS_Report_June2026",
+    "layout": "modern",
+    "sheet": "Project Details - Large Gen",
+    "row_number": 61
+   }
+  }
+ },
+ {
+  "record_id": "6b038d7ade4d935544fb0117f58c1452b5bdbcd9bfb3682a5cf1cc366c8c7919",
+  "source": "ercot",
+  "dataset": "gis_large_gen",
+  "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_July2026.xlsx",
+  "observed_at": "2026-08-01T17:00:00Z",
+  "payload": {
+   "inr": "16INR0081",
+   "base_inr": "16INR0081",
+   "project_name": "Mesteno Wind",
+   "interconnecting_entity": "Mesteno Windpower, LLC",
+   "county": "Starr",
+   "cdr_reporting_zone": "SOUTH",
+   "study_phase": "SS Completed, FIS Completed, IA",
+   "projected_cod": "2026-09-01T00:00:00Z",
+   "fuel": "WIN",
+   "technology": "WT",
+   "class": "wind",
+   "capacity_mw": 201.6,
+   "capacity_stated": true,
+   "poi": {
+    "raw": "80355 Del Sol 345kV",
+    "normalized": "80355 Del Sol 345kV",
+    "kv": 345,
+    "is_tap": false,
+    "substation": "Del Sol",
+    "bus_numbers": [
+     80355
+    ],
+    "parsed": true
+   },
+   "milestones": {
+    "site_control_proof_approved": "2014-12-30T00:00:00Z",
+    "screening_study_started": "2014-12-30T00:00:00Z",
+    "screening_study_complete": "2015-03-09T00:00:00Z",
+    "fis_requested": "2014-12-30T00:00:00Z",
+    "fis_approved": "2018-01-29T00:00:00Z",
+    "ia_signed": "2018-04-25T00:00:00Z",
+    "construction_start": "0001-01-01T00:00:00Z",
+    "construction_end": "0001-01-01T00:00:00Z",
+    "approved_for_energization": "2019-11-26T00:00:00Z",
+    "approved_for_synchronization": "2019-12-12T00:00:00Z",
+    "model_ready_date": "0001-01-01T00:00:00Z"
+   },
+   "planning_guide": {
+    "section_6_9_1": "2018-04-25T00:00:00Z",
+    "section_6_9_all": "2019-03-28T00:00:00Z",
+    "qsa_section_5_9": "2019-04-01T00:00:00Z"
+   },
+   "permits": {
+    "air": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "ghg": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "water": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    }
+   },
+   "economic_study_required": "No",
+   "financial_security_and_ntp": "Yes",
+   "edition": {
+    "period": "2026-07",
+    "publish_date": "2026-08-01T12:00:00-05:00",
+    "friendly_name": "GIS_Report_July2026",
+    "layout": "modern",
+    "sheet": "Project Details - Large Gen",
+    "row_number": 38
+   }
+  }
+ },
+ {
+  "record_id": "c1d86f26e613ec4940ea1b1bceeb4102021d6036dfcba76a5e373159331f3995",
+  "source": "ercot",
+  "dataset": "gis_large_gen",
+  "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_July2026.xlsx",
+  "observed_at": "2026-08-01T17:00:00Z",
+  "payload": {
+   "inr": "27INR0145",
+   "base_inr": "27INR0145",
+   "project_name": "Steelhead Energy Storage",
+   "interconnecting_entity": "GRS BESS TEXAS SEVEN, LLC",
+   "county": "Fannin",
+   "cdr_reporting_zone": "NORTH",
+   "study_phase": "SS Completed, FIS Started, No IA",
+   "projected_cod": "2029-04-30T00:00:00Z",
+   "fuel": "OTH",
+   "technology": "BA",
+   "class": "battery",
+   "capacity_mw": 192.1,
+   "capacity_stated": true,
+   "poi": {
+    "raw": "Tap 1593 BONHAM_P8 to Allens Creek 1835 138kV",
+    "normalized": "Tap 1593 BONHAM_P8 to Allens Creek 1835 138kV",
+    "kv": 138,
+    "is_tap": true,
+    "bus_numbers": [
+     1593,
+     1835
+    ],
+    "endpoints": [
+     {
+      "name": "BONHAM_P8",
+      "bus": 1593
+     },
+     {
+      "name": "Allens Creek",
+      "bus": 1835
+     }
+    ],
+    "parsed": true
+   },
+   "milestones": {
+    "site_control_proof_approved": "2023-12-17T00:00:00Z",
+    "screening_study_started": "2024-02-07T00:00:00Z",
+    "screening_study_complete": "2024-04-29T00:00:00Z",
+    "fis_requested": "2024-01-04T00:00:00Z",
+    "fis_approved": "0001-01-01T00:00:00Z",
+    "ia_signed": "0001-01-01T00:00:00Z",
+    "construction_start": "0001-01-01T00:00:00Z",
+    "construction_end": "0001-01-01T00:00:00Z",
+    "approved_for_energization": "0001-01-01T00:00:00Z",
+    "approved_for_synchronization": "0001-01-01T00:00:00Z",
+    "model_ready_date": "0001-01-01T00:00:00Z"
+   },
+   "planning_guide": {
+    "section_6_9_1": "0001-01-01T00:00:00Z",
+    "section_6_9_all": "0001-01-01T00:00:00Z",
+    "qsa_section_5_9": "0001-01-01T00:00:00Z"
+   },
+   "permits": {
+    "air": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "ghg": {
+     "state": "not_required",
+     "date": "0001-01-01T00:00:00Z",
+     "raw": "Not Required"
+    },
+    "water": {
+     "state": "required_not_obtained",
+     "date": "0001-01-01T00:00:00Z"
+    }
+   },
+   "financial_security_and_ntp": "No",
+   "change_indicators": "COD",
+   "edition": {
+    "period": "2026-07",
+    "publish_date": "2026-08-01T12:00:00-05:00",
+    "friendly_name": "GIS_Report_July2026",
+    "layout": "modern",
+    "sheet": "Project Details - Large Gen",
+    "row_number": 56
+   }
+  }
+ }
+]

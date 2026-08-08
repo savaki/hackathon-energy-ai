@@ -1,0 +1,492 @@
+[
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Wolf Ridge",
+      "aliases": ["WOLF RIDGE"],
+      "developer": "Wolf Ridge",
+      "counterparty": "Brazos Electric Power Cooperative, Inc.",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": null,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": null,
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Filing is an executed ERCOT Standard Generation Interconnection Agreement; no amendment language present."
+    },
+    "dates": {
+      "observed_at": "2007-11-29",
+      "projected_cod": null,
+      "milestone_date": "2007-11-29"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "07ed41e7cc0d06671d5cd6dc5a7866902cc44f912d1befb10a9c954d7dbba08f",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2",
+      "quote": "BRAZOS ELECTRIC-WOLF RIDGE ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT"
+    },
+    "parser_check": {
+      "agrees": true,
+      "parser_tdu": "BRAZOS ELECTRIC",
+      "parser_generator": "WOLF RIDGE",
+      "parser_confidence_was": "low",
+      "correction": null,
+      "notes": [
+        "Prefix match: 'BRAZOS ELECTRIC' normalises to a leading substring of 'Brazos Electric Power Cooperative, Inc.', so this counts as agreement rather than a disagreement.",
+        "dash-abbreviation emitted a clipped TDU. The regex can expand it deterministically whenever the abbreviated TDU is a case-insensitive prefix of filing.party.",
+        "The generator side cannot be expanded — 'WOLF RIDGE' is the entire text available, so canonical_name is a bare fragment with no corporate suffix; downstream resolution needs a fuzzy join.",
+        "technology is null. The description contains no fuel token. Asserting 'Wolf Ridge Wind' or technology 'wind' would be outside-knowledge invention, which prompt 03 forbids.",
+        "confidence 'low' is wrong-signed here — this is one of the more reliable rows in the sample. Supports the instruction not to triage on parser confidence.",
+        "Brazos Electric is a G&T co-op, but the G&T developer rule applies only when the filing names utilities and co-ops exclusively. Here a non-utility name ('Wolf Ridge') is present, so Brazos stays the wires counterparty. The regex should gate its co-op handling on that condition.",
+        "No 'swapped' key on this row; treated as no opinion, not as false."
+      ]
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Wind Energy Transmission Texas",
+      "aliases": ["WIND ENERGY TRANSMISSION TEXAS, LLC"],
+      "developer": "Wind Energy Transmission Texas, LLC",
+      "counterparty": "LCRA Transmission Services Corporation",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 1,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "transmission",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "First Amendment to an executed Interconnection Agreement; amendment ordinal 1. An amended IA remains interconnection_agreement."
+    },
+    "dates": {
+      "observed_at": "2012-12-13",
+      "projected_cod": null,
+      "milestone_date": "2012-12-13"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [
+      "Filing names no generator: both parties are transmission entities. Kept relevant under the transmission-to-transmission rule, not rejected."
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "f391a082ce74e2be5328272cd259af4a7a3afe4c2ca42126c49eb75de6d3bfc3",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=340",
+      "quote": "FIRST AMENDMENT TO INTERCONNECTION AGREEMENT BETWEEN WIND ENERGY TRANSMISSION TEXAS, LLC AND LCRA TRANSMISSION SERVICES CORPORATION"
+    },
+    "parser_check": {
+      "agrees": false,
+      "parser_tdu": "WIND ENERGY TRANSMISSION TEXAS, LLC",
+      "parser_generator": "LCRA TRANSMISSION SERVICES CORPORATION",
+      "parser_confidence_was": "high",
+      "correction": "Roles inverted, and the generator slot is occupied by an entity that is not a generator. Both named parties carry the token 'Transmission' inside their own names, so neither can be the generator. LCRA Transmission Services Corporation is the wires utility and the filing party, and belongs in counterparty; Wind Energy Transmission Texas, LLC is the requesting transmission company and belongs in developer. The between-and pattern assumed first-named = TDU.",
+      "notes": [
+        "Both parties are wire companies — transmission-to-transmission interconnection, no generator. Still a relevant record, not a rejection.",
+        "LCRA and 'LCRA Transmission Services Corporation' need SEPARATE known-utility entries: the former is a G&T co-op that owns generation, the latter is the wires subsidiary. A single 'LCRA' prefix rule would mis-handle one of them.",
+        "The developer-scoped Transmission token test applies to 'Wind Energy Transmission Texas, LLC': the fuel token 'Wind' is overridden, so technology is 'transmission', not 'wind'.",
+        "The between-and pattern matched cleanly and reported confidence 'high' while inverting the roles. This is the exact anti-correlation case — confidence measures pattern cleanliness, not correctness.",
+        "'WETT' is the common abbreviation for Wind Energy Transmission Texas but does not appear anywhere in this filing_description, so it is deliberately NOT emitted as an alias. Recorded here as a gazetteer hint only, consistent with the no-outside-knowledge posture applied to technology.",
+        "Which transmission company is the requesting party is not stated in the text. The developer/counterparty split rests on LCRA TSC being the filing party and therefore the responding wires owner; this is the weakest inference in the record and would be settled by a requesting-party field from the document body.",
+        "Parser is_amendment true / amendment_number 1 / amendment_form 'ordinal_amendment' are correct and match amendment_ordinal 1.",
+        "The regex needs a two-wire-companies branch: when every named party contains 'Transmission', do not populate a generator field at all."
+      ]
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Shawnee Energy Center",
+      "aliases": ["SHAWNEE ENERGY CENTER, LLC"],
+      "developer": "Shawnee Energy Center, LLC",
+      "counterparty": "Lone Star Transmission, LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 1,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": null,
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Amendment No. 1 to an executed Standard Generation Interconnection Agreement; amendment ordinal 1. An amended IA remains interconnection_agreement."
+    },
+    "dates": {
+      "observed_at": "2016-08-01",
+      "projected_cod": null,
+      "milestone_date": "2016-08-01"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "4a5757814cc44a01bf7c655537870e3f3aea005c74d7398521a5325aa30fad96",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=657",
+      "quote": "AMENDMENT NO. 1 TO THE STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN SHAWNEE ENERGY CENTER, LLC AND LONE STAR TRANSMISSION, LLC"
+    },
+    "parser_check": {
+      "agrees": true,
+      "parser_tdu": "LONE STAR TRANSMISSION, LLC",
+      "parser_generator": "SHAWNEE ENERGY CENTER, LLC",
+      "parser_confidence_was": "high",
+      "correction": null,
+      "notes": [
+        "swapped: true is correct here. The generator is genuinely named first, which is direct evidence that word order carries no role information in this docket.",
+        "The 'Transmission' token that produced the correct TDU call sits in the counterparty's name. That token must not be allowed to set technology — the test is scoped to the developer entity only, and 'Shawnee Energy Center, LLC' contains no such token.",
+        "technology is null: 'Energy Center' is not a fuel token. Do not let 'Energy Center' fall through to gas_turbine or other.",
+        "Parser amendment_form 'amendment_no' correctly captured 'AMENDMENT NO. 1'; amendment_ordinal 1 agrees."
+      ]
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "La Chalupa",
+      "aliases": ["La Chalupa, LLC"],
+      "developer": "La Chalupa, LLC",
+      "counterparty": "AEP Texas Inc.",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 1,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": null,
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "First Amended and Restated ERCOT SGIA; amendment ordinal 1. An amended IA remains interconnection_agreement."
+    },
+    "dates": {
+      "observed_at": "2019-07-12",
+      "projected_cod": null,
+      "milestone_date": "2019-07-12"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "8c746824493800caec21dc4d14e947c0a37465705b538d7596a4b0692c62e01c",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=975",
+      "quote": "First Amended and Restated ERCOT SGIA between AEP Texas Inc. and La Chalupa, LLC"
+    },
+    "parser_check": {
+      "agrees": true,
+      "parser_tdu": "AEP Texas Inc.",
+      "parser_generator": "La Chalupa, LLC",
+      "parser_confidence_was": "high",
+      "correction": null,
+      "notes": [
+        "'First Amended and Restated' — spelled ordinal without the 'A&R' abbreviation — was detected correctly; amendment_form 'ordinal_amended_and_restated' agrees with amendment_ordinal 1.",
+        "technology is null. 'La Chalupa' carries no fuel or place token and there is no parenthetical or dba. Any technology on this row would come from outside knowledge of the sponsor, which prompt 03 forbids.",
+        "This row is mixed-case rather than ALL CAPS; the pattern set must not assume casing."
+      ]
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Board Creek WP",
+      "aliases": ["Limestone Wind Project, LLC"],
+      "developer": "Limestone Wind Project, LLC",
+      "counterparty": "Oncor Electric Delivery Company LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": null,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "wind",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed Interconnection Agreement filed with PUCT; no amendment language present."
+    },
+    "dates": {
+      "observed_at": "2021-09-09",
+      "projected_cod": null,
+      "milestone_date": "2021-09-09"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "bc050eb1e2856482cb94002ada50d475ef9dabb7b4767eccc4f8e1cbcff833cc",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1306",
+      "quote": "Interconnection Agreement between Oncor Electric Delivery Company LLC and Limestone Wind Project, LLC (Board Creek WP)"
+    },
+    "parser_check": {
+      "agrees": true,
+      "parser_tdu": "Oncor Electric Delivery Company LLC",
+      "parser_generator": "Limestone Wind Project, LLC",
+      "parser_confidence_was": "high",
+      "correction": null,
+      "notes": [
+        "Parser project_name 'Board Creek WP' matches the canonical_name taken from the parenthetical. parser_check has no field for project_name, so this agreement is recorded here rather than in a structured slot — worth adding a parser_project_name field.",
+        "The parenthetical is a trading name, not a phase or unit label ('Phase 1', 'Unit 2', 'CT1'), so it is promoted to canonical_name and the SPV drops to aliases.",
+        "county is deliberately null. 'Limestone' is a Texas county name, but the rule forbids inferring a county from a project name — the substation could be anywhere on Oncor's system.",
+        "technology 'wind' comes from the developer's own name, not from the counterparty. Correct even under the developer-scoped token test.",
+        "'WP' is retained as an acronym in canonical_name rather than expanded to 'Wind Project'; expansion would be an invented string."
+      ]
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "BRP Hydra Battery Energy Storage Project",
+      "aliases": ["BRP HYDRA BESS LLC"],
+      "developer": "BRP Hydra BESS LLC",
+      "counterparty": "Electric Transmission Texas, LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 2,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "battery_storage",
+      "capacity_mw": null,
+      "is_storage": true,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Second Amended and Restated ERCOT Standard Generation Interconnection Agreement; amendment ordinal 2. An amended IA remains interconnection_agreement."
+    },
+    "dates": {
+      "observed_at": "2023-05-25",
+      "projected_cod": null,
+      "milestone_date": "2023-05-25"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "86c3e4036e727be185c4d946a3b7dbe4d25bad5a04c2ac6030394f05a69efed2",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1611",
+      "quote": "SECOND AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN ELECTRIC TRANSMISSION TEXAS, LLC AND BRP HYDRA BESS LLC (BRP Hydra Battery Energy Storage Project)"
+    },
+    "parser_check": {
+      "agrees": true,
+      "parser_tdu": "ELECTRIC TRANSMISSION TEXAS, LLC",
+      "parser_generator": "BRP HYDRA BESS LLC",
+      "parser_confidence_was": "high",
+      "correction": null,
+      "notes": [
+        "This is the row that shows why the Transmission token test must be developer-scoped. The counterparty is 'Electric Transmission Texas, LLC'; a document-level token test would type a battery project as 'transmission'. Scoped to the developer 'BRP Hydra BESS LLC', the answer is battery_storage.",
+        "'BESS' in the SPV name and 'Battery Energy Storage' in the parenthetical both give battery_storage with is_storage true.",
+        "Parser project_name 'BRP Hydra Battery Energy Storage Project' matches canonical_name; the parenthetical is a trading name, not a phase label.",
+        "'SECOND AMENDED AND RESTATED' correctly yielded amendment_number 2; agrees with amendment_ordinal 2.",
+        "Acronyms BRP and BESS are preserved through Title-Casing of the developer string."
+      ]
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Rogers Draw Energy Storage",
+      "aliases": ["Rogers Draw Energy Storage, LLC"],
+      "developer": "Rogers Draw Energy Storage, LLC",
+      "counterparty": "LCRA Transmission Services Corporation",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": null,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "battery_storage",
+      "capacity_mw": null,
+      "is_storage": true,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed ERCOT Standard Generation Interconnection Agreement; no amendment language present."
+    },
+    "dates": {
+      "observed_at": "2024-08-29",
+      "projected_cod": null,
+      "milestone_date": "2024-08-29"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "22eb1619f62509f3d34859e5a864ebc981b11c613eed3c12a97c59f2c46451ce",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1917",
+      "quote": "ERCOT Standard Generation Interconnection Agreement between LCRA Transmission Services Corporation and Rogers Draw Energy Storage, LLC"
+    },
+    "parser_check": {
+      "agrees": true,
+      "parser_tdu": "LCRA Transmission Services Corporation",
+      "parser_generator": "Rogers Draw Energy Storage, LLC",
+      "parser_confidence_was": "high",
+      "correction": null,
+      "notes": [
+        "Contrast with item 340: LCRA Transmission Services Corporation appears here as the wires counterparty against a real generator, and there as one of two transmission entities. The entity is the same; the role is not derivable from the entity alone.",
+        "'Energy Storage' in the developer name gives battery_storage with is_storage true. No solar token, so this is not hybrid.",
+        "'Rogers Draw' is a place-style token but no county or city is stated in the text, so location stays null.",
+        "No 'swapped' key emitted; treated as no opinion. The ordering here happens to be TDU-first, which is the opposite of item 657."
+      ]
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Middlebrook Solar and BESS",
+      "aliases": ["Middlebrook Solar, LLC"],
+      "developer": "Middlebrook Solar, LLC",
+      "counterparty": "Oncor Electric Delivery Company LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 1,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "hybrid",
+      "capacity_mw": null,
+      "is_storage": true,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Amendment No. 1 to an executed Standard Generation Interconnection Agreement; amendment ordinal 1. An amended IA remains interconnection_agreement."
+    },
+    "dates": {
+      "observed_at": "2025-08-20",
+      "projected_cod": null,
+      "milestone_date": "2025-08-20"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "interconnection_agreement",
+      "record_id": "20653679a33df9da4898eb5fa635b100356f32c0945a0cc7f737e9dce0853879",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2233",
+      "quote": "Amendment No. 1 to the Standard Generation Interconnection Agreement between Oncor Electric Delivery Company LLC and Middlebrook Solar, LLC (Middlebrook Solar and BESS)"
+    },
+    "parser_check": {
+      "agrees": true,
+      "parser_tdu": "Oncor Electric Delivery Company LLC",
+      "parser_generator": "Middlebrook Solar, LLC",
+      "parser_confidence_was": "high",
+      "correction": null,
+      "notes": [
+        "The parenthetical is load-bearing for technology, not just for naming. The SPV name alone gives solar_pv; 'Middlebrook Solar and BESS' gives hybrid with is_storage true. A technology rule that reads only the SPV would under-call this row.",
+        "Parser project_name 'Middlebrook Solar and BESS' matches canonical_name.",
+        "Parser amendment_form 'amendment_no' correctly captured 'Amendment No. 1'; agrees with amendment_ordinal 1.",
+        "county and city are null. 'Middlebrook' is a project name, not a stated location."
+      ]
+    }
+  }
+]

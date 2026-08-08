@@ -1,0 +1,619 @@
+[
+ {
+  "record_id": "049c043e36127fc7bd5a2516e17d15cb0ca7ab44d3a52a7bbcb0d792dd3a3e3f",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2018-06-07T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0000184"
+   ],
+   "record_number": "0000184",
+   "project_name": "Paycom Payroll",
+   "entity_name": "Paycom Payroll",
+   "government_name": "Grapevine",
+   "government_type": "City",
+   "counties": [
+    "Tarrant"
+   ],
+   "agreement_type": "New",
+   "status": "Active",
+   "effective_date": "2018-06-07",
+   "expiration_date": "2030-06-07",
+   "last_updated": "2022-01-05T03:26:00Z",
+   "scope": "Development and diversification of the economy",
+   "summary": "The City of Grapevine offered Paycom Payroll grant funding and incentives to facilitate the placement of a regional headquarters within the city following the sale of 14 acres from the City to Paycom. Paycom projects 1,000+ jobs at the forthcoming 90,000 square foot site. Total financial incentives provided by the City include impact fees, an opening grant, and a Sales Tax Grant spanning 12 years (or fulfillment of financial targets) not to exceed $5,000,000. Paycom agreed to the construction of a new facility within the City of Grapevine valued at a minimum of $12 million beginning by January",
+   "project_type_hint": {
+    "type": "manufacturing",
+    "confidence": "low",
+    "reasons": [
+     "name or scope matched \"cement\""
+    ],
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "200 S Main St",
+    "Agreement Number": "0000184",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "Grapevine",
+    "County affected by agreement": "Tarrant",
+    "Effective Date": "2018-06-07",
+    "Email address of person completing form": "sjones@grapevinetexas.gov",
+    "Entity Name": "Paycom Payroll",
+    "Expiration Date": "2030-06-07",
+    "File Name": "0000184-Grapevine.pdf",
+    "Focus/Scope of agreement": "Development and diversification of the economy",
+    "General/open records email address": "csorecords@grapevinetexas.gov",
+    "Government Type": "City",
+    "Local Government ID": "0000184",
+    "Local Government Name": "Grapevine",
+    "Name of person completing form": "Steven Jones",
+    "Officer phone number": "8174103104",
+    "Officer representing local government": "Bruno Rumbelow",
+    "Officer title": "City Manager",
+    "Phone number of person completing form": "8174103153",
+    "State": "TX",
+    "Summary of Agreement": "The City of Grapevine offered Paycom Payroll grant funding and incentives to facilitate the placement of a regional headquarters within the city following the sale of 14 acres from the City to Paycom. Paycom projects 1,000+ jobs at the forthcoming 90,000 square foot site. Total financial incentives provided by the City include impact fees, an opening grant, and a Sales Tax Grant spanning 12 years (or fulfillment of financial targets) not to exceed $5,000,000. Paycom agreed to the construction of a new facility within the City of Grapevine valued at a minimum of $12 million beginning by January",
+    "Title of person completing form": "Market Research Manager",
+    "Zip Code": "76051",
+    "lst_upd_ts": "2022-01-05 03:26:00"
+   },
+   "source_row": 44
+  }
+ },
+ {
+  "record_id": "08ec5c26860c53206f4e4e89fe4d0e2b8f5e63e9f8930458f9c876a5d362f222",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2016-03-01T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0000314"
+   ],
+   "record_number": "0000314",
+   "project_name": "DFWHD Partner, LP",
+   "entity_name": "DFWHD Partner, LP",
+   "government_name": "Bedford",
+   "government_type": "City",
+   "counties": [
+    "Tarrant"
+   ],
+   "agreement_type": "New",
+   "status": "Active",
+   "effective_date": "2016-03-01",
+   "expiration_date": "2025-12-31",
+   "last_updated": "2022-01-10T10:23:00Z",
+   "scope": "Development or expansion of commerce",
+   "summary": "Subject to the terms and conditions of this Agreement, provided that (i) Texas Harley-Davidson expended at least Four Million Dollars ($4,000,000.00) in Construction Costs for the Required Improvements by the Completion Date, (ii) the Completion Date occurred on or before the Completion Deadline, (iii) Texas Harley-Davidson continually operates a Texas Harley-Davidson dealership on the Land and (iv) annually meets the Annual Sales Target, Texas Harley-Davidson will be entitled to receive from the City an annual Program Grant for each year, as follows (which years shall be calculated as set for",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "2000 Forest Ridge Drive, Building A",
+    "Agreement Number": "0000314",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "Bedford",
+    "County affected by agreement": "Tarrant",
+    "Effective Date": "2016-03-01",
+    "Email address of person completing form": "michael.wells@bedfordtx.gov",
+    "Entity Name": "DFWHD Partner, LP",
+    "Expiration Date": "2025-12-31",
+    "File Name": "0000314-Bedford.pdf",
+    "Focus/Scope of agreement": "Development or expansion of commerce",
+    "General/open records email address": "andrea.roy@bedfordtx.gov",
+    "Government Type": "City",
+    "Local Government ID": "0000314",
+    "Local Government Name": "Bedford",
+    "Name of person completing form": "Michael Wells",
+    "Officer phone number": "8179522175",
+    "Officer representing local government": "Andrea Roy",
+    "Officer title": "Director of Development",
+    "Phone number of person completing form": "8179522104",
+    "State": "TX",
+    "Summary of Agreement": "Subject to the terms and conditions of this Agreement, provided that (i) Texas Harley-Davidson expended at least Four Million Dollars ($4,000,000.00) in Construction Costs for the Required Improvements by the Completion Date, (ii) the Completion Date occurred on or before the Completion Deadline, (iii) Texas Harley-Davidson continually operates a Texas Harley-Davidson dealership on the Land and (iv) annually meets the Annual Sales Target, Texas Harley-Davidson will be entitled to receive from the City an annual Program Grant for each year, as follows (which years shall be calculated as set for",
+    "Title of person completing form": "City Secretary",
+    "Zip Code": "76021",
+    "lst_upd_ts": "2022-01-10 10:23:00"
+   },
+   "source_row": 68
+  }
+ },
+ {
+  "record_id": "6d874dab76078ca08255fa565b6934a9d9dd935da69f7288fae1574a4d51d731",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2020-06-16T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0000602"
+   ],
+   "record_number": "0000602",
+   "project_name": "Linear Labs, Inc.",
+   "entity_name": "Linear Labs, Inc.",
+   "government_name": "Fort Worth",
+   "government_type": "City",
+   "counties": [
+    "Tarrant"
+   ],
+   "agreement_type": "New",
+   "status": "Active",
+   "effective_date": "2020-06-16",
+   "expiration_date": "2039-06-01",
+   "last_updated": "2022-01-18T02:00:00Z",
+   "scope": "Development or expansion of commerce",
+   "summary": "Company must comply with all of the following requirements with respect to the Subject Property: - By December 31, 2023, a temporary or final certificate of occupancy must be in place for all space occupied by Company at the project site; - Company must expend at least $250,000.00 by the end of its first operational year and $3,750,000.00 by the end of its third operational year in construction costs for upgrades and modifications to the building and the property at which project operations will occur; - Company must maintain its corporate headquarters at a location within the corporate limits",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "200 Texas Street",
+    "Agreement Number": "0000602",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "Fort Worth",
+    "County affected by agreement": "Tarrant",
+    "Effective Date": "2020-06-16",
+    "Email address of person completing form": "ryan.pohler@fortworthtexas.gov",
+    "Entity Name": "Linear Labs, Inc.",
+    "Expiration Date": "2039-06-01",
+    "File Name": "0000602-Fort Worth.pdf",
+    "Focus/Scope of agreement": "Development or expansion of commerce",
+    "General/open records email address": "FWBAC@fortworthtexas.gov",
+    "Government Type": "City",
+    "Local Government ID": "0000602",
+    "Local Government Name": "Fort Worth",
+    "Name of person completing form": "Ryan Pohler",
+    "Officer phone number": "8173926024",
+    "Officer representing local government": "Michael Hennig",
+    "Officer title": "Strategic Development Coordinator",
+    "Phone number of person completing form": "8173922627",
+    "State": "TX",
+    "Summary of Agreement": "Company must comply with all of the following requirements with respect to the Subject Property: - By December 31, 2023, a temporary or final certificate of occupancy must be in place for all space occupied by Company at the project site; - Company must expend at least $250,000.00 by the end of its first operational year and $3,750,000.00 by the end of its third operational year in construction costs for upgrades and modifications to the building and the property at which project operations will occur; - Company must maintain its corporate headquarters at a location within the corporate limits",
+    "Title of person completing form": "Economic Development Specialist",
+    "Zip Code": "76102",
+    "lst_upd_ts": "2022-01-18 02:00:00"
+   },
+   "source_row": 143
+  }
+ },
+ {
+  "record_id": "f8e795e60343434f8ae7030a58fe9718e155ee4dab9f5bb03fed4306468556ad",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2021-11-15T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0000667"
+   ],
+   "record_number": "0000667",
+   "project_name": "SP Ventures L.L.C.",
+   "entity_name": "SP Ventures L.L.C.",
+   "government_name": "Watauga",
+   "government_type": "City",
+   "counties": [
+    "Tarrant"
+   ],
+   "agreement_type": "New",
+   "status": "Active",
+   "effective_date": "2021-11-15",
+   "expiration_date": "2027-11-15",
+   "last_updated": "2022-01-19T01:22:00Z",
+   "scope": "Development or expansion of commerce",
+   "summary": "This Agreement will become enforceable upon the effective date and will terminate upon (a) six (6) years after the effective date; (b)payment by the City of Chapter 380 payments not to exceed One Hundred Forty Thousand Dollars (140, 000.00), or (c) termination in accordance with other provisions of this Agreement, whichever occurs first. In recognition of the fact that Chapter 380 Payments are paid to Owner by the City after Sales Tax Revenues have been remitted to the City by the Comptroller, the obligation of the City to make Chapter 380 Payments relating to Sales Tax Revenues remitted to th",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "7105 Whitley Road, 7105 Whitley Road",
+    "Agreement Number": "0000667",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "Watauga",
+    "County affected by agreement": "Tarrant",
+    "Effective Date": "2021-11-15",
+    "Email address of person completing form": "cso@wataugatx.org",
+    "Entity Name": "SP Ventures L.L.C.",
+    "Expiration Date": "2027-11-15",
+    "File Name": "0000667-Watauga.pdf",
+    "Focus/Scope of agreement": "Development or expansion of commerce",
+    "General/open records email address": "CSO@wataugatx.org",
+    "Government Type": "City",
+    "Local Government ID": "0000667",
+    "Local Government Name": "Watauga",
+    "Name of person completing form": "Linda Proskey",
+    "Officer phone number": "8175145800",
+    "Officer representing local government": "Joshua Jones",
+    "Officer title": "City Manager",
+    "Phone number of person completing form": "8175145812",
+    "State": "TX",
+    "Summary of Agreement": "This Agreement will become enforceable upon the effective date and will terminate upon (a) six (6) years after the effective date; (b)payment by the City of Chapter 380 payments not to exceed One Hundred Forty Thousand Dollars (140, 000.00), or (c) termination in accordance with other provisions of this Agreement, whichever occurs first. In recognition of the fact that Chapter 380 Payments are paid to Owner by the City after Sales Tax Revenues have been remitted to the City by the Comptroller, the obligation of the City to make Chapter 380 Payments relating to Sales Tax Revenues remitted to th",
+    "Title of person completing form": "City Secretary",
+    "Zip Code": "76148",
+    "lst_upd_ts": "2022-01-19 01:22:00"
+   },
+   "source_row": 153
+  }
+ },
+ {
+  "record_id": "c5d4a2570d25b29ad13e39f47492a157af2351d983c92613c08a58fab64a7f1d",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2020-04-01T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0000040"
+   ],
+   "record_number": "0000040",
+   "project_name": "Zaidee Silwad INC",
+   "entity_name": "Zaidee Silwad INC",
+   "government_name": "River Oaks",
+   "government_type": "City",
+   "counties": [
+    "Tarrant"
+   ],
+   "agreement_type": "New",
+   "status": "Active",
+   "effective_date": "2020-04-01",
+   "expiration_date": "2026-04-01",
+   "last_updated": "2022-01-04T04:33:00Z",
+   "scope": "Development or expansion of commerce",
+   "summary": "On an annual basis commencing April 1, 2020 through April 1, 2025, the EDC shall make a Payment to the Developer equal to the lesser of one hundred percent (100%) of the Sales Tax Revenue received by the City in the previous twelve (12) months or Fifteen Thousand Dollars ($15,000.00). In no event shall the Payments be more than Fifteen Thousand Dollars ($15,000.00) per annum. On April 1, 2026 the EDC shall make a final Payment to the Developer equal to the lesser of two-thirds (2/3) of the Sales Tax Revenue received by the City in the previous twelve (12) months, or Ten Thousand Dollars ($10",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "4900 River Oaks Blvd",
+    "Agreement Number": "0000040",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "River Oaks",
+    "County affected by agreement": "Tarrant",
+    "Effective Date": "2020-04-01",
+    "Email address of person completing form": "mgregory@riveroakstx.com",
+    "Entity Name": "Zaidee Silwad INC",
+    "Expiration Date": "2026-04-01",
+    "File Name": "0000040-River Oaks.pdf",
+    "Focus/Scope of agreement": "Development or expansion of commerce",
+    "General/open records email address": "pbagwell@riveroakstx.com",
+    "Government Type": "City",
+    "Local Government ID": "0000040",
+    "Local Government Name": "River Oaks",
+    "Name of person completing form": "Marvin Gregory III",
+    "Officer phone extension": "346",
+    "Officer phone number": "8176265421",
+    "Officer representing local government": "Herman D. Earwood",
+    "Officer title": "Mayor",
+    "Phone number of person completing form": "8172234974",
+    "State": "TX",
+    "Summary of Agreement": "On an annual basis commencing April 1, 2020 through April 1, 2025, the EDC shall make a Payment to the Developer equal to the lesser of one hundred percent (100%) of the Sales Tax Revenue received by the City in the previous twelve (12) months or Fifteen Thousand Dollars ($15,000.00). In no event shall the Payments be more than Fifteen Thousand Dollars ($15,000.00) per annum. On April 1, 2026 the EDC shall make a final Payment to the Developer equal to the lesser of two-thirds (2/3) of the Sales Tax Revenue received by the City in the previous twelve (12) months, or Ten Thousand Dollars ($10",
+    "Title of person completing form": "City Manager",
+    "Zip Code": "76114",
+    "lst_upd_ts": "2022-01-04 04:33:00"
+   },
+   "source_row": 1
+  }
+ },
+ {
+  "record_id": "64804dfb12747a8a3008700cfecec60ced790ef555e00455f35fa11c2530d3b9",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2021-01-01T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0004520"
+   ],
+   "record_number": "0004520",
+   "project_name": "Golf Cart King",
+   "entity_name": "Golf Cart King",
+   "government_name": "Liberty Hill",
+   "government_type": "City",
+   "counties": [
+    "Williamson"
+   ],
+   "agreement_type": "New",
+   "status": "Active",
+   "effective_date": "2021-01-01",
+   "expiration_date": "2030-12-31",
+   "last_updated": "2022-04-27T10:38:00Z",
+   "scope": "Development and diversification of the economy",
+   "summary": "Local sales tax sharing",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "926 Loop 332",
+    "Agreement Number": "0004520",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "Liberty Hill",
+    "County affected by agreement": "Williamson",
+    "Effective Date": "2021-01-01",
+    "Email address of person completing form": "matt@libertyhillworks.com",
+    "Entity Name": "Golf Cart King",
+    "Expiration Date": "2030-12-31",
+    "File Name": "0004520-Liberty Hill.pdf",
+    "Focus/Scope of agreement": "Development and diversification of the economy",
+    "General/open records email address": "lbranigan@libertyhilltx.gov",
+    "Government Type": "City",
+    "Local Government ID": "0004520",
+    "Local Government Name": "Liberty Hill",
+    "Name of person completing form": "Matt Powell",
+    "Officer phone number": "5127785449",
+    "Officer representing local government": "Elizabeth Branigan",
+    "Officer title": "Mayor",
+    "Phone number of person completing form": "5127393105",
+    "State": "TX",
+    "Summary of Agreement": "Local sales tax sharing",
+    "Title of person completing form": "EDC Executive Director",
+    "Zip Code": "78642",
+    "lst_upd_ts": "2022-04-27 10:38:00"
+   },
+   "source_row": 1099
+  }
+ },
+ {
+  "record_id": "47856977ef27f0154cfc270c9010df8a10a139a335de1d289af834f5011c7035",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2023-08-08T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0007702"
+   ],
+   "record_number": "0007702",
+   "project_name": "Wonder Theatre",
+   "entity_name": "Wonder Theatre",
+   "government_name": "Bexar",
+   "government_type": "County",
+   "agreement_type": "New",
+   "status": "Active",
+   "effective_date": "2023-08-08",
+   "expiration_date": "2026-09-30",
+   "last_updated": "2023-08-09T11:02:00Z",
+   "scope": "For the encouragement, promotion, improvement, and application of the arts",
+   "summary": "In an effort to promote the arts, Bexar County granted Wonder Theatre (formerly Woodlawn Theatre) funds to renovate its new theatre home at its new location to accommodate its continued as well as projected growth in main stage average audience size, junior production participant numbers, as well as its exponential growth in its number of local marginalized individuals served through its outreach programming. Grant in the amount of $74,921.00",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "101 W. Nueva, Suite 1019",
+    "Agreement Number": "0007702",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "San Antonio",
+    "Effective Date": "2023-08-08",
+    "Email address of person completing form": "nicole.erfurth@bexar.org",
+    "Entity Name": "Wonder Theatre",
+    "Expiration Date": "2026-09-30",
+    "File Name": "0007702-Bexar.pdf",
+    "Focus/Scope of agreement": "For the encouragement, promotion, improvement, and application of the arts",
+    "General/open records email address": "PIO@bexar.org",
+    "Government Type": "County",
+    "Local Government ID": "0007702",
+    "Local Government Name": "Bexar",
+    "Name of person completing form": "Nicole Erfurth",
+    "Officer phone number": "2103353019",
+    "Officer representing local government": "Peter Sakai",
+    "Officer title": "County Judge",
+    "Phone number of person completing form": "2103350696",
+    "State": "TX",
+    "Summary of Agreement": "In an effort to promote the arts, Bexar County granted Wonder Theatre (formerly Woodlawn Theatre) funds to renovate its new theatre home at its new location to accommodate its continued as well as projected growth in main stage average audience size, junior production participant numbers, as well as its exponential growth in its number of local marginalized individuals served through its outreach programming. Grant in the amount of $74,921.00",
+    "Title of person completing form": "Special Projects Manager",
+    "Zip Code": "78205",
+    "lst_upd_ts": "2023-08-09 11:02:00"
+   },
+   "source_row": 2193
+  }
+ },
+ {
+  "record_id": "3eb4d2274607679a119d19f8a75b276acb594dc6dcf13d1ed37fa7cdd66a490d",
+  "source": "txcomptroller",
+  "dataset": "ch380_agreements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+  "observed_at": "2025-06-11T00:00:00Z",
+  "payload": {
+   "table": "ch380",
+   "dataset": "ch380_agreements",
+   "natural_key": [
+    "ch380",
+    "0012050"
+   ],
+   "record_number": "0012050",
+   "project_name": "Divine Homes LLC",
+   "entity_name": "Divine Homes LLC",
+   "government_name": "Richardson",
+   "government_type": "City",
+   "counties": [
+    "Dallas"
+   ],
+   "agreement_type": "New",
+   "status": "Active",
+   "total_agreement_amount": 0,
+   "effective_date": "2025-06-11",
+   "expiration_date": "2027-06-11",
+   "last_updated": "2025-06-25T11:59:00Z",
+   "scope": "Development and diversification of the economy",
+   "summary": "A one-time incentive equal to 10 times the amount of the increase in city taxes will be paid to the homeowner based on the property's pre-construction and post-construction appraised value.",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch380"
+   },
+   "coverage": {
+    "regime": "Chapter 380/381 local development agreements",
+    "early_signal": true,
+    "typical_lag": "weeks to months; reporting is required within 14 days of execution",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "Only agreements active as of 2021-09-01, or entered, amended or renewed since, are required to be reported.",
+     "All values are self-reported by the local government, not verified by the Comptroller.",
+     "Agreements with no set expiration are published with the placeholder date 2078-12-31."
+    ]
+   },
+   "raw": {
+    "Address of local government": "1111 N Cottonwood Dr",
+    "Agreement Number": "0012050",
+    "Agreement Type": "New",
+    "Agreement status": "Active",
+    "City": "Richardson",
+    "County affected by agreement": "Dallas",
+    "Effective Date": "2025-06-11",
+    "Email address of person completing form": "stephanie.pennington@cor.gov",
+    "Entity Name": "Divine Homes LLC",
+    "Expiration Date": "2027-06-11",
+    "File Name": "0012050-Richardson.pdf",
+    "Focus/Scope of agreement": "Development and diversification of the economy",
+    "General/open records email address": "community.services@cor.gov",
+    "Government Type": "City",
+    "Local Government ID": "0012050",
+    "Local Government Name": "Richardson",
+    "Name of person completing form": "Stephanie Pennington",
+    "Officer phone number": "9727444230",
+    "Officer representing local government": "Dannette Garcia",
+    "Officer title": "Assistant City Manager",
+    "Phone number of person completing form": "9727444197",
+    "State": "TX",
+    "Summary of Agreement": "A one-time incentive equal to 10 times the amount of the increase in city taxes will be paid to the homeowner based on the property's pre-construction and post-construction appraised value.",
+    "Title of person completing form": "Community Services Manager",
+    "Zip Code": "75080",
+    "ent_assumed_nm": "N/A",
+    "ent_cntc_email_tx": "Preston@axiombuilders.co",
+    "ent_cntc_nm": "Preston Johns",
+    "ent_cntc_ph_nr": "4693698898",
+    "ent_full_ad_tx": "N/A",
+    "lst_upd_ts": "2025-06-25 11:59:00",
+    "srce_fund_tx": "General Fund",
+    "term_expr_tx": "Two (2) years from the effective date.",
+    "totl_agmt_am": "0.00"
+   },
+   "source_row": 3287
+  }
+ }
+]

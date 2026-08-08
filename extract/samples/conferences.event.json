@@ -1,0 +1,135 @@
+[
+ {
+  "record_id": "6e829eb9fb51e4cf7e68c7cd0935c1709bf88090c443d537b97e8d8b3d2248b8",
+  "source": "conferences",
+  "dataset": "event",
+  "source_url": "https://www.powergen.com/sitemap.xml",
+  "observed_at": "0001-01-01T00:00:00Z",
+  "payload": {
+   "publisher": "clarion",
+   "slug": "powergen",
+   "name": "POWERGEN International",
+   "organiser": "Clarion Events",
+   "country": "United States",
+   "starts_at": "0001-01-01T00:00:00Z",
+   "ends_at": "0001-01-01T00:00:00Z",
+   "session_count": 0,
+   "speaker_count": 0,
+   "url": "https://www.powergen.com/sitemap.xml",
+   "dates_derived": false
+  }
+ },
+ {
+  "record_id": "a97628047c59b2124bb03402ae8bca3ad6c92b95c54a5a75e34695a6d7442b19",
+  "source": "conferences",
+  "dataset": "event",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=egypes-2026",
+  "observed_at": "2026-04-01T10:40:21Z",
+  "payload": {
+   "publisher": "gastech",
+   "slug": "egypes-2026",
+   "event_id": "141",
+   "name": "EGYPES 2026",
+   "organiser": "dmg::events",
+   "country": "Egypt",
+   "starts_at": "2026-03-30T09:00:00Z",
+   "ends_at": "2026-04-01T16:40:00Z",
+   "time_basis": "local-wall-clock",
+   "session_count": 94,
+   "speaker_count": 209,
+   "rooms": [
+    "Opening Ceremony Hall",
+    "Plenary Hall",
+    "Room 1",
+    "Room 2",
+    "Room 3",
+    "Room 4",
+    "Room 5",
+    "Room 6",
+    "Roundtable Hall",
+    "Spotlight Hall"
+   ],
+   "tracks": [
+    "AFRICAN EMERGING ENERGY MARKETS",
+    "DOWNSTREAM",
+    "ELECTRICITY AND POWER GENERATION",
+    "FINANCE AND INVESTMENT",
+    "GAS AND LNG",
+    "GLOBAL ENERGY MARKETS",
+    "HYDROGEN",
+    "LEADERSHIP AND DEVELOPMENT",
+    "Leadership Roundtable",
+    "MARITIME, PORTS AND OFFSHORE",
+    "Ministerial Panel Discussion",
+    "Panel Discussion",
+    "RENEWABLE ENERGIES",
+    "STRATEGIC ROUNDTABLE",
+    "TECH, INNOVATION AND AI"
+   ],
+   "url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=egypes-2026",
+   "dates_derived": true
+  }
+ },
+ {
+  "record_id": "09a16da3e79344804e1273920e46a5f854f3cdc1ed2b77395f06cc63c884132b",
+  "source": "conferences",
+  "dataset": "event",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=aixenergy-2026",
+  "observed_at": "2026-08-06T12:28:50Z",
+  "payload": {
+   "publisher": "gastech",
+   "slug": "aixenergy-2026",
+   "event_id": "248",
+   "name": "AixEnergy 2026",
+   "organiser": "dmg::events",
+   "starts_at": "2026-09-14T12:00:00Z",
+   "ends_at": "2026-09-16T15:50:00Z",
+   "time_basis": "local-wall-clock",
+   "session_count": 34,
+   "speaker_count": 81,
+   "rooms": [
+    "AI & Digitalisation Theatre",
+    "AixEnergy Strategic Theatre",
+    "Electrification Theatre",
+    "Energy Impact Theatre",
+    "Exchange Theatre",
+    "Low Carbon Solutions Theatre"
+   ],
+   "tracks": [
+    "AI FOR ENERGY",
+    "AixEnergy Strategic",
+    "AixEnergy Technical",
+    "ENERGY FOR AI",
+    "ENERGY FOR AI & AI FOR ENERGY",
+    "Energy Talk",
+    "Executive Leadership Panel",
+    "Policy Dialogue Panel",
+    "Presentation",
+    "Strategic Dialogue",
+    "Strategic Panel"
+   ],
+   "url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=aixenergy-2026",
+   "dates_derived": true
+  }
+ },
+ {
+  "record_id": "619a381c3c4240e9a9f70e2a70430774b5af4ef7677ad885f49d54253f895000",
+  "source": "conferences",
+  "dataset": "event",
+  "source_url": "https://dtech-events.com/sitemap.xml",
+  "observed_at": "0001-01-01T00:00:00Z",
+  "payload": {
+   "publisher": "clarion",
+   "slug": "dtech-data-ai",
+   "name": "DTECH Data & AI",
+   "organiser": "Clarion Events",
+   "country": "United States",
+   "starts_at": "0001-01-01T00:00:00Z",
+   "ends_at": "0001-01-01T00:00:00Z",
+   "session_count": 0,
+   "speaker_count": 0,
+   "url": "https://dtech-events.com/sitemap.xml",
+   "dates_derived": false
+  }
+ }
+]

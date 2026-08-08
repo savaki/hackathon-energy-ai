@@ -1,0 +1,3 @@
+Form556_ID,Applicant_Name,Docket_Number,Facility_Name,Latitude,Longitude,Facility_County,Facility_State,Interconnecting_Utility,Output_Purchaser,MaxNetPwr_Capacity,Owner_Change,Last_Known_Docket_Number,Contact_Name,Contact_Phone
+101,"Blue Ridge Solar Holdings, LLC",QF23-1234-000,Blue Ridge Solar,32.160767,-96.195270,Navarro,TX,Oncor,ERCOT,152.7,No,QF23-1234-000,Jane Roe,5125550101
+103,Kent Peaker Holdings LLC,QF25-0777-000,Kent County Peaker,33.180000,-100.780000,Kent,TX,AEP Texas,ERCOT,None,Yes,QF24-0777-000,John Doe,8065550110

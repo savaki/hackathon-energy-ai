@@ -1,0 +1,227 @@
+[
+ {
+  "record_id": "2623fa5f75d4d1248db5cd39a72bc9f68d3c9022a3ace4b67f46e1336268d31f",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2024/11/01/MORA_January2025.xlsx",
+  "observed_at": "2024-11-01T05:00:00Z",
+  "payload": {
+   "section": "Operational Resources (Thermal)",
+   "unit_name": "COMANCHE PEAK U1",
+   "unit_code": "CPSES_UNIT1",
+   "county": "SOMERVELL",
+   "fuel": "NUCLEAR",
+   "zone": "NORTH",
+   "installed_mw": 1269,
+   "installed_stated": true,
+   "rating_mw": 1235,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2025-01",
+    "publish_date": "2024-11-01T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2024/11/01/MORA_January2025.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2024/11/01/MORA_January2025.pdf",
+    "sheet": "Resource Details",
+    "row_number": 4
+   }
+  }
+ },
+ {
+  "record_id": "55ff165bf9a263fc3297ab0fb31bc117d7e718eb8b8b2c953f7c78d7a1e5e8b5",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2025/01/03/MORA_March2025.xlsx",
+  "observed_at": "2025-01-03T05:00:00Z",
+  "payload": {
+   "section": "Planned Thermal Resources with Executed SGIA, Air Permit, GHG Permit and Proof of Adequate Water Supplies ``",
+   "unit_name": "NRG THW GT 345",
+   "county": "HARRIS",
+   "fuel": "GAS-GT",
+   "zone": "HOUSTON",
+   "installed_mw": 0,
+   "installed_stated": true,
+   "rating_mw": 0,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2025-03",
+    "publish_date": "2025-01-03T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2025/01/03/MORA_March2025.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2025/01/03/MORA_March2025.pdf",
+    "sheet": "Resource Details",
+    "row_number": 1361
+   }
+  }
+ },
+ {
+  "record_id": "9bbf206f4ffc294914522082e81b5e72bb6b53b3dad17dcefee5634895c821f5",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2025/04/04/MORA_June2025.xlsx",
+  "observed_at": "2025-04-04T05:00:00Z",
+  "payload": {
+   "section": "Operational Resources (Solar) - Synchronized but not Approved for Commercial Operations",
+   "unit_name": "COTTONWOOD BAYOU SOLAR I U2",
+   "unit_code": "CTW_SOLAR2",
+   "county": "BRAZORIA",
+   "fuel": "SOLAR",
+   "zone": "COASTAL",
+   "installed_mw": 175.7,
+   "installed_stated": true,
+   "rating_mw": 175,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2025-06",
+    "publish_date": "2025-04-04T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2025/04/04/MORA_June2025.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2025/04/04/MORA_June2025.pdf",
+    "sheet": "Resource Details",
+    "row_number": 1097
+   }
+  }
+ },
+ {
+  "record_id": "ebca4c2481217ab98509b052d99bd0985ffe05fc6e02d583ad2b19486b25a76b",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2025/08/01/MORA_October2025.xlsx",
+  "observed_at": "2025-08-01T05:00:00Z",
+  "payload": {
+   "section": "Operational Resources (Wind)",
+   "unit_name": "MAVERICK CREEK WIND EAST U2",
+   "unit_code": "MAVCRK_E_UNIT6",
+   "county": "CONCHO",
+   "fuel": "WIND-O",
+   "zone": "WEST",
+   "installed_mw": 33.3,
+   "installed_stated": true,
+   "rating_mw": 33.3,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2025-10",
+    "publish_date": "2025-08-01T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2025/08/01/MORA_October2025.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2025/08/01/MORA_October2025.pdf",
+    "sheet": "Resource Details",
+    "row_number": 688
+   }
+  }
+ },
+ {
+  "record_id": "a9557fa0dd408e60f62f5a08757d27520386c7f94bdabe2f3895cc5f45c2643f",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2025/11/07/MORA_January2026.xlsx",
+  "observed_at": "2025-11-07T05:00:00Z",
+  "payload": {
+   "section": "Operational Resources (Thermal)",
+   "unit_name": "SOUTH TEXAS U2",
+   "unit_code": "STP_STP_G2",
+   "county": "MATAGORDA",
+   "fuel": "NUCLEAR",
+   "zone": "COASTAL",
+   "installed_mw": 1365,
+   "installed_stated": true,
+   "rating_mw": 1340,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2026-01",
+    "publish_date": "2025-11-07T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2025/11/07/MORA_January2026.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2025/11/07/MORA_January2026.pdf",
+    "sheet": "Resource Details",
+    "row_number": 7
+   }
+  }
+ },
+ {
+  "record_id": "2a82c76e5d3e393f0df0c6afdbfb0b569c4162c33bfcbd63c0c47ae2a8d1eb79",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2026/01/02/MORA_March2026.xlsx",
+  "observed_at": "2026-01-02T05:00:00Z",
+  "payload": {
+   "section": "Operational Resources (Solar)",
+   "unit_name": "OCI ALAMO 7 (PAINT CREEK)",
+   "unit_code": "SOLARA_UNIT1",
+   "county": "HASKELL",
+   "fuel": "SOLAR",
+   "zone": "WEST",
+   "installed_mw": 112,
+   "installed_stated": true,
+   "rating_mw": 112,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2026-03",
+    "publish_date": "2026-01-02T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2026/01/02/MORA_March2026.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2026/01/02/MORA_March2026.pdf",
+    "sheet": "Resource Details",
+    "row_number": 1033
+   }
+  }
+ },
+ {
+  "record_id": "ed41ac6dda9319fd908652727c6f6a629d0e6409371bfff3ee2d1158f335c342",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2026/04/02/MORA_June2026.xlsx",
+  "observed_at": "2026-04-02T05:00:00Z",
+  "payload": {
+   "section": "Operational Resources (Thermal)",
+   "unit_name": "HANDLEY STG 5",
+   "unit_code": "HLSES_UNIT5",
+   "county": "TARRANT",
+   "fuel": "GAS-ST",
+   "zone": "NORTH",
+   "in_service_year": 1977,
+   "installed_mw": 435,
+   "installed_stated": true,
+   "rating_mw": 435,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2026-06",
+    "publish_date": "2026-04-02T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2026/04/02/MORA_June2026.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2026/04/02/MORA_June2026.pdf",
+    "sheet": "Resource Details",
+    "row_number": 162
+   }
+  }
+ },
+ {
+  "record_id": "a0f7910f5136b5077bf6614600c7268c12a2d75bac56ea29fde495db0c23a8c4",
+  "source": "ercot",
+  "dataset": "mora_resources",
+  "source_url": "https://www.ercot.com/files/docs/2026/06/05/MORA_August2026.xlsx",
+  "observed_at": "2026-06-05T05:00:00Z",
+  "payload": {
+   "section": "Operational Resources (Solar)",
+   "unit_name": "PHOEBE SOLAR 1",
+   "unit_code": "PHOEBE_UNIT1",
+   "county": "WINKLER",
+   "fuel": "SOLAR",
+   "zone": "WEST",
+   "in_service_year": 2019,
+   "installed_mw": 125.1,
+   "installed_stated": true,
+   "rating_mw": 125.1,
+   "rating_stated": true,
+   "occurrence": 1,
+   "edition": {
+    "period": "2026-08",
+    "publish_date": "2026-06-05T00:00:00-05:00",
+    "xlsx_url": "https://www.ercot.com/files/docs/2026/06/05/MORA_August2026.xlsx",
+    "pdf_url": "https://www.ercot.com/files/docs/2026/06/05/MORA_August2026.pdf",
+    "sheet": "Resource Details",
+    "row_number": 1073
+   }
+  }
+ }
+]

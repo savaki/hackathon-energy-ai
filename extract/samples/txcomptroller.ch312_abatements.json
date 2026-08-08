@@ -1,0 +1,329 @@
+[
+ {
+  "record_id": "8523f0dd27a3a59f75a03ccc66ac7acb534c15f6471f99caaa247ec27bd6b304",
+  "source": "txcomptroller",
+  "dataset": "ch312_abatements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+  "observed_at": "2023-12-15T00:00:00Z",
+  "payload": {
+   "table": "ch312-abatement",
+   "dataset": "ch312_abatements",
+   "natural_key": [
+    "ch312-abatement",
+    "000003650"
+   ],
+   "record_number": "000003650",
+   "project_name": "4300 Jackson Street Reinvestment Zone",
+   "entity_name": "CYTEC Engineered Materials",
+   "government_name": "Greenville City",
+   "appraisal_district": "Hunt CAD",
+   "status": "Expired",
+   "base_value": 51887079,
+   "submission_date": "2023-12-15",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch312-abatement"
+   },
+   "coverage": {
+    "regime": "Chapter 312 tax abatement agreements (lagging; ingest for history)",
+    "early_signal": false,
+    "typical_lag": "median 3.7 to 4.6 years between agreement and filing",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "NOT an early signal: the median filing lag is measured in years.",
+     "Ingest for history and back-testing; do not treat a new row as a new project.",
+     "The live CSV export carries 12 columns and no NAICS code, so industry must be inferred."
+    ]
+   },
+   "raw": {
+    "Abatement Status": "Expired",
+    "Base Value of Abated Property": "51887079",
+    "CAD Name (Reporting Entity)": "Hunt CAD",
+    "Contact ID": "5413422387",
+    "Employment Created": "N",
+    "Lead Taxing Unit Name": "Greenville City",
+    "Property Owner(s) Name": "CYTEC Engineered Materials",
+    "Property Type": "Both",
+    "Record ID": "000003650",
+    "Reinvestment Zone Name": "4300 Jackson Street Reinvestment Zone",
+    "Submission Date": "12/15/2023"
+   },
+   "source_row": 1
+  }
+ },
+ {
+  "record_id": "145dffb173a870de45a67e808e5be59002cf623507f704f120c42a4964343ebb",
+  "source": "txcomptroller",
+  "dataset": "ch312_abatements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+  "observed_at": "2023-12-15T00:00:00Z",
+  "payload": {
+   "table": "ch312-abatement",
+   "dataset": "ch312_abatements",
+   "natural_key": [
+    "ch312-abatement",
+    "000003908"
+   ],
+   "record_number": "000003908",
+   "project_name": "City of Sherman Reinvestment Zone #7",
+   "entity_name": "Globitech Inc",
+   "government_name": "Sherman City",
+   "appraisal_district": "Grayson CAD",
+   "status": "Active",
+   "base_value": 55000000,
+   "submission_date": "2023-12-15",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch312-abatement"
+   },
+   "coverage": {
+    "regime": "Chapter 312 tax abatement agreements (lagging; ingest for history)",
+    "early_signal": false,
+    "typical_lag": "median 3.7 to 4.6 years between agreement and filing",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "NOT an early signal: the median filing lag is measured in years.",
+     "Ingest for history and back-testing; do not treat a new row as a new project.",
+     "The live CSV export carries 12 columns and no NAICS code, so industry must be inferred."
+    ]
+   },
+   "raw": {
+    "Abatement Status": "Active",
+    "Base Value of Abated Property": "55000000",
+    "CAD Name (Reporting Entity)": "Grayson CAD",
+    "Contact ID": "1480130205",
+    "Employment Created": "N",
+    "Lead Taxing Unit Name": "Sherman City",
+    "Property Owner(s) Name": "Globitech Inc",
+    "Property Type": "Both",
+    "Record ID": "000003908",
+    "Reinvestment Zone Name": "City of Sherman Reinvestment Zone #7",
+    "Submission Date": "12/15/2023"
+   },
+   "source_row": 231
+  }
+ },
+ {
+  "record_id": "ed38a3a757b869ac36c3ad842a7a6fc9ada7a602b9b7ee6ec983ecc5a0ce0b15",
+  "source": "txcomptroller",
+  "dataset": "ch312_abatements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+  "observed_at": "2023-12-15T00:00:00Z",
+  "payload": {
+   "table": "ch312-abatement",
+   "dataset": "ch312_abatements",
+   "natural_key": [
+    "ch312-abatement",
+    "000004185"
+   ],
+   "record_number": "000004185",
+   "project_name": "Reinvestment Zone # 1 Wichita County",
+   "entity_name": "Cryovac Inc",
+   "government_name": "Wichita County",
+   "appraisal_district": "Wichita CAD",
+   "status": "Active",
+   "base_value": 19517413,
+   "submission_date": "2023-12-15",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch312-abatement"
+   },
+   "coverage": {
+    "regime": "Chapter 312 tax abatement agreements (lagging; ingest for history)",
+    "early_signal": false,
+    "typical_lag": "median 3.7 to 4.6 years between agreement and filing",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "NOT an early signal: the median filing lag is measured in years.",
+     "Ingest for history and back-testing; do not treat a new row as a new project.",
+     "The live CSV export carries 12 columns and no NAICS code, so industry must be inferred."
+    ]
+   },
+   "raw": {
+    "Abatement Status": "Active",
+    "Base Value of Abated Property": "19517413",
+    "CAD Name (Reporting Entity)": "Wichita CAD",
+    "Contact ID": "8218120203",
+    "Employment Created": "Y",
+    "Lead Taxing Unit Name": "Wichita County",
+    "Property Owner(s) Name": "Cryovac Inc",
+    "Property Type": "Personal Property",
+    "Record ID": "000004185",
+    "Reinvestment Zone Name": "Reinvestment Zone # 1 Wichita County",
+    "Submission Date": "12/15/2023"
+   },
+   "source_row": 461
+  }
+ },
+ {
+  "record_id": "d23bc65d73173888f98e6c2e5db6c5a037dac90bcfe087c3abbb0e53bbf8ef96",
+  "source": "txcomptroller",
+  "dataset": "ch312_abatements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+  "observed_at": "2023-12-15T00:00:00Z",
+  "payload": {
+   "table": "ch312-abatement",
+   "dataset": "ch312_abatements",
+   "natural_key": [
+    "ch312-abatement",
+    "000004442"
+   ],
+   "record_number": "000004442",
+   "project_name": "City of Amarillo Reinvestment Zone #6",
+   "entity_name": "Bell Textron Inc (Phase 6)",
+   "government_name": "Amarillo City",
+   "appraisal_district": "Potter Randall CAD",
+   "status": "Expired",
+   "base_value": 1149496,
+   "submission_date": "2023-12-15",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch312-abatement"
+   },
+   "coverage": {
+    "regime": "Chapter 312 tax abatement agreements (lagging; ingest for history)",
+    "early_signal": false,
+    "typical_lag": "median 3.7 to 4.6 years between agreement and filing",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "NOT an early signal: the median filing lag is measured in years.",
+     "Ingest for history and back-testing; do not treat a new row as a new project.",
+     "The live CSV export carries 12 columns and no NAICS code, so industry must be inferred."
+    ]
+   },
+   "raw": {
+    "Abatement Status": "Expired",
+    "Base Value of Abated Property": "1149496",
+    "CAD Name (Reporting Entity)": "Potter Randall CAD",
+    "Contact ID": "1448814977",
+    "Employment Created": "N",
+    "Lead Taxing Unit Name": "Amarillo City",
+    "Property Owner(s) Name": "Bell Textron Inc (Phase 6)",
+    "Property Type": "Real Property~Personal Propert",
+    "Record ID": "000004442",
+    "Reinvestment Zone Name": "City of Amarillo Reinvestment Zone #6",
+    "Submission Date": "12/15/2023"
+   },
+   "source_row": 691
+  }
+ },
+ {
+  "record_id": "a3dcd9b81394feb1444f3a85d139e7d59e825889ce2cd538ccd91a9e95ca0a22",
+  "source": "txcomptroller",
+  "dataset": "ch312_abatements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+  "observed_at": "2023-12-15T00:00:00Z",
+  "payload": {
+   "table": "ch312-abatement",
+   "dataset": "ch312_abatements",
+   "natural_key": [
+    "ch312-abatement",
+    "000004701"
+   ],
+   "record_number": "000004701",
+   "project_name": "Henderson County Reinvestment Zone #1",
+   "entity_name": "CMH Manufacturing",
+   "government_name": "Henderson County",
+   "appraisal_district": "Henderson CAD",
+   "status": "Expired",
+   "base_value": 986620,
+   "submission_date": "2023-12-15",
+   "project_type_hint": {
+    "type": "manufacturing",
+    "confidence": "low",
+    "reasons": [
+     "name or scope matched \"manufacturing\""
+    ],
+    "venue": "ch312-abatement"
+   },
+   "coverage": {
+    "regime": "Chapter 312 tax abatement agreements (lagging; ingest for history)",
+    "early_signal": false,
+    "typical_lag": "median 3.7 to 4.6 years between agreement and filing",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "NOT an early signal: the median filing lag is measured in years.",
+     "Ingest for history and back-testing; do not treat a new row as a new project.",
+     "The live CSV export carries 12 columns and no NAICS code, so industry must be inferred."
+    ]
+   },
+   "raw": {
+    "Abatement Status": "Expired",
+    "Base Value of Abated Property": "986620",
+    "CAD Name (Reporting Entity)": "Henderson CAD",
+    "Contact ID": "8704756103",
+    "Employment Created": "N",
+    "Lead Taxing Unit Name": "Henderson County",
+    "Property Owner(s) Name": "CMH Manufacturing",
+    "Property Type": "Personal Property",
+    "Record ID": "000004701",
+    "Reinvestment Zone Name": "Henderson County Reinvestment Zone #1",
+    "Submission Date": "12/15/2023"
+   },
+   "source_row": 921
+  }
+ },
+ {
+  "record_id": "171977f3f22b9fb11bde5aab0283b690821646bcc75d843239b360bc171328d8",
+  "source": "txcomptroller",
+  "dataset": "ch312_abatements",
+  "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+  "observed_at": "2025-01-20T00:00:00Z",
+  "payload": {
+   "table": "ch312-abatement",
+   "dataset": "ch312_abatements",
+   "natural_key": [
+    "ch312-abatement",
+    "000013259"
+   ],
+   "record_number": "000013259",
+   "project_name": "TARGA REINVESTMENT ZONE",
+   "entity_name": "TARGA DOWNSTREAM LLC (FRACTIONATOR 9)",
+   "government_name": "MONT BELVIEU CITY",
+   "appraisal_district": "Chambers CAD",
+   "status": "Active",
+   "base_value": 0,
+   "submission_date": "2025-01-20",
+   "project_type_hint": {
+    "type": "unknown",
+    "confidence": "none",
+    "venue": "ch312-abatement"
+   },
+   "coverage": {
+    "regime": "Chapter 312 tax abatement agreements (lagging; ingest for history)",
+    "early_signal": false,
+    "typical_lag": "median 3.7 to 4.6 years between agreement and filing",
+    "excludes_data_centers": false,
+    "self_reported": true,
+    "limits": [
+     "NOT an early signal: the median filing lag is measured in years.",
+     "Ingest for history and back-testing; do not treat a new row as a new project.",
+     "The live CSV export carries 12 columns and no NAICS code, so industry must be inferred."
+    ]
+   },
+   "raw": {
+    "Abatement Status": "Active",
+    "Base Value of Abated Property": "0",
+    "CAD Name (Reporting Entity)": "Chambers CAD",
+    "Contact ID": "2631825715",
+    "Employment Created": "N",
+    "Lead Taxing Unit Name": "MONT BELVIEU CITY",
+    "Property Owner(s) Name": "TARGA DOWNSTREAM LLC (FRACTIONATOR 9)",
+    "Property Type": "Real",
+    "Record ID": "000013259",
+    "Reinvestment Zone Name": "TARGA REINVESTMENT ZONE",
+    "Submission Date": "01/20/2025"
+   },
+   "source_row": 1151
+  }
+ }
+]

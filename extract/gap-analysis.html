@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture gap analysis — source by source</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --line:#2a2f3a;
+    --ink:#e8eaf0; --dim:#9aa3b2; --accent:#5eead4;
+    --full:#4ade80; --part:#fbbf24; --none:#f87171; --na:#4b5563;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:48px 26px 110px}
+  h1{font-size:31px;margin:0 0 6px;letter-spacing:-.022em}
+  .sub{color:var(--dim);margin:0 0 30px;font-size:14px}
+  h2{font-size:20px;margin:52px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.012em}
+  h3{font-size:15px;margin:26px 0 10px;color:var(--accent);font-weight:600}
+  p{margin:0 0 14px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.87em;
+    background:#232733;padding:1px 5px;border-radius:4px;color:#cbd5e1}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:24px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .card .n{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+  .card .l{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:13px}
+  th{text-align:left;color:var(--dim);font-weight:600;font-size:11px;text-transform:uppercase;
+    letter-spacing:.05em;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+  td{padding:7px 8px;border-bottom:1px solid #21242d;vertical-align:top}
+  tr:hover td{background:#1a1e26}
+  .matrix td{text-align:center;font-variant-numeric:tabular-nums;font-weight:600;font-size:12px}
+  .matrix td.f{text-align:left;font-weight:400;white-space:nowrap}
+  .c100{background:rgba(74,222,128,.16);color:var(--full)}
+  .cpart{background:rgba(251,191,36,.16);color:var(--part)}
+  .c0{background:rgba(248,113,113,.15);color:var(--none)}
+  .cna{background:rgba(75,85,99,.18);color:var(--na)}
+  .pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  .ok{background:rgba(74,222,128,.14);color:var(--full)}
+  .warnp{background:rgba(251,191,36,.14);color:var(--part)}
+  .badp{background:rgba(248,113,113,.14);color:var(--none)}
+  .grey{background:rgba(75,85,99,.2);color:#9ca3af}
+  .note{background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+  .note.warn{border-left-color:var(--part)}
+  .note.bad{border-left-color:var(--none)}
+  .note b{color:#fff}
+  ul{margin:0 0 14px;padding-left:20px} li{margin:5px 0}
+  .scroll{overflow-x:auto}
+  .muted{color:var(--dim)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 18px;font-size:12px;color:var(--dim)}
+  .legend span b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0}
+  .srcbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .srcbox h4{margin:0 0 4px;font-size:15px}
+  .srcbox .meta{color:var(--dim);font-size:12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Capture gap analysis</h1>
+<p class="sub">energy-hackathon · 2026-08-07 · what each source gives us today vs. what the brief and canonical schema ask for</p>
+
+<div class="cards">
+  <div class="card"><div class="n">7</div><div class="l">sources producing data</div></div>
+  <div class="card"><div class="n">13</div><div class="l">brief sources with none</div></div>
+  <div class="card"><div class="n">2</div><div class="l">fields no source supplies</div></div>
+  <div class="card"><div class="n">~2%</div><div class="l">of the ERCOT queue held</div></div>
+</div>
+
+<p>Three distinct kinds of gap, and they need different fixes. Conflating them is how a
+project spends a weekend tuning prompts when the real problem is that a source was never
+fetched.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Gap type</th><th>Meaning</th><th>Fixed by</th><th>Count</th></tr></thead>
+<tbody>
+<tr><td><span class="pill badp">source absent</span></td><td>The source is in the brief and we crawl none of it</td><td>Building a crawler</td><td>13 sources</td></tr>
+<tr><td><span class="pill warnp">source thin</span></td><td>We crawl it, but hold a fraction of what exists, or it returns nothing</td><td>Fixing fetch, not extraction</td><td>4 sources</td></tr>
+<tr><td><span class="pill grey">field unpublished</span></td><td>We fully capture the source; it simply does not state the field</td><td>Enrichment or a different source</td><td>2 fields, universally</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>1. Canonical field coverage, measured</h2>
+
+<p>Percentage of <b>kept</b> records where each canonical field is populated. Rejected stubs
+are excluded — they legitimately carry no fields, and counting them would flatter nothing
+and distort every source with a hard relevance filter.</p>
+
+<div class="legend">
+  <span><b style="background:rgba(74,222,128,.5)"></b>100% — always populated</span>
+  <span><b style="background:rgba(251,191,36,.5)"></b>partial — conditional on row type</span>
+  <span><b style="background:rgba(248,113,113,.5)"></b>0% — never populated</span>
+</div>
+
+<div class="scroll">
+<table class="matrix">
+<thead><tr>
+  <th>Canonical field</th>
+  <th>ERCOT<br>GIS</th><th>ERCOT<br>change</th><th>PUCT<br>docket</th><th>PUCT<br>IA</th>
+  <th>TCEQ</th><th>Comp-<br>troller</th><th>EIA<br>860M</th><th>Sources<br>&gt; 0</th>
+</tr></thead>
+<tbody>
+<tr><td class="f"><code>project.canonical_name</code></td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td>7/7</td></tr>
+<tr><td class="f"><code>project.aliases</code></td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td>7/7</td></tr>
+<tr><td class="f"><code>project.developer</code></td><td class="c100">100</td><td class="cpart">17</td><td class="c100">100</td><td class="c100">100</td><td class="c0">0</td><td class="c100">100</td><td class="c100">100</td><td>6/7</td></tr>
+<tr><td class="f"><code>project.counterparty</code></td><td class="c0">0</td><td class="c0">0</td><td class="c100">100</td><td class="c100">100</td><td class="c0">0</td><td class="c100">100</td><td class="c0">0</td><td>3/7</td></tr>
+<tr><td class="f"><code>project.amendment_ordinal</code></td><td class="cna">n/a</td><td class="cna">n/a</td><td class="cpart">67</td><td class="cpart">62</td><td class="cna">n/a</td><td class="cna">n/a</td><td class="cna">n/a</td><td>2/7</td></tr>
+<tr><td class="f"><code>location.state</code></td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td>7/7</td></tr>
+<tr><td class="f"><code>location.county</code></td><td class="c100">100</td><td class="c100">100</td><td class="c0">0</td><td class="c0">0</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td>5/7</td></tr>
+<tr><td class="f"><code>location.city</code></td><td class="c0">0</td><td class="c0">0</td><td class="cpart">22</td><td class="c0">0</td><td class="c100">100</td><td class="c100">100</td><td class="c0">0</td><td>3/7</td></tr>
+<tr><td class="f"><code>location.latitude</code> / <code>longitude</code></td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c100">100</td><td class="c0">0</td><td class="c100">100</td><td><b>2/7</b></td></tr>
+<tr><td class="f"><code>location.poi_substation</code></td><td class="c100">100</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td><b>1/7</b></td></tr>
+<tr><td class="f"><code>asset.technology</code></td><td class="c100">100</td><td class="c100">100</td><td class="cpart">78</td><td class="cpart">62</td><td class="c0">0</td><td class="c100">100</td><td class="c100">100</td><td>6/7</td></tr>
+<tr><td class="f"><code>asset.capacity_mw</code></td><td class="c100">100</td><td class="cpart">83</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c100">100</td><td>3/7</td></tr>
+<tr><td class="f"><code>asset.behind_the_meter</code></td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td><b>0/7</b></td></tr>
+<tr><td class="f"><code>asset.data_center_linked</code></td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td><b>0/7</b></td></tr>
+<tr><td class="f"><code>stage.value</code> + <code>confidence</code> + <code>evidence</code></td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td>7/7</td></tr>
+<tr><td class="f"><code>dates.observed_at</code></td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c0">0</td><td class="c100">100</td><td class="c100">100</td><td>6/7</td></tr>
+<tr><td class="f"><code>dates.projected_cod</code></td><td class="c100">100</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="cpart">83</td><td><b>2/7</b></td></tr>
+<tr><td class="f"><code>dates.milestone_date</code></td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c0">0</td><td class="c0">0</td><td class="c100">100</td><td>5/7</td></tr>
+<tr><td class="f"><code>provenance.source_url</code> + <code>quote</code></td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td class="c100">100</td><td>7/7</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note bad">
+<b>The brief's own priority lens is supplied by nobody.</b> <code>behind_the_meter</code> and
+<code>data_center_linked</code> are <b>0% across all seven sources</b>. The brief names
+"early-stage gas-to-power and behind-the-meter data-center power" as the thing it most wants
+to see; the schema has fields for it; every prompt has a rule for it. No source states it.
+<br><br>
+This will not be fixed by better extraction. It needs either an <b>inference layer</b>
+(large gas or battery interconnection + a data-centre incentive agreement in the same county
+within N months ⇒ probable linkage) or a <b>new source</b> — OEM/EPC press releases and
+earnings calls, both of which the brief lists and neither of which we crawl.
+</div>
+
+<div class="note warn">
+<b>The geographic join rests on two sources.</b> Only TCEQ and EIA 860M carry lat/lon; only
+ERCOT GIS carries a point of interconnection. Since geography is the main way a project
+observed in one source is matched to the same project in another, <b>five of seven sources can
+only be joined by name or by county</b> — the fuzzy paths — and the two precise join keys each
+come from a single supplier.
+<br><br>
+Cheap partial fix: county + city are present on five sources and are geocodable to a centroid.
+That converts a name-only join into a name + proximity join without any new crawling.
+</div>
+
+<h2>2. Source by source</h2>
+
+<div class="srcbox">
+<h4>ERCOT GIS <span class="pill badp">source thin — highest-value fix</span></h4>
+<p class="meta">111 large-gen records held · ingest via <code>drop/</code> · 17 of 23 canonical fields at 100%</p>
+<p><b>What we capture:</b> the richest per-project record in the corpus — INR (the strongest
+join key anywhere), SPV, county, capacity, fuel class, full milestone ladder, projected COD,
+and the only point-of-interconnection data we have. Stage inference is high-confidence here
+because the milestones <i>are</i> the stage.</p>
+<p><b>The gap is volume, not fields.</b> The workbooks in <code>drop/</code> are trimmed
+fixtures — <b>41 large-gen rows against ~1,797 in the real report</b>. The parser is proven; it
+is being fed ~2% of reality. Note this is a compliance decision, not an oversight:
+<code>ercot.com/misapp</code> and <code>/misdownload</code> are both robots-disallowed, so a
+person downloads one spreadsheet a month and the pipeline ingests from disk.</p>
+<p><b>To close:</b> drop the real monthly workbooks. Nothing in the code changes. Everything
+downstream — the diff stream, stage inference, the whole Track 1 spine — scales 45×.</p>
+</div>
+
+<div class="srcbox">
+<h4>FERC <span class="pill badp">source thin — implemented, returns nothing</span></h4>
+<p class="meta">0 records · <code>internal/sources/ferc/</code> fully built with tests</p>
+<p><b>What we capture:</b> nothing. Both eLibrary queries fetch cleanly and store a valid
+response — <code>{"searchHits":[],"totalHits":0,"success":true}</code>.</p>
+<p><b>What we want:</b> Form 556 is the only source in the entire corpus carrying
+<b>ownership with percentages</b>. That is the missing spine of entity resolution — it is how
+you prove an SPV belongs to a parent, which is exactly the "same project, different LLC"
+problem the brief calls the hard part.</p>
+<p><b>To close:</b> a query-parameter fix, not a build. The catalog, elibrary, ownership and
+graph modules all exist.</p>
+</div>
+
+<div class="srcbox">
+<h4>PUCT Interchange <span class="pill ok">densest source we have</span></h4>
+<p class="meta">5,714 records · 9 of 10 sampled filings relevant · the only source with amendment ordinals</p>
+<p><b>What we capture:</b> executed interconnection agreements naming both parties, project
+trading names in parentheticals, and amendment ordinals — the brief's "capacity or COD is
+moving" signal. Highest relevance density of anything in the corpus.</p>
+<p><b>What is missing and why:</b> <code>county</code> 0%, <code>capacity_mw</code> 0%,
+<code>projected_cod</code> 0%. All three are <i>in the linked filing PDF</i>, which we do not
+fetch — we hold only the 255-character docket description. <b>This is a crawler gap wearing
+the costume of an extraction gap.</b></p>
+<p><b>To close:</b> fetch and parse the documents behind <code>documents_url</code>. That one
+change would populate three fields on the corpus's densest source.</p>
+</div>
+
+<div class="srcbox">
+<h4>TCEQ air permits <span class="pill warnp">one feed of three</span></h4>
+<p class="meta">2,232 records · 12.5% relevance base rate · sole lat/lon supplier alongside EIA</p>
+<p><b>What we capture:</b> permit-search only — facility name, holder, coordinates, county,
+city, NAICS, status.</p>
+<p><b>What is missing:</b> the NSR query feed and the Central Registry owner graph are both
+<b>robots-blocked at the host level</b> (<code>Disallow: /</code>). Their crawlers are
+implemented and disabled by default. Those two are the "which permits are power projects" feed
+and the "who owns this facility" graph respectively — so we get the geocoder without the
+selector.</p>
+<p>Also: <code>developer</code> is 0% because <code>issue_to_name</code> was empty on the one
+relevant sampled row, and <code>observed_at</code> is 0% because its date is the .NET
+<code>DateTime.MinValue</code> sentinel. <b>The highest-value row was also the most sparsely
+populated</b> — worth watching whether that correlates at scale.</p>
+<p><b>To close:</b> a business action (written authorisation), not an engineering one.</p>
+</div>
+
+<div class="srcbox">
+<h4>Texas Comptroller <span class="pill warnp">premise not yet supported</span></h4>
+<p class="meta">7,993 records · 14% relevance · both sampled hits came from the lagging dataset</p>
+<p><b>What we want it to be:</b> the earliest structured signal that exists — a developer
+negotiating a Ch.380 incentive is often years ahead of an interconnection request.</p>
+<p><b>What it actually gave us:</b> Ch.380 returned <b>0 of 8</b>. Both hits came from Ch.312,
+which the source's own metadata says lags by 3.7–4.6 years. And the cause is not that Ch.380
+is full of retail — it is that <b>Ch.380 rows carry almost no descriptive text</b>: in 6 of 8
+rows <code>project_name</code> merely repeats <code>entity_name</code>, and
+<code>summary</code> is boilerplate about payment mechanics. A genuine data-centre Ch.380
+agreement would present identically and be missed the same way.</p>
+<p>Both hits also required knowing what the company does — nothing in the record says
+"semiconductor fab" or "NGL fractionation". <b>A model without that knowledge scores 0 of
+14.</b></p>
+<p><b>To close:</b> the filed PDF behind each agreement carries the real scope. Same fix as
+PUCT — fetch the document, not just the index row.</p>
+</div>
+
+<div class="srcbox">
+<h4>EIA 860M <span class="pill ok">cleanest source; national</span></h4>
+<p class="meta">539 records · 16 of 23 fields at 100% · lat/lon + a pre-computed status ladder</p>
+<p><b>What we capture:</b> the best stage signal anywhere — a status code, a status rank and a
+status text that agree three ways — plus nameplate capacity, coordinates and planned operation
+date. This is the natural cross-check for a stage call made elsewhere.</p>
+<p><b>What is missing:</b> no counterparty, no city, no POI. All genuinely unpublished.</p>
+<p><b>Real caveat:</b> 860M is monthly and national, so it is authoritative but <i>late</i> —
+a project appears here well after it appears in an interconnection queue. Good for
+confirmation, wrong for origination.</p>
+</div>
+
+<div class="srcbox">
+<h4>Conferences <span class="pill warnp">two publishers of five crawled</span></h4>
+<p class="meta">1,451 speakers · 708 sessions · 9 event records</p>
+<p><b>What we capture:</b> Gastech family (1,237 speakers) and Clarion (232). Name, title,
+company, bio, session titles and timestamps — enough to score ICP with no enrichment.</p>
+<p><b>The gap inside what we already crawl:</b> DTECH Data &amp; AI and Infocast both have
+event records with <b>0 sessions and 0 speakers</b> — discovered via sitemap, never parsed
+into people. DTECH Data Centers &amp; AI is one of the brief's named venues and is arguably
+the single best-targeted event on the list for this ICP.</p>
+<p><b>Universally missing:</b> contact details are null on every one of the 1,451 speaker
+rows. The outreach sequence the brief asks for cannot start without an enrichment provider or
+pattern inference.</p>
+</div>
+
+<h2>3. Sources in the brief with zero coverage</h2>
+
+<p>This is the largest gap by volume, and none of it is an extraction problem.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Source</th><th>Track</th><th>What it would give us</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Earnings-call transcripts</td><td>1</td><td>Named projects + timelines straight from developers; the most direct route to <code>data_center_linked</code></td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>OEM / EPC press releases</td><td>1</td><td>Turbine and equipment orders — a hard commitment signal sitting between FID and construction</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>Project-finance news</td><td>1</td><td>The FID signal itself, which we currently infer only from ERCOT's financial-security flag</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>County commissioners' agendas</td><td>1</td><td>The brief's earliest ground-level signal — often precedes any filing</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>Municipal permitting</td><td>1</td><td>Site-level confirmation with addresses</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>Railroad Commission of Texas</td><td>1</td><td>Gas supply and pipeline context for gas-to-power</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>ERCOT RIOO</td><td>1</td><td>Interconnection requests earlier than the monthly GIS snapshot</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>ERCOT MORA</td><td>1</td><td>Resource-adequacy context</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>CERAWeek</td><td>2</td><td>Highest-seniority attendee list in the sector</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>Reuters Events energy summits</td><td>2</td><td>Recurring, ICP-dense</td><td><span class="pill badp">not built</span></td></tr>
+<tr><td>DTECH Data Centers &amp; AI</td><td>2</td><td>Best-targeted venue on the brief's list for this ICP</td><td><span class="pill warnp">crawled, 0 people</span></td></tr>
+<tr><td>Infocast summits</td><td>2</td><td>Power and data-centre summits</td><td><span class="pill warnp">crawled, 0 people</span></td></tr>
+<tr><td>Data Center World Power</td><td>2</td><td>The brief's headline Track 2 venue</td><td><span class="pill badp">blocked — refused</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="muted">Data Center World names <code>ClaudeBot</code>, <code>GPTBot</code>,
+<code>CCBot</code> and others individually in <code>robots.txt</code>. No override exists.
+Gastech and Clarion more than cover the volume, but not that specific audience.</p>
+
+<h2>4. What I would do, in order</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>Action</th><th>Closes</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Drop the real ERCOT workbooks</b></td><td>~2% → 100% of the Track 1 spine. 45× more projects, no code change.</td><td><span class="pill ok">minutes</span></td></tr>
+<tr><td>2</td><td><b>Fix the FERC query</b></td><td>Ownership-with-percentages — the missing spine of entity resolution</td><td><span class="pill ok">small</span></td></tr>
+<tr><td>3</td><td><b>Parse DTECH + Infocast speaker pages</b></td><td>Two named brief venues, one of them the best-targeted for this ICP</td><td><span class="pill ok">small</span></td></tr>
+<tr><td>4</td><td><b>Geocode county + city to centroids</b></td><td>Turns a name-only join into name + proximity on 5 of 7 sources, no new crawling</td><td><span class="pill ok">small</span></td></tr>
+<tr><td>5</td><td><b>Fetch the documents behind PUCT and Comptroller index rows</b></td><td><code>capacity_mw</code>, <code>county</code>, <code>projected_cod</code>, and real Ch.380 scope text</td><td><span class="pill warnp">medium</span></td></tr>
+<tr><td>6</td><td><b>Add an inference layer for the data-centre lens</b></td><td>The one thing the brief most wants and no source states</td><td><span class="pill warnp">medium</span></td></tr>
+<tr><td>7</td><td><b>Build the earnings-call / press-release readers</b></td><td>FID and data-centre linkage at source instead of by inference</td><td><span class="pill badp">large</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Items 1–4 are hours of work and move the numbers more than anything else on the list.
+Item 1 alone changes the character of the dataset: everything measured on this page was
+measured against 41 ERCOT projects.</p>
+
+<hr>
+<p class="muted">Fill rates computed by <code>coverage.py</code> over the extracted output in
+<code>results/</code>; source-level status from <code>crawler/docs/SOURCES.md</code> and the
+crawler's own record counts. Percentages are over kept records only, and sample sizes are
+small — treat them as directional.</p>
+
+</div>
+</body>
+</html>
