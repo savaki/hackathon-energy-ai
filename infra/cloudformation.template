@@ -7,6 +7,13 @@ Parameters:
   Env:
     Type: String
     Default: dev
+  Version:
+    Type: String
+    Default: local
+    Description: >
+      Build version ({run number}.{first 6 of sha}); expose as an
+      environment variable named "version" on every resource that
+      supports environment variables.
 
 Resources:
   DataBucket:

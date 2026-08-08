@@ -27,7 +27,8 @@ aws s3 cp "$root/infra/cloudformation.template" \
 params="$(mktemp)"
 cat > "$params" <<EOF
 {
-  "Env": "${env}"
+  "Env": "${env}",
+  "Version": "${version}"
 }
 EOF
 aws s3 cp "$params" "s3://${bucket}/${prefix}/cloudformation-params.json"
