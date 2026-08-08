@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   id-token: write
 
 jobs:
@@ -24,12 +24,6 @@ jobs:
 
       - name: Build web
         run: scripts/build-web.sh
-
-      - name: Release web
-        if: github.ref == 'refs/heads/main'
-        run: scripts/release-web.sh
-        env:
-          GH_TOKEN: ${{ github.token }}
 
       - name: Configure AWS credentials
         if: github.ref == 'refs/heads/main'
