@@ -1,0 +1,111 @@
+{
+  "took": 501,
+  "timed_out": false,
+  "hits": {
+    "total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "hits": [
+      {
+        "_index": "edgar_file",
+        "_id": "0001637880-24-000021:exhibit101_axialbasinsolar.htm",
+        "_score": 12.893335,
+        "_source": {
+          "ciks": [
+            "0001637880"
+          ],
+          "period_ending": "2024-03-15",
+          "file_num": [
+            "333-203560"
+          ],
+          "display_names": [
+            "Tri-State Generation & Transmission Association, Inc.  (CIK 0001637880)"
+          ],
+          "xsl": null,
+          "sequence": 2,
+          "root_forms": [
+            "8-K"
+          ],
+          "file_date": "2024-03-20",
+          "biz_states": [
+            "CO"
+          ],
+          "sics": [
+            "4911"
+          ],
+          "form": "8-K",
+          "adsh": "0001637880-24-000021",
+          "film_num": [
+            "24768244"
+          ],
+          "biz_locations": [
+            "Westminster, CO"
+          ],
+          "file_type": "EX-10.1",
+          "file_description": "EX-10.1",
+          "inc_states": [
+            "CO"
+          ],
+          "items": [
+            "1.01",
+            "9.01"
+          ]
+        }
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0001047862-24-000032:a1q2024earningsreleasepr.htm",
+        "_score": 9.758241,
+        "_source": {
+          "ciks": [
+            "0001047862",
+            "0000023632"
+          ],
+          "period_ending": "2024-05-02",
+          "file_num": [
+            "001-14514",
+            "001-01217"
+          ],
+          "display_names": [
+            "CONSOLIDATED EDISON INC  (ED)  (CIK 0001047862)",
+            "CONSOLIDATED EDISON CO OF NEW YORK INC  (CIK 0000023632)"
+          ],
+          "xsl": null,
+          "sequence": 3,
+          "root_forms": [
+            "8-K"
+          ],
+          "file_date": "2024-05-02",
+          "biz_states": [
+            "NY"
+          ],
+          "sics": [
+            "4931",
+            "4931"
+          ],
+          "form": "8-K",
+          "adsh": "0001047862-24-000032",
+          "film_num": [
+            "24909247",
+            "24909248"
+          ],
+          "biz_locations": [
+            "New York, NY",
+            "New York, NY"
+          ],
+          "file_type": "EX-99.2",
+          "file_description": "EX-99.2",
+          "inc_states": [
+            "NY",
+            "NY"
+          ],
+          "items": [
+            "2.02",
+            "9.01"
+          ]
+        }
+      }
+    ]
+  }
+}

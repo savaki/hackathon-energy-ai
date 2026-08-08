@@ -1,0 +1,107 @@
+{
+  "took": 1875,
+  "timed_out": false,
+  "hits": {
+    "total": {
+      "value": 10000,
+      "relation": "gte"
+    },
+    "hits": [
+      {
+        "_index": "edgar_file",
+        "_id": "0000950172-05-002035:was5260ex10-1.txt",
+        "_score": 15.495273,
+        "_source": {
+          "ciks": [
+            "0000767404"
+          ],
+          "period_ending": "2005-06-23",
+          "file_num": [
+            "000-13510"
+          ],
+          "display_names": [
+            "ZOND PANAERO WINDSYSTEM PARTNERS I  (CIK 0000767404)"
+          ],
+          "xsl": null,
+          "sequence": 2,
+          "root_forms": [
+            "8-K"
+          ],
+          "file_date": "2005-06-29",
+          "biz_states": [
+            "TX"
+          ],
+          "sics": [
+            "4911"
+          ],
+          "form": "8-K",
+          "adsh": "0000950172-05-002035",
+          "film_num": [
+            "05925918"
+          ],
+          "biz_locations": [
+            "Houston, TX"
+          ],
+          "file_type": "EX-10.1",
+          "file_description": "EXHIBIT 10.1",
+          "inc_states": [
+            "CA"
+          ],
+          "items": [
+            "1.01",
+            "9.01"
+          ]
+        }
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0000950124-07-006359:k22397e8vk.htm",
+        "_score": 15.358608,
+        "_source": {
+          "ciks": [
+            "0001317630"
+          ],
+          "period_ending": "2007-09-26",
+          "file_num": [
+            "001-32576"
+          ],
+          "display_names": [
+            "ITC Holdings Corp.  (CIK 0001317630)"
+          ],
+          "xsl": null,
+          "sequence": 1,
+          "root_forms": [
+            "8-K"
+          ],
+          "file_date": "2007-12-21",
+          "biz_states": [
+            "MI"
+          ],
+          "sics": [
+            "4911"
+          ],
+          "form": "8-K",
+          "adsh": "0000950124-07-006359",
+          "film_num": [
+            "071323110"
+          ],
+          "biz_locations": [
+            "Novi, MI"
+          ],
+          "file_type": "8-K",
+          "file_description": "CURRENT REPORT DATED SEPTEMBER 26, 2007",
+          "inc_states": [
+            "MI"
+          ],
+          "items": [
+            "1.01",
+            "2.01",
+            "2.03",
+            "8.01",
+            "9.01"
+          ]
+        }
+      }
+    ]
+  }
+}

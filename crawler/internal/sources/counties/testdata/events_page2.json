@@ -1,0 +1,27 @@
+[
+  {
+    "EventId": 1224,
+    "EventGuid": "9E2B0C4E-51E4-4F0A-8B44-2E9A1D5C7A11",
+    "EventLastModifiedUtc": "2026-01-05T16:02:11.113",
+    "EventRowVersion": "AAAAAAWvQ2M=",
+    "EventBodyId": 138,
+    "EventBodyName": "Commissioners Court",
+    "EventDate": "2026-12-31T00:00:00",
+    "EventTime": null,
+    "EventVideoStatus": "Public",
+    "EventAgendaStatusId": 1,
+    "EventAgendaStatusName": "Final",
+    "EventMinutesStatusId": 10,
+    "EventMinutesStatusName": "Final",
+    "EventLocation": "1001 Preston, 1st Floor",
+    "EventAgendaFile": null,
+    "EventMinutesFile": null,
+    "EventAgendaLastPublishedUTC": null,
+    "EventMinutesLastPublishedUTC": null,
+    "EventComment": null,
+    "EventVideoPath": null,
+    "EventMedia": null,
+    "EventInSiteURL": "https://harriscountytx.legistar.com/MeetingDetail.aspx?LEGID=1224&GID=798&G=800B5DA3-042C-42B8-BD39-0674375456AF",
+    "EventItems": []
+  }
+]

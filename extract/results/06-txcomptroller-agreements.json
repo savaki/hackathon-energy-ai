@@ -1,0 +1,242 @@
+[
+ {
+  "relevant": false,
+  "reject_reason": "Regional corporate headquarters and office construction for Paycom Payroll, a payroll-services software company; commercial office development, not energy or data-center infrastructure.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "049c043e36127fc7bd5a2516e17d15cb0ca7ab44d3a52a7bbcb0d792dd3a3e3f",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "The City of Grapevine offered Paycom Payroll grant funding and incentives to facilitate the placement of a regional headquarters within the city following the sale of 14 acres from the City to Paycom."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Texas Harley-Davidson motorcycle dealership construction and annual sales-target grant; retail, not energy infrastructure.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "08ec5c26860c53206f4e4e89fe4d0e2b8f5e63e9f8930458f9c876a5d362f222",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "(iii) Texas Harley-Davidson continually operates a Texas Harley-Davidson dealership on the Land"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Building upgrades and headquarters-retention incentive for Linear Labs, Inc., a Fort Worth electric-motor developer (Hunstable Electric Turbine); electric-machine product development and light manufacturing, not electricity generation, transmission, a data center, or one of the listed large industrial electrical loads. The record itself never states what the company does.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "6d874dab76078ca08255fa565b6934a9d9dd935da69f7288fae1574a4d51d731",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "Company must comply with all of the following requirements with respect to the Subject Property: - By December 31, 2023, a temporary or final certificate of occupancy must be in place for all space occupied by Company at the project site"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Insufficient description to classify; summary is payment-mechanics boilerplate covering Chapter 380 sales-tax rebate timing, a $140,000 cap and termination conditions, and never states what the project is. Entity name 'SP Ventures L.L.C.' is a generic holding-company name that supports no identification.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "f8e795e60343434f8ae7030a58fe9718e155ee4dab9f5bb03fed4306468556ad",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "This Agreement will become enforceable upon the effective date and will terminate upon (a) six (6) years after the effective date"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Insufficient description to classify; summary is payment-mechanics boilerplate describing an annual sales-tax rebate capped at $15,000 per year, with no statement of what the project is. The rebate scale is inconsistent with any capital project, but the record does not say what it funds.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "c5d4a2570d25b29ad13e39f47492a157af2351d983c92613c08a58fab64a7f1d",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "On an annual basis commencing April 1, 2020 through April 1, 2025, the EDC shall make a Payment to the Developer equal to the lesser of one hundred percent (100%) of the Sales Tax Revenue received by the City in the previous twelve (12) months or Fifteen Thousand Dollars ($15,000.00)."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Golf Cart King is a golf-cart retailer; local sales-tax sharing agreement, retail, not energy infrastructure.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "64804dfb12747a8a3008700cfecec60ced790ef555e00455f35fa11c2530d3b9",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "Local sales tax sharing"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Renovation grant to Wonder Theatre (formerly Woodlawn Theatre), a San Antonio performing-arts venue; arts facility, not energy infrastructure.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "47856977ef27f0154cfc270c9010df8a10a139a335de1d289af834f5011c7035",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "Grant in the amount of $74,921.00"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Residential homebuilder incentive paid to a homeowner against the increase in city taxes between a property's pre-construction and post-construction appraised value; housing, not energy infrastructure.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch380_agreements",
+   "record_id": "3eb4d2274607679a119d19f8a75b276acb594dc6dcf13d1ed37fa7cdd66a490d",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch380.csv",
+   "quote": "A one-time incentive equal to 10 times the amount of the increase in city taxes will be paid to the homeowner based on the property's pre-construction and post-construction appraised value."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Holder Cytec Engineered Materials is a known advanced-composites manufacturer (aerospace prepregs and resin systems, since absorbed into Solvay); materials manufacturing, not generation, transmission, a data center, or one of the listed large industrial electrical loads. The record itself carries no prose at all, only a reinvestment-zone name.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch312_abatements",
+   "record_id": "8523f0dd27a3a59f75a03ccc66ac7acb534c15f6471f99caaa247ec27bd6b304",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+   "quote": "4300 Jackson Street Reinvestment Zone"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Globitech",
+   "aliases": [
+    "Globitech Inc",
+    "City of Sherman Reinvestment Zone #7",
+    "000003908"
+   ],
+   "developer": "Globitech Inc",
+   "counterparty": "Sherman City",
+   "counterparty_role": "local_government",
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Grayson",
+   "city": "Sherman",
+   "poi_substation": null,
+   "latitude": 33.53817,
+   "longitude": -96.65409,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 16 corpus points in Grayson County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "industrial_load",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "Chapter 312 filings are history, not news: the source's own coverage note gives a median lag of 3.7-4.6 years between agreement and filing, so this 2023-12-15 submission attests to no current pipeline position. Abatement status is 'Active', which is a fact about the tax abatement, not a project stage; per the ch312 rule the stage is unknown."
+  },
+  "dates": {
+   "observed_at": "2023-12-15",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": "Globitech Inc operates a silicon epitaxial wafer fabrication plant in Sherman, TX (a Sino-American Silicon / GlobalWafers subsidiary). Semiconductor fabrication is a large industrial electrical load, which is what makes this record relevant and sets technology to industrial_load. Nothing in the record states this: the row carries no prose, and project_name is only a reinvestment-zone designation.",
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch312_abatements",
+   "record_id": "145dffb173a870de45a67e808e5be59002cf623507f704f120c42a4964343ebb",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+   "quote": "City of Sherman Reinvestment Zone #7"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Holder Cryovac Inc is Sealed Air's food-packaging business (barrier films and shrink bags); plastics packaging manufacturing, not energy infrastructure. The record itself carries no prose at all, only a reinvestment-zone name.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch312_abatements",
+   "record_id": "ed38a3a757b869ac36c3ad842a7a6fc9ada7a602b9b7ee6ec983ecc5a0ce0b15",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+   "quote": "Reinvestment Zone # 1 Wichita County"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Holder Bell Textron Inc is a rotorcraft manufacturer with a long-standing assembly plant in Amarillo (V-22 and V-280 final assembly); aerospace manufacturing, not energy infrastructure. '(Phase 6)' denotes a phase of that plant, not a separate industry. The record itself carries no prose at all, only a reinvestment-zone name.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch312_abatements",
+   "record_id": "d23bc65d73173888f98e6c2e5db6c5a037dac90bcfe087c3abbb0e53bbf8ef96",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+   "quote": "City of Amarillo Reinvestment Zone #6"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Holder CMH Manufacturing is Clayton Homes' manufactured-housing arm; factory-built housing production, not energy infrastructure. The source's own project_type_hint of 'manufacturing' is derived from the literal token 'Manufacturing' in the owner name and carries no industry information. The record itself carries no prose at all, only a reinvestment-zone name.",
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch312_abatements",
+   "record_id": "a3dcd9b81394feb1444f3a85d139e7d59e825889ce2cd538ccd91a9e95ca0a22",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+   "quote": "Henderson County Reinvestment Zone #1"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Targa Downstream (Fractionator 9)",
+   "aliases": [
+    "Targa Downstream LLC (Fractionator 9)",
+    "Targa Reinvestment Zone",
+    "000013259"
+   ],
+   "developer": "Targa Downstream LLC (Fractionator 9)",
+   "counterparty": "Mont Belvieu City",
+   "counterparty_role": "local_government",
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Chambers",
+   "city": "Mont Belvieu",
+   "poi_substation": null,
+   "latitude": 29.85859,
+   "longitude": -94.90964,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 18 corpus points in Chambers County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "industrial_load",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "Chapter 312 filings are history, not news: the source's own coverage note gives a median lag of 3.7-4.6 years between agreement and filing, so this 2025-01-20 submission attests to no current pipeline position. Abatement status is 'Active', which is a fact about the tax abatement, not a project stage; per the ch312 rule the stage is unknown."
+  },
+  "dates": {
+   "observed_at": "2025-01-20",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": "Targa Resources operates the NGL fractionation complex at Mont Belvieu, TX; 'FRACTIONATOR 9' in the property-owner name denotes Train 9 of that complex, and Targa Downstream LLC is the Targa subsidiary that holds it. NGL fractionation is an explicitly listed large industrial electrical load, which is what makes this record relevant and sets technology to industrial_load. Nothing in the record states any of this: the row carries no prose, and project_name is only a reinvestment-zone designation.",
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "txcomptroller",
+   "dataset": "ch312_abatements",
+   "record_id": "171977f3f22b9fb11bde5aab0283b690821646bcc75d843239b360bc171328d8",
+   "source_url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+   "quote": "TARGA REINVESTMENT ZONE"
+  }
+ }
+]

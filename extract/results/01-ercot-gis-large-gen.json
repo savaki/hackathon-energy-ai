@@ -1,0 +1,332 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Grandview 5 W",
+   "aliases": [
+    "08INR0019B",
+    "08INR0019",
+    "Eon"
+   ],
+   "developer": "Eon",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": "b"
+  },
+  "location": {
+   "state": "TX",
+   "county": "Gray",
+   "city": null,
+   "poi_substation": "Railhead",
+   "latitude": 35.56755,
+   "longitude": -100.73857,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 4 corpus points in Gray County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "wind",
+   "capacity_mw": 249,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "feed",
+   "confidence": "medium",
+   "evidence": "fis_requested 2006-07-21; study_phase 'SS Completed, FIS Started, No IA' contains 'FIS Started'. Ordinal 5 did not match: ia_signed is a zero date and 'IA' in study_phase is preceded by 'No '. Ordinal 6 did not match: financial_security_and_ntp is 'No'."
+  },
+  "dates": {
+   "observed_at": "2019-01-01",
+   "projected_cod": "2020-12-15",
+   "milestone_date": "2006-07-21"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_large_gen",
+   "record_id": "0c6aaef6158c884020c7ca5d2315be6063efa04da0768bab41bb93af77314072",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_December2018.xlsx",
+   "quote": "SS Completed, FIS Started, No IA"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Corazon Solar",
+   "aliases": [
+    "15INR0044",
+    "Enerverse"
+   ],
+   "developer": "Enerverse",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Webb",
+   "city": null,
+   "poi_substation": "Lobo",
+   "latitude": 27.72086,
+   "longitude": -99.49152,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 18 corpus points in Webb County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 200,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "feed",
+   "confidence": "medium",
+   "evidence": "fis_requested 2013-08-20; study_phase 'SS Completed, FIS Started, No IA' contains 'FIS Started'. Ordinal 5 did not match: ia_signed is a zero date and 'IA' in study_phase is preceded by 'No '. Ordinal 6 did not match: financial_security_and_ntp is 'No'."
+  },
+  "dates": {
+   "observed_at": "2019-01-01",
+   "projected_cod": "2019-12-31",
+   "milestone_date": "2013-08-20"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "milestones.fis_requested 2013-08-20 precedes milestones.screening_study_started 2013-09-06; the full interconnection study is dated as requested before the screening study began"
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_large_gen",
+   "record_id": "9e3cbac0f42dea496df9725957ae2f6af358dfd3581450174d12e5a24a2a2585",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_December2018.xlsx",
+   "quote": "SS Completed, FIS Started, No IA"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Big Star Solar",
+   "aliases": [
+    "21INR0413",
+    "RWE Solar Development, LLC"
+   ],
+   "developer": "RWE Solar Development, LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Bastrop",
+   "city": null,
+   "poi_substation": "Lytton / Holman",
+   "latitude": 30.14639,
+   "longitude": -97.41806,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 11 corpus points in Bastrop County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 203.1,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "medium",
+   "evidence": "approved_for_synchronization 2022-12-19 set and projected_cod 2026-01-31 is earlier than edition.publish_date 2026-07-01, so ordinal 8 matched. It outranks ordinal 7 (approved_for_energization 2022-12-06), ordinal 6 (financial_security_and_ntp 'Yes'), ordinal 5 (ia_signed 2020-10-02) and ordinal 4 (fis_approved 2021-07-19)."
+  },
+  "dates": {
+   "observed_at": "2026-07-01",
+   "projected_cod": "2026-01-31",
+   "milestone_date": "2022-12-19"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "milestones.ia_signed 2020-10-02 precedes milestones.fis_approved 2021-07-19; the interconnection agreement is dated before the full interconnection study was approved"
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_large_gen",
+   "record_id": "dec36a9fb41354be9d6948f9d58483f87b1ece25ff8422c09124eff60a7f0d67",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+   "quote": "SS Completed, FIS Completed, IA"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Saddle Horn Station Solar SLF",
+   "aliases": [
+    "27INR0351",
+    "Saddle Horn Station LLC"
+   ],
+   "developer": "Saddle Horn Station LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Comanche",
+   "city": null,
+   "poi_substation": "Comanche / Shilohc",
+   "latitude": 31.92853,
+   "longitude": -98.4241,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 1 corpus points in Comanche County (LOW CONFIDENCE: few or scattered points)",
+   "geo_reliable": false
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 174.64,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "feed",
+   "confidence": "medium",
+   "evidence": "fis_requested 2024-09-03; study_phase 'SS Completed, FIS Started, No IA' contains 'FIS Started'. Ordinal 5 did not match: ia_signed is a zero date and 'IA' in study_phase is preceded by 'No '. Ordinal 6 did not match: financial_security_and_ntp is 'No'."
+  },
+  "dates": {
+   "observed_at": "2026-07-01",
+   "projected_cod": "2028-09-11",
+   "milestone_date": "2024-09-03"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "poi.is_tap is false but poi.substation 'COMANCHE_T8 - SHILOHC' names two buses on a 138 kV line; this is an unflagged line tap the upstream parser pre-joined instead of emitting endpoints",
+   "milestones.fis_requested 2024-09-03 precedes milestones.screening_study_started 2024-09-04"
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_large_gen",
+   "record_id": "6f9f338d6ee9b2dd0d75d56a665da692c12d4d72c4ff275fd673d4fc9bb12303",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+   "quote": "SS Completed, FIS Started, No IA"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Mesteno Wind",
+   "aliases": [
+    "16INR0081",
+    "Mesteno Windpower, LLC"
+   ],
+   "developer": "Mesteno Windpower, LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Starr",
+   "city": null,
+   "poi_substation": "Del Sol",
+   "latitude": 26.3821,
+   "longitude": -98.61666,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 5 corpus points in Starr County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "wind",
+   "capacity_mw": 201.6,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "construction",
+   "confidence": "high",
+   "evidence": "approved_for_energization 2019-11-26 and approved_for_synchronization 2019-12-12 both set, matching ordinal 7. Ordinal 8 did not match because projected_cod 2026-09-01 is later than edition.publish_date 2026-08-01, so the COD has not lapsed. Ordinal 7 outranks ordinal 6 (financial_security_and_ntp 'Yes') and ordinal 5 (ia_signed 2018-04-25)."
+  },
+  "dates": {
+   "observed_at": "2026-08-01",
+   "projected_cod": "2026-09-01",
+   "milestone_date": "2019-12-12"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "milestones.approved_for_synchronization 2019-12-12 precedes projected_cod 2026-09-01 by nearly seven years; a synchronised unit with a COD forecast six and a half years later means one of the two columns is stale"
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_large_gen",
+   "record_id": "6b038d7ade4d935544fb0117f58c1452b5bdbcd9bfb3682a5cf1cc366c8c7919",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_July2026.xlsx",
+   "quote": "SS Completed, FIS Completed, IA"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Steelhead Energy Storage",
+   "aliases": [
+    "27INR0145",
+    "GRS BESS TEXAS SEVEN, LLC"
+   ],
+   "developer": "GRS BESS TEXAS SEVEN, LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Fannin",
+   "city": null,
+   "poi_substation": "Bonham / Allens Creek",
+   "latitude": 33.44519,
+   "longitude": -96.30872,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 5 corpus points in Fannin County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "battery_storage",
+   "capacity_mw": 192.1,
+   "is_storage": true,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "feed",
+   "confidence": "medium",
+   "evidence": "fis_requested 2024-01-04; study_phase 'SS Completed, FIS Started, No IA' contains 'FIS Started'. Ordinal 5 did not match: ia_signed is a zero date and 'IA' in study_phase is preceded by 'No '. Ordinal 6 did not match: financial_security_and_ntp is 'No'. change_indicators 'COD' was ignored; it records which column moved, not a stage."
+  },
+  "dates": {
+   "observed_at": "2026-08-01",
+   "projected_cod": "2029-04-30",
+   "milestone_date": "2024-01-04"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "milestones.fis_requested 2024-01-04 precedes milestones.screening_study_started 2024-02-07"
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_large_gen",
+   "record_id": "c1d86f26e613ec4940ea1b1bceeb4102021d6036dfcba76a5e373159331f3995",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_July2026.xlsx",
+   "quote": "SS Completed, FIS Started, No IA"
+  }
+ }
+]

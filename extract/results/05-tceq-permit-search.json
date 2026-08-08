@@ -1,0 +1,133 @@
+[
+ {
+  "relevant": false,
+  "reject_reason": "Numbered oil & gas well pad ('SEWELL B2'). NAICS is 00000/undefined, so judged on names alone: the facility name follows the numbered-well/pad pattern and neither name carries a generation phrase. Company knowledge used and recorded: holder Atlas Barnett, LLC is a known Barnett Shale upstream gas operator, not a generator. Not an energy-generation or data-center project.",
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "aeb7404397ac4407d6613f103bf24ce362350897ead1916da9a50d4d56cbe994",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "SEWELL B2"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil & gas well pad (NAICS 211111, Crude Petroleum and Natural Gas Extraction; industry group 'Oil and Gas Extraction'). The midstream veto applies on NAICS 211 and on the numbered-pad name 'ANACONDA 5-4'. Company knowledge used and recorded: holder Diamondback E&P LLC is a known upstream operator \u2014 recognisable as an energy company, but not in generation. Not an energy-generation project.",
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "e00a0f110438d93ac875dc1477d43e7695c1a5a4e63c5fb14a711a269eb0736b",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "ANACONDA 5-4"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Natural-gas midstream compressor station (NAICS 486210, Pipeline Transportation of Natural Gas). The midstream veto applies on NAICS 486 and on 'COMPRESSOR STATION' in the facility name; the holder name contains 'Pipeline'. The bare word 'ENERGY' in the location prose ('ENERGY TRANSFER PYOTE COMPRESSOR STATION SIGN') is a known decoy and does not qualify the record, and compressor-station turbine drivers are not generation. Company knowledge used and recorded: ETC Texas Pipeline, Ltd. is an Energy Transfer midstream subsidiary, not a generator. Not an energy-generation project.",
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "59eaf29506ef8c5c9cdd2a968b635132b49230833feab5193507122b1951ba83",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "WESTERN PYOTE COMPRESSOR STATION"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Crude-oil midstream station (NAICS 48611, Pipeline Transportation of Crude Oil). The midstream veto applies on NAICS 486, and the access prose is all 'LEASE RD'. The bare 'Energy' in holder 'Plains Eagle Ford Energy Llc' is a known decoy \u2014 only 'energy center' / 'energy storage' qualify \u2014 and 'GARDENDALE STATION' is not 'power station'. Company knowledge used and recorded: Plains is a known crude-oil midstream company, not a generator. Not an energy-generation project.",
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "aefc46a4dec8eee5c78fbbaa179ba5f413c37659bc60e229deb877706444c3c8",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "IMCP GARDENDALE FACILITY"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Pecos Power Plant",
+   "aliases": [
+    "RN112090626",
+    "GHGPSDTX258"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Reeves",
+   "city": "Pecos",
+   "latitude": 31.38165,
+   "longitude": -103.495261,
+   "poi_substation": null,
+   "geo_precision": "point"
+  },
+  "asset": {
+   "technology": "gas_turbine",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "fel1",
+   "confidence": "medium",
+   "evidence": "status_code is 'NEW APPLICATION' \u2014 an air-permit application has been filed but not issued, which is the fel1 rung. Every other row of the stage table was evaluated and none matched (status is not pending/under review, not ACTIVE/issued, not VOIDED), so fel1 is the highest ordinal that matched. An air permit never implies construction, FID or COD. Confidence held at the table's medium ceiling for NEW APPLICATION."
+  },
+  "dates": {
+   "observed_at": null,
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": "Technology decided by permit type, not by name: id_number 'GHGPSDTX258' begins with GHGPSD, i.e. a greenhouse-gas Prevention of Significant Deterioration permit, which is issued only to a combustion source. The facility name 'PECOS POWER PLANT' carries no fuel word, so per the GHGPSD rule the technology is gas_turbine. Relevance itself did not need outside knowledge \u2014 NAICS 221119 ('Other Electric Power Generation') starts with 2211 and the name contains the generation phrase 'power plant'.",
+  "data_quality_flags": [
+   "affiliation_begin_date is the 0001-01-01T00:00:00Z .NET sentinel, and the envelope observed_at carries the same sentinel, so this signal has no usable date at all: observed_at and milestone_date are both null.",
+   "issue_to_name is empty, so the permit holder / developer is unrecorded on a NAICS 2211 generation record."
+  ],
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "2492436278a179cc8aa0608ef1d849214b47ced75b49c30efa459c5f2053808b",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "PECOS POWER PLANT"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Numbered oil & gas well pad ('SEWELL 9'). NAICS is 00000/undefined, so judged on names alone: the facility name follows the numbered-well/pad pattern and neither name carries a generation phrase. Company knowledge used and recorded: holder Atlas Barnett, LLC is a known Barnett Shale upstream gas operator, not a generator. Not an energy-generation or data-center project.",
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "8fa8fdb15cf16dbe2699ebe1d7a9c43b2169d47495b16d95c9e020ab1e8b34da",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "SEWELL 9"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Ready-mix concrete batch plant (NAICS 327320, Ready-Mix Concrete Manufacturing); not an energy project.",
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "f45e89ce245503270e556fd0e7f9263f6427743f1dec69c78030d7004911fd79",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "CONCRETE BATCH PLANT 2"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Aggregates rock-crushing and screening plant (NAICS 327992, Ground or Treated Mineral and Earth Manufacturing). Company knowledge used and recorded: holder FNF Construction, Inc. is a known highway/heavy-civil construction contractor, not a generator. Not an energy project.",
+  "provenance": {
+   "source": "tceq",
+   "dataset": "permit_search",
+   "record_id": "9cfa235b824f5aa3ba58fd18605bc7c2667e4c3e429ee43ba96b74df3eb94da5",
+   "source_url": "https://permit-search.tceq.texas.gov/psp-webservices/v1/search/permitsWithPages",
+   "quote": "FNF CRUSHING & SCREENING PLANT 2"
+  }
+ }
+]

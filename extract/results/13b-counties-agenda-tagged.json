@@ -1,0 +1,13 @@
+[
+  {
+    "relevant": false,
+    "reject_reason": "Committee briefing on an interlocal agreement between the City of Dallas and DART regarding Tax Increment Reinvestment Zones — transit-oriented development finance. The tagger matched 'reinvestment zone', but the keep list admits a zone only for a plausible energy, industrial, or large-load project; DART is the regional transit agency and no such project is evidenced. Keyword false positive.",
+    "provenance": {
+      "source": "counties",
+      "dataset": "agenda_item",
+      "record_id": "f22c7bbd656c278b80014f09436432a717685e742bf9b427eaec558359237d17",
+      "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4266/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+      "quote": "Interlocal Agreement between City of Dallas and DART Regarding Tax Increment Reinvestment Zones"
+    }
+  }
+]

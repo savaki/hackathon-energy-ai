@@ -1,0 +1,39 @@
+[
+ {
+  "record_id": "f22c7bbd656c278b80014f09436432a717685e742bf9b427eaec558359237d17",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4266/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "artifact_key": "raw/counties/items/2026/08/08/5aee5088bc72-cityofdallas-event4266-items-skip0.json",
+  "fetched_at": "2026-08-08T16:33:56Z",
+  "observed_at": "2026-07-28T16:00:01.58Z",
+  "content_hash": "0c3e9a0ee2a05f238ed423f307d51e772f4434448c94e6f4c872bae5db90b080",
+  "schema_version": 1,
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4266,
+   "event_item_id": 114209,
+   "agenda_sequence": 8,
+   "agenda_number": "B.",
+   "title": "Interlocal Agreement between City of Dallas and DART Regarding Tax Increment Reinvestment Zones [Caitlin Holland, Vice President, Real Estate & Economic Development, Dallas Area Rapid Transit]",
+   "matter_id": 25577,
+   "matter_file": "26-2434A",
+   "matter_type": "BRIEFING ITEMS",
+   "matter_status": "Agenda Ready",
+   "consent": false,
+   "body_name": "Economic Development Committee",
+   "meeting_date": "2026-08-03",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [
+     "tax_incentive"
+    ],
+    "terms": [
+     "reinvestment zone"
+    ]
+   },
+   "last_modified_at": "2026-07-28T16:00:01.58Z"
+  }
+ }
+]

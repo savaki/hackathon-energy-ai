@@ -1,0 +1,6 @@
+Reporting_Entity_CID,Reporting_Entity_Name,Reportable_Entity_ID,Reportable_Entity_Name,Reportable_Entity_ID_Type_CD,Relationship_Start_Date,Relationship_End_Date,Utility_ID,Utility_Name
+C001234,Meridian Global Holdings Inc.,E5567,Meridian Infrastructure Partners LP,CID,2019-04-01,,U778,Meridian Energy Marketing
+C002200,Vanguard Merchant Power LLC,E9001,Gulf Coast Peaker I LLC,CID,2021-06-15,,U901,Vanguard Merchant Power
+C002200,Vanguard Merchant Power LLC,E9002,Gulf Coast Peaker II LLC,CID,2021-06-15,2025-12-31,U901,Vanguard Merchant Power
+C003300,Apex Global Capital LP,E2200,Vanguard Merchant Power LLC,CID,2018-01-01,,,
+C004400,Orphan Reporter Inc,,,CID,2020-01-01,,,

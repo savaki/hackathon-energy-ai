@@ -1,0 +1,112 @@
+[
+ {
+  "relevant": false,
+  "reject_reason": "Emergency electrical repair at a dormitory property: replacement of failed Federal Pacific breaker panels, deteriorated service conductors and jumped meter bases at ordinary 200A commercial service scale. Repair work, residential-adjacent, far below the industrial-load threshold; 'Austin Energy' appears only as the utility the contractor tried to contact, a known decoy. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "83ad47270fcfe5c7b1e883ea468dc5aefa8607e94e13064cf0c7ea9b8f87821e",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13377170",
+   "quote": "During the walkthrough we located several Federal Pacific breaker panels that were providing power to dormitory units and deemed these to need replacement."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Municipal CIP driveway, sidewalk and curb-and-gutter construction at a fire-station site (legal description 'NORTHWEST FIRE STATION NO 25'); right-of-way civil work, not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "9bf71a060db7c3661578e557479bddfa44f1b46a4b3ffdb7543491f262792439",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13334933",
+   "quote": "Construct new driveway approaches of 29.93FT (Phase 1) and 21.83FT (Phase 2) and sidewalks of 30.3 (11.88 & 18.42) LF and curb & gutter of 18 FT."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Sidewalk, ADA ramp and curb-and-gutter construction with permit-review correspondence; right-of-way civil work, not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "33639adffeaa27139ff8d93318daa1e64904ff58db2be7faaeaa02f556825635",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13450707",
+   "quote": "Construct new sidewalk of 215 LF with ADA ramp and curb & gutter of 160 FT."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Underground domestic water and wastewater piping with a private lift/grinder station for 10 new condominiums; residential-adjacent plumbing utilities. Lift and grinder stations are building services, a known decoy, not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "156e0accb501a734a1618106d9f5f7df8099092df650e673918aca3d035d8e1c",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13369763",
+   "quote": "The scope of work is the installation of onsite underground domestic water piping and wastewater piping including the installation of a private lift station."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Downtown driveway-approach, sidewalk and curb-and-gutter construction coordinated with right-of-way closure permits; civil work ancillary to an unnamed building project with no energy content stated. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "310126957e8614509795b247b1c621d71af421e1f2c03aefaadef4aa51f04a7b",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13402398",
+   "quote": "Construct new driveway approach of 25 FT and sidewalk of 120 LF and curb & gutter of 120 FT."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Tenant finish-out of a medical emergency center (4,250 sq ft, floor 1) — the exact ordinary-commercial class the reject rule names. 'EMERGENCY CENTER' is a healthcare facility, a known decoy for emergency power; no generation, storage, or industrial load stated. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "950e77ccb160325a5bbd424720d348e5a864991085bf51d218fff98110aab3f3",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13321925",
+   "quote": "TENANT FINISH OUT OF EMERGENCY CENTER - FLOOR 1"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Interior non-structural demolition of a commercial unit; ordinary remodel-prep work. The street name 'TECHNOLOGY BLVD' is a location decoy and can never make a row relevant. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "8cefc16420a7f73f969d81e6dadeca044a1b05455e69a7a0f4525e0e24bc939a",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13476772",
+   "quote": "Interior Non Structural Demolition"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Fire-damage repair and restoration of a single residential-adjacent unit (electrical reset, HVAC, floor joists, water-heater relocation); repair work with water heaters and building services only, both known decoys. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "bbb919b23e79eb837d7395aa3d86e226b0dfb9b75345a62b156badc1491c5d43",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13368538",
+   "quote": "Repair/restoration to fire damaged unit. Resetting electrical and HVAC components upgrading floor joists and relocating water heater to exterior closets. No additional SF."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Like-for-like HVAC condenser and air-handler change-out with no duct work; routine building-services replacement, a named reject class. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "21abf44a9221cf20dd58ea974367bb88245afff45cbe6f1c2f118a1a28855573",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13350857",
+   "quote": "LIKE FOR LIKE CHANGE OUT OF CONDENSER AND AIR HANDLER WITH NO DUCT WORK."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Sign-cabinet installation on an existing monument structure under an electrical permit; signage is a named reject class. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "8d7e083307115a725ef658ab60a493affb3288ec01cb26018e8882ae77387b6e",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13441431",
+   "quote": "Install sign cabinet onto existing monument structure."
+  }
+ }
+]

@@ -1,0 +1,420 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "CleanCore Solutions",
+   "aliases": [
+    "CleanCore Solutions, Inc.",
+    "0001956741",
+    "ZONE"
+   ],
+   "developer": "CleanCore Solutions, Inc.",
+   "counterparty": "Platform Co",
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "NE",
+   "county": null,
+   "city": "Omaha",
+   "latitude": null,
+   "longitude": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": null,
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "An FTS hit proves only that the exhibit body contains the phrase 'interconnection agreement'. The file_description titles the exhibit as a JV LLC agreement, not as an executed interconnection agreement, so the one exception rule does not fire and no ladder rung can be justified."
+  },
+  "dates": {
+   "observed_at": "2026-07-09",
+   "projected_cod": null,
+   "milestone_date": "2026-07-02"
+  },
+  "knowledge_basis": "Company-level acceptance under relevance rule 5: an 8-K Item 1.01 material EX-10.2 exhibit (a JV LLC agreement between 'Platform Co' and the filer, named by its ticker ZONE) whose body matches the contractual-energy phrase 'interconnection agreement'. The filer's SIC 2842 (specialty cleaning preparations) is non-energy, so the material-contract context carries the call; the sibling hit in this batch on the same accession (0001213900-26-076740) matched 'power purchase agreement', corroborating that the JV is power-related. This is a lead about the company, not a named project.",
+  "data_quality_flags": [
+   "Location is the filer's principal business address (Omaha, NE), a company-HQ proxy — this source cannot site a project.",
+   "The same accession+document appears twice in this batch under different query phrases; downstream dedupe should key on accession_number+document, which the canonical schema currently has no field for."
+  ],
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "a7abec9eed92836e7a81892bb2d66baa1bff5619f553ed363a12bc84e11e69b4",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1956741/000121390026076740/ea029747101ex10-2.htm",
+   "quote": "LIMITED LIABILITY COMPANY AGREEMENT OF JV COMPANY, DATED AS OF JULY 2, 2026, BY AND BETWEEN PLATFORM CO AND ZONE"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "CleanCore Solutions",
+   "aliases": [
+    "CleanCore Solutions, Inc.",
+    "0001956741",
+    "ZONE"
+   ],
+   "developer": "CleanCore Solutions, Inc.",
+   "counterparty": "Platform Co",
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "NE",
+   "county": null,
+   "city": "Omaha",
+   "latitude": null,
+   "longitude": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": null,
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "An FTS hit proves only that the exhibit body contains the phrase 'power purchase agreement'. The file_description titles the exhibit as a JV LLC agreement, not as an executed interconnection agreement, so the one exception rule does not fire and no ladder rung can be justified."
+  },
+  "dates": {
+   "observed_at": "2026-07-09",
+   "projected_cod": null,
+   "milestone_date": "2026-07-02"
+  },
+  "knowledge_basis": "Company-level acceptance under relevance rule 5: an 8-K Item 1.01 material EX-10.2 exhibit (a JV LLC agreement between 'Platform Co' and the filer, named by its ticker ZONE) whose body matches the contractual-energy phrase 'power purchase agreement'. The filer's SIC 2842 (specialty cleaning preparations) is non-energy, so the material-contract context carries the call; the sibling hit in this batch on the same accession (0001213900-26-076740) matched 'interconnection agreement', corroborating that the JV is power-related. This is a lead about the company, not a named project.",
+  "data_quality_flags": [
+   "Location is the filer's principal business address (Omaha, NE), a company-HQ proxy — this source cannot site a project.",
+   "The same accession+document appears twice in this batch under different query phrases; downstream dedupe should key on accession_number+document, which the canonical schema currently has no field for."
+  ],
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "ea130695e026c16ae924fec413313b54d3cc6c37f62f7bcb7ee57d9707d88044",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1956741/000121390026076740/ea029747101ex10-2.htm",
+   "quote": "LIMITED LIABILITY COMPANY AGREEMENT OF JV COMPANY, DATED AS OF JULY 2, 2026, BY AND BETWEEN PLATFORM CO AND ZONE"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Edgemode",
+   "aliases": [
+    "Edgemode, Inc.",
+    "0001652958",
+    "EDGM"
+   ],
+   "developer": "Edgemode, Inc.",
+   "counterparty": "Spark AI Foundry Holdings LLC",
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "FL",
+   "county": null,
+   "city": "Ft. Lauderdale",
+   "latitude": null,
+   "longitude": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": null,
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "The file_description names a NON-BINDING OFFER — pre-contract, and not an executed interconnection agreement, so the one exception rule does not fire. The 'power purchase agreement' phrase match proves a mention in the offer body only; no ladder rung can be justified."
+  },
+  "dates": {
+   "observed_at": "2026-06-29",
+   "projected_cod": null,
+   "milestone_date": "2026-06-24"
+  },
+  "knowledge_basis": "Outside knowledge decided relevance and is recorded: the filer's EDGAR SIC 8082 (home health care services) is stale — Edgemode, Inc. is a known bitcoin-mining company (formerly Fourth Wave Energy) — and the counterparty named in the description, 'Spark AI Foundry Holdings LLC', indicates an AI-compute venture. A material EX-10.1 offer between them whose body matches 'power purchase agreement' is an energy/data-center origination lead (relevance rules 5 and 6). Technology left null on this row: the matched phrase is contractual-energy, and the counterparty's name alone is not a technology statement.",
+  "data_quality_flags": [
+   "Location is the filer's principal business address (Ft. Lauderdale, FL), a company-HQ proxy — this source cannot site a project.",
+   "SIC 8082 (home health care) contradicts the filer's actual business; EDGAR SIC is stale for this pivoted micro-cap.",
+   "The same accession+document appears twice in this batch under different query phrases; downstream dedupe should key on accession_number+document."
+  ],
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "f7111d58f3efee77a908aeb3451006151c615aa24c3bf7b5c46984e653974262",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652958/000168316826005143/edgemode_ex1001.htm",
+   "quote": "NON-BINDING OFFER BY AND BETWEEN EDGEMODE, INC. AND SPARK AI FOUNDRY HOLDINGS LLC DATED JUNE 24, 2026"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Edgemode",
+   "aliases": [
+    "Edgemode, Inc.",
+    "0001652958",
+    "EDGM"
+   ],
+   "developer": "Edgemode, Inc.",
+   "counterparty": "Spark AI Foundry Holdings LLC",
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "FL",
+   "county": null,
+   "city": "Ft. Lauderdale",
+   "latitude": null,
+   "longitude": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": "data_center",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": true
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "The file_description names a NON-BINDING OFFER — pre-contract, and not an executed interconnection agreement, so the one exception rule does not fire. The 'data center campus' phrase match proves a mention in the offer body only; no ladder rung can be justified."
+  },
+  "dates": {
+   "observed_at": "2026-06-29",
+   "projected_cod": null,
+   "milestone_date": "2026-06-24"
+  },
+  "knowledge_basis": "Outside knowledge decided relevance and technology and is recorded: the filer's EDGAR SIC 8082 (home health care services) is stale — Edgemode, Inc. is a known bitcoin-mining company (formerly Fourth Wave Energy). The technology-bearing phrase 'data center campus' matched in a material EX-10.1 offer whose named counterparty, 'Spark AI Foundry Holdings LLC', is plausibly in exactly that business, so relevance rule 6 and the phrase table set technology data_center and data_center_linked true.",
+  "data_quality_flags": [
+   "Location is the filer's principal business address (Ft. Lauderdale, FL), a company-HQ proxy — this source cannot site a project.",
+   "SIC 8082 (home health care) contradicts the filer's actual business; EDGAR SIC is stale for this pivoted micro-cap.",
+   "The same accession+document appears twice in this batch under different query phrases; downstream dedupe should key on accession_number+document."
+  ],
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "5c7b740e75505f82a2ad869808ced7552d9671c2b651675e803a84c0c76781ca",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652958/000168316826005143/edgemode_ex1001.htm",
+   "quote": "NON-BINDING OFFER BY AND BETWEEN EDGEMODE, INC. AND SPARK AI FOUNDRY HOLDINGS LLC DATED JUNE 24, 2026"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Facility lease, not an energy signal: the file_description identifies the EX-10.1 exhibit as a 'LEASE AGREEMENT' between TC Liberty Development, LLC and the filer, so the matched phrase 'power purchase agreement' sits inside a real-estate lease — utilities boilerplate — and relevance rule 2 rejects it. Company knowledge used and recorded: USA Rare Earth, Inc. (SIC 1000, metal mining) is a known rare-earth mining and magnet manufacturer with a plant in Stillwater, OK — industrial, but neither a generator nor a hyperscale-class load the schema's industrial_load bucket targets.",
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "5d611044b8b9ebf48b065645d9e043ba206dcac6fdeb9f52802d31884aa2de84",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026063832/ea029312701ex10-1.htm",
+   "quote": "LEASE AGREEMENT, DATED JUNE 1, 2026, BETWEEN TC LIBERTY DEVELOPMENT, LLC AND USA RARE EARTH, INC"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Non-energy filer's press-release exhibit matching a context-only phrase (relevance rule 4): FingerMotion, Inc. (SIC 7372, prepackaged software; principal office Singapore) filed an 8-K Items 7.01/9.01 EX-99 whose body matched 'behind-the-meter'. The file_description is the bare designator 'EX-99', so the only prose that could support the hit is our own query phrase, which is not source text. Company knowledge used and recorded: FingerMotion is a known China-market mobile data and payments company, not an energy business. Quote falls back to the company-name field because the description is designator-only.",
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "43e2f5d4b136fc463d6c6208042d3cb2768379b30328c3d75e3b3d9f956322c8",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1602409/000152013826000205/fngr-06042026_8kex99z1.htm",
+   "quote": "FingerMotion, Inc."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Hadron Energy",
+   "aliases": [
+    "Hadron Energy, Inc. (HDRN, HDRNW)",
+    "Hadron Energy, Inc.",
+    "0002023730",
+    "HDRN",
+    "HDRNW"
+   ],
+   "developer": "Hadron Energy, Inc.",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "CA",
+   "county": null,
+   "city": "Redwood City",
+   "latitude": null,
+   "longitude": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": null,
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "8-K Items 8.01/9.01 press-release exhibit whose file_description is the bare designator 'EX-99.1'; the 'behind-the-meter' phrase match proves a mention in the release body only. Nothing titles an executed interconnection agreement, so the one exception rule does not fire."
+  },
+  "dates": {
+   "observed_at": "2026-06-18",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": "Relevance decided by structured fields, reasoning recorded per the SIC rule: SIC 4911 (Electric Services) puts the filer in the energy bucket, and the company name 'Hadron Energy' corroborates — relevance rule 1, no veto applies. behind_the_meter left null: the phrase is context-only and a body mention is not the source stating the asset is BTM. Technology left null: the record carries no technology evidence and SIC alone may not set it.",
+  "data_quality_flags": [
+   "Location is the filer's principal business address (Redwood City, CA), a company-HQ proxy — this source cannot site a project.",
+   "file_description is designator-only ('EX-99.1'); quote falls back to the raw company-name field."
+  ],
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "48fd15ef13e65e75cab5f6ed4ef3be806bb1ac0e0c9c985c0c40270faa6c2411",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/2023730/000119312526274479/d100514dex991.htm",
+   "quote": "Hadron Energy, Inc. (HDRN, HDRNW)"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Alternus Clean Energy",
+   "aliases": [
+    "Alternus Clean Energy, Inc.",
+    "0001883984"
+   ],
+   "developer": "Alternus Clean Energy, Inc.",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "NY",
+   "county": null,
+   "city": "New York City",
+   "latitude": null,
+   "longitude": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": null,
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "An annual report (10-K) matching 'behind-the-meter' proves the company discusses the topic, not that any project reached a milestone; the file_description is the designator 'FORM 10-K' with no stage language. The one exception rule does not fire."
+  },
+  "dates": {
+   "observed_at": "2026-06-15",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": "Relevance decided by structured fields, reasoning recorded per the SIC rule: SIC 4931 (Electric & Other Services Combined) plus the filer's name put it in the energy bucket — relevance rule 1. Outside knowledge corroborates and is recorded: Alternus Clean Energy is a known solar IPP. Technology nonetheless left null — the record itself carries no technology evidence, and neither SIC nor portfolio knowledge may set it.",
+  "data_quality_flags": [
+   "Location is the filer's principal business address (New York City, NY), a company-HQ proxy — this source cannot site a project; the fleet of a transatlantic IPP is not in its HQ state.",
+   "file_description is designator-only ('FORM 10-K'); quote falls back to the raw company-name field.",
+   "period_ending 2025-12-31 is the fiscal-year end, not a milestone; milestone_date is null."
+  ],
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "36b3dde4f582192d9027738b0d6246d2d0291d6ededdb04a13d39abe22c42776",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1883984/000143774926020545/alce20241231_10k.htm",
+   "quote": "Alternus Clean Energy, Inc."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Earnings-only 8-K from a non-energy filer (relevance rule 3): Items 2.02/7.01/9.01 with an EX-99.2 press exhibit, so the 'combined-cycle' match is end-market commentary in a results release, not a project. Company knowledge used and recorded: Broadwind, Inc. (SIC 3360, nonferrous foundries) is a known wind-tower and precision-gearing manufacturer — an OEM/vendor selling into energy markets, including gas-turbine components, not a developer or owner of generation. Quote falls back to the company-name field because the description is designator-only ('EXHIBIT 99.2').",
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "250bd475c84caf93a88d0838f8d3ea3ad4da4922a95c7c194affa7d96672817d",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1120370/000117184326003268/exh_992.htm",
+   "quote": "BROADWIND, INC."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Hyperscale Data",
+   "aliases": [
+    "Hyperscale Data, Inc. (GPUS, GPUS-PD)",
+    "Hyperscale Data, Inc.",
+    "0000896493",
+    "GPUS",
+    "GPUS-PD"
+   ],
+   "developer": "Hyperscale Data, Inc.",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "NV",
+   "county": null,
+   "city": "Las Vegas",
+   "latitude": null,
+   "longitude": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": "data_center",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": true
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "Earnings 8-K (Items 2.02/9.01) press exhibit whose file_description is the bare designator 'EXHIBIT 99.1'; the 'data center campus' match proves the release discusses its campus, with no stage language anywhere in the record. The one exception rule does not fire."
+  },
+  "dates": {
+   "observed_at": "2026-07-29",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": "Outside knowledge decided relevance and technology and is recorded: Hyperscale Data, Inc. (formerly Ault Alliance) owns and operates data-center and crypto-compute facilities through its Sentinum subsidiary, so the filer is in the energy/data-center bucket and the earnings veto (rule 3) does not apply — its EDGAR SIC 3533 (oil-field machinery) is stale, and the company name itself says the business. The technology-bearing phrase 'data center campus' in its own earnings exhibit is first-party, so the phrase table sets technology data_center and data_center_linked true.",
+  "data_quality_flags": [
+   "Location is the filer's principal business address (Las Vegas, NV), a company-HQ proxy — the company's known data-center campus is in Michigan, so this state must not be read as a site.",
+   "SIC 3533 (oil-field machinery) contradicts the filer's actual business; EDGAR SIC is stale.",
+   "file_description is designator-only ('EXHIBIT 99.1'); quote falls back to the raw company-name field."
+  ],
+  "provenance": {
+   "source": "sec.fts",
+   "dataset": "fts_hits",
+   "record_id": "b6cf0f287224b3342e03e4c3c0eacf652e263f8a9f888d0defbfa3ef4d2bbc57",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/896493/000121465926009158/ex99_1.htm",
+   "quote": "Hyperscale Data, Inc. (GPUS, GPUS-PD)"
+  }
+ }
+]

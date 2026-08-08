@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan — more data, better data</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --line:#2a2f3a;
+    --ink:#e8eaf0; --dim:#9aa3b2; --accent:#5eead4; --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    --qty:#60a5fa; --qual:#c084fc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1140px;margin:0 auto;padding:48px 26px 110px}
+  h1{font-size:31px;margin:0 0 6px;letter-spacing:-.022em}
+  .sub{color:var(--dim);margin:0 0 30px;font-size:14px}
+  h2{font-size:20px;margin:52px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.012em}
+  h3{font-size:15px;margin:26px 0 10px;color:var(--accent);font-weight:600}
+  p{margin:0 0 14px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.87em;
+    background:#232733;padding:1px 5px;border-radius:4px;color:#cbd5e1}
+  pre{background:#12151b;border:1px solid var(--line);border-radius:8px;padding:13px 15px;
+    overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .card .n{font-size:25px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+  .card .l{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:13.5px}
+  th{text-align:left;color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.05em;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:bottom}
+  td{padding:8px 9px;border-bottom:1px solid #21242d;vertical-align:top}
+  tr:hover td{background:#1a1e26}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  .ok{background:rgba(74,222,128,.14);color:var(--good)}
+  .warnp{background:rgba(251,191,36,.14);color:var(--warn)}
+  .badp{background:rgba(248,113,113,.14);color:var(--bad)}
+  .qtyp{background:rgba(96,165,250,.15);color:var(--qty)}
+  .qualp{background:rgba(192,132,252,.15);color:var(--qual)}
+  .note{background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+  .note.warn{border-left-color:var(--warn)}
+  .note.bad{border-left-color:var(--bad)}
+  .note.good{border-left-color:var(--good)}
+  .note b{color:#fff}
+  ul{margin:0 0 14px;padding-left:20px} li{margin:5px 0}
+  .scroll{overflow-x:auto}
+  .muted{color:var(--dim)}
+  .mult{font-weight:700;color:var(--good)}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Plan — more data, better data</h1>
+<p class="sub">energy-hackathon · 2026-08-07 · what to do next, ranked by what it actually moves</p>
+
+<div class="cards">
+  <div class="card"><div class="n">0.67%</div><div class="l">of corpus processed</div></div>
+  <div class="card"><div class="n">~2%</div><div class="l">of ERCOT queue held</div></div>
+  <div class="card"><div class="n">69%</div><div class="l">ICP calls from recall</div></div>
+  <div class="card"><div class="n">0</div><div class="l">FERC records</div></div>
+  <div class="card"><div class="n">4</div><div class="l">untested rule paths</div></div>
+</div>
+
+<p>Two different problems that get conflated. <b>Quantity</b> is about how many real-world
+signals reach the pipeline at all. <b>Quality</b> is about whether the ones that arrive can be
+trusted and joined. Right now the honest position is that the extraction machinery is in
+better shape than the data flowing through it — 175 defects found and nearly all fixed, over a
+corpus we have processed <b>0.67%</b> of, drawn from an ERCOT spine holding <b>~2%</b> of the
+real queue.</p>
+
+<div class="note">
+<b>The framing that matters.</b> Every headline number produced so far — base rates, ICP band
+distributions, stage spreads, the data-centre linkages — was measured on <b>128 records</b>.
+That was the right way to develop the prompts, and it is the wrong basis for a claim about the
+market. The first job is not another prompt refinement; it is widening the pipe and then
+re-measuring.
+</div>
+
+<h2>Quantity — ranked by multiplier</h2>
+
+<div class="scroll">
+<table>
+<thead><tr>
+<th>#</th><th>Lever</th><th>From → To</th><th class="num">Effect</th><th>Effort</th><th>Blocked by</th>
+</tr></thead>
+<tbody>
+<tr><td>Q1</td><td><b>Drop the real ERCOT workbooks</b></td><td>41 → ~1,797 large-gen rows</td><td class="num"><span class="mult">44×</span></td><td><span class="pill ok">minutes</span></td><td><span class="pill warnp">you — browser download</span></td></tr>
+<tr><td>Q2</td><td><b>Run extraction over the whole corpus</b></td><td>128 → 19,006 records</td><td class="num"><span class="mult">148×</span></td><td><span class="pill warnp">days + model spend</span></td><td>batching, cost control</td></tr>
+<tr><td>Q3</td><td><b>FERC Form 556</b></td><td>0 → ownership graph</td><td class="num">new capability</td><td><span class="pill ok">already built</span></td><td><span class="pill warnp">you — API key</span></td></tr>
+<tr><td>Q4</td><td><b>Fetch the documents behind index rows</b> (PUCT, Comptroller)</td><td>255-char summaries → full filings</td><td class="num">3 dead fields on the densest source</td><td><span class="pill warnp">medium</span></td><td>PDF parsing</td></tr>
+<tr><td>Q5</td><td><b>Replicate the Infocast harvester</b></td><td>1 → 4+ publishers</td><td class="num">~2–4× speakers</td><td><span class="pill ok">small</span></td><td>per-site parsers</td></tr>
+<tr><td>Q6</td><td><b>Backfill ERCOT history</b></td><td>3 editions → 10 years</td><td class="num">the whole change stream</td><td><span class="pill warnp">medium</span></td><td>follows Q1</td></tr>
+<tr><td>Q7</td><td><b>New source types</b> — earnings calls, OEM/EPC press, county agendas, RRC, RIOO</td><td>0 → FID + data-centre linkage at source</td><td class="num">new capability</td><td><span class="pill badp">large</span></td><td>build</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Why Q1 and Q2 sit above everything else</h3>
+
+<p><b>Q1 is minutes of your time for a 44× change in the Track 1 spine</b>, with zero code
+changes — the parser is proven, the diff engine is proven, and <code>drop/</code> ingestion is
+the architecture's intended path because ERCOT's endpoints are robots-disallowed. Nothing else
+on this page has that ratio.</p>
+
+<p><b>Q2 is the one nobody names.</b> The corpus holds 19,006 parsed records; extraction has
+been run on 128 of them. That is not a criticism of the work so far — sampling was correct for
+building the prompts — but it means every number we have is a sample statistic with n≈10 per
+source. Widening this is mostly engineering: batch the prompts, use the cheap model on the
+structured tiers (the extraction-tier table in the schema already says which), and reserve the
+better model for the four free-text sources.</p>
+
+<div class="note warn">
+<b>Q6 deserves more attention than its position suggests.</b> We hold three ERCOT editions, two
+of them adjacent. The diff engine — which the brief calls "the highest-value feature" — is
+therefore running on almost no history, and the COD-slippage rule that gets two paragraphs of
+prompt has <b>never fired on a single record</b>. Repeated COD slippage is the signal that a
+project is struggling, and it needs years of editions to appear at all. Q1 makes Q6 possible;
+Q6 is what turns a snapshot into a time series.
+</div>
+
+<h2>Quality — ranked by risk retired</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>Lever</th><th>The risk today, measured</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td>L1</td><td><b>Adversarial sampling for untested paths</b></td><td><b>Four rules have never executed</b>: COD slippage, the <code>turbine</code>/<code>battery</code> decoys, the Expired-<i>and</i>-relevant ch312 branch, and the unknown-slug fallback. Each is written, none is verified. A rule that has never run is a guess with good grammar.</td><td><span class="pill ok">small</span></td></tr>
+<tr><td>L2</td><td><b>A company master to replace recall</b></td><td><b>69% of Infocast and 60% of Gastech ICP classifications came from world knowledge, 0% from a bio.</b> A single mis-recalled company flips a record between <code>strong</code> and <code>disqualified</code>. The confidence cap hedges it; it does not fix it.</td><td><span class="pill warnp">medium</span></td></tr>
+<tr><td>L3</td><td><b>Entity normalisation before joining</b></td><td>Honorifics (<code>"Dr. Harald Link"</code> vs a separate salutation field), corporate suffixes, non-breaking spaces, and bare tokens like <code>"Eon"</code> vs <code>E.ON</code>. <b>The same person or company from two publishers currently will not join</b> — the exact failure entity resolution exists to prevent.</td><td><span class="pill ok">small</span></td></tr>
+<tr><td>L4</td><td><b>Golden set + regression harness</b></td><td>Every round so far has been a fresh manual read. <code>validate.py</code> catches shape and grounding; nothing catches a <i>semantic</i> regression — which is exactly how my prompt 02 <code>cod</code> change shipped a cross-stream contradiction that only a subagent's snapshot comparison caught.</td><td><span class="pill warnp">medium</span></td></tr>
+<tr><td>L5</td><td><b>Bio enrichment for bio-less sources</b></td><td><b>98% of Infocast tag sets describe a panel, not a person</b> (<code>topic_tags_basis</code>: 51 sessions / 1 none / 0 bio). Tags are the ranking signal, and on that source they rank the agenda rather than the audience.</td><td><span class="pill warnp">medium</span></td></tr>
+<tr><td>L6</td><td><b>Make "lean" a size test</b></td><td>Pattern Energy and a thirty-person shop pass identically, on a rule whose stated intent is "buys engineering rather than employing it at scale". Right candidates today, wrong reason — it will not survive a corpus containing NextEra-scale developers.</td><td><span class="pill ok">small</span></td></tr>
+<tr><td>L7</td><td><b>Rule for <code>data_quality_flags</code></b></td><td>No prompt defines it, so its contents are invented per-run — one run flagged four things under a self-devised threshold and suppressed a fifth. Currently the largest single variance source in prompt 01.</td><td><span class="pill ok">small</span></td></tr>
+<tr><td>L8</td><td><b>Split <code>aliases</code> from <code>identifiers</code></b></td><td>Registry keys (<code>RN112090626</code>, <code>GHGPSDTX258</code>, <code>plant_id</code>) sit in the same array as name forms, so resolution compares a permit number against a project name. It works only because nothing else emits those strings.</td><td><span class="pill ok">small</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note bad">
+<b>L1 is first for a reason that is easy to rationalise away.</b> Four rules in the shipped
+prompts have never been executed against a single matching record — not because they failed,
+but because the corpus contains no rows that exercise them. They are currently indistinguishable
+from rules that are subtly wrong. The COD-slippage rule is the sharpest case: it is described in
+the prompt as "the most valuable single signal here", and it has produced nothing, ever.
+<br><br>
+The fix is cheap — construct samples that contain the shapes, rather than sampling randomly and
+hoping. Do it before the corpus widens, not after, or the first production run becomes the test.
+</div>
+
+<div class="note warn">
+<b>L2 is the one that decides whether Track 2 is defensible.</b> The ICP band is derived
+mechanically from <code>company_type</code>, and on a bio-less source that field is a memory
+lookup. We added <code>company_type_confidence</code> so an unhedged lookup cannot produce a
+verdict at either extreme — and it immediately moved four records — but that is damage control,
+not a source of truth. A company master (type, size, ownership, lean/not) turns the largest
+guess in the pipeline into a join. It is also the natural consumer of <b>Q3's Form 556 ownership
+graph</b>, which is why the FERC key is worth more than its position in the quantity table
+suggests.
+</div>
+
+<h2>Sequence</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Phase</th><th>Do</th><th>Why this order</th></tr></thead>
+<tbody>
+<tr><td><b>Now</b><br><span class="muted">hours</span></td>
+    <td>Q1 ERCOT drop · Q3 FERC key · L1 adversarial samples · L3 entity normalisation · L6 lean size test · L7 flag rule</td>
+    <td>Q1 and Q3 are yours and cost minutes. L1/L3/L6/L7 are small, and all four are cheaper to do <i>before</i> the corpus widens than after.</td></tr>
+<tr><td><b>Next</b><br><span class="muted">days</span></td>
+    <td>Q2 full-corpus extraction · L4 golden set · Q6 ERCOT backfill · Q5 more conference publishers</td>
+    <td>L4 must land alongside Q2, not after: a 148× volume increase without a semantic regression test means defects arrive faster than anyone can read them.</td></tr>
+<tr><td><b>Then</b><br><span class="muted">weeks</span></td>
+    <td>Q4 document fetch · L2 company master · L5 bio enrichment · L8 identifier split</td>
+    <td>These are the quality ceiling. They only pay off once volume is real, and L2 wants Form 556 in hand.</td></tr>
+<tr><td><b>Later</b></td>
+    <td>Q7 new source types</td>
+    <td>Earnings calls and press releases are the only route to <code>data_center_linked</code> and FID <i>at source</i> rather than by inference. Genuinely valuable, genuinely a build.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>How we would know it worked</h2>
+
+<p>Every one of these is already measurable with the harness in place —
+<code>coverage.py</code>, <code>validate.py</code>, <code>compare.py</code>.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Metric</th><th class="num">Today</th><th class="num">Target</th><th>Measured by</th></tr></thead>
+<tbody>
+<tr><td>Corpus records extracted</td><td class="num">128</td><td class="num">19,000+</td><td><code>validate.py</code></td></tr>
+<tr><td>ERCOT queue coverage</td><td class="num">~2%</td><td class="num">100%</td><td>row count vs report</td></tr>
+<tr><td>Sources supplying coordinates</td><td class="num">5 / 7</td><td class="num">6 / 7</td><td><code>coverage.py</code></td></tr>
+<tr><td>Rules never executed</td><td class="num">4</td><td class="num">0</td><td>targeted samples</td></tr>
+<tr><td>ICP calls resting on unhedged recall</td><td class="num">69%</td><td class="num">&lt;20%</td><td><code>company_type_basis</code></td></tr>
+<tr><td>Topic tags derived from a bio</td><td class="num">0%</td><td class="num">&gt;50%</td><td><code>topic_tags_basis</code></td></tr>
+<tr><td>Ungrounded values</td><td class="num">0</td><td class="num">0</td><td><code>validate.py</code> — hold this</td></tr>
+<tr><td>Semantic regressions caught pre-ship</td><td class="num">0 of 1</td><td class="num">all</td><td>golden set (L4)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="muted">That last row is not rhetorical. One semantic regression has shipped so far —
+the prompt 02 <code>cod</code> change — and it was caught by a subagent comparing snapshots,
+not by any check we own. Until L4 exists, that catch was luck.</p>
+
+<h2>What I would not do</h2>
+
+<ul>
+<li><b>More prompt refinement in isolation.</b> 175 defects logged, nearly all fixed, and the
+last round's marginal finds were mostly enum gaps. The bottleneck has moved to data.</li>
+<li><b>Chase DTECH.</b> There are no public speaker pages — <code>/speakers</code>,
+<code>/agenda</code> and <code>/program</code> all 404, and the sitemap's "team" file is the
+organiser's own staff. Nothing to parse until they publish an agenda.</li>
+<li><b>Retry eLibrary.</b> Tested to exhaustion: every query returns zero, including a
+completely unfiltered one. It is gated, not misconfigured.</li>
+<li><b>Infer <code>behind_the_meter</code>.</b> Co-location tells you a data centre and a
+generator share a county; it says nothing about which side of the meter they sit on. That field
+needs a source, not a heuristic.</li>
+</ul>
+
+<hr>
+<p class="muted">Numbers measured 2026-08-07 from <code>results/</code>, <code>coverage.json</code>
+and the crawler's record store. Effort estimates are mine and are the least reliable thing on
+this page.</p>
+
+</div>
+</body>
+</html>

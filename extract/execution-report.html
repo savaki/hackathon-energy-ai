@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations — executed</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --line:#2a2f3a;
+    --ink:#e8eaf0; --dim:#9aa3b2; --accent:#5eead4; --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 26px 110px}
+  h1{font-size:31px;margin:0 0 6px;letter-spacing:-.022em}
+  .sub{color:var(--dim);margin:0 0 30px;font-size:14px}
+  h2{font-size:20px;margin:52px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.012em}
+  h3{font-size:15px;margin:26px 0 10px;color:var(--accent);font-weight:600}
+  p{margin:0 0 14px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.87em;
+    background:#232733;padding:1px 5px;border-radius:4px;color:#cbd5e1}
+  pre{background:#12151b;border:1px solid var(--line);border-radius:8px;padding:13px 15px;
+    overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:24px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .card .n{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+  .card .n .was{color:var(--dim);font-weight:500;font-size:17px}
+  .card .l{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:13.5px}
+  th{text-align:left;color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.05em;padding:8px 9px;border-bottom:1px solid var(--line)}
+  td{padding:8px 9px;border-bottom:1px solid #21242d;vertical-align:top}
+  tr:hover td{background:#1a1e26}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  .ok{background:rgba(74,222,128,.14);color:var(--good)}
+  .warnp{background:rgba(251,191,36,.14);color:var(--warn)}
+  .badp{background:rgba(248,113,113,.14);color:var(--bad)}
+  .note{background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+  .note.warn{border-left-color:var(--warn)}
+  .note.bad{border-left-color:var(--bad)}
+  .note.good{border-left-color:var(--good)}
+  .note b{color:#fff}
+  ul{margin:0 0 14px;padding-left:20px} li{margin:5px 0}
+  .scroll{overflow-x:auto}
+  .muted{color:var(--dim)}
+  .arrow{color:var(--good);font-weight:700}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Recommendations — executed</h1>
+<p class="sub">energy-hackathon · 2026-08-07 · three shipped, two blocked on you, one withdrawn as wrong</p>
+
+<div class="cards">
+  <div class="card"><div class="n"><span class="was">0</span> → 52</div><div class="l">Infocast speakers</div></div>
+  <div class="card"><div class="n"><span class="was">2</span> → 5</div><div class="l">sources with coords</div></div>
+  <div class="card"><div class="n"><span class="was">0</span> → 50</div><div class="l">data-centre linkages</div></div>
+  <div class="card"><div class="n">217</div><div class="l">counties geocoded</div></div>
+  <div class="card"><div class="n">0</div><div class="l">validator issues</div></div>
+</div>
+
+<div class="scroll">
+<table>
+<thead><tr><th>#</th><th>Recommendation</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Drop the real ERCOT workbooks</td><td><span class="pill warnp">needs you</span> Requires a human download — robots-disallowed for automated access</td></tr>
+<tr><td>2</td><td>Fix the FERC query</td><td><span class="pill badp">I was wrong</span> Not a query bug. Two separate walls, both need you</td></tr>
+<tr><td>3</td><td>Parse DTECH + Infocast speakers</td><td><span class="pill ok">half shipped</span> Infocast: 52 speakers. DTECH: no public speaker pages exist</td></tr>
+<tr><td>4</td><td>Geocode county + city to centroids</td><td><span class="pill ok">shipped</span> 217 counties, coordinates on 5 of 7 sources</td></tr>
+<tr><td>5</td><td>Fetch documents behind index rows</td><td><span class="pill warnp">not attempted</span> Larger than the others; deliberately deferred</td></tr>
+<tr><td>6</td><td>Data-centre inference layer</td><td><span class="pill ok">shipped</span> 50 actionable linkages, 9 at high confidence</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>1. Infocast — 52 speakers we were holding zero of</h2>
+
+<p>The gap analysis said Infocast had "an event record with 0 sessions and 0 speakers".
+The cause turned out to be that the sitemap was walked but the pages were never parsed. Those
+pages carry schema.org <code>EducationEvent</code> JSON-LD with a populated
+<code>performer</code> array — <b>structurally the same shape the crawler already parses for
+Clarion sites</b>, so this was missing wiring rather than a new source type.</p>
+
+<p><code>harvest_infocast.py</code>: <b>35 sessions parsed, 20 with named speakers, 52 distinct
+people, 0 failures.</b> Compliance checked first — <code>infocastinc.com/robots.txt</code>
+disallows only <code>/themes/</code> and <code>/sites/</code>; requests serialised with a delay.</p>
+
+<div class="note good">
+<b>The venue is far better targeted than what we already had.</b> A sample of the harvest:
+<br><br>
+<code>Adam Renz — Director, Project Development — PATTERN ENERGY</code><br>
+<code>David Rogers — Vice President of Development — SOLARIANT CAPITAL</code><br>
+<code>Tuan Pham — President — POWERFIN PARTNERS</code><br>
+<code>John K. Larkey — Senior Director, Strategic Business Development — GERONIMO POWER</code>
+<br><br>
+These are development and project-delivery leaders at <b>lean developers and IPPs</b> — the
+exact profile the ICP test defines, and the profile the Gastech sample returned <b>zero</b> of.
+And the agenda includes <i>"Beyond Batch Zero &amp; SB6: The Future of Large Load Development
+in Texas"</i> with ERCOT's Director of Grid Interconnections on the panel — squarely the
+brief's priority lens.
+</div>
+
+<h3>ICP scoring result — 7 strong, against 0 from the previous sample</h3>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Band</th><th class="num">Gastech/Clarion (10)</th><th class="num">Infocast (52)</th></tr></thead>
+<tbody>
+<tr><td><code>strong</code></td><td class="num">0</td><td class="num"><span class="arrow">7</span></td></tr>
+<tr><td><code>possible</code></td><td class="num">5</td><td class="num">10</td></tr>
+<tr><td><code>weak</code></td><td class="num">1</td><td class="num">7</td></tr>
+<tr><td><code>disqualified</code></td><td class="num">4</td><td class="num">28</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The seven: <b>Adam Renz</b> (Director, Project Development — Pattern Energy),
+<b>Tyler Goodall</b> (Director of Project Development — OCI Energy), <b>Carolyn Comer</b>
+(Director of Permitting &amp; Entitlements — Black Mountain Energy Storage), <b>David Rogers</b>
+(VP of Development — Solariant Capital), <b>Tuan Pham</b> (President — Powerfin Partners),
+<b>Spencer Marr</b> (President — Sangha Renewables), <b>Ivan Terez</b> (CEO — Renascent Energy).</p>
+
+<div class="note bad">
+<b>Read that 7 with a caveat: it is not auditable.</b> Infocast publishes no bios, so
+<b>73% of company classifications came from world knowledge and 0% from a bio — including all
+seven strong records</b>. The band table is <code>disqualified</code>-first, single-valued and
+mechanical, so on a bio-less source a single mis-recalled company flips a record between the two
+extremes with nothing in between.
+<br><br>
+Three separate schema defects fell out of this, all now fixed:
+<br><br>
+<b>1. A large-cap parent demoted the best contact in the file.</b> A <i>"Senior Vice President of
+Engineering"</i> at RWE Clean Energy — the exact title and grade the ICP sentence names — was
+banded <code>possible</code> because RWE was bucketed <code>major</code>. That is a verdict about a
+corporate structure, not about the person. Fixed: a large-cap's dedicated development subsidiary
+is now classified on what the subsidiary does.
+<br><br>
+<b>2. The pure-play c-suite case was unstated.</b> The schema excluded conglomerate Group
+Presidents but said nothing about the CEO of a thirty-person developer, while listing
+<code>c_suite</code> as strong-eligible. <b>Three of the seven strong rested on that reading</b> —
+a reader who mapped pure-play CEOs to <code>general_management</code> returns four. A 43% swing on
+one missing sentence.
+<br><br>
+<b>3. No way to express company-type uncertainty.</b> Added
+<code>company_type_confidence</code>; a <code>low</code> value now caps the band at
+<code>possible</code>, so an unhedged memory lookup can no longer produce a confident verdict at
+either end.
+</div>
+
+<h2>2. Geocoding — coordinates on 5 of 7 sources</h2>
+
+<p>Rather than import an external gazetteer, I derived county centroids <b>from the corpus
+itself</b>: TCEQ and EIA together publish 2,769 coordinate points covering <b>217 of Texas's
+254 counties</b>. Self-contained, and consistent by construction with the sources we join
+against.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Measure</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+<tbody>
+<tr><td>Sources with any coordinate</td><td class="num">2 / 7</td><td class="num"><span class="arrow">5 / 7</span></td></tr>
+<tr><td>Project records with coordinates</td><td class="num">7 / 38</td><td class="num"><span class="arrow">21 / 38</span></td></tr>
+<tr><td>Counties in the gazetteer</td><td class="num">—</td><td class="num">217</td></tr>
+<tr><td>…of which reliable (≥3 points, tight spread)</td><td class="num">—</td><td class="num">143</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Derived coordinates are never passed off as real ones. Each carries
+<code>geo_precision: "county_centroid"</code>, a <code>geo_basis</code> string, and a
+<code>geo_reliable</code> flag. A centroid answers "are these two signals plausibly the same
+project"; it cannot answer "where exactly is this", and conflating the two would be worse than
+having no coordinate.</p>
+
+<div class="note bad">
+<b>My first version had a circularity bug, and finding it produced a better result.</b> I built
+the gazetteer from the corpus and then validated corpus records against it — so a bad point
+becomes the ground truth that hides itself. Franklin County proved it: the corpus holds
+<b>five "Franklin" points, four of which share one wrong coordinate ~200 km south</b> in
+Montgomery County. The bad points outvote the good one 4:1, so the median centroid is wrong and
+every check against it passes.
+<br><br>
+Fixed with leave-one-out, then improved further: the real signal is not "this record disagrees
+with the median" but <b>"this county's own coordinates disagree with each other"</b>. The
+gazetteer now flags contested counties — those whose points form clusters &gt;150 km apart —
+and refuses to call any centroid derived from them reliable.
+</div>
+
+<h2>3. Data-centre inference — the field no source supplies</h2>
+
+<p><code>data_center_linked</code> was 0% across all seven sources. The corpus does contain two
+separable populations: <b>anchors</b> that name a data centre outright, and <b>generation
+projects</b>. Co-location in space and time is evidence of linkage — not proof, and the module
+never claims otherwise.</p>
+
+<p><b>36 anchors found</b> (Crusoe, RagingWire, Digital Realty, Compass, STACK, Equinix,
+NEXUS Data Center Hubbard), <b>253 distinct project–anchor pairs</b>, of which
+<b>50 are actionable</b> — 9 high confidence, 41 medium.</p>
+
+<pre>[high]   1.8 km  RIC Development — Summerhill BESS      <- LONGHORN DATA CENTER (Crusoe), Taylor
+[high]   2.7 km  Gransolar Texas Ten — Payne Battlecreek <- NEXUS DATA CENTER HUBBARD, Hill
+[high]  14.3 km  FGE Goodnight II — Goodnight Wind II    <- PROJECT LLANO / GOODNIGHT DATA CENTER (Crusoe)
+[high]  20.4 km  Hubbard Wind II                        <- NEXUS DATA CENTER HUBBARD, Hill</pre>
+
+<div class="note good">
+<b>Two of these corroborate themselves by name.</b> "Goodnight Wind II" sits 14 km from Crusoe's
+"Goodnight Data Center"; "Hubbard Wind II" sits 20 km from "Nexus Data Center Hubbard". The
+geographic inference and the naming agree independently — which is exactly the cross-source
+confirmation the brief's entity-resolution job is asking for.
+<br><br>
+Also surfaced by accident: a <b>concrete batch plant permitted at a named data centre</b> is a
+construction-underway signal. Not something I would have thought to look for.
+</div>
+
+<div class="note warn">
+<b>Two guards were needed, and both matter.</b>
+<br><br>
+<b>Metadata poisoning.</b> A naive keyword scan over whole payloads matched the
+<code>coverage</code> block, where several datasets carry the literal string
+<code>"excludes_data_centers": false</code>. That returned <b>38 hits from 38 JETI records</b> —
+a 100% false-positive rate that would have poisoned every downstream number. The scan is scoped
+to content fields only.
+<br><br>
+<b>Dense-metro noise.</b> The first run produced 102 linkages in Dallas County, which means
+nothing — a metro county co-locates everything with everything. Distance now beats county
+membership wherever both sides have a point, and same-county-in-a-metro is capped at
+<code>very_low</code>.
+</div>
+
+<p class="muted"><code>behind_the_meter</code> is deliberately <b>not</b> inferred. Co-location
+says a data centre and a generator share a county; it says nothing about which side of the meter
+they sit on. Asserting it would be fabrication, so the field stays null.</p>
+
+<h2>4. Blocked — these need you</h2>
+
+<div class="note bad">
+<b>FERC: I was wrong, and it is worse than I said.</b> I called this "a query-parameter fix, not
+a build". It is neither. Two independent walls:
+<br><br>
+<b>eLibrary returns zero for everything.</b> I tested progressively broader queries down to a
+completely unfiltered <code>allDates: true</code> search with no docket, no dates and no
+categories. Every one returns <code>{"totalHits":0,"success":true}</code>. Browser headers,
+Origin and Referer make no difference. The anonymous endpoint is not filtering — it is gated or
+broken. The crawler's own source comments already documented this on 2026-08-05; I should have
+read that as conclusive rather than assuming a bad parameter.
+<br><br>
+<b>Form 556 — the actual prize — needs an API key.</b> <code>api.data.ferc.gov</code> answers
+<code>{"code":"API_KEY_MISSING"}</code>. That is the source of ownership-with-percentages, the
+missing spine of entity resolution.
+<br><br>
+<b>What you can do:</b> sign up at
+<code>https://data.ferc.gov/developer/gettingstarted/sign-up-form/</code> — a two-minute form.
+The catalog and ownership-graph code is already written and tested.
+</div>
+
+<div class="note warn">
+<b>ERCOT: still the single highest-value action, still needs a human.</b>
+<code>ercot.com/misapp</code> and <code>/misdownload</code> are robots-disallowed, which is why
+the pipeline ingests from <code>drop/</code> by design. Download the monthly GIS workbooks in a
+browser and drop them in <code>crawler/drop/ercot/</code>. No code changes.
+Everything measured in this project so far rests on <b>41 ERCOT projects out of ~1,797</b>.
+</div>
+
+<div class="note warn">
+<b>DTECH: my recommendation was based on a false premise.</b> I said "parse DTECH speaker
+pages". There are none. <code>/speakers</code>, <code>/agenda</code> and <code>/program</code>
+all return 404, and the sitemap's <code>sitemap_team.xml</code> — which I had assumed was
+speakers — is the <b>organiser's own staff</b>, Clarion employees. That is why the crawler
+produced zero. There is nothing to parse until DTECH publishes an agenda.
+</div>
+
+<h2>5. What shipped</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>File</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>harvest_infocast.py</code></td><td>Sitemap → JSON-LD session/speaker harvester, robots-checked and rate-limited</td></tr>
+<tr><td><code>harvested/infocast_speakers.json</code></td><td>52 speakers with title, company and session list</td></tr>
+<tr><td><code>harvested/infocast_sessions.json</code></td><td>35 sessions with times, rooms and performers</td></tr>
+<tr><td><code>geocode.py</code> + <code>tx_county_centroids.json</code></td><td>Corpus-derived gazetteer, contested-county detection, idempotent enrichment</td></tr>
+<tr><td><code>infer_datacenter.py</code></td><td>Anchor/project co-location with distance weighting and metadata guards</td></tr>
+<tr><td><code>harvested/datacenter_inferences.json</code></td><td>253 pairs, each with anchor, distance, gap and confidence</td></tr>
+<tr><td><code>coverage.py</code></td><td>Canonical field fill-rate measurement per source</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>All nine extraction results still validate clean: <b>0 schema issues, 0 ungrounded values</b>
+after enrichment.</p>
+
+<hr>
+<p class="muted">Every number here is measured, not projected. The two blocked items are blocked
+on access, not on engineering — and item 1 remains the one that changes the character of the
+dataset rather than just its size.</p>
+
+</div>
+</body>
+</html>

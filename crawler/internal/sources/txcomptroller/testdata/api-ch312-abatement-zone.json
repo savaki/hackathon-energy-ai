@@ -1,0 +1,60 @@
+{
+ "draw": 1,
+ "recordsTotal": 1233,
+ "recordsFiltered": 1,
+ "data": [
+  {
+   "agmt_type": "zone-abatement",
+   "govt_name": "Kent",
+   "govt_type": "County",
+   "abat_zone_nm": "Kent County DC RZ 2026 Reinvestment Zone",
+   "contact_id": "3975042024",
+   "locl_gov_nm": "Kent CAD",
+   "zone_sta_cd": "Active",
+   "zone_eff_dt": "2026-06-08",
+   "zone_xpir_dt": "2031-06-07",
+   "id": "000019813",
+   "prev_appl_gen_id": ""
+  }
+ ],
+ "success": true,
+ "downloadLink": [
+  "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement-zone.csv",
+  "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement-zone-detail.csv"
+ ],
+ "lastUpdated": "2026-08-05 06:21:13",
+ "altFieldNames": {
+  "id": "",
+  "contact_id": "",
+  "agmt_type": "",
+  "govt_name": "",
+  "govt_type": "",
+  "prev_appl_gen_id": "",
+  "locl_gov_nm": "",
+  "abat_zone_nm": "",
+  "prop_ty_cd": "",
+  "lead_tax_unit_nm": "",
+  "zone_create_dt": "",
+  "zone_eff_dt": "",
+  "zone_xpir_dt": "",
+  "zone_acre_sze_nr": "",
+  "zone_sta_cd": "",
+  "zone_create_by": "",
+  "pub_bldg_proj_ty_cd": "",
+  "rdw_proj_ty_cd": "",
+  "econ_dev_proj_ty_cd": "",
+  "infr_proj_ty_cd": "",
+  "wtr_swr_drg_proj_ty_cd": "",
+  "prk_proj_ty_cd": "",
+  "fcd_rnv_proj_ty_cd": "",
+  "afdb_hous_proj_ty_cd": "",
+  "hist_prsv_proj_ty_cd": "",
+  "tnst_proj_ty_cd": "",
+  "othr_proj_ty_cd": "",
+  "othr_proj_ty_tx": "",
+  "auth_user_nm": "",
+  "auth_titl_nm": "",
+  "submt_dt": "Submission Date",
+  "zone_ty_cd": ""
+ }
+}

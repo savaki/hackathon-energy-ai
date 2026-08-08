@@ -1,0 +1,248 @@
+{
+ "01-ercot-gis-large-gen.json": {
+  "stats": {
+   "records": 6,
+   "relevant": 6,
+   "stages": {
+    "feed": 4,
+    "cod": 1,
+    "construction": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "02-ercot-gis-change.json": {
+  "stats": {
+   "records": 6,
+   "relevant": 6,
+   "stages": {
+    "interconnection_agreement": 2,
+    "feed": 2,
+    "cancelled": 1,
+    "cod": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "03-puct-docket-filing.json": {
+  "stats": {
+   "records": 10,
+   "relevant": 9,
+   "stages": {
+    "interconnection_agreement": 9
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "04-puct-interconnection-agreement.json": {
+  "stats": {
+   "records": 8,
+   "relevant": 8,
+   "stages": {
+    "interconnection_agreement": 8
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "05-tceq-permit-search.json": {
+  "stats": {
+   "records": 8,
+   "relevant": 1,
+   "stages": {
+    "fel1": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "06-txcomptroller-agreements.json": {
+  "stats": {
+   "records": 14,
+   "relevant": 2,
+   "stages": {
+    "unknown": 2
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "07-eia-860m.json": {
+  "stats": {
+   "records": 6,
+   "relevant": 6,
+   "stages": {
+    "fel2_prefeed": 3,
+    "cod": 1,
+    "construction": 1,
+    "fid": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "08-conferences-speaker.json": {
+  "stats": {
+   "records": 10,
+   "relevant": 10,
+   "stages": {},
+   "bands": {
+    "possible": 5,
+    "disqualified": 4,
+    "weak": 1
+   },
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "09-conferences-session.json": {
+  "stats": {
+   "records": 8,
+   "relevant": 8,
+   "stages": {},
+   "bands": {},
+   "heats": {
+    "warm": 4,
+    "cold": 3,
+    "hot": 1
+   }
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "10-conferences-speaker-infocast.json": {
+  "stats": {
+   "records": 52,
+   "relevant": 52,
+   "stages": {},
+   "bands": {
+    "disqualified": 27,
+    "possible": 12,
+    "weak": 8,
+    "strong": 5
+   },
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "11-ercot-mora-resources.json": {
+  "stats": {
+   "records": 8,
+   "relevant": 8,
+   "stages": {
+    "cod": 6,
+    "interconnection_agreement": 1,
+    "construction": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "12-rrc.json": {
+  "stats": {
+   "records": 16,
+   "relevant": 1,
+   "stages": {
+    "unknown": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "13-counties-agenda.json": {
+  "stats": {
+   "records": 10,
+   "relevant": 0,
+   "stages": {},
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "13b-counties-agenda-tagged.json": {
+  "stats": {
+   "records": 1,
+   "relevant": 0,
+   "stages": {},
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "14-municipal-permits.json": {
+  "stats": {
+   "records": 10,
+   "relevant": 0,
+   "stages": {},
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "14b-municipal-permits-tagged.json": {
+  "stats": {
+   "records": 10,
+   "relevant": 2,
+   "stages": {
+    "unknown": 1,
+    "construction": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "15-sec-fts.json": {
+  "stats": {
+   "records": 10,
+   "relevant": 7,
+   "stages": {
+    "unknown": 7
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ },
+ "16-oempress.json": {
+  "stats": {
+   "records": 8,
+   "relevant": 1,
+   "stages": {
+    "fid": 1
+   },
+   "bands": {},
+   "heats": {}
+  },
+  "issues": [],
+  "ungrounded": []
+ }
+}

@@ -1,0 +1,8 @@
+Form556_ID,Submission_ID,Docket_Number,Facility_Name,Sequence,Direct_Owner_Name,Utility,Percent_Equity
+101,9001,QF23-1234-000,Blue Ridge Solar,1,"Blue Ridge Solar Holdings, LLC",No,100
+102,9002,QF24-0555-000,Permian Wind Farm,1,Permian Wind HoldCo LLC,No,60
+102,9002,QF24-0555-000,Permian Wind Farm,2,Lone Star Utility Company,Yes,40
+103,9003,QF25-0777-000,Kent County Peaker,1,Kent Peaker Holdings LLC,No,
+104,9004,QF25-0900-000,Orphan Facility,1,,No,50
+105,9005,QF26-0110-000,Circular One,1,Circular Two LLC,No,100
+106,9006,QF26-0111-000,Circular Two,1,Circular One LLC,No,100

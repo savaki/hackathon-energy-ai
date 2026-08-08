@@ -1,0 +1,283 @@
+[
+ {
+  "record_id": "9ba2baf4e80af3817f8a00a5ab5d52f385615964091bc9954397270683beac0d",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4209/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-28T18:32:21.813Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4209,
+   "event_item_id": 114553,
+   "agenda_sequence": 19,
+   "agenda_number": "D16.",
+   "title": "3503 MEYERS STREET\nCouncil District 7\nWheatley Place Historic District \nCOA-26-000360\nRhonda Dunn  \nRequest \n1. A Certificate of Appropriateness to replace windows (total 23) on all four elevations and to restore window fenestration on front facade.\n2. A Certificate of Appropriateness for the construction of a rear horizontal addition to the main building.\nApplicant Iris Martinez   \nApplication Filed 7/17/2026\nStaff Recommendation\n1. That the request for a Certificate of Appropriateness to replace windows (total 23) on all four elevations and to restore window fenestration on front facade be approved in accordance with drawings and specifications dated 7/17/2026 with the following conditions: that windows on original structure not be enclosed or resized; that replacement windows on front and right (cornerside) elevations be all wood (no cladding); and that remaining windows be aluminum (not cladded) with lite configuration of one-over-one. Implementation of the recommended conditions would allow the proposed work to be consistent with preservation criteria Section 4.3 under Facades and Sections 5.1 and 5.3 under Windows and Doors; the standards in City Code Section 51-4.501(g)(6)(C)(i) for contributing structures; and the Secretary of the Interior\u2019s Standards for Rehabilitation.\n2. That the request for a Certificate of Appropriateness for the construction of a rear horizontal addition to the main building be approved in accordance with drawings and specifications dated 7/17/2026 with the following conditions: that the exterior siding be all wood horizontal lap-siding millwork pattern #117 matching the existing; that the foundation be pier and beam and at the same height as the existing foundation; and that the cornerside roofline be aligned with that of the original main building. Implementation of the recommended conditions would allow the proposed work to be consistent with preservation criteria Sections 9.1 - 9.7 under New Construction and Additions requiring compatibility in massing, materials, color, roof form, and detailing; the standards in City Code Section 51-4.501(g)(6)(C)(i) for contributing structures; and the Secretary of the Interior\u2019s Standards for Rehabilitation.\nTask Force Recommendation\n1. That the request for a Certificate of Appropriateness to replace windows (total 23) on all four elevations and to restore window fenestration on front facade be approved with the following conditions/comments: [include] photos of large windows within the district similar to the windows on front elevation. Also, take close up picture(s) of all windows for replacement.\n2. That the request for a Certificate of Appropriateness for the construction of a rear horizontal addition to the main building be approved with the following condition(s)/comment(s): send catalog picture of siding (should be #117 to match existing).",
+   "matter_id": 25567,
+   "matter_file": "26-2424A",
+   "matter_type": "DISCUSSION ITEMS",
+   "matter_status": "Agenda Ready",
+   "consent": false,
+   "body_name": "Landmark Commission",
+   "meeting_date": "2026-08-03",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-28T18:32:21.813Z"
+  }
+ },
+ {
+  "record_id": "a7ec04ccd03051c2d4939d68b0dfaaf4d936d0054c4f97ac1a213e51f74c6dd1",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4507/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-07T15:34:20.71Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4507,
+   "event_item_id": 113654,
+   "agenda_sequence": 18,
+   "title": "Application of Bharathi Pinninty for (1) a variance to the front yard setback regulations, (2) a variance to the side yard setback regulations, (3)  a variance to the off-street parking regulations, (4) a special exception to the visibility obstruction regulation at the driveway approach, and for (5) a special exception to the visibility obstruction regulation at the driveway approach at 1420 CANADA DRIVE. This property is more fully described as Block 4/7119, Part of Lot 6, and is zoned CR, which requires a front yard setback of 15-feet along Canada Place, requires a side yard setback of 20-feet where adjacent to an R(A) district, requires that a parking space must be located at least 20 feet from the right-of-way line adjacent to a street or alley if the space is located in an enclosed structure and if the space faces upon or can be entered directly from the street or alley, and requires a 20-foot visibility triangle at the driveway approach. The applicant proposes to construct and/or maintain a residential structure and provide a 10-foot front yard setback along Canada Place, which will require (1) a 5-foot variance to the front yard setback regulations along Canada Place, to construct and/or maintain a residential structure and provide a 5-foot side yard setback, which will require (2) a 15-foot variance to the side yard setback regulations, to locate and/or maintain a parking space in an enclosed structure with a setback of 10-feet, which will require (3) a variance of 10-feet to the off-street parking regulations, to construct and/or maintain a residential structure in a required 20-foot visibility obstruction triangle at the most northerly driveway approach along Canada Place, which will require (4) a special exception to the 20-foot visibility obstruction regulation at the most northerly driveway approach along Canada Place, and to construct and/or maintain a residential structure in a required 20-foot visibility obstruction triangle at the most southerly driveway approach along Canada Place, which will require a (5) special exception to the 20-foot visibility obstruction regulation at the most southerly driveway approach along Canada Place.\nLocation: 1420 CANADA DRIVE\nApplicant:  Bharathi Pinninty \nSenior Planner: Bryant Thompson   \nRequest(s): (1) A variance to the front yard setback regulations, (2) a variance to the side yard setback regulations, (3) a variance to the off-street parking regulations, (4) a special exception to the visibility obstruction regulation at the driveway approach, (5) a special exception to the visibility obstruction regulation at the driveway approach \nStaff Recommendation:  (1) Approval, (2) Denial, (3) Approval, (4) Approval, (5) Approval.                           \nBOA-26-000036",
+   "matter_id": 25086,
+   "matter_file": "26-1943A",
+   "matter_type": "INDIVIDUAL CASES",
+   "matter_status": "Draft",
+   "consent": false,
+   "body_name": "Board of Adjustment, Panel B",
+   "meeting_date": "2026-07-15",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-07T15:34:20.71Z"
+  }
+ },
+ {
+  "record_id": "1159a55fe4f5986cbde104f6adc7faef7d499d47c07c9745952746279a4531eb",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4265/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-23T19:56:51.277Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4265,
+   "event_item_id": 114283,
+   "agenda_sequence": 20,
+   "agenda_number": "I.",
+   "title": "Authorize (1) acceptance of supplemental funding in an amount not to exceed $250,000.00 from the U.S. Environmental Protection Agency (EPA) under the FY 2023 Brownfields Revolving Loan Fund (RLF) Cooperative Agreement (Grant No. 4B02F40101, Assistance Listing No. 66.818), execution of the Cooperative Agreement, and execute all terms, conditions, and documents required by the amendment; (2) the establishment of appropriations in an amount not to exceed $250,000.00 in the EPA Brownfields Revolving Loan Fund Grant Fund; (3) the receipt and deposit of funds in an amount not to exceed $250,000.00 in the EPA Brownfields Revolving Loan Fund Grant Fund; and the Chief Financial Officer to receive and deposit the supplemental funds; (4) execution of Brownfields Revolving Fund Loan Agreements and all necessary documents with future subrecipients for loans and subgrants to support the assessment and cleanup of contaminated properties; (5) approval and execution of individual Brownfields Revolving Fund Loan Agreements through Administrative Action in an amount not to exceed $1,000,000.00, with individual loans or subgrants no greater than $1,000,000.00 to be presented to City Council for separate authorization prior to execution and disbursement; (6) procurement, negotiation, and execution of agreements with one or more external qualified firms, selected through a request for proposals or other applicable competitive procurement process, to provide underwriting, loan servicing, portfolio management, and related professional services necessary to administer the Brownfields Revolving Loan Fund Program; (7) disbursement of grant funds, including supplemental funds authorized by this action, in an overall total amount not to exceed $1,250,000.00 and to receive, deposit, and record loan principal and interest repayments; and (8) administration of the Brownfields Revolving Loan Fund Program in accordance with the terms and conditions of the U.S. Environmental Protection Agency (EPA) Brownfields Revolving Loan Fund Cooperative Agreement and all applicable federal, state, and local requirements - Not to exceed $1,250,000.00 - Financing: EPA Brownfields Revolving Loan Fund Grant Fund",
+   "matter_id": 25595,
+   "matter_file": "26-2452A",
+   "matter_type": "BRIEFING ITEMS",
+   "matter_status": "Draft",
+   "consent": false,
+   "body_name": "Parks, Trails, and the Environment Committee",
+   "meeting_date": "2026-08-03",
+   "agenda_file_url": "https://cityofdallas.legistar1.com/cityofdallas/meetings/2026/8/4265_A_Parks%2C_Trails%2C_and_the_Environment_Committee_26-08-03_Briefing_Agenda.pdf",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-23T19:56:51.277Z"
+  }
+ },
+ {
+  "record_id": "5518259c242de7b1b9bf629dbb0d3c156ec411fd2b37acd404fd10d4d4caf48a",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4209/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-28T18:32:21.81Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4209,
+   "event_item_id": 114549,
+   "agenda_sequence": 15,
+   "agenda_number": "D15.",
+   "title": "5714 SWISS AVENUE\nSwiss Avenue Historic District\nCouncil District 14\nCOA-26-000329\nChristina Paress\nRequest\n1. A Certificate of Appropriateness to construct a rear one-story covered porch.\n2. A Certificate of Appropriateness to replace screens on front porch with all wood windows and doors.\nApplicant Leslie Nepveux\nApplication Filed 6/11/2026\nStaff Recommendation\n1. That the request for a Certificate of Appropriateness to construct a rear one-story covered porch be approved with the conditions that the delineation of the new porch addition is not flush with the main structure wall so that the overhang does not protrude past existing main structure corner and that the replacement siding be wood and submitted to staff for approval.  Implementation of the proposed condition would allow the work to be consistent with preservation criteria Sec. 51P-63.116(1)(B); meet City Code Section 4.501(g)(6)(C)(i) for contributing properties, and the Secretary of the Interior\u2019s Standards for Rehabilitation (Neighborhood/District).\n2. That the request for a Certificate of Appropriateness to replace screens on front porch with all wood windows and door be denied without prejudice with the finding of fact that per preservation criteria Sec. 51P-63.116(1)(K)(ii) a front entrance or porch may not be enclosed with any material, including iron bars, glass, or mesh screening. The proposed work is therefore not consistent with preservation criteria Sec. 51P-63.116(1)(K)(ii); does not meet City Code Section 4.501(g)(6)(C)(i) for contributing properties, and the Secretary of the Interior\u2019s Standards for Rehabilitation (Neighborhood/District).\nTask Force Recommendation\n1. That the request to construct a rear one-story covered porch be approved with the condition that the roof overhang be compatible with the style and scale of the main structure.\n2. That the request to replace screens on front porch with all wood windows and door be approved.",
+   "matter_id": 25540,
+   "matter_file": "26-2397A",
+   "matter_type": "DISCUSSION ITEMS",
+   "matter_status": "Agenda Ready",
+   "consent": false,
+   "body_name": "Landmark Commission",
+   "meeting_date": "2026-08-03",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-28T18:32:21.81Z"
+  }
+ },
+ {
+  "record_id": "3d34297e45e35b0e46f3ca34c9066160166cadad6ec1a033476efbd4c9109070",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4495/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-06T17:55:33.4Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4495,
+   "event_item_id": 113613,
+   "agenda_sequence": 12,
+   "title": "Application of Scott Clements for (1) a special exception to the fence height regulations, for (2) a special exception to the fence opacity regulations, and for (3) a special exception to the 20-foot visibility obstruction regulation at the driveway approach at 6632 CHURCHILL WAY. This property is more fully described as Block 2/7459, Lot 3, and is zoned R-16(A), which limits the height of a fence in the front yard to 4-feet, requires a fence panel with a surface area that is less than 50 percent open may not be located less than five feet from the front lot line, and requires a 20-foot visibility triangle at the driveway approach. The applicant proposes to construct and/or maintain an 8-foot-high fence in a required front-yard, which will require (1) a 4-foot special exception to the fence height regulations, to construct and/or maintain a fence in a required front-yard with a fence panel having less than 50 percent open surface area located less than 5 feet from the front lot line, which will require (2) a special exception to the fence opacity regulations, and to construct and/or maintain a single-family residential fence structure in a required 20-foot visibility obstruction triangle at the driveway approach along Churchill Way, which will require (3) a special exception to the 20-foot visibility obstruction regulation at the driveway approach.\nLocation: 6632 CHURCHILL WAY\nApplicant:  Scott Clements \nSenior Planner: Bryant Thompson  \nRequest(s): (1) a special exception to the fence height regulations, (2) a special exception to the fence opacity regulations, (3) a special exception to the 20-foot visibility obstruction regulation at the driveway approach.\nStaff Recommendation:  No staff recommendation.                            \nBOA-26-000026",
+   "matter_id": 25277,
+   "matter_file": "26-2134A",
+   "matter_type": "UNCONTESTED CASE(S)",
+   "matter_status": "Draft",
+   "consent": false,
+   "body_name": "Board of Adjustment, Panel A",
+   "meeting_date": "2026-07-14",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-06T17:55:33.4Z"
+  }
+ },
+ {
+  "record_id": "e78138d61b0c8eedcc57d7408c20c880db7b83dcbfef7586c49261e4992df9a7",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4740/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-28T19:48:06.663Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4740,
+   "event_item_id": 114284,
+   "agenda_sequence": 2,
+   "title": "Call to Order",
+   "consent": false,
+   "body_name": "Committee on Finance",
+   "meeting_date": "2026-08-03",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-28T19:48:06.663Z"
+  }
+ },
+ {
+  "record_id": "a757403303f8035258472246a9ddd4df7dd64a4cb1905e93dc123ddc9dc82414",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4265/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-28T15:20:33.73Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4265,
+   "event_item_id": 114240,
+   "agenda_sequence": 8,
+   "agenda_number": "B.",
+   "title": "Advertising Signage Revenue Opportunity [Ryan O\u2019Connor, Senior Deputy Director, Dallas Park and Recreation]",
+   "matter_id": 25585,
+   "matter_file": "26-2442A",
+   "matter_type": "BRIEFING ITEMS",
+   "matter_status": "Draft",
+   "consent": false,
+   "body_name": "Parks, Trails, and the Environment Committee",
+   "meeting_date": "2026-08-03",
+   "agenda_file_url": "https://cityofdallas.legistar1.com/cityofdallas/meetings/2026/8/4265_A_Parks%2C_Trails%2C_and_the_Environment_Committee_26-08-03_Briefing_Agenda.pdf",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-28T15:20:33.73Z"
+  }
+ },
+ {
+  "record_id": "701d114f98c5fe0fb064a6f91df43f9fdb5d21e7979f8c11ffccef2ffa325ab9",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4472/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-29T19:58:33.107Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4472,
+   "event_item_id": 114664,
+   "agenda_sequence": 10,
+   "agenda_number": "2.",
+   "title": "An application for (1) Subdistrict 1, Subarea B on property zoned SD-D South Dallas Duplex Subdistrict; and (2) an amendment to and expansion of Specific Use Permit No. 2530 for a commercial parking lot or garage use on property zoned Subarea B, Subdistrict 1 Planned Development District No. 595, the South Dallas/Fair Park Special Purpose District, between S.M. Wright Frwy, Pennsylvania Avenue and Peabody Avenue, and I-45 Fwy.\nStaff Recommendation:  Approval of 1) Subdistrict 1, Subarea B on property zoned SD-D South Dallas Duplex Subdistrict within PD 595; 2) an amendment to and expansion of Specific Use Permit No. 2530 for a five-year period, subject to a site plan and conditions.\nApplicant:  Rob Baldwin / Baldwin Associates, LLC  \nPlanner:  Mona Hashemi  \nCouncil District:  7                                                             \nZ-26-000108",
+   "matter_id": 25660,
+   "matter_file": "26-2517A",
+   "matter_type": "ZONING CASES - CONSENT",
+   "matter_status": "Agenda Ready",
+   "consent": false,
+   "body_name": "City Plan Commission",
+   "meeting_date": "2026-08-06",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-29T19:58:33.107Z"
+  }
+ },
+ {
+  "record_id": "02e6ba3bc1e572d9ce4cf8f68292942e25f79f8c18f0ab19ceca003bb97f412d",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4507/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-01T15:29:27.673Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4507,
+   "event_item_id": 113642,
+   "agenda_sequence": 4,
+   "agenda_number": "IV.",
+   "title": "Public Testimony",
+   "consent": false,
+   "body_name": "Board of Adjustment, Panel B",
+   "meeting_date": "2026-07-15",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-01T15:29:27.673Z"
+  }
+ },
+ {
+  "record_id": "da4ac798c18d71f03c024356acce58d7b30b2160a16964b29205ef1aa6d584aa",
+  "source": "counties",
+  "dataset": "agenda_item",
+  "source_url": "https://webapi.legistar.com/v1/cityofdallas/Events/4471/EventItems?%24orderby=EventItemId&%24top=1000&AgendaNote=1&MinutesNote=1",
+  "observed_at": "2026-07-16T14:06:29.49Z",
+  "payload": {
+   "client": "cityofdallas",
+   "event_id": 4471,
+   "event_item_id": 113874,
+   "agenda_sequence": 38,
+   "agenda_number": "26.",
+   "title": "An application to create 34 residential lots ranging in size from 7,500 square feet to 16,600 square feet and 3 common areas, and to dedicate a right-of-way from a 9.224-acre tract of land in City Block 7535 on property located between Bonnie View Road and Dalview Avenue, north of Arrow Road.\r\nApplicant/Owner:  Southwest Region Conference Association of Seventh Day Adventists\r\nSurveyor:  Strand\r\nApplication Filed:  June 25, 2026\r\nZoning:  R-7.5(A)\r\nStaff Recommendation:  Approval, subject to compliance with the conditions listed in the docket.\r\nPlanner: Sharmila Shrestha\r\nCouncil District:  4\r\nPLAT-26-000170",
+   "matter_id": 25499,
+   "matter_file": "26-2356A",
+   "matter_type": "SUBDIVISION DOCKET",
+   "matter_status": "Agenda Ready",
+   "consent": false,
+   "body_name": "City Plan Commission",
+   "meeting_date": "2026-07-23",
+   "energy_signals": {
+    "derived": true,
+    "rule_set": "county-energy-v1",
+    "signals": [],
+    "terms": []
+   },
+   "last_modified_at": "2026-07-16T14:06:29.49Z"
+  }
+ }
+]

@@ -1,0 +1,1358 @@
+[
+ {
+  "record_id": "a46fe23af0c0e66fb04e2a2fef4fbb8955870336e5add30374af5bdece0389e7",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Nate Miller",
+   "name": "Nate Miller",
+   "job_title": "Senior Director",
+   "company": "E3",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/uUM9yuxvTQWdl5i3Hdmf",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 2,
+   "sessions": [
+    {
+     "title": "Keynote Presentation: Topic to be Announced",
+     "starts_at": "2026-08-19T09:15:00Z"
+    },
+    {
+     "title": "Panel Discussion: Renewables & Storage to Meet RA: Separating Politics from the Policies",
+     "starts_at": "2026-08-18T09:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "d4c37c7f59b20e6e0a9e37b71fff0c94d355f482e82833294d82f9d58b22169b",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Rob Farrell",
+   "name": "Rob Farrell",
+   "job_title": "Director R&D and Engineering",
+   "company": "NOARK Electric USA",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/CgAB7D2lT3CkV8JrWXBn",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Networking Reception Welcome Remarks",
+     "starts_at": "2026-08-19T17:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "4e68b3cdbc9af09755e0fbae8ab727096eb55437e8bbd6076a097fd47dcd1eab",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Ivan E. Terez, Ph.D.",
+   "name": "Ivan E. Terez, Ph.D.",
+   "job_title": "Chief Executive Officer",
+   "company": "Renascent Energy",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/aDdTzn6WSga6Qfse5lue",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Building the Other Technologies: The Markets & Investment Needs of Nuclear, Geothermal, RNG, Hydrogen & Derivatives",
+     "starts_at": "2026-08-20T11:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "8786b942f187c3cdd73bd2a5913b0ae03dc67f6900971f41426875deab5bdce5",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Raul Villa",
+   "name": "Raul Villa",
+   "job_title": "Vice President",
+   "company": "EXPEDITION INFRASTRUCTURE PARTNERS (\"XIP\")",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/4YlthZbJTGu8XZSaRTYu",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Building the Other Technologies: The Markets & Investment Needs of Nuclear, Geothermal, RNG, Hydrogen & Derivatives",
+     "starts_at": "2026-08-20T11:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "7081ad04a1a5c805c639aa2d544cf18237474bd35e0fbc6b7c0eef354bb63599",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Clay Williams",
+   "name": "Clay Williams",
+   "job_title": "Senior Director, Industrial Customers",
+   "company": "X-Energy",
+   "bio": "",
+   "avatar_url": "/includes/images/ico_person.png",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Building the Other Technologies: The Markets & Investment Needs of Nuclear, Geothermal, RNG, Hydrogen & Derivatives",
+     "starts_at": "2026-08-20T11:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "a2fdb398abb9b2bd844869096f82a654798a56adc23d935d6353a87e824d664c",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Juan Meza",
+   "name": "Juan Meza",
+   "job_title": "Engineering Manager",
+   "company": "ATMA ENERGY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/hxfRQtu0SieFSGMn9cGh",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: DERs & VPPs: Policies, Progress & Positioning",
+     "starts_at": "2026-08-18T16:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "d34d17ccad41ea71d25360623c28ec4c2faa4d7f31be32866581f235a9b16802",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Tuan Pham",
+   "name": "Tuan Pham",
+   "job_title": "President",
+   "company": "POWERFIN PARTNERS",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/FqaYC9gSq2RGDHmJPflA",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: DERs & VPPs: Policies, Progress & Positioning",
+     "starts_at": "2026-08-18T16:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "94c83b9abe77e6d14bcce9f1bd09ba6ea7e869d9c6b9ba02a7fc008a61c95b40",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Tori Villarreal",
+   "name": "Tori Villarreal",
+   "job_title": "Head of Public Policy & Government Affairs",
+   "company": "Base Power",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/12b8qQmKTyRFwNLkeS5Q",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: DERs & VPPs: Policies, Progress & Positioning",
+     "starts_at": "2026-08-18T16:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "2fc208b0c8082e3458a6cc7674d84d026d8073d9e646d5543072a7a1b524b8e4",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "John K. Larkey",
+   "name": "John K. Larkey",
+   "job_title": "Senior Director, Strategic Business Development",
+   "company": "GERONIMO POWER",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/euraWnsmRbW8myjNB4BB",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Developer Perspectives on Utility-Scale Solar & Wind Projects in TX",
+     "starts_at": "2026-08-19T13:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "8ea0a17d3337d7a30dae79a089cb32c65054302ac0a18b7ac28da734b335715c",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Adam Renz",
+   "name": "Adam Renz",
+   "job_title": "Director, Project Development",
+   "company": "PATTERN ENERGY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/F1aERL3RkuLH5NcJQEJQ",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Developer Perspectives on Utility-Scale Solar & Wind Projects in TX",
+     "starts_at": "2026-08-19T13:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "708a63d4f89a29eeabce349c1215a2957a8c5117c837500abaa2d44bec365e3b",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "David Rogers",
+   "name": "David Rogers",
+   "job_title": "Vice President of Development",
+   "company": "SOLARIANT CAPITAL ",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/pyqxCTSQoCxK4odvaBc1",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Developer Perspectives on Utility-Scale Solar & Wind Projects in TX",
+     "starts_at": "2026-08-19T13:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "280d35b4d5b324ddc74d13199f6ddf16671d6a8c6797b95a4d3dd12582d9111b",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Matthew Boms",
+   "name": "Matthew Boms",
+   "job_title": "Executive Director",
+   "company": "Texas Advanced Energy Business Alliance (TAEBA)",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/3EZiBB7ySVOXSrgYCaYY",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Executing Projects Under Current State & Federal Policy",
+     "starts_at": "2026-08-19T09:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "a5ba9342173221708d396e36921b1d3523c8c56b563ee479497fd330f5ffd3d0",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Casey Kelley",
+   "name": "Casey Kelley",
+   "job_title": "Vice President State Government Affairs - South",
+   "company": "CONSTELLATION",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/7rtedeLVSRSewnrNyKwP",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Executing Projects Under Current State & Federal Policy",
+     "starts_at": "2026-08-19T09:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "f647caebcc238c31c8467b10984eb9600af950ad8272393cf20a717b15e38cf7",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Resmi Surendran",
+   "name": "Resmi Surendran",
+   "job_title": "Head of Regulatory Affairs",
+   "company": "SHELL ENERGY NORTH AMERICA",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/tDl4DHkpSJycHkBKmFPa",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Executing Projects Under Current State & Federal Policy",
+     "starts_at": "2026-08-19T09:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "8e14c7a4f759a7bfa06d93263ea70297da09f5e4b47f3c3c9b30e0caee5986f2",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Martin Anderson",
+   "name": "Martin Anderson",
+   "job_title": "Head of Research, USA",
+   "company": "Aurora",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/E7qOq84Tju9iKx2N2OiH",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: FEOC, Tariffs & LoneStar Protection Act: Procurement Woes & Ways Forward",
+     "starts_at": "2026-08-18T11:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "10c4895600a4f0825f0897bef8756d659a820695fc4b8c984f8dc8c548c08977",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Mariana Fulan de Souza",
+   "name": "Mariana Fulan de Souza",
+   "job_title": "Head of Renewable Energy Origination",
+   "company": "SERENA\u202f",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/AsRfGweGTAy8heuaWOQN",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: FEOC, Tariffs & LoneStar Protection Act: Procurement Woes & Ways Forward",
+     "starts_at": "2026-08-18T11:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "10e31212518be16c58d00bbdb553ea8187c093533515f3660e8e0552c36c7b6d",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Daniel Varnell",
+   "name": "Daniel Varnell",
+   "job_title": "Procurement Senior Specialist",
+   "company": "EDP",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/S6T1AwuAQGePXYnTtfBV",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: FEOC, Tariffs & LoneStar Protection Act: Procurement Woes & Ways Forward",
+     "starts_at": "2026-08-18T11:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "69ac32fa5597e228bd79e227b54b6382ea8ed85f087808082da512909b5e6806",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Jonathan M. Gross",
+   "name": "Jonathan M. Gross",
+   "job_title": "Director, Renewable Energy",
+   "company": "MONARCH PRIVATE CAPITAL",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/DEGCBk1fReKyv5h1Tmf4",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+     "starts_at": "2026-08-19T11:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "68c26ff8be37196b7c115fc3b3e275415bd47cf3405f8621e4844577c01ca6d4",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "David Haug",
+   "name": "David Haug",
+   "job_title": "Chief Executive Officer",
+   "company": "BILDMORE",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/MGk2UPFwSwCFQo80quhh",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+     "starts_at": "2026-08-19T11:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "d65e48d2350252d2f27c39015868774774337f4db7d3f7726fba5da6fc80b4d9",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Joe Ritter",
+   "name": "Joe Ritter",
+   "job_title": "Chief Development Officer & Principal",
+   "company": "SEMINOLE FINANCIAL SERVICES",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/OILBKmACTwSxKG3YJIyA",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+     "starts_at": "2026-08-19T11:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "4e932914c8941b24db22512e9fea166fe9aa39031e8be8577b362b78408f573b",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Jacob Sandry",
+   "name": "Jacob Sandry",
+   "job_title": "Chief Executive Officer",
+   "company": "Euclid Power",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/SzQAUL1cTfKlDBGfDazk",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+     "starts_at": "2026-08-19T11:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "dc1f524b40f21464cfac0eb753d486c4b31ccf652a7a9968aa9193b192bcdff6",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Robert Sternthal",
+   "name": "Robert Sternthal",
+   "job_title": "Managing Partner",
+   "company": "EXPEDITION INFRASTRUCTURE PARTNERS (\"XIP\")",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/kznRqKzqSsql52DRqAbq",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Investing In & Financing Clean Energy in the Post-OB3 Landscape",
+     "starts_at": "2026-08-19T11:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "9c8066a9575dfac7bfca317d31cae66358c0394a5a15925a9d9fe5b28847df8c",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Mark Henry",
+   "name": "Mark Henry",
+   "job_title": "Chief Engineer & Director of Reliability Outreach",
+   "company": "Texas Reliability Entity, Inc. (Texas RE)",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/Y4mPUu6fSMmqLQl9F17M",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Beyond Batch Zero & SB6: The Future of Large Load Development in Texas",
+     "starts_at": "2026-08-18T10:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "b24b10017b5c268c8c56d98c5b505e5f6c7082e6311a70d85365737b07af9384",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Evan Neel",
+   "name": "Evan Neel",
+   "job_title": "Sr. Director, Regulatory & Power Services",
+   "company": "LANCIUM",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/kRAnzBxvQMaDK6myQYVX",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Beyond Batch Zero & SB6: The Future of Large Load Development in Texas",
+     "starts_at": "2026-08-18T10:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "63d47dff211ee57831930897739844bf789357950db402b644fd26adb64f4e91",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Agee Springer",
+   "name": "Agee Springer",
+   "job_title": "Director of Grid Interconnections",
+   "company": "ERCOT",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/GxTRsbzSaaLZFtE3gCWg",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Beyond Batch Zero & SB6: The Future of Large Load Development in Texas",
+     "starts_at": "2026-08-18T10:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "f849dba140a7dfee620e97d6e3cebbe53af02df266afe40a7b21a5513f459f1f",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Carolyn Comer",
+   "name": "Carolyn Comer",
+   "job_title": "Director of Permitting and Entitlements",
+   "company": "Black Mountain Energy Storage",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/eyyIBWYsSEKCkVKjMJJz",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Moving through Permitting & Interconnection Issues",
+     "starts_at": "2026-08-19T17:05:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "dcbb076055daa03624301bc45ce040756aec31d2fec7e7069eaa084cdb8be0b2",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Amanda Hargrave",
+   "name": "Amanda Hargrave",
+   "job_title": "Senior Project Manager - Renewables",
+   "company": "TETRA TECH",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/vNO1QAcyTLOIQL0WvpVz",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Moving through Permitting & Interconnection Issues",
+     "starts_at": "2026-08-19T17:05:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "af9c891cef5a44a67f1344b55f7d2c4cd4d551650e877f5f84d4f4bcd4bc3e03",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Barrett Thomas",
+   "name": "Barrett Thomas",
+   "job_title": "Development Manager",
+   "company": "APEX CLEAN ENERGY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/7IvIywWrThS2x7OQnYN9",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Moving through Permitting & Interconnection Issues",
+     "starts_at": "2026-08-19T17:05:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "41355bfcfec84c4d2b47e30e60d74718e91e0cedc25e76809048e5b394c486ed",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Daniel Giese",
+   "name": "Daniel Giese",
+   "job_title": "Director, State Affairs, Texas",
+   "company": "SEIA",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/yOsAKK6OS1SWmuv7OZMi",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Renewables & Storage to Meet RA: Separating Politics from the Policies",
+     "starts_at": "2026-08-18T09:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "c9009929b4f07d4fe3fec5c4899cca28dbcbd95db1b2513187137ae6a386acbd",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Caitlin Smith",
+   "name": "Caitlin Smith",
+   "job_title": "Senior Vice President, Federal & Regulatory Affairs",
+   "company": "JUPITER POWER ",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/PBdxgP1UQHyQ5AHa0CQN",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Renewables & Storage to Meet RA: Separating Politics from the Policies",
+     "starts_at": "2026-08-18T09:15:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "c379995399d2129740039da947bd969ec9a0b4b87e971d919b1dcace35788677",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Campbell Faulkner",
+   "name": "Campbell Faulkner",
+   "job_title": "Senior Vice President",
+   "company": "OTC GLOBAL HOLDINGS",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/9IeS6c0TcWUsiguzxEae",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: RTC+B: Moving Forward in the New Market Design Landscape",
+     "starts_at": "2026-08-18T13:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "c396bb90c65f987dd1bf542fa2a5afdcb491e4a60a5f0fed7f8eead609cc06df",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Brandt Vermillion",
+   "name": "Brandt Vermillion",
+   "job_title": "Head of Market, ERCOT",
+   "company": "Modo Energy",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/IUfGOaTCuKv9sEjqbJyQ",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: RTC+B: Moving Forward in the New Market Design Landscape",
+     "starts_at": "2026-08-18T13:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "e860c09a042acd76268556ddbd3d031daddcb1c81dd76fefa32cac816120c045",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Tyler Goodall",
+   "name": "Tyler Goodall",
+   "job_title": "Director of Project Development",
+   "company": "OCI ENERGY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/bHkeVi7PQOuSYMkGDl1e",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+     "starts_at": "2026-08-19T15:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "e3ad56340a522514e2e24d3f9ca64697a50da95af004be5d404d14f0e7e47125",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Andrea Hu-Bianco",
+   "name": "Andrea Hu-Bianco",
+   "job_title": "Senior Vice President of Engineering",
+   "company": "RWE CLEAN ENERGY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/9mbAgm79RIaSvd43GbiJ",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+     "starts_at": "2026-08-19T15:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "85db4f3d30bed564e1d8008f222b5dd76ab99ceb0b1a6154070d2bc4a4cd485d",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Casey Keller",
+   "name": "Casey Keller",
+   "job_title": "Managing Partner - Asset Optimization, Development, and Structured Origination",
+   "company": "CAERUS COMMODITIES",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/bhbsm1vsS4uvy251deUa",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+     "starts_at": "2026-08-19T15:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "159595dc2fa8028de1365471733cf5456b4f6218d906c5f294f863cb679ac6d7",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Cedric Tiu",
+   "name": "Cedric Tiu",
+   "job_title": "Executive Vice President & Head of Investments",
+   "company": "BILDMORE",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/UI2upddARSGNFruNgN94",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Storage Financing, Market Realities & Opportunities",
+     "starts_at": "2026-08-19T15:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "57c7c7dea9cd34d5252348bd0a7b42bff0aafeb9516649999c3ab5194ac0c620",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Ruby Nahan",
+   "name": "Ruby Nahan",
+   "job_title": "Researcher",
+   "company": "NATIONAL LABORATORY OF THE ROCKIES",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/kkA63r33Q5WWFCbWBMuR",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+     "starts_at": "2026-08-20T10:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "3bb0c8aea48ed5d2dad9c6891c788013756ed9f6d7b82d28435471cf0cc532fe",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Valerie Paxton",
+   "name": "Valerie Paxton",
+   "job_title": "Solar Program Manager",
+   "company": "AUSTIN ENERGY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/ioC1p7QJQRufuz4qm5zO",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+     "starts_at": "2026-08-20T10:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "ccba66eba76f6c238772ce7490e28f7f02eeab2a79d749cedbecb50abb07e0da",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Dub Taylor",
+   "name": "Dub Taylor",
+   "job_title": "Chief Executive Officer",
+   "company": "TEXAS PACE AUTHORITY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/tvXSWXshTleLvNOkqYv8",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+     "starts_at": "2026-08-20T10:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "ca3f7a63fa455fe8e07c57627fd05409b31199213ba4800d096e03987693491d",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Margo Weisz",
+   "name": "Margo Weisz",
+   "job_title": "Executive Director",
+   "company": "Texas Energy Poverty Research Institute",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/sLaw8Ii2SVvOZFj9hdUg",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The Future of Smaller Scale Clean Energy: Resi, Community & Other Distributed Projects",
+     "starts_at": "2026-08-20T10:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "0bedc3ebfb47e443d6b1cda9094ff79b42a2a14609cb3177932d38ae3caf936f",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Jordyn Kreucher",
+   "name": "Jordyn Kreucher",
+   "job_title": "Energy Procurement Lead",
+   "company": "GENERAL MOTORS",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/hA3s3mjPQga6yC1UnVdD",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+     "starts_at": "2026-08-20T09:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "6f9480f96ba7d1bed2f24a5562b515b09e550de06dae80b482871f66802b0d3a",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Doug Lewin",
+   "name": "Doug Lewin",
+   "job_title": "Energy Market Development Texas Lead",
+   "company": "GOOGLE",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/vjyhgEI3SACKmSn98C0Q",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+     "starts_at": "2026-08-20T09:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "3eff9764398415934c1964d9096343631aaba2c403bff4e0b3136b5a3b422621",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Spencer Marr",
+   "name": "Spencer Marr",
+   "job_title": "President",
+   "company": "Sangha Renewables",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/6sUVLzRmR76Tc3EjCOFt",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+     "starts_at": "2026-08-20T09:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "13be3ebf032e389f6dea4d7a4902c68a2349f33b3775519adff36d7489281a0e",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "David Pressman",
+   "name": "David Pressman",
+   "job_title": "Vice President Commercial Structuring",
+   "company": "SCOUT CLEAN ENERGY",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/Vei2fFGYRXSLlvGSoats",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: The State of Offtake: Negotiations & Expectations Today",
+     "starts_at": "2026-08-20T09:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "5aa6893b4f7c8a16606aa425dfe07f746167e6972819215266fda9122767f5c1",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Alex Shattuck",
+   "name": "Alex Shattuck",
+   "job_title": "Director, Grid Transformation",
+   "company": "ENERGY SYSTEMS INTEGRATION GROUP (ESIG)\u00a0",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/3CJduLmYRZmT0UqhcC6B",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Transmission is Everything: Expanding & Upgrading for Future Load Growth",
+     "starts_at": "2026-08-18T15:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "b5dd585defa0387321752194efe5e5f128f571d3f1d8d9e614cde832a5a3ab65",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Brad Schwarz",
+   "name": "Brad Schwarz",
+   "job_title": "Director of System Planning",
+   "company": "Hunt Utility Services",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/oWsxyH8sQmaDCsJrvWIg",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Transmission is Everything: Expanding & Upgrading for Future Load Growth",
+     "starts_at": "2026-08-18T15:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "2d5c54118de98987574efb6fff86fbdd8513736fb40220d450ccca645c8f2b22",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Aaron Stoll",
+   "name": "Aaron Stoll",
+   "job_title": "Manager, Transmission",
+   "company": "GRID UNITED",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/NqFVeGORS2g1xzNC0bP8",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Panel Discussion: Transmission is Everything: Expanding & Upgrading for Future Load Growth",
+     "starts_at": "2026-08-18T15:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "ac9d39227989135f404067dfd94ada94058f6fe4219399da85a2c6765c795ba3",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Michael Huisenga",
+   "name": "Michael Huisenga",
+   "job_title": "Senior Managing Director of Bid Optimization",
+   "company": "ASCEND ANALYTICS",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/rrA9pWsvQF2wcyDKv0Cc",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Presentation: Smarter Bidding Isn\u2019t Enough: Revenue Stacking Beyond the DA & RT Market",
+     "starts_at": "2026-08-19T16:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "10cbe413d2bfe2b59d802f2b63651e3ecf2d5b5a5b9b9dc6e57d5c64d3ed02b2",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Rishi Diwan",
+   "name": "Rishi Diwan",
+   "job_title": "Business Development Director, Consulting - North America",
+   "company": "Customized Energy Solutions",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/NWTyWeyQOyXHx6f0ZANr",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Presentation: Stop Guessing, Start Knowing: Understand How CoMETS Platform Analysis Creates Smarter Energy Storage/RE Project Decisions",
+     "starts_at": "2026-08-19T14:30:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "80fa2f89cfeca0925cedfd0a4b8fcbde814079ae02f1c85f7d1a56833ec84225",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Amy Barthelemy",
+   "name": "Amy Barthelemy",
+   "job_title": "Founder",
+   "company": "Govparti",
+   "bio": "",
+   "avatar_url": "/includes/images/ico_person.png",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Presentation: The Missing Load Details That Affect Grid-Edge Flexibility: A West Texas Case Study",
+     "starts_at": "2026-08-18T14:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "4bf63cee9c24551a84802925b3f6526008af5d370f0a36e91cebcdb2336dd0e3",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Marina Garcia",
+   "name": "Marina Garcia",
+   "job_title": "Energy Efficiency & Partnerships Officer",
+   "company": "Clean Energy Fund of Texas",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/Vw2VshmqTAqCm3PBtZqB",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Presentation: The Missing Infrastructure Behind Small-Scale Clean Energy: What It Takes to Move from Policy and Capital to Completed Projects",
+     "starts_at": "2026-08-20T09:45:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "acad9790a85c19f036110446efe2885fe7e41a74cc4ee31b2338225a4d357322",
+  "source": "conferences",
+  "dataset": "speaker",
+  "source_url": "https://www.infocastinc.com/texas-clean-energy-2026",
+  "observed_at": "2026-08-07",
+  "payload": {
+   "publisher": "infocast",
+   "event_slug": "texas-clean-energy-2026",
+   "speaker_id": "Shahara Wright",
+   "name": "Shahara Wright",
+   "job_title": "SVP, Chief Operating Officer, & General Counsel",
+   "company": "Clean Energy Fund of Texas",
+   "bio": "",
+   "avatar_url": "https://cdn.filestackcontent.com/Mvf92IMS7GJKXjaqYWfy",
+   "profile_url": null,
+   "moderator": false,
+   "session_count": 1,
+   "sessions": [
+    {
+     "title": "Presentation: The Missing Infrastructure Behind Small-Scale Clean Energy: What It Takes to Move from Policy and Capital to Completed Projects",
+     "starts_at": "2026-08-20T09:45:00Z"
+    }
+   ]
+  }
+ }
+]

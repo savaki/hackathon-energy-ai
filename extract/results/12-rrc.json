@@ -1,0 +1,234 @@
+[
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil well: W-1 'drill new well' permit, approved, for well 3 on the THOMPSON lease, operator TSAR Energy, LLC, 710 ft total depth, field completion code 'oil'. The bare 'ENERGY' in the operator name is a known decoy — TSAR Energy is an oil/gas operator, not a generator. An oil/gas well is upstream supply, not a power-infrastructure project, and nothing in the record ties it to generation, transmission, or a large electrical load.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "0ea6f60e2ccbd143c9107e6551ba93018ad5b331509e9bc0e48f97a028354a30",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "THOMPSON"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil and gas well: W-1 'drill new well' permit, approved, for horizontal well 0991WF on the VERNON A lease, operator SM Energy Company, 10,400 ft total depth, field completion code 'oil and gas'. Company knowledge used and recorded: SM Energy is a known upstream E&P operator (Permian/Midland Basin) — the bare 'ENERGY' in its name is a decoy, not a generation signal, and gas_well: true marks the completion type, not a power tie. Upstream supply, not a power-infrastructure project.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "7e58e06befe82eed362d49e9df4138832179bcec83314142c515615629b2f219",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "VERNON A"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream gas well: W-1 'drill new well' permit, approved and amended 2026-08-04, for horizontal well 1H on the HUNT HL lease, operator PWEP Operating, LLC, 11,950 ft total depth, field completion code 'gas'. gas_well: true is fuel supply, not a power tie — gas that may someday reach a generator is not a project signal. Upstream, not a power-infrastructure project.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "9f1369473a8e38dc20ea4f02dd4ec3ff59776bf6d0d23e3eee605262b8552154",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "HUNT HL"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil and gas well: amendment (amended 2026-08-04) to a permit issued 2014-09-09 for directional well 303 on the FORREST C lease, operator Empire Texas Operating LLC, spudded 2014-11-18 — an already-drilled well, completion code 'oil and gas' across four fields. Upstream supply, not a power-infrastructure project.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "3bbeea5c2c9de38f8e876515b750d7bcaffdbf7e2e48afe07d1afe0db4ef9ac6",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "FORREST C"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil well: W-1 'drill new well' permit, approved, for well 1 on the HANKS, BILLIE 'C' lease, operator Goodrock Natural Resources, LLC, 7,200 ft total depth, completion codes 'oil' and 'oil and gas' across sixteen listed fields. Upstream supply, not a power-infrastructure project.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "9be6bbc72efeaea387c312e9f01ad34f1fdb89b3764326f8814a959a60baed10",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "HANKS, BILLIE 'C'"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil and gas well: W-1 'drill new well' permit, approved, for horizontal well W104H on the STATE CARSON 57-T3-8X20 E lease, 12,200 ft total depth, completion code 'oil and gas'. Company knowledge used and recorded: operator BPX Operating Company is BP's US onshore upstream subsidiary — a recognisable energy major, but recognisability is not the test, power infrastructure is. Upstream supply, not a power-infrastructure project.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "da3ca54c0811b1b2141685133928a741ccf4ee22ef2fe6c55e6d928b8fd7a2d4",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "STATE CARSON 57-T3-8X20 E"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil well: W-1 'drill new well' permit, approved, for well 21 on the KISSELL UNIT lease, operator L.C.S. Production Company, 4,999 ft total depth, field completion code 'oil'. Upstream supply, not a power-infrastructure project.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "aa1a26490da49b450f9bd6ebc859ce969920b663d644f95ae2ffc5b5b1f6a2e4",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "KISSELL UNIT"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Upstream oil and gas well: amendment (amended 2026-08-07) to a permit issued 2025-10-22 for horizontal well 63H on the MATRIX CASPIAN AA lease, operator Escondido Resources Oper Co, LLC, spudded 2026-01-18 — an already-spudded well, completion code 'oil and gas'. gas_well: true marks the completion type, not a power tie. Upstream supply, not a power-infrastructure project.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "drilling_permits",
+   "record_id": "7f293114aa0346d51f22e5445685d16a6f984f8b1bcaac99004e87edfaa85678",
+   "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+   "quote": "MATRIX CASPIAN AA"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Natural-gas gathering segment (commodity NGG, system_type G) of Occidental Permian's LEVELLAND GASOLINE PLANT system — a gas-processing-plant gathering network, 6.63-inch, 0.24 miles. Gathering serves production, not power delivery; the keep rule admits NGT transmission only. Midstream oil and gas, not power infrastructure.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "4c63ea378127cb02041e4beb829261bd07056eb8b81e02f5ff854ef3722e57a5",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=3000&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "LEVELLAND GASOLINE PLANT"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Natural-gas gathering segment (commodity NGG, system_type G) of Altura Energy's WASSON GATH. SYSTEM — field gathering, as the system's own name states, 12.75-inch, 0.63 miles. The bare 'ENERGY' in the operator name is a known decoy; Altura is an oil/gas operator. Gathering, not gas transmission; midstream, not power infrastructure.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "6427f87166f4e8cb284f611d1959322aae64ecb4befc2e544ba790c07acc51c1",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=3000&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "WASSON GATH. SYSTEM"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Crude-oil pipeline segment (commodity CRL, system_type L) of Plains Marketing's HARDEMAN PIPELINE 194, a 4.5-inch common-carrier line, 0.31 miles. Company knowledge used and recorded: Plains is a known crude-oil midstream company, not a generator. Crude midstream has no power-delivery relevance; not power infrastructure.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "2598dea3d4281f48592b0790d8afc5cb6208ddb206505c7b74dd979bf1e1e894",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=2000&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "HARDEMAN PIPELINE 194"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Natural-gas gathering segment (commodity NGG, system_type G) of Latigo Petroleum's TEXAS PANHANDLE GATHERING SYSTEM, 3.5-inch, 0.47 miles — field gathering, as the system's own name states. Gathering, not transmission; midstream, not power infrastructure.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "8c0d384b71a42089d26536ec8ac5811e543d4282d058e00a70f15cd3be50071d",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "TEXAS PANHANDLE GATHERING SYSTEM"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Northern Natural Gas Field Area",
+   "aliases": [
+    "FIELD AREA",
+    "NORTHERN NATURAL GAS CO."
+   ],
+   "developer": "Northern Natural Gas Co.",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "signal": {
+   "level": "project",
+   "subject": "project"
+  },
+  "location": {
+   "state": "TX",
+   "county": null,
+   "city": null,
+   "latitude": null,
+   "longitude": null,
+   "datum": null,
+   "poi_substation": null
+  },
+  "asset": {
+   "technology": "gas_pipeline",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null,
+   "diameter_inches": 30,
+   "length_miles": 4.2200586886
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "TPMS is an inventory of permitted T-4 pipeline systems, not a development queue: this row describes an existing 30-inch interstate segment, status_code 'I' is a single-letter code whose legend the record does not carry and cannot be mapped to a ladder rung, and modified_at is a GIS-layer edit stamp, not a project milestone. No rung can be grounded, so the stage is unknown."
+  },
+  "dates": {
+   "observed_at": "2025-10-22",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": "Commodity NGT with system_type 'T' marks a natural-gas transmission system, and Northern Natural Gas Co. is a known interstate gas-transmission pipeline utility (a Berkshire Hathaway Energy company) — that is what makes this row power-relevant: gas transmission is the fuel-delivery layer for gas-fired generation and colocated large loads, and it is what sets technology to gas_pipeline rather than the wires-only transmission.",
+  "data_quality_flags": [
+   "county_code is the numeric code '165', not a county name; the corpus carries no code-to-name join table, so location.county is null rather than a recalled mapping.",
+   "status_code 'I' is un-legended in the source extract; the segment's operational status cannot be grounded.",
+   "interstate 'Y' and common_carrier 'N' still have no canonical field and are otherwise dropped."
+  ],
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "b8324f215ad93d8f92a88eccee9e7f473b5c518e087608b345ef2395d3f676bc",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=5000&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "FIELD AREA",
+   "source_keys": {
+    "tpms_id": "1845882",
+    "t4_permit": "00763",
+    "p5_number": "614500"
+   },
+   "document_urls": []
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Crude full-well-stream segment (commodity CFL, 'CRUDE FWS', system_type L) of Montare Operating's FUHRMAN SYSTEM, a 3.5-inch lease-scale line, 0.44 miles. Upstream/midstream liquids, not gas transmission; not power infrastructure.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "ca299c36480db4988c5a4adc0533606d4d1d91a015b049e9163972c1e3da00fd",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=5000&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "FUHRMAN SYSTEM"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Natural-gas gathering segment (commodity NGG, system_type G) of Barnett Gathering's DOSS SYSTEM, 4.5-inch, 1.17 miles — shale-field gathering, as the operator's own name states. Gathering, not transmission; midstream, not power infrastructure.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "ba7a5a42c959afa6a6134cc71fa17070c995379d212614946c5609e8b4a2d2ab",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=4000&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "DOSS SYSTEM"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Crude-oil gathering segment (commodity CRO, system_type O) of Diamond Shamrock Ref. & Mktg's STINNETT GRUDE GATHERING SYSTEM ('GRUDE' is the source's own typo for 'CRUDE'), 2.38-inch, 0.20 miles. Company knowledge used and recorded: Diamond Shamrock Refining & Marketing was a refining company, since merged into Valero — refining feedstock gathering, not power infrastructure.",
+  "provenance": {
+   "source": "rrc",
+   "dataset": "pipelines",
+   "record_id": "a71d7d5ac8760f48382a2fdc646aa7caa01a13703f1be63a5efddf0ab049f68b",
+   "source_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query?f=json&orderByFields=OBJECTID+ASC&outFields=TPMS_ID%2CT4PERMIT%2COPER_NM%2CP5_NUM%2CSYS_NM%2CSUBSYS_NM%2CCOMMODITY1%2CCMDTY_DESC%2CDIAMETER%2CSTATUS_CD%2CSYSTYPE%2CCOUNTY%2CINTERSTATE%2CCOM_CARRIER%2CALBERS_MILES%2CMODDATE%2CPIPELINE_PERMIT_ID%2CSYSTEM_ID%2CSUBSYSTEM_ID%2CSEGMENT_ID&resultOffset=1000&resultRecordCount=1000&returnGeometry=false&where=1%3D1",
+   "quote": "STINNETT GRUDE GATHERING SYSTEM"
+  }
+ }
+]

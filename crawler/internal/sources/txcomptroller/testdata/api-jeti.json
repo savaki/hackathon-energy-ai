@@ -1,0 +1,32 @@
+{
+ "draw": 1,
+ "recordsTotal": 38,
+ "recordsFiltered": 38,
+ "data": [
+  {
+   "id": "J0001",
+   "school_district": "Galena Park ISD",
+   "applicant": "Summit Next Gen, LLC"
+  },
+  {
+   "id": "J0002",
+   "school_district": "Northwest ISD",
+   "applicant": "Bell Textron, Inc."
+  },
+  {
+   "id": "J0004",
+   "school_district": "Canutillo ISD",
+   "applicant": "Vinton Steel, LLC"
+  }
+ ],
+ "success": true,
+ "downloadLink": "https://assets.comptroller.texas.gov/open-data-files/jeti.csv",
+ "lastUpdated": "2023-09-15 09:30:16",
+ "altFieldNames": {
+  "id": "Application ID",
+  "school_district_id": "School ID",
+  "school_district": "School District",
+  "applicant": "Applicant Name",
+  "fil_nm": "Downloadable Application"
+ }
+}

@@ -1,0 +1,482 @@
+[
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Corazon Energy Services",
+      "aliases": [
+        "Corazon Energy Services LLC",
+        "Corazon Energy II, LLC",
+        "Solar Pha"
+      ],
+      "developer": "Corazon Energy Services LLC",
+      "counterparty": "Electric Transmission Texas, LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 1,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "solar_pv",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed ERCOT Standard Generation Interconnection Agreement filed with PUCT; 'First Amended and Restated' gives amendment_ordinal 1, and an amended IA remains interconnection_agreement"
+    },
+    "dates": {
+      "observed_at": "2022-01-07",
+      "projected_cod": null,
+      "milestone_date": "2022-01-07"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [
+      "filing_description truncated by the source at 255 characters; the parenthetical is cut off as '(Solar Pha' and was therefore not used as canonical_name"
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "cab1e9c3c6eead36f0ea52f5ece89cfcffc153109107f760c61966fcd5642159",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1359",
+      "quote": "First Amended and Restated ERCOT Standard Generation Interconnection Agreement between Electric Transmission Texas, LLC and Corazon Energy Services LLC, individually and as authorized agent for Corazon Energy II, LLC, and Corazon Energy II, LLC (Solar Pha"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Corazon Energy Services",
+      "aliases": [
+        "Corazon Energy Services LLC",
+        "Corazon Energy, LLC",
+        "Solar Phase 1"
+      ],
+      "developer": "Corazon Energy Services LLC",
+      "counterparty": "Electric Transmission Texas, LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 2,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "solar_pv",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed ERCOT Standard Generation Interconnection Agreement filed with PUCT; 'Second Amended and Restated' gives amendment_ordinal 2, and an amended IA remains interconnection_agreement"
+    },
+    "dates": {
+      "observed_at": "2022-01-07",
+      "projected_cod": null,
+      "milestone_date": "2022-01-07"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [
+      "Parenthetical 'Solar Phase 1' is a phase label, not a project name; held as an alias only per the phase-label guard"
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "408e1b63120903b4b6d25b7c4c07fe7f7565e93021ca54ae65e83755bb31313d",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1360",
+      "quote": "Second Amended and Restated ERCOT Standard Generation Interconnection Agreement between Electric Transmission Texas, LLC and Corazon Energy Services LLC, individually and as authorized agent for Corazon Energy, LLC, and Corazon Energy, LLC (Solar Phase 1)"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Misae Solar Park II",
+      "aliases": [
+        "EXCEL ADVANTAGE SERVICES, LLC",
+        "MISAE SOLAR PARK II",
+        "Greenalia Solar Power Misae III, LL"
+      ],
+      "developer": "Excel Advantage Services, LLC",
+      "counterparty": "Electric Transmission Texas, LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 6,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "solar_pv",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed ERCOT Standard Generation Interconnection Agreement filed with PUCT; 'SIXTH AMENDED AND RESTATED' gives amendment_ordinal 6, and an amended IA remains interconnection_agreement"
+    },
+    "dates": {
+      "observed_at": "2024-12-04",
+      "projected_cod": null,
+      "milestone_date": "2024-12-04"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [
+      "filing_description truncated by the source at 255 characters; the principal's name is cut off as 'Greenalia Solar Power Misae III, LL' and is held as a fragment alias only"
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "59f167a4142b361c81e6020a13a6fe3239e680e95026baf1bfccef799989d8d3",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2001",
+      "quote": "SIXTH AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN ELECTRIC TRANSMISSION TEXAS, LLC AND EXCEL ADVANTAGE SERVICES, LLC, dba MISAE SOLAR PARK II Individually and As Authorized Agent for Greenalia Solar Power Misae III, LL"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Padre Solar",
+      "aliases": [
+        "CGRP 10, LLC",
+        "Padre Solar LLC",
+        "PADRE SOLAR LLC",
+        "CGRP 04, LLC",
+        "SanPat Solar I"
+      ],
+      "developer": "CGRP 10, LLC",
+      "counterparty": "AEP Texas Inc.",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 2,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "solar_pv",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed ERCOT Standard Generation Interconnection Agreement filed with PUCT; 'SECOND AMENDED AND RESTATED' gives amendment_ordinal 2, and an amended IA remains interconnection_agreement"
+    },
+    "dates": {
+      "observed_at": "2026-03-17",
+      "projected_cod": null,
+      "milestone_date": "2026-03-17"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [
+      "filing_description truncated by the source at 255 characters; the parenthetical is cut off as '(SanPat Solar I' and was therefore not used as canonical_name",
+      "Signing vehicle 'CGRP 10, LLC' is an opaque code with no fuel or place token; canonical_name taken from the named principal 'PADRE SOLAR LLC' per the opaque-code tiebreak"
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "b04b438d5032a59b234855c20e495f944477c7ae0fba8882759fe2a169dcd900",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2434",
+      "quote": "SECOND AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN AEP TEXAS INC. AND CGRP 10, LLC, Individually and as Authorized Agent for Principals Padre Solar LLC and CGRP 04, LLC; PADRE SOLAR LLC AND CGRP 04, LLC (SanPat Solar I"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Javelina Interconnection",
+      "aliases": [
+        "JAVELINA INTERCONNECTION, LLC",
+        "Javelina Wind Energy, LLC",
+        "Javelina Wind Energy II, LLC"
+      ],
+      "developer": "Javelina Interconnection, LLC",
+      "counterparty": "Electric Transmission Texas, LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 2,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "wind",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed ERCOT Standard Generation Interconnection Agreement filed with PUCT; 'SECOND AMENDED AND RESTATED' gives amendment_ordinal 2, and an amended IA remains interconnection_agreement"
+    },
+    "dates": {
+      "observed_at": "2026-04-07",
+      "projected_cod": null,
+      "milestone_date": "2026-04-07"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [
+      "One filing covers two principals (Javelina Wind Energy, LLC and Javelina Wind Energy II, LLC); the one-row-per-input contract records both as aliases for a downstream split"
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "aea8f970a6996f0108854d8b7c7a19947fb35f14948a402a3e1abc86b4313c04",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2453",
+      "quote": "SECOND AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN ELECTRIC TRANSMISSION TEXAS, LLC AND JAVELINA INTERCONNECTION, LLC, Individually and as Authorized Agent for Javelina Wind Energy, LLC and Javelina Wind Energy II, LLC"
+    }
+  },
+  {
+    "relevant": false,
+    "reject_reason": "Administrative docket-opening paperwork: a control number request form for the informational filing of ERCOT interconnection agreements under Subst. R. 25.195(e). Names no project and no generator.",
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "f58ade9001b8b5aabbbdd20eb876189d47c6318ed16b5d6af404a68db4c1b578",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1",
+      "quote": "CONTROL NUMBER REQUEST FORM RE: INFORMATIONAL FILING OF ERCOT INTERCONNECTION AGREEMENTS PURSUANT TO SUBST. R. §25.195(e)"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Tenaska Brownsville Partners",
+      "aliases": [
+        "Tenaska Brownsville Partners, L.L.C."
+      ],
+      "developer": "Tenaska Brownsville Partners, L.L.C.",
+      "counterparty": "Sharyland Utilities, L.P.",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": null,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": "Brownsville",
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": null,
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed Generation Interconnection Agreement between Sharyland Utilities and the generator, filed with PUCT; no amendment language present"
+    },
+    "dates": {
+      "observed_at": "2015-07-10",
+      "projected_cod": null,
+      "milestone_date": "2015-07-10"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "5f16b0ea9ef9697c1eb9aba9b9f332c241e85118ba73c1545eac3fe167fab237",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=567",
+      "quote": "Sharyland Utilities, L.P. and Tenaska Brownsville Partners, L.L.C. Generation Interconnection Agreement"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Golden Spread Electric Cooperative",
+      "aliases": [
+        "Golden Spread Electric Cooperative, Inc.",
+        "Coleman County Electric Cooperative, Inc."
+      ],
+      "developer": "Golden Spread Electric Cooperative, Inc.",
+      "counterparty": "AEP Texas Inc.",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": 1,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": null,
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "'1st A&R SGIA' is an amended and restated standard generation interconnection agreement filed with PUCT; amendment_ordinal 1, and an amended IA remains interconnection_agreement"
+    },
+    "dates": {
+      "observed_at": "2020-08-18",
+      "projected_cod": null,
+      "milestone_date": "2020-08-18"
+    },
+    "knowledge_basis": "Golden Spread Electric Cooperative is a generation and transmission cooperative that owns generation, so it takes the developer slot under the G&T co-op rule; Coleman County Electric Cooperative is a distribution co-op and is recorded as an additional party in aliases. No technology was inferred from either company's known fleet.",
+    "data_quality_flags": [
+      "Three-party filing naming only utilities and cooperatives; no LLC or SPV appears, so the developer was assigned by the G&T co-op rule rather than by entity suffix"
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "67b104fe9ef29b4273ad0de18ea59479a96b33ffc4faef0725d3323b5a0e9987",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1133",
+      "quote": "AEP Texas Inc., Coleman County Electric Cooperative, Inc., and Golden Spread Electric Cooperative, Inc. 1st A&R SGIA"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Eastbell Milam Solar II",
+      "aliases": [
+        "Cattlemen Solar Park II, LLC"
+      ],
+      "developer": "Cattlemen Solar Park II, LLC",
+      "counterparty": "Oncor Electric Delivery Company LLC",
+      "counterparty_role": "tdu",
+      "amendment_ordinal": null,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "solar_pv",
+      "capacity_mw": null,
+      "is_storage": false,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed Generation Interconnection Agreement between Oncor and the generator, filed with PUCT; no amendment language present"
+    },
+    "dates": {
+      "observed_at": "2023-11-13",
+      "projected_cod": null,
+      "milestone_date": "2023-11-13"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "8728fd26e74a716fbce78611a0ee044f16124fb69f68ca554fc4cf6f51dc0b66",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1701",
+      "quote": "Generation Interconnection Agreement between Oncor Electric Delivery Company LLC and Cattlemen Solar Park II, LLC (Eastbell Milam Solar II)"
+    }
+  },
+  {
+    "relevant": true,
+    "reject_reason": null,
+    "project": {
+      "canonical_name": "Mallard Energy Storage",
+      "aliases": [
+        "Mallard Energy Storage LLC"
+      ],
+      "developer": "Mallard Energy Storage LLC",
+      "counterparty": "City of Garland, Texas",
+      "counterparty_role": "local_government",
+      "amendment_ordinal": null,
+      "phase": null
+    },
+    "location": {
+      "state": "TX",
+      "county": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "poi_substation": null
+    },
+    "asset": {
+      "technology": "battery_storage",
+      "capacity_mw": null,
+      "is_storage": true,
+      "behind_the_meter": null,
+      "data_center_linked": null
+    },
+    "stage": {
+      "value": "interconnection_agreement",
+      "confidence": "high",
+      "evidence": "Executed Standard Generation Interconnection Agreement between the City of Garland and the generator, filed with PUCT; no amendment language present"
+    },
+    "dates": {
+      "observed_at": "2025-10-03",
+      "projected_cod": null,
+      "milestone_date": "2025-10-03"
+    },
+    "knowledge_basis": null,
+    "data_quality_flags": [
+      "The source 'party' field carries the developer (Mallard Energy Storage LLC) rather than the utility, confirming that field is unreliable for role assignment; roles were taken from filing_description"
+    ],
+    "provenance": {
+      "source": "puct",
+      "dataset": "docket_filing",
+      "record_id": "2ab175abe1737e837673523a5a987f78829b78c656321bd8c6e47a0230c286ec",
+      "source_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2268",
+      "quote": "Standard Generation Interconnection Agreement between the City of Garland, Texas, and Mallard Energy Storage LLC"
+    }
+  }
+]

@@ -1,0 +1,273 @@
+[
+ {
+  "record_id": "8a6e27ed8253161125ceb9038938a8278d74a4e9e3579cb39294b8be32d4106d",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+  "observed_at": "2026-07-17T11:23:24Z",
+  "payload": {
+   "publisher": "gastech",
+   "event_slug": "gastech-2026",
+   "session_id": "8679",
+   "title": "Harnessing Japanese energy diplomacy at a global inflection point: Strengthening supply resilience, diversification, and strategic partnerships",
+   "abstract": "As Asia navigates an increasingly complex geopolitical and economic landscape, Japan is redefining energy diplomacy to support both national energy security and wider regional resilience. Building on the 7th Strategic Energy Plan, policymakers are pursuing a more integrated approach to supply diversification, economic security, infrastructure development and cross-border cooperation, as deeper international collaboration becomes essential to long-term stability and growth. How can initiatives such as AZEC and POWERR Asia strengthen regional energy resilience and economic security? What new partnerships, investment frameworks and diplomatic approaches will be required to diversify supply chains and support long-term growth? And how can governments balance energy security, affordability and decarbonisation while accelerating regional cooperation? Audience insight: Exploring how Japan is leveraging energy diplomacy to strengthen regional energy resilience and cooperation.",
+   "starts_at": "2026-09-15T11:30:00Z",
+   "ends_at": "2026-09-15T12:10:00Z",
+   "time_basis": "local-wall-clock",
+   "room": "Japan Energy Theatre",
+   "session_type": "Strategic Conference",
+   "tracks": [
+    "Global Energy Economy & Geopolitics",
+    "Japan Energy Strategic",
+    "Ministerial Panel",
+    "Natural Gas & LNG"
+   ],
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": []
+   },
+   "speaker_count": 0,
+   "updated_at": "2026-07-17T11:23:24Z"
+  }
+ },
+ {
+  "record_id": "48bbdba5928bbb3f6e41d4f531d078b916aa5a8396e46c748b99d88096f8ee18",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2025",
+  "observed_at": "2025-09-11T13:45:02Z",
+  "payload": {
+   "publisher": "gastech",
+   "event_slug": "gastech-2025",
+   "session_id": "3195",
+   "title": "Overcoming regulatory, commercial and operational challenges to advance the development of a cross-border biomethane and renewable gases market",
+   "abstract": "Biomethane offers a sustainable solution for power generation, fertiliser production, and vehicle fuel, making it a cornerstone of the circular economy. The European Union has set an ambitious target of producing 35 bcm of sustainable biomethane annually by 2030, with plans for further expansion by 2050. These initiatives highlight the vital role of biomethane in transitioning to a low carbon energy future. Despite its promise, the biomethane market faces significant regulatory and commercial hurdles. Weak offtake appetite, lack of standardisation, ready-to-market infrastructure and competitive pressures from lower European LNG prices have hampered its development. Addressing these challenges requires innovative financing models that de-risk investments and create favourable conditions for scaling production and distribution. How can international cooperation advance the development of a cross-border biomethane and renewable gases market? Audience insight: Realising the full potential of biomethane as a key driver of the energy transition.",
+   "starts_at": "2025-09-11T15:30:00Z",
+   "ends_at": "2025-09-11T16:15:00Z",
+   "time_basis": "local-wall-clock",
+   "room": "Energy Impact Theatre",
+   "session_type": "Strategic Conference",
+   "tracks": [
+    "Executive Leadership Panel",
+    "Hydrogen & Low Carbon Fuels",
+    "Strategic Leadership"
+   ],
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": []
+   },
+   "speaker_ids": [
+    "33688",
+    "44126",
+    "38647",
+    "38637",
+    "44892"
+   ],
+   "speaker_count": 5,
+   "updated_at": "2025-09-11T13:45:02Z"
+  }
+ },
+ {
+  "record_id": "6617dedb32f270af22b36b1fe813794ffd91f5b2d7b9778a20d9d255e36c2733",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+  "observed_at": "2026-07-27T11:22:18Z",
+  "payload": {
+   "publisher": "gastech",
+   "event_slug": "gastech-2026",
+   "session_id": "8669",
+   "title": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption",
+   "abstract": "LNG delivery is racing to keep pace with surging demand, as EPC models strain against fracturing supply chains and mounting geopolitical risk. Demand is set to grow ~60% by 2040, driven by Asia's industrialisation, decarbonisation and AI-led power growth. Over 170 MT of new supply is needed by 2030, spanning liquefaction, terminals, FSRUs, pipelines, and ports. Permitting delays, inflation, labour shortages and cyber risk threaten timelines. Progress hinges on modular construction, diversified supply chains, digital monitoring and resilient design \u2013 delivering secure, flexible LNG that can withstand systemic fragility and shock. Audience insight: How can EPC strategies accelerate LNG infrastructure to unlock demand in emerging markets while reducing exposure to supply chain disruption?",
+   "starts_at": "2026-09-15T10:00:00Z",
+   "ends_at": "2026-09-15T10:45:00Z",
+   "time_basis": "local-wall-clock",
+   "room": "Exchange Theatre",
+   "session_type": "Strategic Conference",
+   "tracks": [
+    "Natural Gas & LNG",
+    "Strategic Dialogue",
+    "Strategic Leadership"
+   ],
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": [
+     "ai_compute"
+    ]
+   },
+   "speaker_ids": [
+    "3388",
+    "61004",
+    "39296",
+    "40165",
+    "34815"
+   ],
+   "speaker_count": 5,
+   "updated_at": "2026-07-27T11:22:18Z"
+  }
+ },
+ {
+  "record_id": "026ac3a80616ab7ac39065e75c5a18e20187526c27bfdcd7ce1f8aa2e9964e20",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2025",
+  "observed_at": "2025-08-20T12:25:01Z",
+  "payload": {
+   "publisher": "gastech",
+   "event_slug": "gastech-2025",
+   "session_id": "3164",
+   "title": "The ascendency of natural gas as a reliable and flexible energy source to advance decarbonisation goals and meet rising global demand",
+   "abstract": "Natural gas is uniquely positioned to integrate both traditional and renewable energies, offers a market ready solution for stabilising power grids and serves as an affordable and fast-track route to coal displacement in emerging markets. Global gas demand is set to grow to 4.73tcm by 2050 creating an urgent need to develop new projects to link supply volumes with new consumption centres and service growing demand from the power sector and artificial intelligence datacentres. To fully realise the benefits of natural gas as a conduit to accelerated decarbonisation, the sector will require a supportive and consistent policy environment to mobilise financing for new project development. How can the natural gas industry effectively advocate for policy and societal support to fulfil its potential as the cornerstone of a transformed global energy system? Audience insight: Championing the advantages of natural gas as a critical tool for decarbonisation and energy security.",
+   "starts_at": "2025-09-09T14:45:00Z",
+   "ends_at": "2025-09-09T15:30:00Z",
+   "time_basis": "local-wall-clock",
+   "room": "Energy Impact Theatre",
+   "session_type": "Strategic Conference",
+   "tracks": [
+    "Executive Leadership Panel",
+    "Natural Gas & LNG",
+    "Strategic Leadership"
+   ],
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": [
+     "ai_compute",
+     "data_centre"
+    ]
+   },
+   "speaker_ids": [
+    "38787",
+    "28570",
+    "40495",
+    "43427",
+    "26343"
+   ],
+   "speaker_count": 5,
+   "updated_at": "2025-08-20T12:25:01Z"
+  }
+ },
+ {
+  "record_id": "290ed7f2dcb4604e0fdb61aa8c4a5fa4ccf5918a9f889b5c26a4ff82b737d86e",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://www.powergen.com/2026-conference-sessions/cold-proofing-the-fleet-weatherization-strategies-for-critical-generation",
+  "observed_at": "2025-09-09T17:30:23Z",
+  "payload": {
+   "publisher": "clarion",
+   "event_slug": "powergen",
+   "session_id": "2026-conference-sessions/cold-proofing-the-fleet-weatherization-strategies-for-critical-generation",
+   "title": "Cold-Proofing the Fleet: Weatherization Strategies for Critical Generation",
+   "starts_at": "2026-01-22T11:30:00Z",
+   "ends_at": "2026-01-22T12:15:00Z",
+   "time_basis": "utc",
+   "room": "301A",
+   "session_type": "EducationEvent",
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": []
+   },
+   "speaker_count": 0,
+   "url": "https://www.powergen.com/2026-conference-sessions/cold-proofing-the-fleet-weatherization-strategies-for-critical-generation",
+   "updated_at": "2025-09-09T17:30:23Z"
+  }
+ },
+ {
+  "record_id": "2e2248cd2cb4e680756eac23dd4a89fd39750c08cb9b563a96b8f3ece2c30ccc",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=gastech-2026",
+  "observed_at": "2026-07-27T14:20:47Z",
+  "payload": {
+   "publisher": "gastech",
+   "event_slug": "gastech-2026",
+   "session_id": "8668",
+   "title": "Digitising supply chains for complexity: Where is AI delivering impact?",
+   "abstract": "As supply chains grow more complex and globally distributed, visibility and forecasting accuracy are becoming central to operational control. AI and advanced analytics are enabling more predictive planning \u2013 improving risk monitoring, demand forecasting and multi-tier supplier transparency. Yet deployment remains uneven. Data fragmentation, integration complexity and capability gaps continue to limit scalable adoption, while increased digital connectivity is raising cybersecurity stakes across interconnected supplier ecosystems. Moving beyond pilot-stage initiatives requires enterprise-wide deployment with clear strategic prioritisation, robust governance and a workforce equipped to operate alongside increasingly intelligent systems. Audience insight: Moving beyond digital tools to embed AI and advanced analytics as strategic capabilities across complex energy supply chains.",
+   "starts_at": "2026-09-15T10:00:00Z",
+   "ends_at": "2026-09-15T11:00:00Z",
+   "time_basis": "local-wall-clock",
+   "room": "Supply Chain & Procurement Hub (Show floor)",
+   "session_type": "Features Conference",
+   "tracks": [
+    "AI",
+    "Strategic Panel",
+    "Supply Chain & Procurement"
+   ],
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": [
+     "ai_compute"
+    ]
+   },
+   "speaker_ids": [
+    "62426",
+    "27535",
+    "43503",
+    "62425"
+   ],
+   "speaker_count": 4,
+   "updated_at": "2026-07-27T14:20:47Z"
+  }
+ },
+ {
+  "record_id": "a43a29f93055ff211d0d3b4e104be4a94ded6007fa0060e67794f2fcf355fd60",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName=egypes-2026",
+  "observed_at": "2026-03-29T15:59:28Z",
+  "payload": {
+   "publisher": "gastech",
+   "event_slug": "egypes-2026",
+   "session_id": "4365",
+   "title": "Session 33 : Transformative pathways in CCS and CCUS",
+   "starts_at": "2026-03-31T15:30:00Z",
+   "ends_at": "2026-03-31T17:00:00Z",
+   "time_basis": "local-wall-clock",
+   "room": "Room 3",
+   "session_type": "Technical Conference",
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": []
+   },
+   "speaker_ids": [
+    "43327",
+    "6793"
+   ],
+   "speaker_count": 2,
+   "updated_at": "2026-03-29T15:59:28Z"
+  }
+ },
+ {
+  "record_id": "0136e5cddb29e1b790dfe773bbf2ba24bd2fbfa07167b6a783e4a8dd7c0edae5",
+  "source": "conferences",
+  "dataset": "session",
+  "source_url": "https://www.powergen.com/2027-event-agenda/registration-open-3",
+  "observed_at": "2026-05-06T14:50:47Z",
+  "payload": {
+   "publisher": "clarion",
+   "event_slug": "powergen",
+   "session_id": "2027-event-agenda/registration-open-3",
+   "title": "Registration Open",
+   "starts_at": "2027-01-21T08:00:00Z",
+   "ends_at": "2027-01-21T12:00:00Z",
+   "time_basis": "utc",
+   "room": "Main Lobby",
+   "session_type": "EducationEvent",
+   "topic_signals": {
+    "derived": true,
+    "rule_set": "keyword-v1",
+    "matched": []
+   },
+   "speaker_count": 0,
+   "url": "https://www.powergen.com/2027-event-agenda/registration-open-3",
+   "updated_at": "2026-05-06T14:50:47Z"
+  }
+ }
+]

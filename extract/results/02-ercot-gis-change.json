@@ -1,0 +1,322 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Grandview 5 W",
+   "aliases": [
+    "08INR0019B",
+    "08INR0019"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Gray",
+   "city": null,
+   "poi_substation": null,
+   "latitude": 35.56755,
+   "longitude": -100.73857,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 4 corpus points in Gray County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "wind",
+   "capacity_mw": 249,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cancelled",
+   "confidence": "medium",
+   "evidence": "class 'vanished' on field _existence: the project was present in the 2018-12 edition and absent from the 2026-06 edition. Disappearing from the report is strong but not conclusive - projects also vanish on withdrawal, merger, or re-filing under a new INR - so cancelled is medium, never high."
+  },
+  "dates": {
+   "observed_at": "2026-07-01",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_change",
+   "record_id": "9549f4a765edddd9596f04af890a4dd352f8f065f6e836f42e1a39bf1112611e",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+   "quote": "Project present in report"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Harald",
+   "aliases": [
+    "15INR0064B",
+    "15INR0064",
+    "BearKat Wind B",
+    "McCrae Wind Energy II, LLC"
+   ],
+   "developer": "McCrae Wind Energy II, LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Glasscock",
+   "city": null,
+   "poi_substation": null,
+   "latitude": 31.81158,
+   "longitude": -101.62688,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 49 corpus points in Glasscock County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "wind",
+   "capacity_mw": 162.1,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "interconnection_agreement",
+   "confidence": "low",
+   "evidence": "No stage-bearing condition matched - the changed field is interconnecting_entity, an SPV rename, which is not a stage move. Stage derived from the row's study_phase 'SS Completed, FIS Completed, IA' via prompt 01's table: 'IA' is present and not preceded by 'No ', so ordinal 5 matched, above FIS Completed (ordinal 4) and SS Completed (ordinal 3)."
+  },
+  "dates": {
+   "observed_at": "2026-07-01",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "interconnecting_entity old_value 'CIP' is 3 characters and was suppressed from aliases by the four-character minimum guard; the pre-rename SPV identity for 15INR0064B is therefore not recoverable from this signal"
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_change",
+   "record_id": "b26478ae8c780542ec5bd1dbdc091e79d81e7eeed40157c16d3c8d935bb1f3c1",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+   "quote": "Interconnecting Entity"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Mesteno Wind",
+   "aliases": [
+    "16INR0081"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Starr",
+   "city": null,
+   "poi_substation": null,
+   "latitude": 26.3821,
+   "longitude": -98.61666,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 5 corpus points in Starr County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "wind",
+   "capacity_mw": 201.6,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "medium",
+   "evidence": "field approved_for_synchronization set to 2019-12-12 (previously empty), and the row's study_phase 'SS Completed, FIS Completed, IA' shows the project already past IA, so the cod condition matched. The construction condition also matched on the same dated field; cod is the higher ladder ordinal and wins."
+  },
+  "dates": {
+   "observed_at": "2026-07-01",
+   "projected_cod": null,
+   "milestone_date": "2019-12-12"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_change",
+   "record_id": "194685e341591587facb1e71c792bb8e9c8c9bd12cbdb0ea6ebbe7958127e124",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+   "quote": "Approved for Synchronization"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Wise County Power Repower",
+   "aliases": [
+    "20INR0286"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Wise",
+   "city": null,
+   "poi_substation": null,
+   "latitude": 33.13264,
+   "longitude": -97.55094,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 91 corpus points in Wise County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "gas_combined_cycle",
+   "capacity_mw": 21,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "interconnection_agreement",
+   "confidence": "low",
+   "evidence": "class 'appeared' on field _existence, so stage is derived from the row's study_phase 'SS Completed, FIS Completed, IA' via prompt 01's table: 'IA' is present and not preceded by 'No ', so ordinal 5 matched, above FIS Completed (ordinal 4) and SS Completed (ordinal 3). The appearance itself attests to no milestone."
+  },
+  "dates": {
+   "observed_at": "2026-07-01",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_change",
+   "record_id": "426f7b4e961c3378a614bfb0f1364adf0671370947426250a01749a11b2655c2",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+   "quote": "Project present in report"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Hornet Energy Storage SLF",
+   "aliases": [
+    "27INR0625"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Swisher",
+   "city": null,
+   "poi_substation": null,
+   "latitude": 34.48341,
+   "longitude": -101.9699,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 3 corpus points in Swisher County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "battery_storage",
+   "capacity_mw": null,
+   "is_storage": true,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "feed",
+   "confidence": "low",
+   "evidence": "class 'appeared' on field _existence, so stage is derived from the row's study_phase 'SS Started, FIS Started, No IA' via prompt 01's table: 'FIS Started' matched ordinal 4. Ordinal 5 did not match because 'IA' is preceded by 'No '; ordinal 3 did not match because the screening study is started, not completed."
+  },
+  "dates": {
+   "observed_at": "2026-07-01",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "capacity_mw absent from the diff row; emitted null rather than carrying a capacity the change record does not state"
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_change",
+   "record_id": "646e6f362cb76610f888d4b5c10452b0722b878dd980b38ab9b01f6d7de3688c",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_June2026.xlsx",
+   "quote": "Project present in report"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Saddle Horn Station Solar SLF",
+   "aliases": [
+    "27INR0351"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Comanche",
+   "city": null,
+   "poi_substation": null,
+   "latitude": 31.92853,
+   "longitude": -98.4241,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 1 corpus points in Comanche County (LOW CONFIDENCE: few or scattered points)",
+   "geo_reliable": false
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 174.64,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "feed",
+   "confidence": "medium",
+   "evidence": "field fis_approved set to 2026-07-17 (previously empty), matching the feed condition. No higher condition matched: study_phase 'SS Completed, FIS Completed, No IA' has 'IA' preceded by 'No ', and no ia_signed, financial_security_and_ntp, construction_start, energization or synchronization field changed on this row."
+  },
+  "dates": {
+   "observed_at": "2026-08-01",
+   "projected_cod": null,
+   "milestone_date": "2026-07-17"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "gis_change",
+   "record_id": "6783d02347632d312ae5ee7fe2ac7cd02015048ad21897bd673883f2ec90f119",
+   "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP3-233-CD#drop:GIS_Report_July2026.xlsx",
+   "quote": "FIS Approved"
+  }
+ }
+]

@@ -1,0 +1,5 @@
+EIA_Plant_Code,EIA_Generator_ID,EIA_Unit_Code,Entity_ID,Entity_Name,Relationship_Type,Amount
+66342,GAIAS,,E9001,Gulf Coast Peaker I LLC,Owner,152.7
+66342,GAIA2,,E9001,Gulf Coast Peaker I LLC,Owner,90.0
+59999,CT1,CT1,E9002,Gulf Coast Peaker II LLC,Operator,183.0
+,NOPLANT,,E9003,No Plant Code LLC,Owner,10

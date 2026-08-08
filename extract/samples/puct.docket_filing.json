@@ -1,0 +1,162 @@
+[
+ {
+  "record_id": "cab1e9c3c6eead36f0ea52f5ece89cfcffc153109107f760c61966fcd5642159",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2022-01-07T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "1359",
+   "file_stamp": "1/7/2022",
+   "party": "ELECTRIC TRANSMISSION TEXAS, LLC",
+   "item_type": "PRJ",
+   "filing_description": "First Amended and Restated ERCOT Standard Generation Interconnection Agreement between Electric Transmission Texas, LLC and Corazon Energy Services LLC, individually and as authorized agent for Corazon Energy II, LLC, and Corazon Energy II, LLC (Solar Pha",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1359"
+  }
+ },
+ {
+  "record_id": "408e1b63120903b4b6d25b7c4c07fe7f7565e93021ca54ae65e83755bb31313d",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2022-01-07T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "1360",
+   "file_stamp": "1/7/2022",
+   "party": "ELECTRIC TRANSMISSION TEXAS, LLC",
+   "item_type": "PRJ",
+   "filing_description": "Second Amended and Restated ERCOT Standard Generation Interconnection Agreement between Electric Transmission Texas, LLC and Corazon Energy Services LLC, individually and as authorized agent for Corazon Energy, LLC, and Corazon Energy, LLC (Solar Phase 1)",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1360"
+  }
+ },
+ {
+  "record_id": "59f167a4142b361c81e6020a13a6fe3239e680e95026baf1bfccef799989d8d3",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&Page=2&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2024-12-04T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "2001",
+   "file_stamp": "12/4/2024",
+   "party": "ELECTRIC TRANSMISSION TEXAS, LLC",
+   "item_type": "PRJ",
+   "filing_description": "SIXTH AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN ELECTRIC TRANSMISSION TEXAS, LLC AND EXCEL ADVANTAGE SERVICES, LLC, dba MISAE SOLAR PARK II Individually and As Authorized Agent for Greenalia Solar Power Misae III, LL",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2001"
+  }
+ },
+ {
+  "record_id": "b04b438d5032a59b234855c20e495f944477c7ae0fba8882759fe2a169dcd900",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&Page=2&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2026-03-17T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "2434",
+   "file_stamp": "3/17/2026",
+   "party": "AEP TEXAS INC.",
+   "item_type": "PRJ",
+   "filing_description": "SECOND AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN AEP TEXAS INC. AND CGRP 10, LLC, Individually and as Authorized Agent for Principals Padre Solar LLC and CGRP 04, LLC; PADRE SOLAR LLC AND CGRP 04, LLC (SanPat Solar I",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2434"
+  }
+ },
+ {
+  "record_id": "aea8f970a6996f0108854d8b7c7a19947fb35f14948a402a3e1abc86b4313c04",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&Page=2&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2026-04-07T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "2453",
+   "file_stamp": "4/7/2026",
+   "party": "ELECTRIC TRANSMISSION TEXAS, LLC",
+   "item_type": "PRJ",
+   "filing_description": "SECOND AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN ELECTRIC TRANSMISSION TEXAS, LLC AND JAVELINA INTERCONNECTION, LLC, Individually and as Authorized Agent for Javelina Wind Energy, LLC and Javelina Wind Energy II, LLC",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2453"
+  }
+ },
+ {
+  "record_id": "f58ade9001b8b5aabbbdd20eb876189d47c6318ed16b5d6af404a68db4c1b578",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2007-11-29T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "1",
+   "file_stamp": "11/29/2007",
+   "party": "PUC ELECTRIC INDUSTRY OVERSIGHT",
+   "item_type": "PRJ",
+   "filing_description": "CONTROL NUMBER REQUEST FORM RE: INFORMATIONAL FILING OF ERCOT INTERCONNECTION AGREEMENTS PURSUANT TO SUBST. R. \u00a725.195(e)",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1"
+  }
+ },
+ {
+  "record_id": "5f16b0ea9ef9697c1eb9aba9b9f332c241e85118ba73c1545eac3fe167fab237",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2015-07-10T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "567",
+   "file_stamp": "7/10/2015",
+   "party": "SHARYLAND UTILITIES, L.P.",
+   "item_type": "PRJ",
+   "filing_description": "Sharyland Utilities, L.P. and Tenaska Brownsville Partners, L.L.C. Generation Interconnection Agreement",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=567"
+  }
+ },
+ {
+  "record_id": "67b104fe9ef29b4273ad0de18ea59479a96b33ffc4faef0725d3323b5a0e9987",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2020-08-18T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "1133",
+   "file_stamp": "8/18/2020",
+   "party": "AEP TEXAS INC.",
+   "item_type": "PRJ",
+   "filing_description": "AEP Texas Inc., Coleman County Electric Cooperative, Inc., and Golden Spread Electric Cooperative, Inc. 1st A&R SGIA",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1133"
+  }
+ },
+ {
+  "record_id": "8728fd26e74a716fbce78611a0ee044f16124fb69f68ca554fc4cf6f51dc0b66",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2023-11-13T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "1701",
+   "file_stamp": "11/13/2023",
+   "party": "ONCOR ELECTRIC DELIVERY COMPANY LLC",
+   "item_type": "PRJ",
+   "filing_description": "Generation Interconnection Agreement between Oncor Electric Delivery Company LLC and Cattlemen Solar Park II, LLC (Eastbell Milam Solar II)",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1701"
+  }
+ },
+ {
+  "record_id": "2ab175abe1737e837673523a5a987f78829b78c656321bd8c6e47a0230c286ec",
+  "source": "puct",
+  "dataset": "docket_filing",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&Page=2&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2025-10-03T00:00:00Z",
+  "payload": {
+   "control_number": "35077",
+   "item_number": "2268",
+   "file_stamp": "10/3/2025",
+   "party": "Mallard Energy Storage LLC",
+   "item_type": "PL",
+   "filing_description": "Standard Generation Interconnection Agreement between the City of Garland, Texas, and Mallard Energy Storage LLC",
+   "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2268"
+  }
+ }
+]

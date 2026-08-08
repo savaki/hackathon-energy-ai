@@ -1,0 +1,323 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Gaia Hybrid",
+   "aliases": [
+    "66342",
+    "Sunraycer Assets I LLC",
+    "Gaia Hybrid GAIAS"
+   ],
+   "developer": "Sunraycer Assets I LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Navarro",
+   "city": null,
+   "latitude": 32.160767,
+   "longitude": -96.19527,
+   "poi_substation": null,
+   "geo_precision": "point"
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 152.7,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "high",
+   "evidence": "860M status_code OP rank 7 (Operating), report month 2026-06"
+  },
+  "dates": {
+   "observed_at": "2026-06-01",
+   "projected_cod": null,
+   "milestone_date": "2026-06-01"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "Plant is named 'Gaia Hybrid' but this row is mapped on its own technology value (Solar Photovoltaic -> solar_pv), not to technology 'hybrid'. EIA-860M splits a hybrid plant into one row per generator, so a companion Batteries row sharing plant_id 66342 is expected; the join layer must treat the rows as one physical asset and must not collapse them into a single generator."
+  ],
+  "provenance": {
+   "source": "eia.860m",
+   "dataset": "generators_planned",
+   "record_id": "ec1b09390779801481b8ae2ab2d5effd5f32f9a751b28055ef62327ab70f41d4",
+   "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/june_generator2026.xlsx",
+   "quote": "Operating"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Tidwell Prairie II",
+   "aliases": [
+    "68425",
+    "Tidwell Prairie IIA LLC",
+    "Tidwell Prairie II TWPII"
+   ],
+   "developer": "Tidwell Prairie IIA LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Robertson",
+   "city": null,
+   "latitude": 31.103064,
+   "longitude": -96.66494,
+   "poi_substation": null,
+   "geo_precision": "point"
+  },
+  "asset": {
+   "technology": "battery_storage",
+   "capacity_mw": 200,
+   "is_storage": true,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "construction",
+   "confidence": "high",
+   "evidence": "860M status_code V rank 5 (Under construction, more than 50 percent complete), report month 2026-06"
+  },
+  "dates": {
+   "observed_at": "2026-06-01",
+   "projected_cod": "2026-10-01",
+   "milestone_date": "2026-06-01"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "eia.860m",
+   "dataset": "generators_planned",
+   "record_id": "0cbc81205ebe3ebd72cd49f80df4bb0c26ee1ede130042ffe48227053865f5fa",
+   "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/june_generator2026.xlsx",
+   "quote": "Under construction, more than 50 percent complete"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Greenalia Solar Power Misae III",
+   "aliases": [
+    "68769",
+    "Greenlia Solar Power Misae III, LLC",
+    "Greenalia Solar Power Misae III M3GSP"
+   ],
+   "developer": "Greenlia Solar Power Misae III, LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Childress",
+   "city": null,
+   "latitude": 34.203488,
+   "longitude": -100.0404,
+   "poi_substation": null,
+   "geo_precision": "point"
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 169.6,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "fid",
+   "confidence": "high",
+   "evidence": "860M status_code T rank 3 (Regulatory approvals received. Not under construction), report month 2026-06"
+  },
+  "dates": {
+   "observed_at": "2026-06-01",
+   "projected_cod": "2027-05-01",
+   "milestone_date": "2026-06-01"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "plant_name 'Greenalia Solar Power Misae III' and entity_name 'Greenlia Solar Power Misae III, LLC' disagree by one letter ('Greenalia' vs 'Greenlia'); both carried verbatim, join layer to resolve."
+  ],
+  "provenance": {
+   "source": "eia.860m",
+   "dataset": "generators_planned",
+   "record_id": "5a98b92cb08ab9909e9d669670254d73e113d78a7027e207946fc14755713f0a",
+   "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/june_generator2026.xlsx",
+   "quote": "Regulatory approvals received. Not under construction"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Lupinus Solar 2",
+   "aliases": [
+    "66896",
+    "Lupinus Solar 2, LLC",
+    "Sunraycer Assets I LLC"
+   ],
+   "developer": "Sunraycer Assets I LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Franklin",
+   "city": null,
+   "latitude": 30.303385,
+   "longitude": -95.25692,
+   "poi_substation": null,
+   "geo_precision": "point"
+  },
+  "asset": {
+   "technology": "battery_storage",
+   "capacity_mw": 122.9,
+   "is_storage": true,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "fel2_prefeed",
+   "confidence": "medium",
+   "evidence": "860M status_code P rank 1 (Planned for installation, but regulatory approvals not initiated), report month 2026-06"
+  },
+  "dates": {
+   "observed_at": "2026-06-01",
+   "projected_cod": "2027-12-01",
+   "milestone_date": "2026-06-01"
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "county 'Franklin' disagrees with lat/lon 30.303385, -95.25692, which falls in Montgomery County, TX (northeast of Houston). Franklin County is roughly 320 km / 200 miles north-east of the stated coordinates. Both values carried through unchanged; do not use this row as a geographic cross-check until resolved.",
+   "county 'Franklin' has self-contradictory coordinates in the source data: 2 clusters >150 km apart (4 pts, 1 pts). Any centroid for it is unsafe.",
+   "county 'Franklin' has self-contradictory coordinates in the source data: 2 clusters >150 km apart (4 pts, 1 pts). Any centroid for it is unsafe."
+  ],
+  "provenance": {
+   "source": "eia.860m",
+   "dataset": "generators_planned",
+   "record_id": "a09a29c65b3bb2297f11094ddfbf6a5368494f4698e9b016ab5cee6e67897f50",
+   "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/june_generator2026.xlsx",
+   "quote": "Planned for installation, but regulatory approvals not initiated"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Sandow Lakes Energy Station",
+   "aliases": [
+    "68504",
+    "SL Energy Power Plant I, LLC",
+    "Sandow Lakes Energy Station SLES1"
+   ],
+   "developer": "SL Energy Power Plant I, LLC",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Lee",
+   "city": null,
+   "latitude": 30.419441,
+   "longitude": -97.19124,
+   "poi_substation": null,
+   "geo_precision": "point"
+  },
+  "asset": {
+   "technology": "gas_combined_cycle",
+   "capacity_mw": 645,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "fel2_prefeed",
+   "confidence": "medium",
+   "evidence": "860M status_code P rank 1 (Planned for installation, but regulatory approvals not initiated), report month 2026-06"
+  },
+  "dates": {
+   "observed_at": "2026-06-01",
+   "projected_cod": "2028-10-01",
+   "milestone_date": "2026-06-01"
+  },
+  "knowledge_basis": "Sandow Lakes Energy Station sits on the former Alcoa Sandow / Sandow Lakes Ranch site near Rockdale, TX, a large industrial redevelopment that has been publicly associated with data-centre and crypto-mining load. That association is not firm enough to assert, so data_center_linked is left null rather than set true; recorded here so the call is auditable.",
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "eia.860m",
+   "dataset": "generators_planned",
+   "record_id": "9d28d1a4cc7cbe08b1c77034c76b3e4da8cca0739831c994326ad1d35afe8ef5",
+   "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/june_generator2026.xlsx",
+   "quote": "Planned for installation, but regulatory approvals not initiated"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "Project Matador Gas Plant (PMG)",
+   "aliases": [
+    "69799",
+    "Fermi America",
+    "E014",
+    "Project Matador Gas Plant (PMG) EG041"
+   ],
+   "developer": "Fermi America",
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Carson",
+   "city": null,
+   "latitude": 35.283762,
+   "longitude": -101.569,
+   "poi_substation": null,
+   "geo_precision": "point"
+  },
+  "asset": {
+   "technology": "gas_combined_cycle",
+   "capacity_mw": 57,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": true
+  },
+  "stage": {
+   "value": "fel2_prefeed",
+   "confidence": "medium",
+   "evidence": "860M status_code P rank 1 (Planned for installation, but regulatory approvals not initiated), report month 2026-06"
+  },
+  "dates": {
+   "observed_at": "2026-06-01",
+   "projected_cod": "2030-12-01",
+   "milestone_date": "2026-06-01"
+  },
+  "knowledge_basis": "data_center_linked set from outside knowledge, not from the record: neither plant_name nor entity_name states a data-centre link. Fermi America is the Amarillo-area developer of 'Project Matador', a multi-gigawatt 'HyperGrid' campus in Carson County, TX (adjacent to Texas Tech's Amarillo campus) that combines nuclear, gas, solar and storage expressly to serve a co-located AI data-centre campus. The gas plant in this row is generation for that campus.",
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "eia.860m",
+   "dataset": "generators_planned",
+   "record_id": "d9268b0657ef53fc13c19d6b3630828a96110a431bb3cbe57cf6f26844a682e9",
+   "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/june_generator2026.xlsx",
+   "quote": "Planned for installation, but regulatory approvals not initiated"
+  }
+ }
+]

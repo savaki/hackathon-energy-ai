@@ -1,0 +1,258 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": null,
+   "aliases": [],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null,
+   "participants": [
+    {
+     "name": "MasTec Network Solutions",
+     "role": "contractor"
+    }
+   ]
+  },
+  "signal": {
+   "level": "project",
+   "subject": "project"
+  },
+  "identifiers": {
+   "cik": null,
+   "ticker": null,
+   "parcel_id": "0245261418"
+  },
+  "location": {
+   "state": "TX",
+   "county": "Travis",
+   "city": "Austin",
+   "street_address": "1209 1/2 E BRAKER LN UNIT A",
+   "zip": "78753",
+   "country": "US",
+   "latitude": 30.22154,
+   "longitude": -97.64181,
+   "datum": null,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 16 corpus points in Travis County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "gas_engine",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": true,
+   "data_center_linked": null,
+   "declared_value_usd": null,
+   "diameter_inches": null,
+   "length_miles": null,
+   "forecast": null
+  },
+  "stage": {
+   "value": "unknown",
+   "confidence": "low",
+   "evidence": "status is 'Expired' and the record carries no completed_date, so there is no evidence the permitted work finished. Every table row was evaluated: the permit was issued (2024-05-15) but status is neither Active nor Final, and expiration is administrative lapse, not a stated withdrawal, so cancelled does not apply. The only matching row is 'Expired with no evidence the work completed', which emits unknown at low confidence.",
+   "attested_milestones": [],
+   "attestation_level": null
+  },
+  "dates": {
+   "observed_at": "2024-02-16",
+   "projected_cod": null,
+   "milestone_date": "2024-05-15",
+   "commercial_operation_year": null
+  },
+  "deliberation": null,
+  "secondary_signals": [],
+  "knowledge_basis": "The crawler's data_center tag (matched 'colocation') was re-judged and rejected: 'Colocation of Antennas on Existing Cell Tower' is telecommunications antenna colocation, not data-center colocation, so data_center_linked stays null. Relevance rests on the affirmative, non-negated 'Install Back Up Generator' \u2014 a standby genset installation under the generation rule. Technology gas_engine per the genset rule, using world knowledge that cell-site backup power is engine-driven; fuel is unstated. Note: a telecom-site standby genset is small-scale and qualifies only by the letter of the rule, which sets no genset size floor.",
+  "data_quality_flags": [
+   "All valuation fields are 0 and remodel_repair_sqft is 10 on a permit whose scope includes a backup-generator installation; the declared scale is inconsistent with the described work."
+  ],
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "59495be45c5603a4a6302661ab02a52f74addcfb146afd5c858e000493b9b6cc",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13328210",
+   "quote": "Install Back Up Generator with Leased Area",
+   "source_keys": {
+    "permit_number": "2024-059847 BP",
+    "master_permit": "13283105"
+   },
+   "document_urls": []
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Telecom antenna-equipment upgrade on an existing rooftop colocation site. The crawler's data_center tag (matched 'colocation') was re-judged and rejected: this is antenna colocation on a rooftop, not data-center colocation. No generation, storage, grid infrastructure, or industrial-scale load stated. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "74f5cd853c3f59b8038a245c5a7a3a1436b301032318a727b90e2e1c848010e3",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13404558",
+   "quote": "UPGRADE AT&T COMMUNICATIONS EQUIPMENT ON AN EXISTING COLOCATION ROOFTOP"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Laboratory fume-hood system installation in a forensics toxicology lab. The crawler's substation tag was re-judged and rejected: 'Austin Police Department East Substation' is a police-station facility name, not electrical infrastructure. Building-services remodel work, not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "fc452842785f06c47a879ca28ae8ce4c929c47cb1c7768d4b606e97c0fca4d5b",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13482191",
+   "quote": "Install new laboratory fume hood system and associated controls in the Forensics Toxicology Lab at Austin Police Department East Substation"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Residential-scale rooftop solar (4.860 kW DC / 3.800 kW AC) with a Franklin home battery on a single housing unit, installed by a residential solar contractor. The crawler's battery_storage tag was re-judged: the battery is real but the system is three orders of magnitude below commercial scale \u2014 residential-adjacent work, not an origination signal. Not energy infrastructure at project scale.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "10d7258860b16b930cad80f4c01c89f06021cd9e7565c64f3c789ccf4e613b5b",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13302545",
+   "quote": "NEW PHOTOVOLTAIC ROOF MOUNTED SYSTEM - 4.860 KW DC/3.800 KW AC & NEW FRANKLIN BATTERY"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Telecom antenna upgrade whose description explicitly negates the tagged equipment: 'no backup batteries or generator proposed'. The negation rule applies \u2014 the crawler's battery_storage and generator tags sit on a denial, and a negated mention never qualifies a record. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "d1029fc525ce667e447da923b95eef6c58e640aa61d3eb53dce30375adb12e84",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13377160",
+   "quote": "Upgrade antennas on existing wireless telecommunications facility - no backup batteries or generator proposed"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Emergency repair of a vandalized 3-phase 1,000 A 120/208 V main commercial service (CT cabinet, meter and wire). Repair work at ordinary commercial amperage \u2014 below the industrial threshold of \u2265 2,000 A at 277/480 V or above \u2014 so the crawler's large_electrical_service tag (matched '1000 amp') does not qualify it. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "a84dc26c4ba320b5f3f21c1f09e88b1beac5c159369020c1c6b83bd511dd89d5",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13375728",
+   "quote": "Rebuild of vandalized 3 phase 1000 amp 120/208 volt main service"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Emergency replacement of 35 ft of feeder conductor on one phase of a 1,200 A breaker. Repair work at ordinary commercial amperage, below the \u2265 2,000 A / 277/480 V industrial threshold; the crawler's large_electrical_service tag (matched '1200 amp') does not qualify it. Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "41e1537051f3d35a8b306a6c8b01c2d14b10bf025c9ef195de659a514138d946",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13381981",
+   "quote": "Replace 35ft of 350 KCM copper feeder for C-phase of load side of 1200 amp breaker. EMERGENCY NIGHT CALL."
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Service transformer and switchgear for two ABB Terra EV dispensers plus parking and curb work at an existing gas station. 'Transformer' on ordinary service work is a named decoy \u2014 every commercial service has one \u2014 and a two-dispenser EV install states no industrial-scale load (no MW, MVA, or qualifying amperage). Not energy infrastructure.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "3d3c04e69a2e21867aeb64320bf3580733be37a16fd74ccb1a04d9469ac50608",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13309184",
+   "quote": "Install Utility Transformer to Existing Gas Station Switchgear (2) ABB Terra EV Dispensers"
+  }
+ },
+ {
+  "relevant": false,
+  "reject_reason": "Replacement of customer service equipment at an existing state facility: pad-mount transformer, N3R switchgear, CT cans and meter enclosures on a totalized service. Service work, not substation-scale grid infrastructure \u2014 'transformer'/'switchgear' on service work is a named decoy \u2014 and no MW, MVA, or amperage is stated, so the industrial-load threshold cannot fire. Declared electrical valuation is $3,006,739 \u2014 large, but valuation is not admissible evidence under the current rules. Not energy infrastructure as evidenced.",
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "ba5d573ad89524df4afb6d77c68b0484d9d4555021698fd3b3a90c0165d5e967",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13342971",
+   "quote": "Install new N3R and Pad mount transformer Building A scope: Remove existing switchgear located inside the building and replace with N3R gear."
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": null,
+   "aliases": [],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null,
+   "participants": [
+    {
+     "name": "Duhon Electric",
+     "role": "contractor"
+    }
+   ]
+  },
+  "signal": {
+   "level": "project",
+   "subject": "project"
+  },
+  "identifiers": {
+   "cik": null,
+   "ticker": null,
+   "parcel_id": "0207260301"
+  },
+  "location": {
+   "state": "TX",
+   "county": "Travis",
+   "city": "Austin",
+   "street_address": "3301 HIBBETTS RD",
+   "zip": "78725",
+   "country": "US",
+   "latitude": 30.22154,
+   "longitude": -97.64181,
+   "datum": null,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 16 corpus points in Travis County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 1.7,
+   "is_storage": false,
+   "behind_the_meter": true,
+   "data_center_linked": null,
+   "declared_value_usd": 3400000,
+   "diameter_inches": null,
+   "length_miles": null,
+   "forecast": null
+  },
+  "stage": {
+   "value": "construction",
+   "confidence": "high",
+   "evidence": "issue_date 2024-08-05 is present with status 'Active', and the description shows the permitted work is the project build itself \u2014 the 1.7 MW rooftop PV installation is the entire scope \u2014 which matches the issued-and-active row of the stage table at high confidence. Every table row was evaluated; construction is the highest ordinal that matched. A municipal permit never implies COD, so Active stays at construction.",
+   "attested_milestones": [],
+   "attestation_level": null
+  },
+  "dates": {
+   "observed_at": "2024-05-20",
+   "projected_cod": null,
+   "milestone_date": "2024-08-05",
+   "commercial_operation_year": null
+  },
+  "deliberation": null,
+  "secondary_signals": [],
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "municipal",
+   "dataset": "permits_commercial",
+   "record_id": "cc705def3373ed9641bca88e8e6ad56dfb5e193d8100528b2b8dbb56067590a5",
+   "source_url": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13365612",
+   "quote": "1.7 MW roof top PV solar installation with microinverters",
+   "source_keys": {
+    "permit_number": "2024-092849 BP",
+    "master_permit": "13332462"
+   },
+   "document_urls": []
+  }
+ }
+]

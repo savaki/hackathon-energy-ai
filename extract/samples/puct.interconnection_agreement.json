@@ -1,0 +1,224 @@
+[
+ {
+  "record_id": "07ed41e7cc0d06671d5cd6dc5a7866902cc44f912d1befb10a9c954d7dbba08f",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2007-11-29T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "2",
+    "file_stamp": "11/29/2007",
+    "party": "BRAZOS ELECTRIC POWER COOPERATIVE, INC.",
+    "item_type": "PRJ",
+    "filing_description": "BRAZOS ELECTRIC-WOLF RIDGE ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2"
+   },
+   "agreement": {
+    "tdu": "BRAZOS ELECTRIC",
+    "generator": "WOLF RIDGE",
+    "is_amendment": false,
+    "kind": "sgia",
+    "confidence": "low",
+    "matched_pattern": "dash-abbreviation"
+   }
+  }
+ },
+ {
+  "record_id": "f391a082ce74e2be5328272cd259af4a7a3afe4c2ca42126c49eb75de6d3bfc3",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2012-12-13T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "340",
+    "file_stamp": "12/13/2012",
+    "party": "LCRA TRANSMISSION SERVICES CORPORATION",
+    "item_type": "PRJ",
+    "filing_description": "FIRST AMENDMENT TO INTERCONNECTION AGREEMENT BETWEEN WIND ENERGY TRANSMISSION TEXAS, LLC AND LCRA TRANSMISSION SERVICES CORPORATION",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=340"
+   },
+   "agreement": {
+    "tdu": "WIND ENERGY TRANSMISSION TEXAS, LLC",
+    "generator": "LCRA TRANSMISSION SERVICES CORPORATION",
+    "is_amendment": true,
+    "amendment_number": 1,
+    "amendment_form": "ordinal_amendment",
+    "kind": "interconnection_agreement",
+    "confidence": "high",
+    "matched_pattern": "between-and"
+   }
+  }
+ },
+ {
+  "record_id": "4a5757814cc44a01bf7c655537870e3f3aea005c74d7398521a5325aa30fad96",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2016-08-01T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "657",
+    "file_stamp": "8/1/2016",
+    "party": "SHAWNEE ENERGY CENTER, LLC",
+    "item_type": "PRJ",
+    "filing_description": "AMENDMENT NO. 1 TO THE STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN SHAWNEE ENERGY CENTER, LLC AND LONE STAR TRANSMISSION, LLC",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=657"
+   },
+   "agreement": {
+    "tdu": "LONE STAR TRANSMISSION, LLC",
+    "generator": "SHAWNEE ENERGY CENTER, LLC",
+    "is_amendment": true,
+    "amendment_number": 1,
+    "amendment_form": "amendment_no",
+    "kind": "sgia",
+    "confidence": "high",
+    "swapped": true,
+    "matched_pattern": "between-and"
+   }
+  }
+ },
+ {
+  "record_id": "8c746824493800caec21dc4d14e947c0a37465705b538d7596a4b0692c62e01c",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2019-07-12T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "975",
+    "file_stamp": "7/12/2019",
+    "party": "AEP TEXAS INC.",
+    "item_type": "PRJ",
+    "filing_description": "First Amended and Restated ERCOT SGIA between AEP Texas Inc. and La Chalupa, LLC",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=975"
+   },
+   "agreement": {
+    "tdu": "AEP Texas Inc.",
+    "generator": "La Chalupa, LLC",
+    "is_amendment": true,
+    "amendment_number": 1,
+    "amendment_form": "ordinal_amended_and_restated",
+    "kind": "sgia",
+    "confidence": "high",
+    "matched_pattern": "between-and"
+   }
+  }
+ },
+ {
+  "record_id": "bc050eb1e2856482cb94002ada50d475ef9dabb7b4767eccc4f8e1cbcff833cc",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2021-09-09T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "1306",
+    "file_stamp": "9/9/2021",
+    "party": "ONCOR ELECTRIC DELIVERY COMPANY LLC",
+    "item_type": "PRJ",
+    "filing_description": "Interconnection Agreement between Oncor Electric Delivery Company LLC and Limestone Wind Project, LLC (Board Creek WP)",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1306"
+   },
+   "agreement": {
+    "tdu": "Oncor Electric Delivery Company LLC",
+    "generator": "Limestone Wind Project, LLC",
+    "project_name": "Board Creek WP",
+    "is_amendment": false,
+    "kind": "interconnection_agreement",
+    "confidence": "high",
+    "matched_pattern": "between-and"
+   }
+  }
+ },
+ {
+  "record_id": "86c3e4036e727be185c4d946a3b7dbe4d25bad5a04c2ac6030394f05a69efed2",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2023-05-25T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "1611",
+    "file_stamp": "5/25/2023",
+    "party": "ELECTRIC TRANSMISSION TEXAS, LLC",
+    "item_type": "PRJ",
+    "filing_description": "SECOND AMENDED AND RESTATED ERCOT STANDARD GENERATION INTERCONNECTION AGREEMENT BETWEEN ELECTRIC TRANSMISSION TEXAS, LLC AND BRP HYDRA BESS LLC (BRP Hydra Battery Energy Storage Project)",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1611"
+   },
+   "agreement": {
+    "tdu": "ELECTRIC TRANSMISSION TEXAS, LLC",
+    "generator": "BRP HYDRA BESS LLC",
+    "project_name": "BRP Hydra Battery Energy Storage Project",
+    "is_amendment": true,
+    "amendment_number": 2,
+    "amendment_form": "ordinal_amended_and_restated",
+    "kind": "sgia",
+    "confidence": "high",
+    "matched_pattern": "between-and"
+   }
+  }
+ },
+ {
+  "record_id": "22eb1619f62509f3d34859e5a864ebc981b11c613eed3c12a97c59f2c46451ce",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2024-08-29T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "1917",
+    "file_stamp": "8/29/2024",
+    "party": "LCRA TRANSMISSION SERVICES CORPORATION",
+    "item_type": "PRJ",
+    "filing_description": "ERCOT Standard Generation Interconnection Agreement between LCRA Transmission Services Corporation and Rogers Draw Energy Storage, LLC",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1917"
+   },
+   "agreement": {
+    "tdu": "LCRA Transmission Services Corporation",
+    "generator": "Rogers Draw Energy Storage, LLC",
+    "is_amendment": false,
+    "kind": "sgia",
+    "confidence": "high",
+    "matched_pattern": "between-and"
+   }
+  }
+ },
+ {
+  "record_id": "20653679a33df9da4898eb5fa635b100356f32c0945a0cc7f737e9dce0853879",
+  "source": "puct",
+  "dataset": "interconnection_agreement",
+  "source_url": "https://interchange.puc.texas.gov/search/filings/?CCN_REG_NUM=&ControlNumber=35077&DateFiledFrom=&DateFiledTo=&Description=&DocumentType=&FilingDescription=&FilingParty=&ItemMatch=Equal&ItemNumber=&Page=2&SortOrder=Ascending&UtilityName=&UtilityType=",
+  "observed_at": "2025-08-20T00:00:00Z",
+  "payload": {
+   "filing": {
+    "control_number": "35077",
+    "item_number": "2233",
+    "file_stamp": "8/20/2025",
+    "party": "ONCOR ELECTRIC DELIVERY COMPANY LLC",
+    "item_type": "PRJ",
+    "filing_description": "Amendment No. 1 to the Standard Generation Interconnection Agreement between Oncor Electric Delivery Company LLC and Middlebrook Solar, LLC (Middlebrook Solar and BESS)",
+    "documents_url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2233"
+   },
+   "agreement": {
+    "tdu": "Oncor Electric Delivery Company LLC",
+    "generator": "Middlebrook Solar, LLC",
+    "project_name": "Middlebrook Solar and BESS",
+    "is_amendment": true,
+    "amendment_number": 1,
+    "amendment_form": "amendment_no",
+    "kind": "sgia",
+    "confidence": "high",
+    "matched_pattern": "between-and"
+   }
+  }
+ }
+]

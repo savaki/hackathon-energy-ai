@@ -1,0 +1,428 @@
+[
+ {
+  "record_id": "0ea6f60e2ccbd143c9107e6551ba93018ad5b331509e9bc0e48f97a028354a30",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-04T00:00:00Z",
+  "payload": {
+   "status_number": "0916248",
+   "permit_number": "0916248",
+   "api_number": "42-001-32872",
+   "county_code": "001",
+   "district": "06",
+   "lease_name": "THOMPSON",
+   "well_number": "3",
+   "operator_number": "872178",
+   "operator_name": "TSAR ENERGY, LLC",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-06-04T00:00:00Z",
+   "issued": "2026-08-04T00:00:00Z",
+   "expired": "2028-08-04T00:00:00Z",
+   "total_depth_ft": 710,
+   "surface_acres": 65,
+   "miles_from_city": 2.5,
+   "direction_from_city": "NW",
+   "nearest_city": "SLOCUM",
+   "fields": [
+    {
+     "field_number": "84144001",
+     "well_code": "O",
+     "well_code_text": "oil"
+    }
+   ],
+   "surface_lat": 31.6538054,
+   "surface_lon": -95.4971106,
+   "bottom_lat": 31.6538054,
+   "bottom_lon": -95.4971106
+  }
+ },
+ {
+  "record_id": "7e58e06befe82eed362d49e9df4138832179bcec83314142c515615629b2f219",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-06T00:00:00Z",
+  "payload": {
+   "status_number": "0917595",
+   "permit_number": "0917595",
+   "api_number": "42-103-37832",
+   "county_code": "103",
+   "district": "10",
+   "lease_name": "VERNON A",
+   "well_number": "0991WF",
+   "operator_number": "788997",
+   "operator_name": "SM ENERGY COMPANY",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-08-03T00:00:00Z",
+   "issued": "2026-08-06T00:00:00Z",
+   "expired": "2028-08-06T00:00:00Z",
+   "total_depth_ft": 10400,
+   "horizontal": true,
+   "surface_acres": 564.95,
+   "miles_from_city": 12.7,
+   "direction_from_city": "NW",
+   "nearest_city": "CRANE",
+   "fields": [
+    {
+     "field_number": "70279100",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    }
+   ],
+   "gas_well": true,
+   "surface_lat": 31.5800273,
+   "surface_lon": -102.381023,
+   "bottom_lat": 31.552676,
+   "bottom_lon": -102.375517
+  }
+ },
+ {
+  "record_id": "9f1369473a8e38dc20ea4f02dd4ec3ff59776bf6d0d23e3eee605262b8552154",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-04T00:00:00Z",
+  "payload": {
+   "status_number": "0915052",
+   "permit_number": "0915052",
+   "api_number": "42-203-35805",
+   "county_code": "203",
+   "district": "06",
+   "lease_name": "HUNT HL",
+   "well_number": "1H",
+   "operator_number": "104093",
+   "operator_name": "PWEP OPERATING, LLC",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-07-31T00:00:00Z",
+   "issued": "2026-06-12T00:00:00Z",
+   "amended": "2026-08-04T00:00:00Z",
+   "expired": "2028-06-12T00:00:00Z",
+   "total_depth_ft": 11950,
+   "horizontal": true,
+   "surface_acres": 1336.27,
+   "miles_from_city": 2.7,
+   "direction_from_city": "S",
+   "nearest_city": "HALLSVILLE",
+   "fields": [
+    {
+     "field_number": "16032300",
+     "well_code": "G",
+     "well_code_text": "gas"
+    }
+   ],
+   "gas_well": true,
+   "surface_lat": 32.465196,
+   "surface_lon": -94.581686,
+   "bottom_lat": 32.4279268,
+   "bottom_lon": -94.5811591
+  }
+ },
+ {
+  "record_id": "3bbeea5c2c9de38f8e876515b750d7bcaffdbf7e2e48afe07d1afe0db4ef9ac6",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-04T00:00:00Z",
+  "payload": {
+   "status_number": "0793849",
+   "permit_number": "0793849",
+   "api_number": "42-313-31203",
+   "county_code": "313",
+   "district": "03",
+   "lease_name": "FORREST C",
+   "well_number": "303",
+   "operator_number": "100365",
+   "operator_name": "EMPIRE TEXAS OPERATING LLC",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-07-30T00:00:00Z",
+   "issued": "2014-09-09T00:00:00Z",
+   "amended": "2026-08-04T00:00:00Z",
+   "spud": "2014-11-18T00:00:00Z",
+   "expired": "2016-09-09T00:00:00Z",
+   "total_depth_ft": 12000,
+   "directional": true,
+   "surface_acres": 3175.5,
+   "miles_from_city": 14.5,
+   "direction_from_city": "NE",
+   "nearest_city": "MADISONVILLE",
+   "fields": [
+    {
+     "field_number": "00006001",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    },
+    {
+     "field_number": "32157071",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    },
+    {
+     "field_number": "32157568",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    },
+    {
+     "field_number": "32176400",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    }
+   ],
+   "gas_well": true,
+   "surface_lat": 31.047655,
+   "surface_lon": -95.695787,
+   "bottom_lat": 31.0512334,
+   "bottom_lon": -95.6906157
+  }
+ },
+ {
+  "record_id": "9be6bbc72efeaea387c312e9f01ad34f1fdb89b3764326f8814a959a60baed10",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-06T00:00:00Z",
+  "payload": {
+   "status_number": "0917609",
+   "permit_number": "0917609",
+   "api_number": "42-353-33771",
+   "county_code": "353",
+   "district": "08",
+   "lease_name": "HANKS, BILLIE 'C'",
+   "well_number": "1",
+   "operator_number": "315260",
+   "operator_name": "GOODROCK NATURAL RESOURCES, LLC",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-08-03T00:00:00Z",
+   "issued": "2026-08-06T00:00:00Z",
+   "expired": "2028-08-06T00:00:00Z",
+   "total_depth_ft": 7200,
+   "surface_acres": 280,
+   "miles_from_city": 6.5,
+   "direction_from_city": "NE",
+   "nearest_city": "BLACKWELL",
+   "fields": [
+    {
+     "field_number": "00014001",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    },
+    {
+     "field_number": "06621750",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "26920568",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    },
+    {
+     "field_number": "26920710",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "27036050",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "38114500",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972001",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972142",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972213",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972284",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972426",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972568",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972710",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    },
+    {
+     "field_number": "43972852",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "43972920",
+     "well_code": "O",
+     "well_code_text": "oil"
+    },
+    {
+     "field_number": "58057500",
+     "well_code": "O",
+     "well_code_text": "oil"
+    }
+   ],
+   "gas_well": true,
+   "surface_lat": 32.1727166,
+   "surface_lon": -100.2751354,
+   "bottom_lat": 32.1727166,
+   "bottom_lon": -100.2751354
+  }
+ },
+ {
+  "record_id": "da3ca54c0811b1b2141685133928a741ccf4ee22ef2fe6c55e6d928b8fd7a2d4",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-07T00:00:00Z",
+  "payload": {
+   "status_number": "0917661",
+   "permit_number": "0917661",
+   "api_number": "42-389-42267",
+   "county_code": "389",
+   "district": "10",
+   "lease_name": "STATE CARSON 57-T3-8X20 E",
+   "well_number": "W104H",
+   "operator_number": "085408",
+   "operator_name": "BPX OPERATING COMPANY",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-08-05T00:00:00Z",
+   "issued": "2026-08-07T00:00:00Z",
+   "expired": "2028-08-07T00:00:00Z",
+   "total_depth_ft": 12200,
+   "horizontal": true,
+   "surface_acres": 1933.61,
+   "miles_from_city": 6.9,
+   "direction_from_city": "SW",
+   "nearest_city": "ORLA",
+   "fields": [
+    {
+     "field_number": "71052900",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    }
+   ],
+   "gas_well": true,
+   "surface_lat": 31.7484121,
+   "surface_lon": -103.9826362,
+   "bottom_lat": 31.7086235,
+   "bottom_lon": -103.9813578
+  }
+ },
+ {
+  "record_id": "aa1a26490da49b450f9bd6ebc859ce969920b663d644f95ae2ffc5b5b1f6a2e4",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-06T00:00:00Z",
+  "payload": {
+   "status_number": "0917448",
+   "permit_number": "0917448",
+   "api_number": "42-441-34709",
+   "county_code": "441",
+   "district": "08",
+   "lease_name": "KISSELL UNIT",
+   "well_number": "21",
+   "operator_number": "479574",
+   "operator_name": "L.C.S. PRODUCTION COMPANY",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-07-27T00:00:00Z",
+   "issued": "2026-08-06T00:00:00Z",
+   "expired": "2028-08-06T00:00:00Z",
+   "total_depth_ft": 4999,
+   "surface_acres": 778,
+   "miles_from_city": 2,
+   "direction_from_city": "E",
+   "nearest_city": "SHEP",
+   "fields": [
+    {
+     "field_number": "49706666",
+     "well_code": "O",
+     "well_code_text": "oil"
+    }
+   ]
+  }
+ },
+ {
+  "record_id": "7f293114aa0346d51f22e5445685d16a6f984f8b1bcaac99004e87edfaa85678",
+  "source": "rrc",
+  "dataset": "drilling_permits",
+  "source_url": "https://mft.rrc.texas.gov/link/5f07cc72-2e79-4df8-ade1-9aeb792e03fc",
+  "observed_at": "2026-08-07T00:00:00Z",
+  "payload": {
+   "status_number": "0911179",
+   "permit_number": "0911179",
+   "api_number": "42-479-45481",
+   "county_code": "479",
+   "district": "04",
+   "lease_name": "MATRIX CASPIAN AA",
+   "well_number": "63H",
+   "operator_number": "254231",
+   "operator_name": "ESCONDIDO RESOURCES OPER CO, LLC",
+   "status": "A",
+   "status_text": "approved",
+   "type_application": "01",
+   "type_application_text": "drill new well",
+   "app_received": "2026-07-24T00:00:00Z",
+   "issued": "2025-10-22T00:00:00Z",
+   "amended": "2026-08-07T00:00:00Z",
+   "spud": "2026-01-18T00:00:00Z",
+   "expired": "2027-10-22T00:00:00Z",
+   "total_depth_ft": 12000,
+   "horizontal": true,
+   "surface_acres": 2388.26,
+   "miles_from_city": 21,
+   "direction_from_city": "N",
+   "nearest_city": "LAREDO",
+   "fields": [
+    {
+     "field_number": "39744500",
+     "well_code": "B",
+     "well_code_text": "oil and gas"
+    }
+   ],
+   "gas_well": true
+  }
+ }
+]

@@ -1,0 +1,421 @@
+[
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "COMANCHE PEAK U1",
+   "aliases": [
+    "CPSES_UNIT1"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Somervell",
+   "city": null,
+   "latitude": 32.2675,
+   "longitude": -97.6906,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 5 corpus points in Somervell County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "nuclear",
+   "capacity_mw": 1269,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "high",
+   "evidence": "MORA section 'Operational Resources (Thermal)' for the 2025-01 outlook \u2014 the unit is listed as an operational resource; ordinal 7 did not match (no 'Synchronized but not Approved for Commercial Operations' language)."
+  },
+  "dates": {
+   "observed_at": "2024-11-01",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "2623fa5f75d4d1248db5cd39a72bc9f68d3c9022a3ace4b67f46e1336268d31f",
+   "source_url": "https://www.ercot.com/files/docs/2024/11/01/MORA_January2025.xlsx",
+   "quote": "Operational Resources (Thermal)"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "NRG THW GT 345",
+   "aliases": [],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Harris",
+   "city": null,
+   "latitude": 29.7463,
+   "longitude": -95.18621,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 102 corpus points in Harris County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "gas_turbine",
+   "capacity_mw": null,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "interconnection_agreement",
+   "confidence": "medium",
+   "evidence": "MORA section 'Planned Thermal Resources with Executed SGIA, Air Permit, GHG Permit and Proof of Adequate Water Supplies' for the 2025-03 outlook \u2014 SGIA execution is attested by the section header the unit is listed under, not stated or dated on the row itself."
+  },
+  "dates": {
+   "observed_at": "2025-01-03",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "Planned row carries neither a unit_code nor an inr, so the row has no machine join key to ercot.gis; joins must fall back to the unit_name string."
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "55ff165bf9a263fc3297ab0fb31bc117d7e718eb8b8b2c953f7c78d7a1e5e8b5",
+   "source_url": "https://www.ercot.com/files/docs/2025/01/03/MORA_March2025.xlsx",
+   "quote": "Planned Thermal Resources with Executed SGIA, Air Permit, GHG Permit and Proof of Adequate Water Supplies"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "COTTONWOOD BAYOU SOLAR I U2",
+   "aliases": [
+    "CTW_SOLAR2"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Brazoria",
+   "city": null,
+   "latitude": 29.13878,
+   "longitude": -95.37108,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 37 corpus points in Brazoria County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 175.7,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "construction",
+   "confidence": "high",
+   "evidence": "MORA section 'Operational Resources (Solar) - Synchronized but not Approved for Commercial Operations' for the 2025-06 outlook \u2014 the unit is synchronized to the grid but the header explicitly denies commercial-operations approval; commissioning, not COD, so ordinal 8 is excluded by the header's own language."
+  },
+  "dates": {
+   "observed_at": "2025-04-04",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "9bbf206f4ffc294914522082e81b5e72bb6b53b3dad17dcefee5634895c821f5",
+   "source_url": "https://www.ercot.com/files/docs/2025/04/04/MORA_June2025.xlsx",
+   "quote": "Operational Resources (Solar) - Synchronized but not Approved for Commercial Operations"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "MAVERICK CREEK WIND EAST U2",
+   "aliases": [
+    "MAVCRK_E_UNIT6"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Concho",
+   "city": null,
+   "latitude": 31.46549,
+   "longitude": -99.93435,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 4 corpus points in Concho County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "wind",
+   "capacity_mw": 33.3,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "high",
+   "evidence": "MORA section 'Operational Resources (Wind)' for the 2025-10 outlook \u2014 the unit is listed as an operational resource; ordinal 7 did not match (no 'Synchronized but not Approved for Commercial Operations' language)."
+  },
+  "dates": {
+   "observed_at": "2025-08-01",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [
+   "unit_name 'MAVERICK CREEK WIND EAST U2' and unit_code 'MAVCRK_E_UNIT6' disagree on the unit ordinal (U2 vs UNIT6); both carried verbatim, join layer to resolve."
+  ],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "ebca4c2481217ab98509b052d99bd0985ffe05fc6e02d583ad2b19486b25a76b",
+   "source_url": "https://www.ercot.com/files/docs/2025/08/01/MORA_October2025.xlsx",
+   "quote": "Operational Resources (Wind)"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "SOUTH TEXAS U2",
+   "aliases": [
+    "STP_STP_G2"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Matagorda",
+   "city": null,
+   "latitude": 28.86383,
+   "longitude": -95.9944,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 14 corpus points in Matagorda County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "nuclear",
+   "capacity_mw": 1365,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "high",
+   "evidence": "MORA section 'Operational Resources (Thermal)' for the 2026-01 outlook \u2014 the unit is listed as an operational resource; ordinal 7 did not match (no 'Synchronized but not Approved for Commercial Operations' language)."
+  },
+  "dates": {
+   "observed_at": "2025-11-07",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "a9557fa0dd408e60f62f5a08757d27520386c7f94bdabe2f3895cc5f45c2643f",
+   "source_url": "https://www.ercot.com/files/docs/2025/11/07/MORA_January2026.xlsx",
+   "quote": "Operational Resources (Thermal)"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "OCI ALAMO 7",
+   "aliases": [
+    "PAINT CREEK",
+    "SOLARA_UNIT1"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Haskell",
+   "city": null,
+   "latitude": 33.14101,
+   "longitude": -99.56283,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 14 corpus points in Haskell County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 112,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "high",
+   "evidence": "MORA section 'Operational Resources (Solar)' for the 2026-03 outlook \u2014 the unit is listed as an operational resource; ordinal 7 did not match (no 'Synchronized but not Approved for Commercial Operations' language)."
+  },
+  "dates": {
+   "observed_at": "2026-01-02",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "2a82c76e5d3e393f0df0c6afdbfb0b569c4162c33bfcbd63c0c47ae2a8d1eb79",
+   "source_url": "https://www.ercot.com/files/docs/2026/01/02/MORA_March2026.xlsx",
+   "quote": "Operational Resources (Solar)"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "HANDLEY STG 5",
+   "aliases": [
+    "HLSES_UNIT5"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Tarrant",
+   "city": null,
+   "latitude": 32.73573,
+   "longitude": -97.3259,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 54 corpus points in Tarrant County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "other",
+   "capacity_mw": 435,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "high",
+   "evidence": "MORA section 'Operational Resources (Thermal)' for the 2026-06 outlook \u2014 the unit is listed as an operational resource; in_service_year 1977 corroborates long-standing operation."
+  },
+  "dates": {
+   "observed_at": "2026-04-02",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "ed41ac6dda9319fd908652727c6f6a629d0e6409371bfff3ee2d1158f335c342",
+   "source_url": "https://www.ercot.com/files/docs/2026/04/02/MORA_June2026.xlsx",
+   "quote": "Operational Resources (Thermal)"
+  }
+ },
+ {
+  "relevant": true,
+  "reject_reason": null,
+  "project": {
+   "canonical_name": "PHOEBE SOLAR 1",
+   "aliases": [
+    "PHOEBE_UNIT1"
+   ],
+   "developer": null,
+   "counterparty": null,
+   "counterparty_role": null,
+   "amendment_ordinal": null,
+   "phase": null
+  },
+  "location": {
+   "state": "TX",
+   "county": "Winkler",
+   "city": null,
+   "latitude": 31.75703,
+   "longitude": -103.2352,
+   "poi_substation": null,
+   "geo_precision": "county_centroid",
+   "geo_basis": "median of 21 corpus points in Winkler County",
+   "geo_reliable": true
+  },
+  "asset": {
+   "technology": "solar_pv",
+   "capacity_mw": 125.1,
+   "is_storage": false,
+   "behind_the_meter": null,
+   "data_center_linked": null
+  },
+  "stage": {
+   "value": "cod",
+   "confidence": "high",
+   "evidence": "MORA section 'Operational Resources (Solar)' for the 2026-08 outlook \u2014 the unit is listed as an operational resource; in_service_year 2019 corroborates."
+  },
+  "dates": {
+   "observed_at": "2026-06-05",
+   "projected_cod": null,
+   "milestone_date": null
+  },
+  "knowledge_basis": null,
+  "data_quality_flags": [],
+  "provenance": {
+   "source": "ercot",
+   "dataset": "mora_resources",
+   "record_id": "a0f7910f5136b5077bf6614600c7268c12a2d75bac56ea29fde495db0c23a8c4",
+   "source_url": "https://www.ercot.com/files/docs/2026/06/05/MORA_August2026.xlsx",
+   "quote": "Operational Resources (Solar)"
+  }
+ }
+]
