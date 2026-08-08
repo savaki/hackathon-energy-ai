@@ -8,12 +8,14 @@
     page,
     stageFilter,
     lensTypeIds,
+    queryIds,
     onselect,
     onzoom,
   }: {
     page: RadarPage;
     stageFilter: string | null;
     lensTypeIds: string[] | null;
+    queryIds: string[] | null;
     onselect: (p: Project) => void;
     onzoom: (z: number) => void;
   } = $props();
@@ -139,6 +141,7 @@
     const conditions: any[] = [];
     if (lensTypeIds && lensTypeIds.length) conditions.push(['in', ['get', 'ptype'], ['literal', lensTypeIds]]);
     if (stageFilter !== null) conditions.push(['==', ['get', 'stage'], stageFilter]);
+    if (queryIds !== null) conditions.push(['in', ['get', 'id'], ['literal', queryIds]]);
     map.setFilter('project-dots', conditions.length > 1 ? (['all', ...conditions] as any) : conditions[0] ?? null);
   });
 </script>

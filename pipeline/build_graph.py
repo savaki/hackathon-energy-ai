@@ -305,6 +305,18 @@ def build_projects(obs, pairs, extra_verdicts=None):
         merged_pairs += [p for p in extra_verdicts if p.get("verdict") == "merge"]
     for p in merged_pairs:
         uf.union(p["a_record_id"], p["b_record_id"])
+    # Deterministic: identical project name in the same county IS one project.
+    # EIA-860M lists one row per generator unit, so a single plant arrives as
+    # dozens of identically-named rows; without this they stay split and, since
+    # the project id hashes name+county, they all collide onto one id.
+    by_name_county = collections.defaultdict(list)
+    for o in obs:
+        nm = (o["project_name"] or "").strip().lower()
+        if nm:
+            by_name_county[(nm, o["county"], o["state"])].append(o["record_id"])
+    for rids in by_name_county.values():
+        for rid in rids[1:]:
+            uf.union(rids[0], rid)
     clusters = collections.defaultdict(list)
     MAP_DATASETS_MIN_MW = {  # dataset -> min MW to appear as its own map project
         "ferc/form556_facility": 10.0,
@@ -337,7 +349,15 @@ def build_projects(obs, pairs, extra_verdicts=None):
         # stage = furthest-along claim weighted by confidence: take max stage among confident obs
         staged = [m for m in members if m["stage_confidence"] >= 0.5] or members
         stage = max(staged, key=lambda m: STAGE_ORDER.index(m["stage"]))
-        cap = max((m["capacity_mw"] or 0) for m in members)
+        # Identically-named rows in one source are generator units of one plant
+        # (EIA-860M lists 157 of them for Matador), so those sum. Anything else
+        # — differently-named members, or a second source describing the same
+        # plant — is a redundant view, so take the largest single account rather
+        # than adding a merge mistake's two halves together.
+        per_unit_group = collections.Counter()
+        for m in members:
+            per_unit_group[(m["dataset"], (m["project_name"] or "").strip().lower())] += m["capacity_mw"] or 0
+        cap = max(per_unit_group.values()) if per_unit_group else 0
         county = next((m["county"] for m in members if m["county"]), "")
         state = next((m["state"] for m in members if m["state"]), "TX")
         lat = lng = None; geo = None
@@ -427,9 +447,11 @@ def main():
     pairs = build_pairs(obs)
     n_auto = sum(1 for p in pairs if p["verdict"] == "auto")
     print(f"pairs: {len(pairs)} (auto {n_auto}, ambiguous {len(pairs)-n_auto})", flush=True)
-    # LLM merges must be corroborated by name/company/INR evidence in the pair
-    # itself — same-county+same-tech alone merges portfolio neighbors.
-    NAME_EVIDENCE = {"name_token", "name_tokens_2plus", "inr_key", "company"}
+    # LLM merges must be corroborated by strong identity evidence in the pair
+    # itself — same-county+same-tech alone merges portfolio neighbors, and a
+    # single shared name token ("bayou", "branch") transitively chains distinct
+    # farms in the same county into one giant cluster.
+    NAME_EVIDENCE = {"name_tokens_2plus", "inr_key", "company"}
     pair_signals = {(p["a_record_id"], p["b_record_id"]): set(p["signals"]) for p in pairs}
     verdicts, dropped = [], 0
     for vf in glob.glob(os.path.join(OUT, "verdicts*.jsonl")):

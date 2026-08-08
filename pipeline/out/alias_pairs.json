@@ -131,5 +131,12 @@
     "relationship": "parent",
     "confidence": 0.82,
     "basis": "Lightsource bp is bp's solar joint-venture/subsidiary brand"
+  },
+  {
+    "speaker_key": "bkv",
+    "project_key": "kalnin ventures",
+    "relationship": "founding entity",
+    "confidence": 0.8,
+    "basis": "Kalnin Ventures LLC is BKV Corporation's founding entity (Banpu Kalnin Ventures; CEO Chris Kalnin) — match flagged for human review"
   }
 ]

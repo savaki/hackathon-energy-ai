@@ -71,8 +71,22 @@ export interface ProjectDetail {
   stageHistory: StageTransition[];
 }
 
+// Hand-curated dossiers are filed under readable slugs; the generated graph
+// keys projects by content hash. Map hash -> slug so the map's "Full story"
+// link reaches the curated story instead of the synthesized fallback.
+const CURATED: Record<string, string> = {
+  prj_274243d9: 'thunder-bird-1',
+  prj_e5a0ef82: 'cedar-bayou-5',
+  prj_748024b0: 'tolivar-phase-2',
+  prj_0e3a0a80: 'fermi-matador',
+  prj_6e516c10: 'fermi-matador',
+  prj_fef61ae8: 'fermi-matador',
+  prj_d1bf3955: 'kilby-bess',
+  prj_fd63db9d: 'kilby-bess',
+};
+
 export async function loadProjectDetail(id: string): Promise<ProjectDetail> {
-  const res = await fetch(`/data/projects/${id}.json`);
+  const res = await fetch(`/data/projects/${CURATED[id] ?? id}.json`);
   // Both the Vite dev server and the Go webapp fall back to index.html for
   // missing paths, so "not found" arrives as 200 text/html — not a 404.
   if (res.ok && (res.headers.get('content-type') ?? '').includes('json')) {

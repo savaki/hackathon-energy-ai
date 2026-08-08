@@ -1,0 +1,35 @@
+# Contract for /data/calendar.json — the static file is exactly the response
+# of this query ({"data": {"calendarPage": {...}}}).
+query CalendarPage {
+  calendarPage {
+    generatedAt
+    title
+    subtitle
+    watchingLabel
+    groups {
+      id
+      label
+      events {
+        id
+        name
+        organiser
+        startsOn
+        endsOn
+        city
+        status # AGENDA_LIVE | PARTIAL_PARSE | NOT_PUBLISHED | CRAWL_BLOCKED | PAST
+        statusNote
+        sessionCount
+        speakerCount
+        icpFits
+        heat {
+          kind # live | projected | none
+          score # 0-100
+          label
+        }
+        priorEdition
+        note
+        meetLink
+      }
+    }
+  }
+}

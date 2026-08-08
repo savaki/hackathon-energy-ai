@@ -7,10 +7,10 @@
   "company_key": "dominion energy",
   "event_slug": "powergen",
   "session": null,
-  "project_id": "prj_13ec28e5",
-  "project_name": "COTTONWOOD BAYOU SOLAR I U1",
+  "project_id": "prj_d31198df",
+  "project_name": "Myrtle Solar, LLC",
   "stage": "cod",
-  "capacity_mw": 350.0,
+  "capacity_mw": 313.0,
   "county": "brazoria",
   "path": [
    "ferc_ownership 1 hop(s): Dominion Energy -> myrtle solar"
@@ -144,42 +144,6 @@
   "reason": null
  },
  {
-  "speaker_id": "spk_d0ff93c1",
-  "speaker_name": "Martin Hupka",
-  "title": "President - LNG",
-  "company": "Sempra Infrastructure",
-  "company_key": "sempra infrastructure",
-  "event_slug": "gastech-2025",
-  "session": "Expediting the next wave of export projects to mitigate the global LNG supply crunch",
-  "project_id": "prj_f9da6c09",
-  "project_name": "PORT ARTHUR LNG",
-  "stage": "feed",
-  "capacity_mw": 0,
-  "county": "jefferson",
-  "path": [
-   "company alias (Port Arthur LNG is developed and majority-owned by Sempra Infrastructure): Sempra Infrastructure -> port arthur lng"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_88a1a1d3",
-  "speaker_name": "Matt Schatzman",
-  "title": "Chairman & CEO",
-  "company": "NextDecade",
-  "company_key": "nextdecade",
-  "event_slug": "gastech-2025",
-  "session": "Expediting the next wave of export projects to mitigate the global LNG supply crunch",
-  "project_id": "prj_adee9a20",
-  "project_name": "RIO GRANDE LNG",
-  "stage": "feed",
-  "capacity_mw": 0,
-  "county": "cameron",
-  "path": [
-   "company alias (NextDecade LNG LLC is NextDecade Corporation's Rio Grande project subsidiary): NextDecade -> nextdecade lng"
-  ],
-  "reason": null
- },
- {
   "speaker_id": "spk_88a1a1d3",
   "speaker_name": "Matt Schatzman",
   "title": "Chairman & CEO",
@@ -223,11 +187,11 @@
   "company_key": "rwe supply trading",
   "event_slug": "gastech-2026",
   "session": "Trading the LNG market: Contracting, optionality and portfolio advantage",
-  "project_id": "prj_0105c6f1",
-  "project_name": "Uvalde Solar 2",
-  "stage": "fel-2",
+  "project_id": "prj_51d3374d",
+  "project_name": "Yaupon Solar Project (Hybrid)",
+  "stage": "cod",
   "capacity_mw": 300.0,
-  "county": "uvalde",
+  "county": "milam",
   "path": [
    "company alias (Both are subsidiaries of parent RWE AG): RWE Supply & Trading -> rwe clean energy"
   ],
@@ -241,11 +205,11 @@
   "company_key": "rwe supply trading",
   "event_slug": "gastech-2026",
   "session": "Trading the LNG market: Contracting, optionality and portfolio advantage",
-  "project_id": "prj_84c7653f",
-  "project_name": "SYPERT BRANCH SOLAR PROJECT U1",
-  "stage": "cod",
-  "capacity_mw": 293.9,
-  "county": "milam",
+  "project_id": "prj_0105c6f1",
+  "project_name": "Uvalde Solar 2",
+  "stage": "fel-2",
+  "capacity_mw": 300.0,
+  "county": "uvalde",
   "path": [
    "company alias (Both are subsidiaries of parent RWE AG): RWE Supply & Trading -> rwe clean energy"
   ],
@@ -367,10 +331,10 @@
   "company_key": "bp",
   "event_slug": "gastech-2026",
   "session": "The new power trilemma: Sovereignty, transition and competitiveness",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -457,13 +421,13 @@
   "company_key": "chevron",
   "event_slug": "gastech-2026",
   "session": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption",
-  "project_id": "prj_c3079882",
-  "project_name": "GBG SOLAR",
+  "project_id": "prj_c44d9ec9",
+  "project_name": "Wallace Solar - (TX)",
   "stage": "cod",
-  "capacity_mw": 22.2,
-  "county": "midland",
+  "capacity_mw": 36.0,
+  "county": "culberson",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
   ],
   "reason": null
  },
@@ -475,31 +439,13 @@
   "company_key": "chevron",
   "event_slug": "gastech-2026",
   "session": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption",
-  "project_id": "prj_b405ac7e",
-  "project_name": "DELAWARE RANCH SOLAR",
+  "project_id": "prj_c3079882",
+  "project_name": "GBG SOLAR",
   "stage": "cod",
-  "capacity_mw": 36.0,
-  "county": "culberson",
+  "capacity_mw": 22.2,
+  "county": "midland",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_ac569661",
-  "speaker_name": "Carlos de la Vega",
-  "title": "VP - Marketing & Commercial Development",
-  "company": "Sempra Infrastructure",
-  "company_key": "sempra infrastructure",
-  "event_slug": "gastech-2025",
-  "session": "Mapping and delivering the natural gas and LNG infrastructure required to meet demand growth scenarios",
-  "project_id": "prj_f9da6c09",
-  "project_name": "PORT ARTHUR LNG",
-  "stage": "feed",
-  "capacity_mw": 0,
-  "county": "jefferson",
-  "path": [
-   "company alias (Port Arthur LNG is developed and majority-owned by Sempra Infrastructure): Sempra Infrastructure -> port arthur lng"
+   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
   ],
   "reason": null
  },
@@ -547,11 +493,11 @@
   "company_key": "aes",
   "event_slug": "gastech-2025",
   "session": "The role of AI in disrupting the future energy workforce",
-  "project_id": "prj_22c23a86",
-  "project_name": "TEHUACANA CREEK SOLAR SLF",
-  "stage": "cod",
-  "capacity_mw": 836.8,
-  "county": "navarro",
+  "project_id": "prj_16200d4c",
+  "project_name": "Willow Beach Wind",
+  "stage": "feed",
+  "capacity_mw": 200.0,
+  "county": "brazoria",
   "path": [
    "company alias (AES Clean Energy is AES Corporation's utility-scale renewables brand): AES Corporation -> aes clean energy"
   ],
@@ -565,11 +511,11 @@
   "company_key": "aes",
   "event_slug": "gastech-2025",
   "session": "The role of AI in disrupting the future energy workforce",
-  "project_id": "prj_16200d4c",
-  "project_name": "Willow Beach Wind",
-  "stage": "feed",
-  "capacity_mw": 200.0,
-  "county": "brazoria",
+  "project_id": "prj_1504fbc9",
+  "project_name": "Armadillo Solar Center",
+  "stage": "construction",
+  "capacity_mw": 175.0,
+  "county": "navarro",
   "path": [
    "company alias (AES Clean Energy is AES Corporation's utility-scale renewables brand): AES Corporation -> aes clean energy"
   ],
@@ -655,13 +601,13 @@
   "company_key": "chevron",
   "event_slug": "egypes-2026",
   "session": "Session 1 : Unlocking frontier and exploration potential",
-  "project_id": "prj_c3079882",
-  "project_name": "GBG SOLAR",
+  "project_id": "prj_c44d9ec9",
+  "project_name": "Wallace Solar - (TX)",
   "stage": "cod",
-  "capacity_mw": 22.2,
-  "county": "midland",
+  "capacity_mw": 36.0,
+  "county": "culberson",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
   ],
   "reason": null
  },
@@ -673,13 +619,85 @@
   "company_key": "chevron",
   "event_slug": "egypes-2026",
   "session": "Session 1 : Unlocking frontier and exploration potential",
-  "project_id": "prj_b405ac7e",
-  "project_name": "DELAWARE RANCH SOLAR",
+  "project_id": "prj_c3079882",
+  "project_name": "GBG SOLAR",
   "stage": "cod",
-  "capacity_mw": 36.0,
-  "county": "culberson",
+  "capacity_mw": 22.2,
+  "county": "midland",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_028c101a",
+  "speaker_name": "John Christmann",
+  "title": "Chief Executive Officer",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Reframing the energy narrative",
+  "project_id": "prj_5c558501",
+  "project_name": "BOB",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_028c101a",
+  "speaker_name": "John Christmann",
+  "title": "Chief Executive Officer",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Reframing the energy narrative",
+  "project_id": "prj_a15b6cf9",
+  "project_name": "FOWLER STATE UNIT 1720",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_028c101a",
+  "speaker_name": "John Christmann",
+  "title": "Chief Executive Officer",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Reframing the energy narrative",
+  "project_id": "prj_71028223",
+  "project_name": "CONNELL 3847 B",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_028c101a",
+  "speaker_name": "John Christmann",
+  "title": "Chief Executive Officer",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Reframing the energy narrative",
+  "project_id": "prj_0ab4cf91",
+  "project_name": "CONNELL 3847 E",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
   ],
   "reason": null
  },
@@ -691,10 +709,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Session 7 : Reservoir characterisation and EOR methods",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -763,10 +781,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Session 10 : ESG and SDG pathways in energy",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -835,13 +853,13 @@
   "company_key": "chevron",
   "event_slug": "egypes-2026",
   "session": "Positioning East Med gas in the global energy security equation",
-  "project_id": "prj_c3079882",
-  "project_name": "GBG SOLAR",
+  "project_id": "prj_c44d9ec9",
+  "project_name": "Wallace Solar - (TX)",
   "stage": "cod",
-  "capacity_mw": 22.2,
-  "county": "midland",
+  "capacity_mw": 36.0,
+  "county": "culberson",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
   ],
   "reason": null
  },
@@ -853,8 +871,26 @@
   "company_key": "chevron",
   "event_slug": "egypes-2026",
   "session": "Positioning East Med gas in the global energy security equation",
-  "project_id": "prj_b405ac7e",
-  "project_name": "DELAWARE RANCH SOLAR",
+  "project_id": "prj_c3079882",
+  "project_name": "GBG SOLAR",
+  "stage": "cod",
+  "capacity_mw": 22.2,
+  "county": "midland",
+  "path": [
+   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_9ef4fac0",
+  "speaker_name": "Javier La Rosa",
+  "title": "President of Base Assets and Emerging Countries",
+  "company": "Chevron",
+  "company_key": "chevron",
+  "event_slug": "egypes-2026",
+  "session": "Unlocking the Mediterranean Sea offshore potential",
+  "project_id": "prj_c44d9ec9",
+  "project_name": "Wallace Solar - (TX)",
   "stage": "cod",
   "capacity_mw": 36.0,
   "county": "culberson",
@@ -882,15 +918,15 @@
   "reason": null
  },
  {
-  "speaker_id": "spk_9ef4fac0",
-  "speaker_name": "Javier La Rosa",
-  "title": "President of Base Assets and Emerging Countries",
+  "speaker_id": "spk_8b4afcbe",
+  "speaker_name": "Channa Kurukulasuriya",
+  "title": "Egypt Country Manager",
   "company": "Chevron",
   "company_key": "chevron",
   "event_slug": "egypes-2026",
-  "session": "Unlocking the Mediterranean Sea offshore potential",
-  "project_id": "prj_b405ac7e",
-  "project_name": "DELAWARE RANCH SOLAR",
+  "session": "Mobilising capital into oil and gas exploration and production",
+  "project_id": "prj_c44d9ec9",
+  "project_name": "Wallace Solar - (TX)",
   "stage": "cod",
   "capacity_mw": 36.0,
   "county": "culberson",
@@ -918,20 +954,74 @@
   "reason": null
  },
  {
-  "speaker_id": "spk_8b4afcbe",
-  "speaker_name": "Channa Kurukulasuriya",
-  "title": "Egypt Country Manager",
-  "company": "Chevron",
-  "company_key": "chevron",
+  "speaker_id": "spk_efe8e70d",
+  "speaker_name": "Chris Monk",
+  "title": "General Manager, Midstream, and Deputy Country Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
   "event_slug": "egypes-2026",
   "session": "Mobilising capital into oil and gas exploration and production",
-  "project_id": "prj_b405ac7e",
-  "project_name": "DELAWARE RANCH SOLAR",
-  "stage": "cod",
-  "capacity_mw": 36.0,
-  "county": "culberson",
+  "project_id": "prj_5c558501",
+  "project_name": "BOB",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_efe8e70d",
+  "speaker_name": "Chris Monk",
+  "title": "General Manager, Midstream, and Deputy Country Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Mobilising capital into oil and gas exploration and production",
+  "project_id": "prj_a15b6cf9",
+  "project_name": "FOWLER STATE UNIT 1720",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_efe8e70d",
+  "speaker_name": "Chris Monk",
+  "title": "General Manager, Midstream, and Deputy Country Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Mobilising capital into oil and gas exploration and production",
+  "project_id": "prj_71028223",
+  "project_name": "CONNELL 3847 B",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_efe8e70d",
+  "speaker_name": "Chris Monk",
+  "title": "General Manager, Midstream, and Deputy Country Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Mobilising capital into oil and gas exploration and production",
+  "project_id": "prj_0ab4cf91",
+  "project_name": "CONNELL 3847 E",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
   ],
   "reason": null
  },
@@ -943,10 +1033,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Session 25 : Revolutionising subsurface exploration with AI",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1015,10 +1105,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Session 31 : Beyond the image: innovations in seismic interpretation and integration",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1087,10 +1177,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Session 41 : Next-Gen process safety: innovation and risk intelligence",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1159,13 +1249,13 @@
   "company_key": "chevron",
   "event_slug": "egypes-2026",
   "session": "Propelling Africa’s gas market expansion",
-  "project_id": "prj_c3079882",
-  "project_name": "GBG SOLAR",
+  "project_id": "prj_c44d9ec9",
+  "project_name": "Wallace Solar - (TX)",
   "stage": "cod",
-  "capacity_mw": 22.2,
-  "county": "midland",
+  "capacity_mw": 36.0,
+  "county": "culberson",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
   ],
   "reason": null
  },
@@ -1177,13 +1267,13 @@
   "company_key": "chevron",
   "event_slug": "egypes-2026",
   "session": "Propelling Africa’s gas market expansion",
-  "project_id": "prj_b405ac7e",
-  "project_name": "DELAWARE RANCH SOLAR",
+  "project_id": "prj_c3079882",
+  "project_name": "GBG SOLAR",
   "stage": "cod",
-  "capacity_mw": 36.0,
-  "county": "culberson",
+  "capacity_mw": 22.2,
+  "county": "midland",
   "path": [
-   "ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+   "ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
   ],
   "reason": null
  },
@@ -1195,10 +1285,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Session 47 : Optimising field production and enhancements",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1267,10 +1357,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Session 51 : Renewable energy and electrification",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1328,6 +1418,78 @@
   "county": "brazoria",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_5ee5d83c",
+  "speaker_name": "Taher Patwa",
+  "title": "Environmental Health & Safety Senior Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Session 54 : Digital and smart safety solutions in HSE",
+  "project_id": "prj_5c558501",
+  "project_name": "BOB",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_5ee5d83c",
+  "speaker_name": "Taher Patwa",
+  "title": "Environmental Health & Safety Senior Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Session 54 : Digital and smart safety solutions in HSE",
+  "project_id": "prj_a15b6cf9",
+  "project_name": "FOWLER STATE UNIT 1720",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_5ee5d83c",
+  "speaker_name": "Taher Patwa",
+  "title": "Environmental Health & Safety Senior Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Session 54 : Digital and smart safety solutions in HSE",
+  "project_id": "prj_71028223",
+  "project_name": "CONNELL 3847 B",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_5ee5d83c",
+  "speaker_name": "Taher Patwa",
+  "title": "Environmental Health & Safety Senior Manager",
+  "company": "Apache Corporation",
+  "company_key": "apache",
+  "event_slug": "egypes-2026",
+  "session": "Session 54 : Digital and smart safety solutions in HSE",
+  "project_id": "prj_0ab4cf91",
+  "project_name": "CONNELL 3847 E",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
   ],
   "reason": null
  },
@@ -1339,10 +1501,10 @@
   "company_key": "bp",
   "event_slug": "egypes-2026",
   "session": "Building a people-first health and safety culture across the energy sector",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1458,42 +1620,6 @@
   "reason": null
  },
  {
-  "speaker_id": "spk_e1b6abad",
-  "speaker_name": "Stuart Laval",
-  "title": "Director, Energy Control Systems",
-  "company": "Eaton Corporation",
-  "company_key": "eaton",
-  "event_slug": "distributech",
-  "session": null,
-  "project_id": "prj_9891f1fe",
-  "project_name": "Eaton Corporation",
-  "stage": "fel-1",
-  "capacity_mw": 0,
-  "county": "",
-  "path": [
-   "speaker.company == project.company"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_f82d9f0e",
-  "speaker_name": "William Gurrola",
-  "title": "GM - Port Arthur & VP",
-  "company": "Sempra Infrastructure",
-  "company_key": "sempra infrastructure",
-  "event_slug": "aixenergy-2026",
-  "session": "Intelligent LNG: Transforming production, markets and shipping with AI",
-  "project_id": "prj_f9da6c09",
-  "project_name": "PORT ARTHUR LNG",
-  "stage": "feed",
-  "capacity_mw": 0,
-  "county": "jefferson",
-  "path": [
-   "company alias (Port Arthur LNG is developed and majority-owned by Sempra Infrastructure): Sempra Infrastructure -> port arthur lng"
-  ],
-  "reason": null
- },
- {
   "speaker_id": "spk_f82d9f0e",
   "speaker_name": "William Gurrola",
   "title": "GM - Port Arthur & VP",
@@ -1558,7 +1684,7 @@
   "project_id": "prj_50445fc3",
   "project_name": "STP Unit2 High Pressure Turbine Upgrade",
   "stage": "feed",
-  "capacity_mw": 1336.52,
+  "capacity_mw": 2673.04,
   "county": "matagorda",
   "path": [
    "company alias (Constellation South Texas LLC is a Constellation Energy generation entity): Constellation Energy -> constellation south texas"
@@ -1578,24 +1704,6 @@
   "stage": "feed",
   "capacity_mw": 754.0,
   "county": "jefferson",
-  "path": [
-   "company alias (Entergy Texas Inc. is an operating subsidiary of Entergy Corporation): Entergy -> entergy texas"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_b90c8de5",
-  "speaker_name": "Sumesh Arora",
-  "title": "Workforce Strategies Program Manager",
-  "company": "Entergy",
-  "company_key": "entergy",
-  "event_slug": "powergen",
-  "session": null,
-  "project_id": "prj_871717d7",
-  "project_name": "LONE STAR POWER STATION - LIBERTY",
-  "stage": "feed",
-  "capacity_mw": 0,
-  "county": "liberty",
   "path": [
    "company alias (Entergy Texas Inc. is an operating subsidiary of Entergy Corporation): Entergy -> entergy texas"
   ],
@@ -1648,25 +1756,7 @@
   "project_id": "prj_32b68744",
   "project_name": "CPV Basin Ranch Energy Center",
   "stage": "construction",
-  "capacity_mw": 722.5,
-  "county": "ward",
-  "path": [
-   "company alias (CPV Basin Ranch is Competitive Power Ventures' own-branded Texas project entity): Competitive Power Ventures -> cpv basin ranch"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_16d2e640",
-  "speaker_name": "Dipankar Sahoo",
-  "title": "VP, Technology & Energy Transition",
-  "company": "Competitive Power Ventures",
-  "company_key": "competitive power ventures",
-  "event_slug": "powergen",
-  "session": null,
-  "project_id": "prj_32b68744",
-  "project_name": "CPV Basin Ranch Energy Center",
-  "stage": "construction",
-  "capacity_mw": 722.5,
+  "capacity_mw": 1445.0,
   "county": "ward",
   "path": [
    "company alias (CPV Basin Ranch is Competitive Power Ventures' own-branded Texas project entity): Competitive Power Ventures -> cpv basin ranch"
@@ -1706,42 +1796,6 @@
   "county": "",
   "path": [
    "company alias (Luminant is Vistra Corp's Texas generation subsidiary brand): Vistra Corp. -> luminant generation"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_77afdd8b",
-  "speaker_name": "Zach Pollock",
-  "title": "Director of Grid Strategy & Emerging Technology",
-  "company": "Xcel Energy",
-  "company_key": "xcel energy",
-  "event_slug": "distributech",
-  "session": null,
-  "project_id": "prj_81df643b",
-  "project_name": "TOLK STATION POWER PLANT",
-  "stage": "feed",
-  "capacity_mw": 0,
-  "county": "lamb",
-  "path": [
-   "company alias (Southwestern Public Service Co is an Xcel Energy operating subsidiary): Xcel Energy -> southwestern public service"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_77afdd8b",
-  "speaker_name": "Zach Pollock",
-  "title": "Director of Grid Strategy & Emerging Technology",
-  "company": "Xcel Energy",
-  "company_key": "xcel energy",
-  "event_slug": "distributech",
-  "session": null,
-  "project_id": "prj_81df643b",
-  "project_name": "TOLK STATION POWER PLANT",
-  "stage": "feed",
-  "capacity_mw": 0,
-  "county": "lamb",
-  "path": [
-   "company alias (Southwestern Public Service Co is an Xcel Energy operating subsidiary): Xcel Energy -> southwestern public service"
   ],
   "reason": null
  },
@@ -1843,10 +1897,10 @@
   "company_key": "bp",
   "event_slug": "gastech-2026",
   "session": "Gas & LNG in a geopolitically fragmented world",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1915,10 +1969,10 @@
   "company_key": "bp",
   "event_slug": "gastech-2026",
   "session": "Maximising production from existing LNG projects",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -1976,6 +2030,24 @@
   "county": "brazoria",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
+  ],
+  "reason": null
+ },
+ {
+  "speaker_id": "spk_5ed9e954",
+  "speaker_name": "Chris Kalnin",
+  "title": "CEO",
+  "company": "BKV Corporation",
+  "company_key": "bkv",
+  "event_slug": "gastech-2026",
+  "session": "Regulating the dual system: Managing hydrocarbons while building the energy transition",
+  "project_id": "prj_274243d9",
+  "project_name": "Thunder Bird 1 Gas",
+  "stage": "fel-2",
+  "capacity_mw": 1272.8,
+  "county": "jack",
+  "path": [
+   "company alias (Kalnin Ventures LLC is BKV Corporation's founding entity (Banpu Kalnin Ventures; CEO Chris Kalnin) — match flagged for human review): BKV Corporation -> kalnin ventures"
   ],
   "reason": null
  },
@@ -2149,24 +2221,6 @@
   "company_key": "cps energy",
   "event_slug": "powergen",
   "session": null,
-  "project_id": "prj_7bd4f3a2",
-  "project_name": "Ferdinand Grid, LLC",
-  "stage": "ia-signed",
-  "capacity_mw": 0,
-  "county": "",
-  "path": [
-   "speaker.company == project.company"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_c8d77dc2",
-  "speaker_name": "Elaina Ball",
-  "title": "Chief Strategy Officer",
-  "company": "CPS Energy",
-  "company_key": "cps energy",
-  "event_slug": "powergen",
-  "session": null,
   "project_id": "prj_7f873390",
   "project_name": "Viridity Energy Solutions, Inc.",
   "stage": "ia-signed",
@@ -2221,24 +2275,6 @@
   "company_key": "cps energy",
   "event_slug": "powergen",
   "session": null,
-  "project_id": "prj_451c4463",
-  "project_name": "New Hickory Solar LLC",
-  "stage": "ia-signed",
-  "capacity_mw": 0,
-  "county": "",
-  "path": [
-   "speaker.company == project.company"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_c8d77dc2",
-  "speaker_name": "Elaina Ball",
-  "title": "Chief Strategy Officer",
-  "company": "CPS Energy",
-  "company_key": "cps energy",
-  "event_slug": "powergen",
-  "session": null,
   "project_id": "prj_cb6e4368",
   "project_name": "Lavender Storage Project LLC",
   "stage": "ia-signed",
@@ -2259,24 +2295,6 @@
   "session": null,
   "project_id": "prj_a8e433d1",
   "project_name": "Alamo City ESS LLC",
-  "stage": "ia-signed",
-  "capacity_mw": 0,
-  "county": "",
-  "path": [
-   "speaker.company == project.company"
-  ],
-  "reason": null
- },
- {
-  "speaker_id": "spk_c8d77dc2",
-  "speaker_name": "Elaina Ball",
-  "title": "Chief Strategy Officer",
-  "company": "CPS Energy",
-  "company_key": "cps energy",
-  "event_slug": "powergen",
-  "session": null,
-  "project_id": "prj_9cdf5ccb",
-  "project_name": "Huisache Solar, LLC",
   "stage": "ia-signed",
   "capacity_mw": 0,
   "county": "",
@@ -2365,10 +2383,10 @@
   "company_key": "bp",
   "event_slug": "adipec-2025",
   "session": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -2437,10 +2455,10 @@
   "company_key": "bp",
   "event_slug": "adipec-2025",
   "session": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -2520,6 +2538,24 @@
   "reason": null
  },
  {
+  "speaker_id": "spk_0207e4f7",
+  "speaker_name": "Kjetil Jansen",
+  "title": "Chief Development Officer",
+  "company": "Caturus Energy",
+  "company_key": "caturus energy",
+  "event_slug": "adipec-2025",
+  "session": "Challenges of Monetising Unconventional Resources",
+  "project_id": "prj_21f48f47",
+  "project_name": "GALVAN RANCH",
+  "stage": "concept",
+  "capacity_mw": 0,
+  "county": "",
+  "path": [
+   "speaker.company == project.company"
+  ],
+  "reason": null
+ },
+ {
   "speaker_id": "spk_7fab787b",
   "speaker_name": "Ann Davies",
   "title": "Senior Vice President - Wells",
@@ -2527,10 +2563,10 @@
   "company_key": "bp",
   "event_slug": "adipec-2025",
   "session": "Upstream of the Future: Autonomous Operations and Digital Oil Fields",
-  "project_id": "prj_2769a9ec",
-  "project_name": "CROWDED STAR SOLAR II",
+  "project_id": "prj_5e91e863",
+  "project_name": "Jones City 1 Solar",
   "stage": "construction",
-  "capacity_mw": 350.0,
+  "capacity_mw": 385.0,
   "county": "jones",
   "path": [
    "company alias (Lightsource bp is bp's solar joint-venture/subsidiary brand): bp -> lightsource renewable energy asset management"
@@ -2599,11 +2635,11 @@
   "company_key": "aes",
   "event_slug": "powergen",
   "session": null,
-  "project_id": "prj_22c23a86",
-  "project_name": "TEHUACANA CREEK SOLAR SLF",
-  "stage": "cod",
-  "capacity_mw": 836.8,
-  "county": "navarro",
+  "project_id": "prj_16200d4c",
+  "project_name": "Willow Beach Wind",
+  "stage": "feed",
+  "capacity_mw": 200.0,
+  "county": "brazoria",
   "path": [
    "company alias (AES Clean Energy is AES Corporation's utility-scale renewables brand): AES -> aes clean energy"
   ],
@@ -2617,11 +2653,11 @@
   "company_key": "aes",
   "event_slug": "powergen",
   "session": null,
-  "project_id": "prj_16200d4c",
-  "project_name": "Willow Beach Wind",
-  "stage": "feed",
-  "capacity_mw": 200.0,
-  "county": "brazoria",
+  "project_id": "prj_1504fbc9",
+  "project_name": "Armadillo Solar Center",
+  "stage": "construction",
+  "capacity_mw": 175.0,
+  "county": "navarro",
   "path": [
    "company alias (AES Clean Energy is AES Corporation's utility-scale renewables brand): AES -> aes clean energy"
   ],

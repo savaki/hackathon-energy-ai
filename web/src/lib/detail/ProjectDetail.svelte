@@ -1,7 +1,10 @@
 <script lang="ts">
+  import AppNav from '../nav/AppNav.svelte';
+  import SiteFooter from '../corpus/SiteFooter.svelte';
   import SiteImage from '../radar/SiteImage.svelte';
   import { soft } from '../radar/types';
   import { link } from '../router.svelte';
+  import WatchButton from '../watch/WatchButton.svelte';
   import { fmtDay, fmtFull, fmtMonth, loadProjectDetail, type ProjectDetail } from './types';
 
   let { id }: { id: string } = $props();
@@ -37,30 +40,27 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <div use:link style="height:100vh;overflow-y:auto;background:#f7f5f2">
+  <AppNav>
+    {#snippet crumb()}
+      {#if data}
+        <span style="font-size:12px;color:#a39e96">/</span>
+        <span style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{data.name}</span>
+      {/if}
+    {/snippet}
+    {#snippet right()}
+      {#if data}
+        <span style="display:flex;align-items:center;gap:8px">
+          <span style="width:7px;height:7px;border-radius:50%;background:#4a9c6e;display:inline-block"></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a39e96">sources refreshed {data.sourcesRefreshedAt}</span>
+        </span>
+      {/if}
+    {/snippet}
+  </AppNav>
   {#if loadError}
     <div style="padding:40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#c45a4a">
       failed to load project: {loadError} · <a href="/">back to radar</a>
     </div>
   {:else if data}
-    <!-- app bar -->
-    <div style="background:#fff;border-bottom:1px solid rgba(0,0,0,0.06);height:52px;display:flex;align-items:center;gap:12px;padding:0 28px;position:sticky;top:0;z-index:50">
-      <div style="width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58);flex-shrink:0"></div>
-      <a href="/" style="font-size:15px;font-weight:600;letter-spacing:-0.01em;color:#2c2825;text-decoration:none">Candid</a>
-      <div style="width:1px;height:18px;background:rgba(0,0,0,0.1);margin:0 4px"></div>
-      <a href="/" style="font-size:13px;color:#7a7268;text-decoration:none">Origination</a>
-      <span style="font-size:12px;color:#a39e96">/</span>
-      <a href="/" style="font-size:13px;color:#7a7268;text-decoration:none">Projects</a>
-      <span style="font-size:12px;color:#a39e96">/</span>
-      <span style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{data.name}</span>
-      <div style="margin-left:auto;display:flex;align-items:center;gap:16px;flex-shrink:0">
-        <a href="/meet" style="font-size:12px;font-weight:600;color:#a87a58;text-decoration:none">Who to meet →</a>
-        <span style="display:flex;align-items:center;gap:8px">
-          <span style="width:7px;height:7px;border-radius:50%;background:#4a9c6e;display:inline-block"></span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a39e96">sources refreshed {data.sourcesRefreshedAt}</span>
-        </span>
-      </div>
-    </div>
-
     <!-- project header — site imagery as a hero banner when coordinates exist -->
     <div style="position:relative;background:{banner ? '#2c2825' : '#fff'};border-bottom:1px solid rgba(0,0,0,0.06)">
       {#if banner && data.coordinate}
@@ -104,8 +104,7 @@
           {/if}
         </span>
         <div style="margin-left:auto;display:flex;gap:8px">
-          <button style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#fff;cursor:pointer">☆ Watch</button>
-          <button style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid #c4916a;background:#c4916a;color:#fff;cursor:pointer">Export brief</button>
+          <WatchButton projectId={data.id} projectName={data.name} light={banner} />
         </div>
       </div>
       <div style="display:flex;gap:22px;margin-top:10px;font-size:14px;color:{banner ? 'rgba(255,255,255,0.92)' : '#7a7268'};flex-wrap:wrap;{banner ? 'text-shadow:0 1px 8px rgba(0,0,0,0.45)' : ''}">
@@ -218,6 +217,7 @@
         </div>
       </div>
     </div>
+    <SiteFooter />
   {:else}
     <div style="padding:40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39e96">loading…</div>
   {/if}

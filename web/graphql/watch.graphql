@@ -1,0 +1,22 @@
+# Watch list — served live by the Go app (lambda/internal/gql), not a static
+# file. The caller is identified by the anonymous `candid_uid` cookie the
+# server issues on first contact, so these documents take no user argument.
+query Watches {
+  watches {
+    projectId
+    projectName
+    createdAt
+  }
+}
+
+mutation WatchProject($projectId: ID!, $projectName: String) {
+  watchProject(projectId: $projectId, projectName: $projectName) {
+    projectId
+    projectName
+    createdAt
+  }
+}
+
+mutation UnwatchProject($projectId: ID!) {
+  unwatchProject(projectId: $projectId)
+}

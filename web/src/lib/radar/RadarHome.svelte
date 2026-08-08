@@ -5,6 +5,8 @@
   import { loadRadarPage, soft, type Project, type RadarPage } from './types';
   import { loadOrigination, type OriginationData } from './origination';
   import { link } from '../router.svelte';
+  import NavLinks from '../nav/NavLinks.svelte';
+  import CorpusBadge from '../corpus/CorpusBadge.svelte';
 
   let data = $state<RadarPage | null>(null);
   let origination = $state<OriginationData | null>(null);
@@ -12,6 +14,8 @@
   let loadError = $state<string | null>(null);
   let lensId = $state('all');
   let stageFilter = $state<string | null>(null);
+  let nameQuery = $state('');
+  let newOnly = $state(false);
   let selected = $state<Project | null>(null);
   let panelOpen = $state(false);
   let zoom = $state(5.35);
@@ -36,22 +40,38 @@
   const lensProjects = $derived(
     data ? data.projects.filter((p) => !lensTypeIds || lensTypeIds.includes(p.projectType.id)) : []
   );
+  const query = $derived(nameQuery.trim().toLowerCase());
+  const matchesQuery = (p: Project) =>
+    !query ||
+    p.name.toLowerCase().includes(query) ||
+    p.aliases.some((a) => a.toLowerCase().includes(query));
+  const queryProjects = $derived(
+    lensProjects.filter((p) => matchesQuery(p) && (!newOnly || p.isNew))
+  );
+  const queryIds = $derived(query || newOnly ? queryProjects.map((p) => p.id) : null);
   const visible = $derived(
-    stageFilter === null ? lensProjects : lensProjects.filter((p) => p.stage.id === stageFilter)
+    stageFilter === null ? queryProjects : queryProjects.filter((p) => p.stage.id === stageFilter)
   );
   const statGW = $derived((visible.reduce((s, p) => s + p.capacityMW, 0) / 1000).toFixed(1));
   const statEarly = $derived(visible.filter((p) => p.stage.order <= 2).length);
   const statNew = $derived(visible.filter((p) => p.isNew).length);
-  const stageProjects = $derived(
-    stageFilter === null
-      ? []
-      : lensProjects.filter((p) => p.stage.id === stageFilter).sort((a, b) => b.capacityMW - a.capacityMW)
+  const panelExpanded = $derived(stageFilter !== null || query !== '');
+  const listProjects = $derived(
+    panelExpanded
+      ? queryProjects
+          .filter((p) => stageFilter === null || p.stage.id === stageFilter)
+          .sort((a, b) => b.capacityMW - a.capacityMW)
+      : []
   );
+  const matchedAlias = (p: Project) =>
+    query && !p.name.toLowerCase().includes(query)
+      ? (p.aliases.find((a) => a.toLowerCase().includes(query)) ?? null)
+      : null;
   const selectedStage = $derived(data?.stages.find((s) => s.id === stageFilter) ?? null);
   const pipelineStages = $derived(
     data
       ? data.stages.map((stage) => {
-          const projects = lensProjects.filter((p) => p.stage.id === stage.id);
+          const projects = queryProjects.filter((p) => p.stage.id === stage.id);
           const isSel = stageFilter === stage.id;
           return {
             stage,
@@ -111,6 +131,7 @@
       page={data}
       {stageFilter}
       {lensTypeIds}
+      {queryIds}
       onselect={selectProject}
       onzoom={(z) => (zoom = z)}
     />
@@ -146,25 +167,53 @@
         </button>
       </nav>
       <div style="width:1px;height:28px;background:rgba(0,0,0,.08);flex-shrink:0"></div>
-      <a href="/meet" style="font-size:11px;font-weight:600;color:#a87a58;text-decoration:none;white-space:nowrap;flex-shrink:0">Who to meet →</a>
+      <NavLinks compact />
       <div style="display:flex;align-items:center;gap:22px;margin-left:auto;flex-shrink:0">
+        <CorpusBadge />
         <div><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600">{visible.length}</span><span style="font-size:10px;color:#7a7268;margin-left:4px">projects</span></div>
         <div><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600">{statGW}</span><span style="font-size:10px;color:#7a7268;margin-left:4px">GW</span></div>
         <div><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:#c4916a">{statEarly}</span><span style="font-size:10px;color:#7a7268;margin-left:4px">pre-FEED</span></div>
-        <div style="display:flex;align-items:center;gap:6px;background:rgba(74,156,110,.09);border-radius:8px;padding:5px 9px">
+        <button
+          onclick={() => (newOnly = !newOnly)}
+          aria-pressed={newOnly}
+          title="Show only new projects"
+          style="display:flex;align-items:center;gap:6px;background:{newOnly ? 'rgba(74,156,110,.18)' : 'rgba(74,156,110,.09)'};border:1px solid {newOnly ? '#4a9c6e' : 'transparent'};border-radius:8px;padding:5px 9px;cursor:pointer"
+        >
           <span style="width:6px;height:6px;border-radius:50%;background:#4a9c6e;animation:livedot 1.6s ease infinite"></span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;color:#4a9c6e">{statNew} NEW</span>
-        </div>
+        </button>
       </div>
     </header>
 
-    <section style="position:absolute;bottom:16px;left:{panelOpen ? 'calc((100vw - min(400px,92vw)) / 2)' : '50%'};transform:translateX(-50%);z-index:10;width:{panelOpen ? 'calc(100vw - min(400px,92vw) - 32px)' : 'calc(100vw - 32px)'};height:{stageFilter === null ? '104px' : '276px'};background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.07);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1);padding:13px 14px 12px;transition:left .32s cubic-bezier(0.32,0.72,0.28,1),width .32s cubic-bezier(0.32,0.72,0.28,1),height .26s ease">
-      <div style="display:flex;align-items:center;gap:8px">
+    <section style="position:absolute;bottom:16px;left:{panelOpen ? 'calc((100vw - min(400px,92vw)) / 2)' : '50%'};transform:translateX(-50%);z-index:10;width:{panelOpen ? 'calc(100vw - min(400px,92vw) - 32px)' : 'calc(100vw - 32px)'};height:{panelExpanded ? '40vh' : '104px'};background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.07);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1);padding:13px 14px 12px;transition:left .32s cubic-bezier(0.32,0.72,0.28,1),width .32s cubic-bezier(0.32,0.72,0.28,1),height .26s ease;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
         <span style="font-size:12px;font-weight:700;letter-spacing:-.01em">Projects by stage</span>
         <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">{lensProjects.length} tracked</span>
         <span style="font-size:9.5px;color:#a39e96;margin-left:auto">Width reflects project count · select a stage</span>
       </div>
-      <div style="display:flex;gap:5px;height:54px;margin-top:9px">
+      <div style="display:flex;gap:5px;height:54px;margin-top:9px;flex-shrink:0">
+        <div style="position:relative;flex-shrink:0;width:280px">
+          <input
+            type="text"
+            bind:value={nameQuery}
+            placeholder="Filter by name or LLC…"
+            aria-label="Filter projects by name"
+            onkeydown={(e) => {
+              if (e.key === 'Escape' && nameQuery) {
+                e.stopPropagation();
+                nameQuery = '';
+              }
+            }}
+            style="font-family:'DM Sans',sans-serif;font-size:14px;width:100%;height:100%;padding:0 32px 0 14px;border:1px solid {query ? 'rgba(196,145,106,0.5)' : 'rgba(0,0,0,0.12)'};border-radius:9px;background:{query ? 'rgba(196,145,106,0.06)' : '#fff'};color:#2c2825;outline:none;box-sizing:border-box"
+          />
+          {#if nameQuery}
+            <button
+              onclick={() => (nameQuery = '')}
+              aria-label="Clear name filter"
+              style="position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#a39e96;font-size:16px;line-height:1;cursor:pointer;padding:2px"
+            >×</button>
+          {/if}
+        </div>
         {#each pipelineStages as s (s.stage.id)}
           <button
             class="stage-bar"
@@ -179,29 +228,44 @@
           </button>
         {/each}
       </div>
-      {#if stageFilter !== null && selectedStage}
-        <div style="display:flex;align-items:center;gap:7px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(0,0,0,.07)">
-          <span style="width:8px;height:8px;border-radius:50%;background:{selectedStage.color}"></span>
-          <span style="font-size:11px;font-weight:700">{selectedStage.label}</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">{stageProjects.length} projects on map · only this stage is listed</span>
-          <button onclick={() => (stageFilter = null)} style="margin-left:auto;border:0;background:transparent;color:#7a7268;font-size:10px;cursor:pointer;padding:2px 0">Show all stages</button>
+      {#if panelExpanded}
+        <div style="display:flex;align-items:center;gap:7px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(0,0,0,.07);flex-shrink:0">
+          {#if selectedStage}
+            <span style="width:8px;height:8px;border-radius:50%;background:{selectedStage.color}"></span>
+            <span style="font-size:11px;font-weight:700">{selectedStage.label}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">{listProjects.length} projects on map{query ? ` · matching “${nameQuery.trim()}”` : ' · only this stage is listed'}</span>
+            <button onclick={() => (stageFilter = null)} style="margin-left:auto;border:0;background:transparent;color:#7a7268;font-size:10px;cursor:pointer;padding:2px 0">Show all stages</button>
+          {:else}
+            <span style="font-size:11px;font-weight:700">Matches</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96">{listProjects.length} projects matching “{nameQuery.trim()}” · all stages</span>
+            <button onclick={() => (nameQuery = '')} style="margin-left:auto;border:0;background:transparent;color:#7a7268;font-size:10px;cursor:pointer;padding:2px 0">Clear filter</button>
+          {/if}
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;margin:5px -3px 0;padding:3px 3px 7px;align-content:flex-start;max-height:136px;overflow-y:auto;overflow-x:visible">
-          {#each stageProjects as p (p.id)}
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin:5px -3px 0;padding:3px 3px 7px;align-content:flex-start;flex:1;min-height:0;overflow-y:auto;overflow-x:visible">
+          {#each listProjects as p (p.id)}
+            {@const pc = p.stage.color}
             <button
               class="pipeline-project"
               aria-label="Open {p.name}"
               onclick={() => selectProject(p)}
-              title="{p.isNew ? 'NEW · ' : ''}{p.name} · {mwLabel(p.capacityMW)} MW · {selectedStage.label} · updated {p.latestActivityAt}"
-              style="flex:1 1 220px;max-width:330px;min-height:50px;padding:8px 10px;border:1px solid {soft(selectedStage.color, 0.24)};border-radius:9px;background:{soft(selectedStage.color, 0.09)};box-shadow:{selected?.id === p.id ? `0 0 0 2px ${selectedStage.color}` : 'none'};display:flex;align-items:flex-start;gap:9px;color:#2c2825;text-align:left"
+              title="{p.isNew ? 'NEW · ' : ''}{p.name} · {mwLabel(p.capacityMW)} MW · {p.stage.label} · updated {p.latestActivityAt}"
+              style="flex:1 1 220px;max-width:330px;min-height:50px;padding:8px 10px;border:1px solid {soft(pc, 0.24)};border-radius:9px;background:{soft(pc, 0.09)};box-shadow:{selected?.id === p.id ? `0 0 0 2px ${pc}` : 'none'};display:flex;align-items:flex-start;gap:9px;color:#2c2825;text-align:left"
             >
-              <span style="width:8px;height:8px;border-radius:50%;background:{selectedStage.color};margin-top:4px;flex-shrink:0"></span>
+              <span style="width:8px;height:8px;border-radius:50%;background:{pc};margin-top:4px;flex-shrink:0"></span>
               <span style="flex:1;min-width:0">
                 <span style="display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;line-height:1.25;white-space:normal">{p.name}</span>
                 <span style="display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#7a7268;margin-top:3px;white-space:normal">{p.location.county} County · {mwLabel(p.capacityMW)} MW</span>
+                {#if matchedAlias(p)}
+                  <span style="display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#5289a0;margin-top:2px;white-space:normal">aka {matchedAlias(p)}</span>
+                {/if}
               </span>
+              {#if !selectedStage}
+                <span style="font-family:'JetBrains Mono',monospace;font-size:7.5px;font-weight:600;letter-spacing:0.04em;color:{pc};background:{soft(pc, 0.13)};border-radius:5px;padding:2px 5px;flex-shrink:0">{p.stage.shortLabel.toUpperCase()}</span>
+              {/if}
               <span style="display:{p.isNew ? 'inline-block' : 'none'};font-family:'JetBrains Mono',monospace;font-size:7.5px;font-weight:700;color:#4a9c6e;background:rgba(74,156,110,.1);border-radius:5px;padding:2px 5px;flex-shrink:0">NEW</span>
             </button>
+          {:else}
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#a39e96;padding:12px 4px">no projects match</span>
           {/each}
         </div>
       {/if}
@@ -285,7 +349,7 @@
     />
 
     {#if zoom >= 6.8 && zoom < 8.2}
-      <div style="position:absolute;bottom:{stageFilter === null ? '120px' : '292px'};left:50%;transform:translateX(-50%);z-index:10;background:rgba(44,40,37,0.85);color:#faf6f1;font-family:'JetBrains Mono',monospace;font-size:10px;padding:6px 14px;border-radius:8px;pointer-events:none">zoom in for ZIP boundaries</div>
+      <div style="position:absolute;bottom:{panelExpanded ? 'calc(40vh + 32px)' : '120px'};left:50%;transform:translateX(-50%);z-index:10;background:rgba(44,40,37,0.85);color:#faf6f1;font-family:'JetBrains Mono',monospace;font-size:10px;padding:6px 14px;border-radius:8px;pointer-events:none">zoom in for ZIP boundaries</div>
     {/if}
   </div>
 {/if}

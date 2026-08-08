@@ -1,11 +1,11 @@
 {
- "observation_to_project": 7851,
- "project_to_company": 6988,
- "cross_source_merges": 968,
- "ambiguous_pairs_pending": 1789,
+ "observation_to_project": 8136,
+ "project_to_company": 5364,
+ "cross_source_merges": 553,
+ "ambiguous_pairs_pending": 2204,
  "ferc_ownership_edges_kept": 119517,
  "speaker_to_company": 1311,
  "speaker_to_session": 2548,
- "opportunities": 146,
- "total": 139329
+ "opportunities": 148,
+ "total": 137577
 }

@@ -1,13 +1,14 @@
 {
  "data": {
   "meetPage": {
-   "generatedAt": "2026-08-08T14:39:03-05:00",
+   "generatedAt": "2026-08-08T15:21:38-05:00",
    "title": "Who to meet",
    "subtitle": "People on stage soon whose companies have live projects on the radar",
    "conferences": [
     "Gastech 2026",
+    "AixEnergy 2026",
     "POWERGEN International",
-    "EGYPES 2026"
+    "DISTRIBUTECH International"
    ],
    "groups": [
     {
@@ -16,9 +17,414 @@
      "conference": "Gastech 2026",
      "rows": [
       {
+       "id": "spk_5ed9e954--prj_274243d9",
+       "score": 8.8,
+       "highlight": true,
+       "person": {
+        "name": "Chris Kalnin",
+        "title": "CEO",
+        "company": "BKV Corporation",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_274243d9",
+        "name": "Thunder Bird 1 Gas",
+        "capacityMW": 1272.8,
+        "stageLabel": "FEL-2 / pre-FEED",
+        "stageColor": "#c4916a",
+        "confidence": "LOW",
+        "whyNow": "1272.8 MW \u00b7 FEL-2 / pre-FEED stage \u00b7 Jack Co. \u2014 Kalnin Ventures LLC is BKV Corporation's founding entity (Banpu Kalnin Ventures; CEO Chris Kalnin) \u2014 match flagged for human review"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Regulating the dual system: Managing hydrocarbons while building the energy transition"
+       }
+      },
+      {
+       "id": "spk_f420b775--prj_0105c6f1",
+       "score": 7.5,
+       "highlight": false,
+       "person": {
+        "name": "Jacob Meins",
+        "title": "CCO (Origination) - Supply & Trading GmbH",
+        "company": "RWE Supply & Trading",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_0105c6f1",
+        "name": "Uvalde Solar 2",
+        "capacityMW": 300.0,
+        "stageLabel": "FEL-2 / pre-FEED",
+        "stageColor": "#c4916a",
+        "confidence": "LOW",
+        "whyNow": "300 MW \u00b7 FEL-2 / pre-FEED stage \u00b7 Uvalde Co. \u2014 Both are subsidiaries of parent RWE AG"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Trading the LNG market: Contracting, optionality and portfolio advantage"
+       }
+      },
+      {
+       "id": "spk_1bf1b25f--prj_d0674d80",
+       "score": 7.1,
+       "highlight": false,
+       "person": {
+        "name": "Kathy Wu",
+        "title": "SVP - Asia Pacific",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "11:30 AM",
+        "sessionTitle": "The new power trilemma: Sovereignty, transition and competitiveness"
+       }
+      },
+      {
+       "id": "spk_1bf1b25f--prj_cf7ab507",
+       "score": 6.9,
+       "highlight": false,
+       "person": {
+        "name": "Kathy Wu",
+        "title": "SVP - Asia Pacific",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "11:30 AM",
+        "sessionTitle": "The new power trilemma: Sovereignty, transition and competitiveness"
+       }
+      },
+      {
+       "id": "spk_ce437700--prj_2903852e",
+       "score": 6.8,
+       "highlight": false,
+       "person": {
+        "name": "Bhupesh Thakkar",
+        "title": "SVP & GM - LNG & Regas",
+        "company": "Bechtel",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_2903852e",
+        "name": "RIO GRANDE LNG CONCRETE CRUSHER",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 Bechtel Energy Inc. is Bechtel Corporation's energy business unit"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "10:00 AM",
+        "sessionTitle": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption"
+       }
+      },
+      {
+       "id": "spk_4b5aef22--prj_d0674d80",
+       "score": 6.7,
+       "highlight": false,
+       "person": {
+        "name": "Nina Amelia",
+        "title": "Process Engineer",
+        "company": "bp",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "3:30 PM",
+        "sessionTitle": "Maximising production from existing LNG projects"
+       }
+      },
+      {
+       "id": "spk_4b5aef22--prj_cf7ab507",
+       "score": 6.5,
+       "highlight": false,
+       "person": {
+        "name": "Nina Amelia",
+        "title": "Process Engineer",
+        "company": "bp",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "3:30 PM",
+        "sessionTitle": "Maximising production from existing LNG projects"
+       }
+      },
+      {
+       "id": "spk_5a1a1f57--prj_2903852e",
+       "score": 6.2,
+       "highlight": false,
+       "person": {
+        "name": "Timothy Truong",
+        "title": "Senior LNG Technology Manager",
+        "company": "Bechtel Corporation",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_2903852e",
+        "name": "RIO GRANDE LNG CONCRETE CRUSHER",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 Bechtel Energy Inc. is Bechtel Corporation's energy business unit"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "10:00 AM",
+        "sessionTitle": "Liquefaction technology selection & optimisation"
+       }
+      },
+      {
+       "id": "spk_1bf1b25f--prj_2769a9ec",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Kathy Wu",
+        "title": "SVP - Asia Pacific",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "11:30 AM",
+        "sessionTitle": "The new power trilemma: Sovereignty, transition and competitiveness"
+       }
+      },
+      {
+       "id": "spk_1adaa710--prj_2903852e",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Tarek Amine",
+        "title": "CSCO",
+        "company": "Bechtel Corporation",
+        "icpScore": 55
+       },
+       "project": {
+        "id": "prj_2903852e",
+        "name": "RIO GRANDE LNG CONCRETE CRUSHER",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 Bechtel Energy Inc. is Bechtel Corporation's energy business unit"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "10:00 AM",
+        "sessionTitle": "Digitising supply chains for complexity: Where is AI delivering impact?"
+       }
+      },
+      {
+       "id": "spk_1bf1b25f--prj_5531dd91",
+       "score": 5.6,
+       "highlight": false,
+       "person": {
+        "name": "Kathy Wu",
+        "title": "SVP - Asia Pacific",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "11:30 AM",
+        "sessionTitle": "The new power trilemma: Sovereignty, transition and competitiveness"
+       }
+      },
+      {
+       "id": "spk_0b32f80d--prj_d0674d80",
+       "score": 5.5,
+       "highlight": false,
+       "person": {
+        "name": "Melanie Sawaryn",
+        "title": "Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "11:30 AM",
+        "sessionTitle": "Gas & LNG in a geopolitically fragmented world"
+       }
+      },
+      {
+       "id": "spk_4b5aef22--prj_2769a9ec",
+       "score": 5.5,
+       "highlight": false,
+       "person": {
+        "name": "Nina Amelia",
+        "title": "Process Engineer",
+        "company": "bp",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "3:30 PM",
+        "sessionTitle": "Maximising production from existing LNG projects"
+       }
+      },
+      {
+       "id": "spk_f420b775--prj_6e8ba1d0",
+       "score": 5.4,
+       "highlight": false,
+       "person": {
+        "name": "Jacob Meins",
+        "title": "CCO (Origination) - Supply & Trading GmbH",
+        "company": "RWE Supply & Trading",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_6e8ba1d0",
+        "name": "Yellow Cat Wind, LLC",
+        "capacityMW": 270.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "270 MW \u00b7 Construction stage \u00b7 Navarro Co. \u2014 Both are subsidiaries of parent RWE AG"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Trading the LNG market: Contracting, optionality and portfolio advantage"
+       }
+      },
+      {
+       "id": "spk_f420b775--prj_1df415fa",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Jacob Meins",
+        "title": "CCO (Origination) - Supply & Trading GmbH",
+        "company": "RWE Supply & Trading",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_1df415fa",
+        "name": "Honey Mesquite Wind, LLC",
+        "capacityMW": 180.5,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180.5 MW \u00b7 Construction stage \u00b7 Sterling Co. \u2014 Both are subsidiaries of parent RWE AG"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Trading the LNG market: Contracting, optionality and portfolio advantage"
+       }
+      },
+      {
        "id": "spk_9ec351dd--prj_b405ac7e",
        "score": 5.3,
-       "highlight": true,
+       "highlight": false,
        "person": {
         "name": "Brian Essner",
         "title": "VP - LNG Origination & Commercial",
@@ -32,7 +438,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 FERC ownership links Chevron to Delaware Ranch Solar"
        },
        "moment": {
         "conference": "Gastech 2026",
@@ -40,6 +446,60 @@
         "date": "2026-09-15",
         "time": "10:00 AM",
         "sessionTitle": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption"
+       }
+      },
+      {
+       "id": "spk_0b32f80d--prj_cf7ab507",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Melanie Sawaryn",
+        "title": "Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "11:30 AM",
+        "sessionTitle": "Gas & LNG in a geopolitically fragmented world"
+       }
+      },
+      {
+       "id": "spk_4b5aef22--prj_5531dd91",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Nina Amelia",
+        "title": "Process Engineer",
+        "company": "bp",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "3:30 PM",
+        "sessionTitle": "Maximising production from existing LNG projects"
        }
       },
       {
@@ -59,7 +519,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 FERC ownership links Chevron to Greater Bryant G Solar"
        },
        "moment": {
         "conference": "Gastech 2026",
@@ -67,6 +527,256 @@
         "date": "2026-09-15",
         "time": "10:00 AM",
         "sessionTitle": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption"
+       }
+      },
+      {
+       "id": "spk_f420b775--prj_84c7653f",
+       "score": 5.1,
+       "highlight": false,
+       "person": {
+        "name": "Jacob Meins",
+        "title": "CCO (Origination) - Supply & Trading GmbH",
+        "company": "RWE Supply & Trading",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_84c7653f",
+        "name": "SYPERT BRANCH SOLAR PROJECT U1",
+        "capacityMW": 293.9,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "LOW",
+        "whyNow": "293.9 MW \u00b7 COD stage \u00b7 Milam Co. \u2014 Both are subsidiaries of parent RWE AG"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Trading the LNG market: Contracting, optionality and portfolio advantage"
+       }
+      },
+      {
+       "id": "spk_f420b775--prj_3900997c",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Jacob Meins",
+        "title": "CCO (Origination) - Supply & Trading GmbH",
+        "company": "RWE Supply & Trading",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_3900997c",
+        "name": "Big Star Solar, LLC (Hybrid)",
+        "capacityMW": 203.1,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "LOW",
+        "whyNow": "203.1 MW \u00b7 COD stage \u00b7 Bastrop Co. \u2014 Both are subsidiaries of parent RWE AG"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Trading the LNG market: Contracting, optionality and portfolio advantage"
+       }
+      },
+      {
+       "id": "spk_f420b775--prj_3900997c",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Jacob Meins",
+        "title": "CCO (Origination) - Supply & Trading GmbH",
+        "company": "RWE Supply & Trading",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_3900997c",
+        "name": "Big Star Solar, LLC (Hybrid)",
+        "capacityMW": 203.1,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "LOW",
+        "whyNow": "203.1 MW \u00b7 COD stage \u00b7 Bastrop Co. \u2014 Both are subsidiaries of parent RWE AG"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Trading the LNG market: Contracting, optionality and portfolio advantage"
+       }
+      },
+      {
+       "id": "spk_f420b775--prj_8560278f",
+       "score": 4.9,
+       "highlight": false,
+       "person": {
+        "name": "Jacob Meins",
+        "title": "CCO (Origination) - Supply & Trading GmbH",
+        "company": "RWE Supply & Trading",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_8560278f",
+        "name": "Crowned Heron 1 - Storage, LLC",
+        "capacityMW": 154.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "LOW",
+        "whyNow": "154.2 MW \u00b7 COD stage \u00b7 Fort Bend Co. \u2014 Both are subsidiaries of parent RWE AG"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "2:45 PM",
+        "sessionTitle": "Trading the LNG market: Contracting, optionality and portfolio advantage"
+       }
+      },
+      {
+       "id": "spk_0b32f80d--prj_2769a9ec",
+       "score": 4.3,
+       "highlight": false,
+       "person": {
+        "name": "Melanie Sawaryn",
+        "title": "Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "11:30 AM",
+        "sessionTitle": "Gas & LNG in a geopolitically fragmented world"
+       }
+      },
+      {
+       "id": "spk_0b32f80d--prj_5531dd91",
+       "score": 4.0,
+       "highlight": false,
+       "person": {
+        "name": "Melanie Sawaryn",
+        "title": "Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-14",
+        "time": "11:30 AM",
+        "sessionTitle": "Gas & LNG in a geopolitically fragmented world"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aixenergy-2026",
+     "label": "SEP \u2014 AIXENERGY 2026",
+     "conference": "AixEnergy 2026",
+     "rows": [
+      {
+       "id": "spk_0d52e064--prj_2903852e",
+       "score": 6.8,
+       "highlight": true,
+       "person": {
+        "name": "John Platt",
+        "title": "SVP, EPC Transformation",
+        "company": "Bechtel Corporation",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_2903852e",
+        "name": "RIO GRANDE LNG CONCRETE CRUSHER",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 Bechtel Energy Inc. is Bechtel Corporation's energy business unit"
+       },
+       "moment": {
+        "conference": "AixEnergy 2026",
+        "city": "",
+        "date": "2026-09-15",
+        "time": "11:30 AM",
+        "sessionTitle": "The Programme Strategies Accelerating Delivery"
+       }
+      },
+      {
+       "id": "spk_f82d9f0e--prj_f9da6c09",
+       "score": 6.8,
+       "highlight": false,
+       "person": {
+        "name": "William Gurrola",
+        "title": "GM - Port Arthur & VP",
+        "company": "Sempra Infrastructure",
+        "icpScore": 75
+       },
+       "project": {
+        "id": "prj_f9da6c09",
+        "name": "PORT ARTHUR LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Jefferson Co. \u2014 Port Arthur LNG is developed and majority-owned by Sempra Infrastructure"
+       },
+       "moment": {
+        "conference": "AixEnergy 2026",
+        "city": "",
+        "date": "2026-09-15",
+        "time": "10:45 AM",
+        "sessionTitle": "Intelligent LNG: Transforming production, markets and shipping with AI"
+       }
+      },
+      {
+       "id": "spk_f82d9f0e--prj_f9da6c09",
+       "score": 6.8,
+       "highlight": false,
+       "person": {
+        "name": "William Gurrola",
+        "title": "GM - Port Arthur & VP",
+        "company": "Sempra Infrastructure",
+        "icpScore": 75
+       },
+       "project": {
+        "id": "prj_f9da6c09",
+        "name": "PORT ARTHUR LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Jefferson Co. \u2014 Port Arthur LNG is developed and majority-owned by Sempra Infrastructure"
+       },
+       "moment": {
+        "conference": "AixEnergy 2026",
+        "city": "",
+        "date": "2026-09-15",
+        "time": "10:45 AM",
+        "sessionTitle": "Intelligent LNG: Transforming production, markets and shipping with AI"
        }
       }
      ]
@@ -77,9 +787,1008 @@
      "conference": "POWERGEN International",
      "rows": [
       {
-       "id": "spk_848188f0--prj_e341265f",
-       "score": 4.7,
+       "id": "spk_26b8920d--prj_50445fc3",
+       "score": 6.2,
        "highlight": true,
+       "person": {
+        "name": "Scott Tjaden",
+        "title": "Digital Transformation Strategy & Partnerships",
+        "company": "Constellation Energy",
+        "icpScore": 55
+       },
+       "project": {
+        "id": "prj_50445fc3",
+        "name": "STP Unit2 High Pressure Turbine Upgrade",
+        "capacityMW": 1336.52,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "1336.52 MW \u00b7 FEED stage \u00b7 Matagorda Co. \u2014 Constellation South Texas LLC is a Constellation Energy generation entity"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_ebb96d5f--prj_16200d4c",
+       "score": 6.2,
+       "highlight": false,
+       "person": {
+        "name": "Scott Chapin",
+        "title": "Principal Combustion Turbine Engineer",
+        "company": "AES",
+        "icpScore": 78
+       },
+       "project": {
+        "id": "prj_16200d4c",
+        "name": "Willow Beach Wind",
+        "capacityMW": 200.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "200 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 AES Clean Energy is AES Corporation's utility-scale renewables brand"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_b90c8de5--prj_dd43fb58",
+       "score": 6.1,
+       "highlight": false,
+       "person": {
+        "name": "Sumesh Arora",
+        "title": "Workforce Strategies Program Manager",
+        "company": "Entergy",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_dd43fb58",
+        "name": "Legend Power Station",
+        "capacityMW": 754.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "754 MW \u00b7 FEED stage \u00b7 Jefferson Co. \u2014 Entergy Texas Inc. is an operating subsidiary of Entergy Corporation"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_ec7fc329--prj_22f921c5",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Yves Masset",
+        "title": "Director Development",
+        "company": "NextEra Energy",
+        "icpScore": 84
+       },
+       "project": {
+        "id": "prj_22f921c5",
+        "name": "ZSS Solar",
+        "capacityMW": 450.0,
+        "stageLabel": "FID",
+        "stageColor": "#47789f",
+        "confidence": "LOW",
+        "whyNow": "450 MW \u00b7 FID stage \u00b7 Knox Co. \u2014 NextEra Energy Resources is NextEra Energy's competitive generation subsidiary"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_8beef348",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Rio Nogales CT1 Rotor Replacement",
+        "capacityMW": 3.1,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "MED",
+        "whyNow": "3.1 MW \u00b7 FEED stage \u00b7 Guadalupe Co. \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_773ac2ac",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "CPS Rio Nogales CT301 Rotor Replacement",
+        "capacityMW": 3.1,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "MED",
+        "whyNow": "3.1 MW \u00b7 FEED stage \u00b7 Guadalupe Co. \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_893b248d--prj_c9e10579",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Puesh Kumar",
+        "title": "SVP, Enterprise Security, Resilience and National Security Policy",
+        "company": "AEP",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_c9e10579",
+        "name": "AEP PIRKEY POWER PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Harrison Co. \u2014 SWEPCO is an American Electric Power operating subsidiary"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_893b248d--prj_eef7c71b",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Puesh Kumar",
+        "title": "SVP, Enterprise Security, Resilience and National Security Policy",
+        "company": "AEP",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_eef7c71b",
+        "name": "AEP WELSH POWER PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Titus Co. \u2014 SWEPCO is an American Electric Power operating subsidiary"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_ec7fc329--prj_6919958a",
+       "score": 5.6,
+       "highlight": false,
+       "person": {
+        "name": "Yves Masset",
+        "title": "Director Development",
+        "company": "NextEra Energy",
+        "icpScore": 84
+       },
+       "project": {
+        "id": "prj_6919958a",
+        "name": "SELENITE SPRINGS SOLAR",
+        "capacityMW": 250.0,
+        "stageLabel": "FID",
+        "stageColor": "#47789f",
+        "confidence": "LOW",
+        "whyNow": "250 MW \u00b7 FID stage \u00b7 Pecos Co. \u2014 NextEra Energy Resources is NextEra Energy's competitive generation subsidiary"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_ebb96d5f--prj_22c23a86",
+       "score": 5.4,
+       "highlight": false,
+       "person": {
+        "name": "Scott Chapin",
+        "title": "Principal Combustion Turbine Engineer",
+        "company": "AES",
+        "icpScore": 78
+       },
+       "project": {
+        "id": "prj_22c23a86",
+        "name": "TEHUACANA CREEK SOLAR SLF",
+        "capacityMW": 836.8,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "LOW",
+        "whyNow": "836.8 MW \u00b7 COD stage \u00b7 Navarro Co. \u2014 AES Clean Energy is AES Corporation's utility-scale renewables brand"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_16d2e640--prj_32b68744",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Dipankar Sahoo",
+        "title": "VP, Technology & Energy Transition",
+        "company": "Competitive Power Ventures",
+        "icpScore": 75
+       },
+       "project": {
+        "id": "prj_32b68744",
+        "name": "CPV Basin Ranch Energy Center",
+        "capacityMW": 722.5,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "722.5 MW \u00b7 Construction stage \u00b7 Ward Co. \u2014 CPV Basin Ranch is Competitive Power Ventures' own-branded Texas project entity"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_16d2e640--prj_32b68744",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Dipankar Sahoo",
+        "title": "VP, Technology & Energy Transition",
+        "company": "Competitive Power Ventures",
+        "icpScore": 75
+       },
+       "project": {
+        "id": "prj_32b68744",
+        "name": "CPV Basin Ranch Energy Center",
+        "capacityMW": 722.5,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "722.5 MW \u00b7 Construction stage \u00b7 Ward Co. \u2014 CPV Basin Ranch is Competitive Power Ventures' own-branded Texas project entity"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_b3005568",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Nockenut Springs Solar II",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_9df183ea",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Ebony Energy Storage, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_451c4463",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "New Hickory Solar LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_7bd4f3a2",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Ferdinand Grid, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_1084bdc2",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Padua Grid, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_66d0a2b8",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Padua Grid 2, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_7bd4f3a2",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Ferdinand Grid, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_7f873390",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Viridity Energy Solutions, Inc.",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_ddb013ef",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Padua Grid 3, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_f849bb3c",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Heritage Solar, LLC for El Patrimonio Solar SGIA",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_451c4463",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "New Hickory Solar LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_cb6e4368",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Lavender Storage Project LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_a8e433d1",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Alamo City ESS LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_9cdf5ccb",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Huisache Solar, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_9cdf5ccb",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Huisache Solar, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_bea8e70f",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Old Hickory Solar LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_9ed0a743",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "Heritage Solar, LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_c8d77dc2--prj_0f12262f",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Elaina Ball",
+        "title": "Chief Strategy Officer",
+        "company": "CPS Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": null,
+        "name": "New (Old) Hickory Solar LLC",
+        "capacityMW": 0,
+        "stageLabel": "IA signed",
+        "stageColor": "#5289a0",
+        "confidence": "MED",
+        "whyNow": "IA signed stage \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_874a5de0--prj_25446bf0",
+       "score": 5.2,
+       "highlight": false,
+       "person": {
+        "name": "Andrew Gonzales",
+        "title": "Hazard Mitigation",
+        "company": "Vistra Corp.",
+        "icpScore": 55
+       },
+       "project": {
+        "id": null,
+        "name": "Luminant Generation Company LLC",
+        "capacityMW": 0,
+        "stageLabel": "FEL-1",
+        "stageColor": "#cc9a5f",
+        "confidence": "LOW",
+        "whyNow": "FEL-1 stage \u2014 Luminant is Vistra Corp's Texas generation subsidiary brand"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_874a5de0--prj_16595af3",
+       "score": 5.1,
+       "highlight": false,
+       "person": {
+        "name": "Andrew Gonzales",
+        "title": "Hazard Mitigation",
+        "company": "Vistra Corp.",
+        "icpScore": 55
+       },
+       "project": {
+        "id": "prj_16595af3",
+        "name": "Alira",
+        "capacityMW": 222.8,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "222.8 MW \u00b7 FEED stage \u00b7 Andrews Co. \u2014 Luminant is Vistra Corp's Texas generation subsidiary brand"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_b90c8de5--prj_871717d7",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Sumesh Arora",
+        "title": "Workforce Strategies Program Manager",
+        "company": "Entergy",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_871717d7",
+        "name": "LONE STAR POWER STATION - LIBERTY",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Liberty Co. \u2014 Entergy Texas Inc. is an operating subsidiary of Entergy Corporation"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_b90c8de5--prj_871717d7",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Sumesh Arora",
+        "title": "Workforce Strategies Program Manager",
+        "company": "Entergy",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_871717d7",
+        "name": "LONE STAR POWER STATION - LIBERTY",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Liberty Co. \u2014 Entergy Texas Inc. is an operating subsidiary of Entergy Corporation"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_b90c8de5--prj_c2e506c7",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Sumesh Arora",
+        "title": "Workforce Strategies Program Manager",
+        "company": "Entergy",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_c2e506c7",
+        "name": "SABINE PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Orange Co. \u2014 Entergy Texas Inc. is an operating subsidiary of Entergy Corporation"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_4b1ddcf6--prj_ff714f4f",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Richard Esposito",
+        "title": "R&D Program Manager",
+        "company": "SOUTHERN COMPANY",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_ff714f4f",
+        "name": "TARGET 2907",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Dallas Co. \u2014 PowerSecure Inc. is a wholly owned Southern Company subsidiary acquired 2016"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_4b1ddcf6--prj_6dd2d384",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Richard Esposito",
+        "title": "R&D Program Manager",
+        "company": "SOUTHERN COMPANY",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_6dd2d384",
+        "name": "TARGET 2911",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Fort Bend Co. \u2014 PowerSecure Inc. is a wholly owned Southern Company subsidiary acquired 2016"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_848188f0--prj_13ec28e5",
+       "score": 4.7,
+       "highlight": false,
        "person": {
         "name": "Matt Gardner",
         "title": "VP, Power Generation System Operations",
@@ -87,13 +1796,40 @@
         "icpScore": 80
        },
        "project": {
-        "id": "prj_e341265f",
-        "name": "TANGLEWOOD SOLAR U1",
-        "capacityMW": 313.0,
+        "id": "prj_13ec28e5",
+        "name": "COTTONWOOD BAYOU SOLAR I U1",
+        "capacityMW": 350.0,
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "313 MW \u00b7 COD stage \u00b7 Brazoria Co. \u2014 ferc_ownership 1 hop(s): Dominion Energy -> myrtle solar"
+        "whyNow": "350 MW \u00b7 COD stage \u00b7 Brazoria Co. \u2014 FERC ownership links Dominion Energy to Myrtle Solar"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_4b1ddcf6--prj_910b6953",
+       "score": 3.7,
+       "highlight": false,
+       "person": {
+        "name": "Richard Esposito",
+        "title": "R&D Program Manager",
+        "company": "SOUTHERN COMPANY",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_910b6953",
+        "name": "MILLERS BRANCH SOLAR III",
+        "capacityMW": 362.8,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "LOW",
+        "whyNow": "362.8 MW \u00b7 COD stage \u00b7 Haskell Co. \u2014 Southern Power Co is Southern Company's competitive generation subsidiary"
        },
        "moment": {
         "conference": "POWERGEN International",
@@ -106,35 +1842,906 @@
      ]
     },
     {
+     "id": "distributech",
+     "label": "FEB \u2014 DISTRIBUTECH INTERNATIONAL",
+     "conference": "DISTRIBUTECH International",
+     "rows": [
+      {
+       "id": "spk_77afdd8b--prj_81df643b",
+       "score": 5.5,
+       "highlight": true,
+       "person": {
+        "name": "Zach Pollock",
+        "title": "Director of Grid Strategy & Emerging Technology",
+        "company": "Xcel Energy",
+        "icpScore": 69
+       },
+       "project": {
+        "id": "prj_81df643b",
+        "name": "TOLK STATION POWER PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Lamb Co. \u2014 Southwestern Public Service Co is an Xcel Energy operating subsidiary"
+       },
+       "moment": {
+        "conference": "DISTRIBUTECH International",
+        "city": "",
+        "date": "2027-02-28",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_77afdd8b--prj_81df643b",
+       "score": 5.5,
+       "highlight": false,
+       "person": {
+        "name": "Zach Pollock",
+        "title": "Director of Grid Strategy & Emerging Technology",
+        "company": "Xcel Energy",
+        "icpScore": 69
+       },
+       "project": {
+        "id": "prj_81df643b",
+        "name": "TOLK STATION POWER PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Lamb Co. \u2014 Southwestern Public Service Co is an Xcel Energy operating subsidiary"
+       },
+       "moment": {
+        "conference": "DISTRIBUTECH International",
+        "city": "",
+        "date": "2027-02-28",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_77afdd8b--prj_81df643b",
+       "score": 5.5,
+       "highlight": false,
+       "person": {
+        "name": "Zach Pollock",
+        "title": "Director of Grid Strategy & Emerging Technology",
+        "company": "Xcel Energy",
+        "icpScore": 69
+       },
+       "project": {
+        "id": "prj_81df643b",
+        "name": "TOLK STATION POWER PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Lamb Co. \u2014 Southwestern Public Service Co is an Xcel Energy operating subsidiary"
+       },
+       "moment": {
+        "conference": "DISTRIBUTECH International",
+        "city": "",
+        "date": "2027-02-28",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      },
+      {
+       "id": "spk_77afdd8b--prj_b77eed9a",
+       "score": 5.5,
+       "highlight": false,
+       "person": {
+        "name": "Zach Pollock",
+        "title": "Director of Grid Strategy & Emerging Technology",
+        "company": "Xcel Energy",
+        "icpScore": 69
+       },
+       "project": {
+        "id": "prj_b77eed9a",
+        "name": "GAINES COUNTY POWER PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Gaines Co. \u2014 Southwestern Public Service Co is an Xcel Energy operating subsidiary"
+       },
+       "moment": {
+        "conference": "DISTRIBUTECH International",
+        "city": "",
+        "date": "2027-02-28",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      }
+     ]
+    },
+    {
      "id": "egypes-2026",
-     "label": "APR \u2014 EGYPES 2026 \u00b7 CAIRO",
+     "label": "APR \u2014 EGYPES 2026 \u00b7 CAIRO \u00b7 ARCHIVED",
      "conference": "EGYPES 2026",
      "rows": [
       {
-       "id": "spk_e84974c2--prj_c3079882",
-       "score": 3.6,
+       "id": "spk_68b26e99--prj_d0674d80",
+       "score": 6.1,
        "highlight": true,
        "person": {
-        "name": "Kevin McLachlan",
-        "title": "Vice President Exploration",
-        "company": "Chevron",
-        "icpScore": 67
+        "name": "Kareem Basha",
+        "title": "Petroleum Engineering Team Lead",
+        "company": "bp",
+        "icpScore": 78
        },
        "project": {
-        "id": "prj_c3079882",
-        "name": "GBG SOLAR",
-        "capacityMW": 22.2,
-        "stageLabel": "COD",
-        "stageColor": "#35835a",
-        "confidence": "HIGH",
-        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "11:30 AM",
+        "sessionTitle": "Session 47 : Optimising field production and enhancements"
+       }
+      },
+      {
+       "id": "spk_db4bb51e--prj_d0674d80",
+       "score": 6.1,
+       "highlight": false,
+       "person": {
+        "name": "Fawaz Bitar",
+        "title": "Senior Vice President HSE & Carbon",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "3:20 PM",
+        "sessionTitle": "Building a people-first health and safety culture across the energy sector"
+       }
+      },
+      {
+       "id": "spk_68b26e99--prj_cf7ab507",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Kareem Basha",
+        "title": "Petroleum Engineering Team Lead",
+        "company": "bp",
+        "icpScore": 78
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "11:30 AM",
+        "sessionTitle": "Session 47 : Optimising field production and enhancements"
+       }
+      },
+      {
+       "id": "spk_db4bb51e--prj_cf7ab507",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Fawaz Bitar",
+        "title": "Senior Vice President HSE & Carbon",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "3:20 PM",
+        "sessionTitle": "Building a people-first health and safety culture across the energy sector"
+       }
+      },
+      {
+       "id": "spk_6fca546e--prj_d0674d80",
+       "score": 5.4,
+       "highlight": false,
+       "person": {
+        "name": "Ahmad Hussein",
+        "title": "Senior Geophysicist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
        },
        "moment": {
         "conference": "EGYPES 2026",
         "city": "Cairo",
         "date": "2026-04-01",
         "time": null,
-        "sessionTitle": "Positioning East Med gas in the global energy security equation"
+        "sessionTitle": "Session 25 : Revolutionising subsurface exploration with AI"
+       }
+      },
+      {
+       "id": "spk_0044df1b--prj_d0674d80",
+       "score": 5.4,
+       "highlight": false,
+       "person": {
+        "name": "Shehab Elghazaly",
+        "title": "Geoscience Team Lead",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "2:00 PM",
+        "sessionTitle": "Session 51 : Renewable energy and electrification"
+       }
+      },
+      {
+       "id": "spk_4cc1ddf1--prj_d0674d80",
+       "score": 5.2,
+       "highlight": false,
+       "person": {
+        "name": "Mahmoud Gabr",
+        "title": "Subsurface Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 7 : Reservoir characterisation and EOR methods"
+       }
+      },
+      {
+       "id": "spk_a50d31ec--prj_d0674d80",
+       "score": 5.2,
+       "highlight": false,
+       "person": {
+        "name": "Mohamed ElBanhawy",
+        "title": "Health, Safety & Environment Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 10 : ESG and SDG pathways in energy"
+       }
+      },
+      {
+       "id": "spk_6fca546e--prj_cf7ab507",
+       "score": 5.2,
+       "highlight": false,
+       "person": {
+        "name": "Ahmad Hussein",
+        "title": "Senior Geophysicist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 25 : Revolutionising subsurface exploration with AI"
+       }
+      },
+      {
+       "id": "spk_0044df1b--prj_cf7ab507",
+       "score": 5.2,
+       "highlight": false,
+       "person": {
+        "name": "Shehab Elghazaly",
+        "title": "Geoscience Team Lead",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "2:00 PM",
+        "sessionTitle": "Session 51 : Renewable energy and electrification"
+       }
+      },
+      {
+       "id": "spk_4cc1ddf1--prj_cf7ab507",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Mahmoud Gabr",
+        "title": "Subsurface Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 7 : Reservoir characterisation and EOR methods"
+       }
+      },
+      {
+       "id": "spk_a50d31ec--prj_cf7ab507",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Mohamed ElBanhawy",
+        "title": "Health, Safety & Environment Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 10 : ESG and SDG pathways in energy"
+       }
+      },
+      {
+       "id": "spk_3e9241ca--prj_d0674d80",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Maha Khattab",
+        "title": "Global Solutions Geophysicist",
+        "company": "bp",
+        "icpScore": 55
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 31 : Beyond the image: innovations in seismic interpretation and integration"
+       }
+      },
+      {
+       "id": "spk_68b26e99--prj_2769a9ec",
+       "score": 4.9,
+       "highlight": false,
+       "person": {
+        "name": "Kareem Basha",
+        "title": "Petroleum Engineering Team Lead",
+        "company": "bp",
+        "icpScore": 78
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "11:30 AM",
+        "sessionTitle": "Session 47 : Optimising field production and enhancements"
+       }
+      },
+      {
+       "id": "spk_db4bb51e--prj_2769a9ec",
+       "score": 4.9,
+       "highlight": false,
+       "person": {
+        "name": "Fawaz Bitar",
+        "title": "Senior Vice President HSE & Carbon",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "3:20 PM",
+        "sessionTitle": "Building a people-first health and safety culture across the energy sector"
+       }
+      },
+      {
+       "id": "spk_3e9241ca--prj_cf7ab507",
+       "score": 4.8,
+       "highlight": false,
+       "person": {
+        "name": "Maha Khattab",
+        "title": "Global Solutions Geophysicist",
+        "company": "bp",
+        "icpScore": 55
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 31 : Beyond the image: innovations in seismic interpretation and integration"
+       }
+      },
+      {
+       "id": "spk_68b26e99--prj_5531dd91",
+       "score": 4.7,
+       "highlight": false,
+       "person": {
+        "name": "Kareem Basha",
+        "title": "Petroleum Engineering Team Lead",
+        "company": "bp",
+        "icpScore": 78
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "11:30 AM",
+        "sessionTitle": "Session 47 : Optimising field production and enhancements"
+       }
+      },
+      {
+       "id": "spk_db4bb51e--prj_5531dd91",
+       "score": 4.6,
+       "highlight": false,
+       "person": {
+        "name": "Fawaz Bitar",
+        "title": "Senior Vice President HSE & Carbon",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "3:20 PM",
+        "sessionTitle": "Building a people-first health and safety culture across the energy sector"
+       }
+      },
+      {
+       "id": "spk_0d12c1c8--prj_d0674d80",
+       "score": 4.5,
+       "highlight": false,
+       "person": {
+        "name": "Ali Barakat",
+        "title": "Health, Safety, Environment & Carbon Site Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "10:00 AM",
+        "sessionTitle": "Session 41 : Next-Gen process safety: innovation and risk intelligence"
+       }
+      },
+      {
+       "id": "spk_0d12c1c8--prj_cf7ab507",
+       "score": 4.3,
+       "highlight": false,
+       "person": {
+        "name": "Ali Barakat",
+        "title": "Health, Safety, Environment & Carbon Site Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "10:00 AM",
+        "sessionTitle": "Session 41 : Next-Gen process safety: innovation and risk intelligence"
+       }
+      },
+      {
+       "id": "spk_6fca546e--prj_2769a9ec",
+       "score": 4.2,
+       "highlight": false,
+       "person": {
+        "name": "Ahmad Hussein",
+        "title": "Senior Geophysicist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 25 : Revolutionising subsurface exploration with AI"
+       }
+      },
+      {
+       "id": "spk_0044df1b--prj_2769a9ec",
+       "score": 4.2,
+       "highlight": false,
+       "person": {
+        "name": "Shehab Elghazaly",
+        "title": "Geoscience Team Lead",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "2:00 PM",
+        "sessionTitle": "Session 51 : Renewable energy and electrification"
+       }
+      },
+      {
+       "id": "spk_4cc1ddf1--prj_2769a9ec",
+       "score": 4.0,
+       "highlight": false,
+       "person": {
+        "name": "Mahmoud Gabr",
+        "title": "Subsurface Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 7 : Reservoir characterisation and EOR methods"
+       }
+      },
+      {
+       "id": "spk_a50d31ec--prj_2769a9ec",
+       "score": 4.0,
+       "highlight": false,
+       "person": {
+        "name": "Mohamed ElBanhawy",
+        "title": "Health, Safety & Environment Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 10 : ESG and SDG pathways in energy"
+       }
+      },
+      {
+       "id": "spk_6fca546e--prj_5531dd91",
+       "score": 3.9,
+       "highlight": false,
+       "person": {
+        "name": "Ahmad Hussein",
+        "title": "Senior Geophysicist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 25 : Revolutionising subsurface exploration with AI"
+       }
+      },
+      {
+       "id": "spk_0044df1b--prj_5531dd91",
+       "score": 3.9,
+       "highlight": false,
+       "person": {
+        "name": "Shehab Elghazaly",
+        "title": "Geoscience Team Lead",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "2:00 PM",
+        "sessionTitle": "Session 51 : Renewable energy and electrification"
+       }
+      },
+      {
+       "id": "spk_4cc1ddf1--prj_5531dd91",
+       "score": 3.8,
+       "highlight": false,
+       "person": {
+        "name": "Mahmoud Gabr",
+        "title": "Subsurface Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 7 : Reservoir characterisation and EOR methods"
+       }
+      },
+      {
+       "id": "spk_a50d31ec--prj_5531dd91",
+       "score": 3.8,
+       "highlight": false,
+       "person": {
+        "name": "Mohamed ElBanhawy",
+        "title": "Health, Safety & Environment Manager",
+        "company": "bp",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 10 : ESG and SDG pathways in energy"
+       }
+      },
+      {
+       "id": "spk_3e9241ca--prj_2769a9ec",
+       "score": 3.8,
+       "highlight": false,
+       "person": {
+        "name": "Maha Khattab",
+        "title": "Global Solutions Geophysicist",
+        "company": "bp",
+        "icpScore": 55
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 31 : Beyond the image: innovations in seismic interpretation and integration"
        }
       },
       {
@@ -154,7 +2761,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 FERC ownership links Chevron to Delaware Ranch Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
@@ -165,12 +2772,12 @@
        }
       },
       {
-       "id": "spk_9ef4fac0--prj_c3079882",
+       "id": "spk_e84974c2--prj_c3079882",
        "score": 3.6,
        "highlight": false,
        "person": {
-        "name": "Javier La Rosa",
-        "title": "President of Base Assets and Emerging Countries",
+        "name": "Kevin McLachlan",
+        "title": "Vice President Exploration",
         "company": "Chevron",
         "icpScore": 67
        },
@@ -181,14 +2788,14 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 FERC ownership links Chevron to Greater Bryant G Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
         "city": "Cairo",
         "date": "2026-04-01",
         "time": null,
-        "sessionTitle": "Unlocking the Mediterranean Sea offshore potential"
+        "sessionTitle": "Positioning East Med gas in the global energy security equation"
        }
       },
       {
@@ -208,7 +2815,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 FERC ownership links Chevron to Delaware Ranch Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
@@ -216,6 +2823,114 @@
         "date": "2026-04-01",
         "time": null,
         "sessionTitle": "Unlocking the Mediterranean Sea offshore potential"
+       }
+      },
+      {
+       "id": "spk_9ef4fac0--prj_c3079882",
+       "score": 3.6,
+       "highlight": false,
+       "person": {
+        "name": "Javier La Rosa",
+        "title": "President of Base Assets and Emerging Countries",
+        "company": "Chevron",
+        "icpScore": 67
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 FERC ownership links Chevron to Greater Bryant G Solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Unlocking the Mediterranean Sea offshore potential"
+       }
+      },
+      {
+       "id": "spk_3e9241ca--prj_5531dd91",
+       "score": 3.5,
+       "highlight": false,
+       "person": {
+        "name": "Maha Khattab",
+        "title": "Global Solutions Geophysicist",
+        "company": "bp",
+        "icpScore": 55
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 31 : Beyond the image: innovations in seismic interpretation and integration"
+       }
+      },
+      {
+       "id": "spk_0d12c1c8--prj_2769a9ec",
+       "score": 3.3,
+       "highlight": false,
+       "person": {
+        "name": "Ali Barakat",
+        "title": "Health, Safety, Environment & Carbon Site Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "10:00 AM",
+        "sessionTitle": "Session 41 : Next-Gen process safety: innovation and risk intelligence"
+       }
+      },
+      {
+       "id": "spk_0d12c1c8--prj_5531dd91",
+       "score": 3.0,
+       "highlight": false,
+       "person": {
+        "name": "Ali Barakat",
+        "title": "Health, Safety, Environment & Carbon Site Advisor",
+        "company": "bp",
+        "icpScore": 45
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "10:00 AM",
+        "sessionTitle": "Session 41 : Next-Gen process safety: innovation and risk intelligence"
        }
       },
       {
@@ -235,7 +2950,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 FERC ownership links Chevron to Delaware Ranch Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
@@ -262,7 +2977,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 FERC ownership links Chevron to Greater Bryant G Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
@@ -270,33 +2985,6 @@
         "date": "2026-04-01",
         "time": null,
         "sessionTitle": "Mobilising capital into oil and gas exploration and production"
-       }
-      },
-      {
-       "id": "spk_e29eeaa0--prj_c3079882",
-       "score": 2.4,
-       "highlight": false,
-       "person": {
-        "name": "Haitham Al-Attar",
-        "title": "Senior Exploration Advisor",
-        "company": "Chevron",
-        "icpScore": 43
-       },
-       "project": {
-        "id": "prj_c3079882",
-        "name": "GBG SOLAR",
-        "capacityMW": 22.2,
-        "stageLabel": "COD",
-        "stageColor": "#35835a",
-        "confidence": "HIGH",
-        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
-       },
-       "moment": {
-        "conference": "EGYPES 2026",
-        "city": "Cairo",
-        "date": "2026-04-01",
-        "time": null,
-        "sessionTitle": "Session 1 : Unlocking frontier and exploration potential"
        }
       },
       {
@@ -316,7 +3004,34 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 FERC ownership links Chevron to Delaware Ranch Solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 1 : Unlocking frontier and exploration potential"
+       }
+      },
+      {
+       "id": "spk_e29eeaa0--prj_c3079882",
+       "score": 2.4,
+       "highlight": false,
+       "person": {
+        "name": "Haitham Al-Attar",
+        "title": "Senior Exploration Advisor",
+        "company": "Chevron",
+        "icpScore": 43
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 FERC ownership links Chevron to Greater Bryant G Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
@@ -343,7 +3058,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 FERC ownership links Chevron to Delaware Ranch Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
@@ -370,7 +3085,7 @@
         "stageLabel": "COD",
         "stageColor": "#35835a",
         "confidence": "HIGH",
-        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 FERC ownership links Chevron to Greater Bryant G Solar"
        },
        "moment": {
         "conference": "EGYPES 2026",
@@ -378,6 +3093,722 @@
         "date": "2026-04-01",
         "time": "10:00 AM",
         "sessionTitle": "Propelling Africa\u2019s gas market expansion"
+       }
+      }
+     ]
+    },
+    {
+     "id": "adipec-2025",
+     "label": "NOV \u2014 ADIPEC 2025 \u00b7 ABU DHABI \u00b7 ARCHIVED",
+     "conference": "ADIPEC 2025",
+     "rows": [
+      {
+       "id": "spk_89dc681d--prj_d0674d80",
+       "score": 6.1,
+       "highlight": true,
+       "person": {
+        "name": "Ariel Flores",
+        "title": "SVP Subsurface",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      },
+      {
+       "id": "spk_7fab787b--prj_d0674d80",
+       "score": 6.1,
+       "highlight": false,
+       "person": {
+        "name": "Ann Davies",
+        "title": "Senior Vice President - Wells",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": "11:30 AM",
+        "sessionTitle": "Upstream of the Future: Autonomous Operations and Digital Oil Fields"
+       }
+      },
+      {
+       "id": "spk_89dc681d--prj_cf7ab507",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Ariel Flores",
+        "title": "SVP Subsurface",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      },
+      {
+       "id": "spk_7fab787b--prj_cf7ab507",
+       "score": 5.9,
+       "highlight": false,
+       "person": {
+        "name": "Ann Davies",
+        "title": "Senior Vice President - Wells",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": "11:30 AM",
+        "sessionTitle": "Upstream of the Future: Autonomous Operations and Digital Oil Fields"
+       }
+      },
+      {
+       "id": "spk_003ce6d7--prj_a823b364",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Katherine Wallgren",
+        "title": "Asset Development Manager",
+        "company": "Oxy",
+        "icpScore": 75
+       },
+       "project": {
+        "id": "prj_a823b364",
+        "name": "OXYCHEM INGLESIDE PLANT",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 San Patricio Co. \u2014 Occidental Chemical Corp (OxyChem) is Occidental Petroleum's chemicals subsidiary"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Unlocking Challenging Fields: Economic Viability for Sustainable Growth"
+       }
+      },
+      {
+       "id": "spk_f621ae78--prj_d0674d80",
+       "score": 5.4,
+       "highlight": false,
+       "person": {
+        "name": "Christopher Limond",
+        "title": "Senior Geologist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_d0674d80",
+        "name": "Trinity River Solar 1",
+        "capacityMW": 150.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "150 MW \u00b7 FEED stage \u00b7 Liberty Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      },
+      {
+       "id": "spk_f621ae78--prj_cf7ab507",
+       "score": 5.2,
+       "highlight": false,
+       "person": {
+        "name": "Christopher Limond",
+        "title": "Senior Geologist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_cf7ab507",
+        "name": "Second Division Solar",
+        "capacityMW": 30.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "30 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      },
+      {
+       "id": "spk_89dc681d--prj_2769a9ec",
+       "score": 4.9,
+       "highlight": false,
+       "person": {
+        "name": "Ariel Flores",
+        "title": "SVP Subsurface",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      },
+      {
+       "id": "spk_7fab787b--prj_2769a9ec",
+       "score": 4.9,
+       "highlight": false,
+       "person": {
+        "name": "Ann Davies",
+        "title": "Senior Vice President - Wells",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": "11:30 AM",
+        "sessionTitle": "Upstream of the Future: Autonomous Operations and Digital Oil Fields"
+       }
+      },
+      {
+       "id": "spk_89dc681d--prj_5531dd91",
+       "score": 4.6,
+       "highlight": false,
+       "person": {
+        "name": "Ariel Flores",
+        "title": "SVP Subsurface",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      },
+      {
+       "id": "spk_7fab787b--prj_5531dd91",
+       "score": 4.6,
+       "highlight": false,
+       "person": {
+        "name": "Ann Davies",
+        "title": "Senior Vice President - Wells",
+        "company": "bp",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": "11:30 AM",
+        "sessionTitle": "Upstream of the Future: Autonomous Operations and Digital Oil Fields"
+       }
+      },
+      {
+       "id": "spk_f621ae78--prj_2769a9ec",
+       "score": 4.2,
+       "highlight": false,
+       "person": {
+        "name": "Christopher Limond",
+        "title": "Senior Geologist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_2769a9ec",
+        "name": "CROWDED STAR SOLAR II",
+        "capacityMW": 350.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "350 MW \u00b7 Construction stage \u00b7 Jones Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      },
+      {
+       "id": "spk_f621ae78--prj_5531dd91",
+       "score": 3.9,
+       "highlight": false,
+       "person": {
+        "name": "Christopher Limond",
+        "title": "Senior Geologist",
+        "company": "bp",
+        "icpScore": 63
+       },
+       "project": {
+        "id": "prj_5531dd91",
+        "name": "STARR SOLAR RANCH U1",
+        "capacityMW": 180.0,
+        "stageLabel": "Construction",
+        "stageColor": "#4a9c6e",
+        "confidence": "LOW",
+        "whyNow": "180 MW \u00b7 Construction stage \u00b7 Starr Co. \u2014 Lightsource bp is bp's solar joint-venture/subsidiary brand"
+       },
+       "moment": {
+        "conference": "ADIPEC 2025",
+        "city": "Abu Dhabi",
+        "date": "2025-11-05",
+        "time": null,
+        "sessionTitle": "Influencing the Economics of Future Oil Production: Water Management and Brown Field Value Maximisation"
+       }
+      }
+     ]
+    },
+    {
+     "id": "gastech-2025",
+     "label": "SEP \u2014 GASTECH 2025 \u00b7 MILAN \u00b7 ARCHIVED",
+     "conference": "Gastech 2025",
+     "rows": [
+      {
+       "id": "spk_e7f6f1d4--prj_16200d4c",
+       "score": 6.1,
+       "highlight": true,
+       "person": {
+        "name": "Dr. Erin Boyd",
+        "title": "Chief Digital Commercial Transformation Officer",
+        "company": "AES Corporation",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_16200d4c",
+        "name": "Willow Beach Wind",
+        "capacityMW": 200.0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "200 MW \u00b7 FEED stage \u00b7 Brazoria Co. \u2014 AES Clean Energy is AES Corporation's utility-scale renewables brand"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "The role of AI in disrupting the future energy workforce"
+       }
+      },
+      {
+       "id": "spk_ac569661--prj_f9da6c09",
+       "score": 6.0,
+       "highlight": false,
+       "person": {
+        "name": "Carlos de la Vega",
+        "title": "VP - Marketing & Commercial Development",
+        "company": "Sempra Infrastructure",
+        "icpScore": 80
+       },
+       "project": {
+        "id": "prj_f9da6c09",
+        "name": "PORT ARTHUR LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Jefferson Co. \u2014 Port Arthur LNG is developed and majority-owned by Sempra Infrastructure"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Mapping and delivering the natural gas and LNG infrastructure required to meet demand growth scenarios"
+       }
+      },
+      {
+       "id": "spk_ac569661--prj_f9da6c09",
+       "score": 6.0,
+       "highlight": false,
+       "person": {
+        "name": "Carlos de la Vega",
+        "title": "VP - Marketing & Commercial Development",
+        "company": "Sempra Infrastructure",
+        "icpScore": 80
+       },
+       "project": {
+        "id": "prj_f9da6c09",
+        "name": "PORT ARTHUR LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Jefferson Co. \u2014 Port Arthur LNG is developed and majority-owned by Sempra Infrastructure"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Mapping and delivering the natural gas and LNG infrastructure required to meet demand growth scenarios"
+       }
+      },
+      {
+       "id": "spk_1d44ab6e--prj_2903852e",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Paul Marsden",
+        "title": "President",
+        "company": "Bechtel Energy",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_2903852e",
+        "name": "RIO GRANDE LNG CONCRETE CRUSHER",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "MED",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Engineering energy transformation: Alliances, natural gas, and future technologies"
+       }
+      },
+      {
+       "id": "spk_d0ff93c1--prj_f9da6c09",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Martin Hupka",
+        "title": "President - LNG",
+        "company": "Sempra Infrastructure",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_f9da6c09",
+        "name": "PORT ARTHUR LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Jefferson Co. \u2014 Port Arthur LNG is developed and majority-owned by Sempra Infrastructure"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Expediting the next wave of export projects to mitigate the global LNG supply crunch"
+       }
+      },
+      {
+       "id": "spk_d0ff93c1--prj_f9da6c09",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Martin Hupka",
+        "title": "President - LNG",
+        "company": "Sempra Infrastructure",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_f9da6c09",
+        "name": "PORT ARTHUR LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Jefferson Co. \u2014 Port Arthur LNG is developed and majority-owned by Sempra Infrastructure"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Expediting the next wave of export projects to mitigate the global LNG supply crunch"
+       }
+      },
+      {
+       "id": "spk_88a1a1d3--prj_adee9a20",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Matt Schatzman",
+        "title": "Chairman & CEO",
+        "company": "NextDecade",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_adee9a20",
+        "name": "RIO GRANDE LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 NextDecade LNG LLC is NextDecade Corporation's Rio Grande project subsidiary"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Expediting the next wave of export projects to mitigate the global LNG supply crunch"
+       }
+      },
+      {
+       "id": "spk_88a1a1d3--prj_adee9a20",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Matt Schatzman",
+        "title": "Chairman & CEO",
+        "company": "NextDecade",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_adee9a20",
+        "name": "RIO GRANDE LNG",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 NextDecade LNG LLC is NextDecade Corporation's Rio Grande project subsidiary"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Expediting the next wave of export projects to mitigate the global LNG supply crunch"
+       }
+      },
+      {
+       "id": "spk_e13895c3--prj_de6f265e",
+       "score": 5.8,
+       "highlight": false,
+       "person": {
+        "name": "Adam Prestidge",
+        "title": "President - Alaska LNG & EVP Business Affairs -LNG",
+        "company": "Glenfarne Group",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_de6f265e",
+        "name": "TEXAS LNG BROWNSVILLE",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 Texas LNG Brownsville LLC is a subsidiary of Glenfarne Group"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Securing the future: Leveraging gas portfolios for resilience and reliability"
+       }
+      },
+      {
+       "id": "spk_83f39cd9--prj_28c71504",
+       "score": 5.5,
+       "highlight": false,
+       "person": {
+        "name": "Abdulrahman Aljalal",
+        "title": "Engineer",
+        "company": "Saudi Aramco",
+        "icpScore": 70
+       },
+       "project": {
+        "id": "prj_28c71504",
+        "name": "PORT ARTHUR REFINERY",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "LOW",
+        "whyNow": "FEED stage \u00b7 Jefferson Co. \u2014 Motiva Enterprises LLC is a wholly owned Saudi Aramco subsidiary since 2017"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "AI in construction"
+       }
+      },
+      {
+       "id": "spk_e7f6f1d4--prj_22c23a86",
+       "score": 5.3,
+       "highlight": false,
+       "person": {
+        "name": "Dr. Erin Boyd",
+        "title": "Chief Digital Commercial Transformation Officer",
+        "company": "AES Corporation",
+        "icpScore": 77
+       },
+       "project": {
+        "id": "prj_22c23a86",
+        "name": "TEHUACANA CREEK SOLAR SLF",
+        "capacityMW": 836.8,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "LOW",
+        "whyNow": "836.8 MW \u00b7 COD stage \u00b7 Navarro Co. \u2014 AES Clean Energy is AES Corporation's utility-scale renewables brand"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "The role of AI in disrupting the future energy workforce"
+       }
+      },
+      {
+       "id": "spk_c929c714--prj_2903852e",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Matt Taher",
+        "title": "Technology Manager",
+        "company": "Bechtel Energy",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_2903852e",
+        "name": "RIO GRANDE LNG CONCRETE CRUSHER",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "MED",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Liquefaction process"
+       }
+      },
+      {
+       "id": "spk_4c62396f--prj_2903852e",
+       "score": 5.0,
+       "highlight": false,
+       "person": {
+        "name": "Kimerly King",
+        "title": "Manager - Supply Chain",
+        "company": "Bechtel Energy",
+        "icpScore": 60
+       },
+       "project": {
+        "id": "prj_2903852e",
+        "name": "RIO GRANDE LNG CONCRETE CRUSHER",
+        "capacityMW": 0,
+        "stageLabel": "FEED",
+        "stageColor": "#a87a58",
+        "confidence": "MED",
+        "whyNow": "FEED stage \u00b7 Cameron Co. \u2014 their company is the named developer"
+       },
+       "moment": {
+        "conference": "Gastech 2025",
+        "city": "Milan",
+        "date": "2025-09-12",
+        "time": null,
+        "sessionTitle": "Strategies to mitigate the impact of unprecedented tariffs on global supply chains"
        }
       }
      ]

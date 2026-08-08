@@ -1,4 +1,6 @@
 <script lang="ts">
+  import AppNav from '../nav/AppNav.svelte';
+  import SiteFooter from '../corpus/SiteFooter.svelte';
   import { link } from '../router.svelte';
   import { daysOut, fmtMeetDate, loadMeetPage, type MeetPage, type MeetRow } from './types';
 
@@ -23,11 +25,18 @@
     return true;
   }
 
+  // The feed can repeat a speaker×project pair (one row per session);
+  // keep the highest-scored occurrence so keyed rendering stays unique.
+  function dedupe(rows: MeetRow[]): MeetRow[] {
+    const seen = new Set<string>();
+    return rows.filter((r) => (seen.has(r.id) ? false : (seen.add(r.id), true)));
+  }
+
   const groups = $derived(
     data
       ? data.groups
           .filter((g) => confFilter === null || g.conference === confFilter)
-          .map((g) => ({ ...g, rows: g.rows.filter(rowVisible).sort((a, b) => b.score - a.score) }))
+          .map((g) => ({ ...g, rows: dedupe(g.rows.filter(rowVisible).sort((a, b) => b.score - a.score)) }))
           .filter((g) => g.rows.length > 0)
       : []
   );
@@ -46,21 +55,14 @@
 </script>
 
 <div use:link style="height:100vh;overflow-y:auto;background:#f7f5f2">
-  <!-- app bar -->
-  <div style="height:52px;background:#ffffff;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:14px;padding:0 24px;position:sticky;top:0;z-index:50">
-    <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
-    <a href="/" style="font-size:15px;font-weight:600;letter-spacing:-.01em;color:#2c2825;text-decoration:none">Candid</a>
-    <div style="display:flex;gap:2px;margin-left:16px">
-      <span style="font-size:13px;font-weight:500;color:#c4916a;background:rgba(196,145,106,.09);padding:6px 12px;border-radius:7px">Origination</span>
-      <a href="/" style="font-size:13px;color:#7a7268;padding:6px 12px;text-decoration:none">Radar</a>
-    </div>
-    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+  <AppNav>
+    {#snippet right()}
       <span style="display:flex;align-items:center;gap:7px;background:rgba(74,156,110,.09);border-radius:8px;padding:5px 10px">
         <span style="width:6px;height:6px;border-radius:50%;background:#4a9c6e;animation:livedot 1.6s ease infinite"></span>
         <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;color:#4a9c6e">LIVE</span>
       </span>
-    </div>
-  </div>
+    {/snippet}
+  </AppNav>
 
   {#if loadError}
     <div style="padding:40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#c45a4a">
@@ -140,6 +142,7 @@
       </div>
       <div style="font-size:12px;color:#a39e96;margin-top:12px">scores blend ICP fit, stage momentum, and days until you meet · project links open the full stitched story</div>
     </div>
+    <SiteFooter />
   {:else}
     <div style="padding:40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39e96">loading…</div>
   {/if}

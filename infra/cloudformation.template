@@ -62,6 +62,21 @@ Resources:
         - Key: repo
           Value: hackathon-energy-ai
 
+  WatchesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Env}-hackathon-energy-ai--watches'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: user_id, AttributeType: S }
+        - { AttributeName: project_id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: user_id, KeyType: HASH }
+        - { AttributeName: project_id, KeyType: RANGE }
+      Tags:
+        - Key: repo
+          Value: hackathon-energy-ai
+
   LambdaRole:
     Type: AWS::IAM::Role
     Properties:
@@ -92,6 +107,8 @@ Resources:
                 Resource:
                   - !GetAtt ProjectsTable.Arn
                   - !Sub '${ProjectsTable.Arn}/index/*'
+                  - !GetAtt WatchesTable.Arn
+                  - !Sub '${WatchesTable.Arn}/index/*'
               - Effect: Allow
                 Action:
                   - s3:GetObject
@@ -128,6 +145,7 @@ Resources:
           ENV: !Ref Env
           version: !Ref Version
           TABLE_NAME: !Ref ProjectsTable
+          WATCH_TABLE_NAME: !Ref WatchesTable
           DATA_BUCKET: !Ref DataBucket
       Tags:
         - Key: repo
@@ -237,3 +255,6 @@ Outputs:
   ProjectsTableName:
     Description: DynamoDB table holding project records
     Value: !Ref ProjectsTable
+  WatchesTableName:
+    Description: DynamoDB table holding per-user project watches
+    Value: !Ref WatchesTable
