@@ -1,7 +1,7 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
-  Placeholder no-op stack for hackathon-energy-ai. Establishes the
-  aws-deployer pipeline; real resources land here later.
+  hackathon-energy-ai infrastructure. Deployed by aws-deployer as stack
+  {env}-hackathon-energy-ai on pushes to main.
 
 Parameters:
   Env:
@@ -9,5 +9,20 @@ Parameters:
     Default: dev
 
 Resources:
-  Placeholder:
-    Type: AWS::CloudFormation::WaitConditionHandle
+  DataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${Env}-hackathon-energy-ai--data'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: repo
+          Value: hackathon-energy-ai
+
+Outputs:
+  DataBucketName:
+    Description: S3 bucket holding project data
+    Value: !Ref DataBucket
