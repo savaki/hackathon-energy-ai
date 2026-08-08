@@ -1,7 +1,9 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
   hackathon-energy-ai infrastructure. Deployed by aws-deployer as stack
-  {env}-hackathon-energy-ai on pushes to main.
+  {env}-hackathon-energy-ai on pushes to main. Go/arm64 Lambdas serve a
+  GraphQL API behind an API Gateway HTTP API on a custom domain; a
+  scheduled ingest Lambda pulls public energy-project data into DynamoDB.
 
 Parameters:
   Env:
@@ -11,9 +13,26 @@ Parameters:
     Type: String
     Default: local
     Description: >
-      Build version ({run number}.{first 6 of sha}); expose as an
+      Build version ({run number}.{first 6 of sha}); exposed as an
       environment variable named "version" on every resource that
       supports environment variables.
+  LambdaBucket:
+    Type: String
+    Description: S3 bucket holding the Lambda zips (the aws-deployer artifact bucket).
+  ApiLambdaKey:
+    Type: String
+    Description: S3 key of api.zip for this version.
+  IngestLambdaKey:
+    Type: String
+    Description: S3 key of ingest.zip for this version.
+  DomainName:
+    Type: String
+    Default: candid-hackathon.mattho.dev
+    Description: Custom domain bound to the API.
+  HostedZoneId:
+    Type: String
+    Default: Z078865020CTFQT8RP6RZ
+    Description: Route53 hosted zone id for DomainName (mattho.dev; ACM DNS validation + alias records).
 
 Resources:
   DataBucket:
@@ -31,7 +50,232 @@ Resources:
         - Key: version
           Value: !Ref Version
 
+  ProjectsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Env}-hackathon-energy-ai--projects'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      Tags:
+        - Key: repo
+          Value: hackathon-energy-ai
+
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Env}-hackathon-energy-ai--lambda'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: data-access
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:Query
+                  - dynamodb:Scan
+                  - dynamodb:BatchGetItem
+                  - dynamodb:BatchWriteItem
+                Resource:
+                  - !GetAtt ProjectsTable.Arn
+                  - !Sub '${ProjectsTable.Arn}/index/*'
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                Resource: !Sub '${DataBucket.Arn}/*'
+              - Effect: Allow
+                Action:
+                  - s3:ListBucket
+                Resource: !GetAtt DataBucket.Arn
+      Tags:
+        - Key: repo
+          Value: hackathon-energy-ai
+
+  ApiFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${Env}-hackathon-energy-ai--api'
+      Description: Serves the GraphQL API to the web frontend
+      Runtime: provided.al2023
+      Handler: bootstrap
+      Architectures: [arm64]
+      MemorySize: 256
+      Timeout: 30
+      Role: !GetAtt LambdaRole.Arn
+      Code:
+        S3Bucket: !Ref LambdaBucket
+        S3Key: !Ref ApiLambdaKey
+      Environment:
+        Variables:
+          ENV: !Ref Env
+          version: !Ref Version
+          TABLE_NAME: !Ref ProjectsTable
+          DATA_BUCKET: !Ref DataBucket
+      Tags:
+        - Key: repo
+          Value: hackathon-energy-ai
+
+  IngestFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${Env}-hackathon-energy-ai--ingest'
+      Description: Scheduled ingest of public energy-project data sources
+      Runtime: provided.al2023
+      Handler: bootstrap
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 300
+      Role: !GetAtt LambdaRole.Arn
+      Code:
+        S3Bucket: !Ref LambdaBucket
+        S3Key: !Ref IngestLambdaKey
+      Environment:
+        Variables:
+          ENV: !Ref Env
+          version: !Ref Version
+          TABLE_NAME: !Ref ProjectsTable
+          DATA_BUCKET: !Ref DataBucket
+      Tags:
+        - Key: repo
+          Value: hackathon-energy-ai
+
+  IngestSchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub '${Env}-hackathon-energy-ai--ingest-schedule'
+      Description: Poll public energy-project data sources
+      ScheduleExpression: rate(15 minutes)
+      State: ENABLED
+      Targets:
+        - Id: ingest
+          Arn: !GetAtt IngestFunction.Arn
+
+  IngestInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref IngestFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt IngestSchedule.Arn
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${Env}-hackathon-energy-ai--http'
+      ProtocolType: HTTP
+      Tags:
+        repo: hackathon-energy-ai
+
+  ApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt ApiFunction.Arn
+      IntegrationMethod: POST
+      PayloadFormatVersion: '2.0'
+
+  DefaultRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: $default
+      Target: !Sub 'integrations/${ApiIntegration}'
+
+  ApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+
+  ApiInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*'
+
+  Cert:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+      Tags:
+        - Key: repo
+          Value: hackathon-energy-ai
+
+  ApiCustomDomain:
+    Type: AWS::ApiGatewayV2::DomainName
+    Properties:
+      DomainName: !Ref DomainName
+      DomainNameConfigurations:
+        - CertificateArn: !Ref Cert
+          EndpointType: REGIONAL
+          SecurityPolicy: TLS_1_2
+      Tags:
+        repo: hackathon-energy-ai
+
+  ApiMapping:
+    Type: AWS::ApiGatewayV2::ApiMapping
+    Properties:
+      ApiId: !Ref HttpApi
+      DomainName: !Ref ApiCustomDomain
+      Stage: !Ref ApiStage
+
+  DnsA:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt ApiCustomDomain.RegionalDomainName
+        HostedZoneId: !GetAtt ApiCustomDomain.RegionalHostedZoneId
+        EvaluateTargetHealth: false
+
+  DnsAAAA:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt ApiCustomDomain.RegionalDomainName
+        HostedZoneId: !GetAtt ApiCustomDomain.RegionalHostedZoneId
+        EvaluateTargetHealth: false
+
 Outputs:
+  ApiEndpoint:
+    Description: Base URL of the HTTP API (execute-api)
+    Value: !GetAtt HttpApi.ApiEndpoint
+  CustomDomainURL:
+    Description: Bound custom domain
+    Value: !Sub 'https://${DomainName}'
   DataBucketName:
     Description: S3 bucket holding project data
     Value: !Ref DataBucket
+  ProjectsTableName:
+    Description: DynamoDB table holding project records
+    Value: !Ref ProjectsTable

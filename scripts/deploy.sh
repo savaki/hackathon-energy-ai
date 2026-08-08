@@ -4,7 +4,7 @@ set -euo pipefail
 # Uploads deploy artifacts to the aws-deployer artifact bucket
 # (single-account mode, see github.com/savaki/aws-deployer).
 # aws-deployer reacts to the cloudformation-params.json upload, so it is
-# written LAST — it triggers the deploy of stack dev-${REPO}.
+# written LAST — it triggers the deploy of stack {env}-{repo}.
 # Requires AWS credentials plus BUCKET, GITHUB_RUN_NUMBER, GITHUB_SHA,
 # and GITHUB_REF_NAME (provided by the workflow).
 
@@ -13,14 +13,18 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 bucket="${BUCKET:?BUCKET is not set}"
 repo="${REPO:-hackathon-energy-ai}"
 env="${ENV:-dev}"
+domain="${DOMAIN:-candid-hackathon.mattho.dev}"
+hosted_zone_id="${HOSTED_ZONE_ID:-Z078865020CTFQT8RP6RZ}" # mattho.dev
 
 build="${GITHUB_RUN_NUMBER:?GITHUB_RUN_NUMBER is not set}"
 sha="${GITHUB_SHA:?GITHUB_SHA is not set}"
 version="${build}.${sha:0:6}"
 prefix="${repo}/${GITHUB_REF_NAME:?GITHUB_REF_NAME is not set}/${version}"
 
-echo "Uploading s3://${bucket}/${prefix}/ -> stack dev-${repo}"
+echo "Uploading s3://${bucket}/${prefix}/ -> stack ${env}-${repo}"
 
+aws s3 cp "$root/lambda/build/api.zip" "s3://${bucket}/${prefix}/api.zip"
+aws s3 cp "$root/lambda/build/ingest.zip" "s3://${bucket}/${prefix}/ingest.zip"
 aws s3 cp "$root/infra/cloudformation.template" \
   "s3://${bucket}/${prefix}/cloudformation.template"
 
@@ -28,9 +32,14 @@ params="$(mktemp)"
 cat > "$params" <<EOF
 {
   "Env": "${env}",
-  "Version": "${version}"
+  "Version": "${version}",
+  "LambdaBucket": "${bucket}",
+  "ApiLambdaKey": "${prefix}/api.zip",
+  "IngestLambdaKey": "${prefix}/ingest.zip",
+  "DomainName": "${domain}",
+  "HostedZoneId": "${hosted_zone_id}"
 }
 EOF
 aws s3 cp "$params" "s3://${bucket}/${prefix}/cloudformation-params.json"
 
-echo "Uploaded. aws-deployer will create/update stack dev-${repo}."
+echo "Uploaded. aws-deployer will create/update stack ${env}-${repo}."

@@ -25,6 +25,14 @@ jobs:
       - name: Build web
         run: scripts/build-web.sh
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: lambda/go.mod
+          cache-dependency-path: lambda/go.sum
+
+      - name: Build lambda
+        run: scripts/build-lambda.sh
+
       - name: Configure AWS credentials
         if: github.ref == 'refs/heads/main'
         uses: aws-actions/configure-aws-credentials@v4
@@ -34,7 +42,7 @@ jobs:
 
       - name: Deploy
         if: github.ref == 'refs/heads/main'
-        run: scripts/deploy-web.sh
+        run: scripts/deploy.sh
         env:
           BUCKET: ${{ secrets.S3_ARTIFACT_BUCKET }}
           REPO: hackathon-energy-ai
