@@ -1,0 +1,253 @@
+{
+  "data": {
+    "project": {
+      "id": "cedar-bayou-5",
+      "name": "Cedar Bayou 5 — \"Project Moonshot\"",
+      "stage": {
+        "id": "construction",
+        "label": "Construction",
+        "shortLabel": "Constr",
+        "order": 6,
+        "color": "#4a9c6e"
+      },
+      "stageConfidence": 0.9,
+      "confidenceLabel": "High confidence",
+      "county": "Chambers",
+      "state": "TX",
+      "capacityMW": 721,
+      "techLabel": "Natural gas · combined cycle",
+      "queueId": "EIA plant 68606",
+      "sourcesRefreshedAt": "Aug 8, 18:04 CT",
+      "identities": [
+        {
+          "name": "Cedar Bayou 5 LLC",
+          "color": "#47789f",
+          "systems": "EIA-860M"
+        },
+        {
+          "name": "NRG Cedar Bayou 5 LLC",
+          "color": "#a87a58",
+          "systems": "PUCT · COMPTROLLER"
+        },
+        {
+          "name": "NRG Texas Power LLC",
+          "color": "#4a9c6e",
+          "systems": "TCEQ"
+        },
+        {
+          "name": "“Project Moonshot”",
+          "color": "#b98a2e",
+          "systems": "CH.312 ZONE"
+        }
+      ],
+      "matchSignals": [
+        "site coordinates 0.6 km apart (EIA vs TCEQ)",
+        "reinvestment-zone name cites both legal name and codename",
+        "NRG corporate family across four filings"
+      ],
+      "stageEvidence": [
+        {
+          "polarity": "+",
+          "text": "status U — under construction — in the June 2026 EIA-860M release.",
+          "occurredOn": "2026-06-01",
+          "reference": {
+            "label": "EIA-860M plant 68606",
+            "url": "https://www.eia.gov/electricity/data/eia860m/"
+          }
+        },
+        {
+          "polarity": "+",
+          "text": "SGIA with CenterPoint executed 2022 and amended May 2024 — interconnection long settled.",
+          "occurredOn": "2024-05-06",
+          "reference": {
+            "label": "PUCT 35077 item 1807",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1807"
+          }
+        },
+        {
+          "polarity": "-",
+          "text": "No synchronization or commercial-operation event in ERCOT commissioning records — rules out COD.",
+          "occurredOn": null,
+          "reference": null
+        }
+      ],
+      "events": [
+        {
+          "id": "cb5-e1",
+          "occurredOn": "2022-01-10",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "ERCOT SGIA with CenterPoint Energy Houston Electric",
+          "summary": "Standard Generation Interconnection Agreement between CenterPoint Energy Houston Electric, LLC and NRG Cedar Bayou 5 LLC.",
+          "asAlias": "NRG Cedar Bayou 5 LLC",
+          "triggeredStage": "IA signed",
+          "reference": {
+            "label": "35077 · item 1362",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1362"
+          }
+        },
+        {
+          "id": "cb5-e2",
+          "occurredOn": "2022-07-26",
+          "source": {
+            "id": "COMPTROLLER",
+            "label": "COMPTROLLER",
+            "color": "#b98a2e"
+          },
+          "title": "Chapter 312 reinvestment zone created in Chambers County",
+          "summary": "“NRG Cedar Bayou 5 - Project Moonshot Reinvestment Zone” becomes effective — the codename's only public appearance.",
+          "asAlias": "“Project Moonshot”",
+          "triggeredStage": null,
+          "reference": {
+            "label": "Zone record 000002783 (CSV extract)",
+            "url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement-zone-detail.csv",
+            "mimeType": "text/csv"
+          }
+        },
+        {
+          "id": "cb5-e3",
+          "occurredOn": "2024-05-06",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "Amendment One to the SGIA filed",
+          "summary": "Amendment One to the ERCOT Standard Generation Interconnection Agreement — the project is alive and being re-papered two years on.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "35077 · item 1807",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1807"
+          }
+        },
+        {
+          "id": "cb5-e4",
+          "occurredOn": "2026-06-01",
+          "source": {
+            "id": "EIA",
+            "label": "EIA-860M",
+            "color": "#47789f"
+          },
+          "title": "Listed as under construction, 721 MW combined cycle",
+          "summary": "June 2026 EIA-860M planned-generator release: Cedar Bayou 5 LLC, generator 5, status U, at 29.7511 / −94.9211.",
+          "asAlias": "Cedar Bayou 5 LLC",
+          "triggeredStage": "Construction",
+          "reference": {
+            "label": "EIA-860M · plant 68606",
+            "url": "https://www.eia.gov/electricity/data/browser/#/plant/68606"
+          }
+        },
+        {
+          "id": "cb5-e5",
+          "occurredOn": "2026-06-09",
+          "source": {
+            "id": "COMPTROLLER",
+            "label": "COMPTROLLER",
+            "color": "#b98a2e"
+          },
+          "title": "Chapter 312 tax abatement submitted",
+          "summary": "Abatement record 000019695, entity NRG Cedar Bayou 5 LLC, Chambers County — filed as construction ramps.",
+          "asAlias": "NRG Cedar Bayou 5 LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "Abatement 000019695 (CSV extract)",
+            "url": "https://assets.comptroller.texas.gov/open-data-files/ch312-abatement.csv",
+            "mimeType": "text/csv"
+          }
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Developer",
+          "value": "NRG Cedar Bayou 5 LLC",
+          "note": "NRG Energy family",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "PUCT 35077 · Comptroller JETI J0012",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1362"
+          }
+        },
+        {
+          "label": "Capacity",
+          "value": "721 MW",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "EIA-860M plant 68606",
+            "url": "https://www.eia.gov/electricity/data/eia860m/"
+          }
+        },
+        {
+          "label": "Interconnection",
+          "value": "CenterPoint Energy Houston Electric",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "SGIA, PUCT 35077 item 1362",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=1362"
+          }
+        },
+        {
+          "label": "Site",
+          "value": "Cedar Bayou Generating Station, Baytown",
+          "note": "TCEQ permit PAL9 held by NRG Texas Power LLC, 0.6 km from EIA point",
+          "provenance": "INFERRED",
+          "confidence": "HIGH",
+          "citation": {
+            "label": "TCEQ PAL9",
+            "url": null
+          }
+        },
+        {
+          "label": "School district (JETI)",
+          "value": "Goose Creek CISD",
+          "note": "JETI agreement J0012 — statutorily excludes data centers",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "Comptroller JETI J0012",
+            "url": "https://comptroller.texas.gov/economy/development/jeti/"
+          }
+        },
+        {
+          "label": "Tax abatement",
+          "value": "Chapter 312, Chambers County — Active",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "Abatement 000019695",
+            "url": "https://comptroller.texas.gov/economy/development/prop-tax/"
+          }
+        }
+      ],
+      "stageHistory": [
+        {
+          "occurredOn": "2022-01-01",
+          "fromStage": "Development",
+          "toStage": "IA signed",
+          "trigger": "SGIA with CenterPoint filed in PUCT docket 35077",
+          "isCurrent": false
+        },
+        {
+          "occurredOn": "2026-06-01",
+          "fromStage": "IA signed",
+          "toStage": "Construction",
+          "trigger": "EIA-860M status U + Chapter 312 abatement submission",
+          "isCurrent": true
+        }
+      ],
+      "coordinate": {
+        "latitude": 29.751132,
+        "longitude": -94.92114
+      }
+    }
+  }
+}

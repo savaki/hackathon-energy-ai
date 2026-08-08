@@ -1,3 +1,7 @@
 lambda/build/
 packaged.yml
 tmp/
+ferc.env
+mapbox.env
+.DS_Store
+google.env

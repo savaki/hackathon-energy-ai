@@ -4,57 +4,46 @@
 
 From the repository root, run `make dev` and open
 `http://localhost:5173`. Vite serves the Svelte app with HMR and proxies
-`/graphql`, `/health`, `/login`, `/callback`, and `/logout` to the local Go
-server on port 8080. Set `GO_APP_URL` before starting Vite to use a different
-Go server URL.
+`/graphql` and `/health` to the local Go server on port 8080. Set
+`GO_APP_URL` before starting Vite to use a different Go server URL.
 
-`make build` creates the production Svelte bundle first, copies it into the
-Go embed tree, runs the Go checks, and compiles the Lambda artifacts. The
-resulting API binary serves the frontend and backend from one origin in
-production.
+`scripts/build.sh` creates the production Svelte bundle first, copies it into
+the Go embed tree, runs the Go checks, and compiles the Lambda artifacts. It is
+the canonical local and CI build and does not require `make`; `make build` is
+an optional convenience wrapper. The resulting API binary serves the frontend
+and backend from one origin in production.
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+## Routes
 
-## Recommended IDE Setup
+Client-side routing lives in `src/lib/router.svelte.ts` (plain pushState; the
+Go webapp and Vite both fall back to `index.html`, so clean paths work in
+both environments):
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+- `/` — TX Radar live map (`src/lib/radar/RadarHome.svelte`)
+- `/radar/project/:id` — stitched project story: source timeline, entity
+  resolution, stage inference with evidence (`src/lib/detail/`)
+- `/meet` — the joined view: person × live project × meeting moment
+  (`src/lib/meet/`)
 
-## Need an official Svelte framework?
+## Data contract
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+Pages fetch static JSON shaped exactly like GraphQL responses, so the later
+swap to a real GraphQL API is a fetch-URL change. The query each file mirrors
+is checked in under `graphql/`:
 
-## Technical considerations
+| URL | Query document | Curation |
+|---|---|---|
+| `/page-data.json` | (map page) | `build-page-data.mjs` pipeline |
+| `/data/projects/<id>.json` | `graphql/project-detail-query.graphql` | hand-curated from the 2026-08-08 fetch-run records (ERCOT GIS, PUCT, TCEQ, EIA-860M, Comptroller, conferences) |
+| `/data/meet.json` | `graphql/meet-query.graphql` | hand-curated real speaker↔developer joins from the same records |
 
-**Why use this over SvelteKit?**
+Curated dossiers exist for: `thunder-bird-1`, `tolivar-phase-2`,
+`cedar-bayou-5`, `fermi-matador`, `aurelius-2`, `kilby-bess`. Any other
+project id falls back to a story synthesized from `/page-data.json`, so every
+map project's "Full story" link works.
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
-
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
-
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
-
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
-
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
-```
+All facts in the curated files come from real records in
+`tmp/energy-hackathon/crawler/fetch-20260808/`; provenance is labeled
+STATED vs INFERRED with confidence, and cross-source contradictions (e.g.
+ERCOT listing permits as not-obtained while TCEQ shows them issued) are
+surfaced rather than smoothed over.

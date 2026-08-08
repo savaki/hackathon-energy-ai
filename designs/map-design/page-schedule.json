@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "pageId": "tx-radar",
+  "timezone": "America/Chicago",
+  "pageRefresh": {
+    "pollIntervalSeconds": 60,
+    "newActivityWindowDays": 14,
+    "showLastSuccessfulSync": true,
+    "staleAfterMinutes": 360
+  },
+  "jobs": [
+    {
+      "id": "ercot-rioo",
+      "source": "ERCOT",
+      "dataset": "RIOO interconnection requests",
+      "cron": "15 */6 * * *",
+      "freshnessSlaMinutes": 480,
+      "enabled": true
+    },
+    {
+      "id": "ercot-gis",
+      "source": "ERCOT",
+      "dataset": "Monthly Generator Interconnection Status report",
+      "cron": "0 8 2 * *",
+      "freshnessSlaMinutes": 2880,
+      "enabled": true
+    },
+    {
+      "id": "puct-interchange",
+      "source": "PUCT",
+      "dataset": "Interchange filings and dockets",
+      "cron": "10 * * * *",
+      "freshnessSlaMinutes": 120,
+      "enabled": true
+    },
+    {
+      "id": "tceq-air-permits",
+      "source": "TCEQ",
+      "dataset": "Air-permit applications and records",
+      "cron": "35 */6 * * *",
+      "freshnessSlaMinutes": 480,
+      "enabled": true
+    },
+    {
+      "id": "ferc-elibrary",
+      "source": "FERC",
+      "dataset": "eLibrary filings",
+      "cron": "25 */2 * * *",
+      "freshnessSlaMinutes": 180,
+      "enabled": true
+    },
+    {
+      "id": "county-agendas",
+      "source": "COUNTY",
+      "dataset": "County agendas and permitting notices",
+      "cron": "0 6,14,22 * * *",
+      "freshnessSlaMinutes": 600,
+      "enabled": true
+    },
+    {
+      "id": "press-and-equipment",
+      "source": "PRESS",
+      "dataset": "Developer, OEM, EPC, and project-finance announcements",
+      "cron": "45 * * * *",
+      "freshnessSlaMinutes": 120,
+      "enabled": true
+    },
+    {
+      "id": "earnings-transcripts",
+      "source": "EARNINGS",
+      "dataset": "Developer and utility earnings transcripts",
+      "cron": "30 7,13,19 * * 1-5",
+      "freshnessSlaMinutes": 720,
+      "enabled": true
+    }
+  ],
+  "postProcessing": [
+    {
+      "id": "entity-resolution",
+      "afterEveryJob": true
+    },
+    {
+      "id": "stage-inference",
+      "afterEveryJob": true
+    },
+    {
+      "id": "stage-change-alerts",
+      "after": [
+        "entity-resolution",
+        "stage-inference"
+      ]
+    }
+  ]
+}

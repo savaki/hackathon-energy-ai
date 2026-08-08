@@ -1,0 +1,236 @@
+{
+  "data": {
+    "project": {
+      "id": "aurelius-2",
+      "name": "Aurelius Energy Campus (IP Roman)",
+      "stage": {
+        "id": "ia-signed",
+        "label": "IA signed",
+        "shortLabel": "IA",
+        "order": 4,
+        "color": "#5289a0"
+      },
+      "stageConfidence": 0.85,
+      "confidenceLabel": "High confidence",
+      "county": "Deaf Smith",
+      "state": "TX",
+      "capacityMW": 1170,
+      "techLabel": "Solar + wind + colocated gas",
+      "queueId": "EIA plants 68201 · 68202",
+      "sourcesRefreshedAt": "Aug 8, 18:04 CT",
+      "identities": [
+        {
+          "name": "IP Roman, LLC",
+          "color": "#a87a58",
+          "systems": "PUCT SGIA"
+        },
+        {
+          "name": "Aurelius Solar / Aurelius Wind",
+          "color": "#5289a0",
+          "systems": "PUCT A&R"
+        },
+        {
+          "name": "Ip Roman Iii Gas, LLC — “Roman Energy Center”",
+          "color": "#4a9c6e",
+          "systems": "TCEQ"
+        },
+        {
+          "name": "Intersect USA, LLC",
+          "color": "#47789f",
+          "systems": "EIA · PUCT 59818"
+        }
+      ],
+      "matchSignals": [
+        "amended-and-restated SGIAs rename IP Roman → Aurelius in place",
+        "EIA entity is Intersect USA at the same county",
+        "TCEQ gas permit under a third name at the campus site"
+      ],
+      "stageEvidence": [
+        {
+          "polarity": "+",
+          "text": "SGIA with Oncor executed and twice amended-and-restated; Aurelius 2 Solar SGIA added Aug 4.",
+          "occurredOn": "2026-08-04",
+          "reference": {
+            "label": "PUCT 35077 item 2541",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2541"
+          }
+        },
+        {
+          "polarity": "+",
+          "text": "EIA-860M lists IP Roman Solar (500 MW) and IP Roman Wind (670.5 MW) at status L.",
+          "occurredOn": "2026-06-01",
+          "reference": {
+            "label": "EIA-860M plants 68201/68202",
+            "url": "https://www.eia.gov/electricity/data/eia860m/"
+          }
+        },
+        {
+          "polarity": "-",
+          "text": "Transmission capacity is contested — the SPS/Xcel CCN case (docket 59818) is still in hearings. Rules out FID.",
+          "occurredOn": "2026-08-05",
+          "reference": {
+            "label": "PUCT docket 59818",
+            "url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59818"
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "au-e1",
+          "occurredOn": "2025-11-03",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "SGIA with Oncor as “IP Roman, LLC”",
+          "summary": "First interconnection paper for the Deaf Smith campus; amendment follows a week later.",
+          "asAlias": "IP Roman, LLC",
+          "triggeredStage": "IA signed",
+          "reference": {
+            "label": "35077 · item 2289",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2289"
+          }
+        },
+        {
+          "id": "au-e2",
+          "occurredOn": "2026-01-16",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "A&R SGIAs rename the project “Aurelius Solar” and “Aurelius Wind”",
+          "summary": "Two amended-and-restated agreements filed the same day — the marketing name replaces the legal name mid-docket (items 2366 & 2369, the latter as IP Roman Wind, LLC).",
+          "asAlias": "Aurelius Solar / Wind",
+          "triggeredStage": null,
+          "reference": {
+            "label": "35077 · items 2366/2369",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2366"
+          }
+        },
+        {
+          "id": "au-e3",
+          "occurredOn": "2026-06-15",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "“Roman Energy Center” gas plant files for air permits",
+          "summary": "Application 184403 by Ip Roman Iii Gas, LLC — a colocated gas unit under a third name; PSDTX1712 + GHGPSDTX276 follow on Jun 17.",
+          "asAlias": "Ip Roman Iii Gas, LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "TCEQ 184403 · PSDTX1712",
+            "url": null
+          }
+        },
+        {
+          "id": "au-e4",
+          "occurredOn": "2026-08-04",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "SGIA for “Aurelius 2 Solar” — the campus grows",
+          "summary": "A second solar phase gets its own interconnection agreement with Oncor.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "35077 · item 2541",
+            "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2541"
+          }
+        },
+        {
+          "id": "au-e5",
+          "occurredOn": "2026-08-05",
+          "source": {
+            "id": "PUCT",
+            "label": "PUCT",
+            "color": "#a87a58"
+          },
+          "title": "Intersect USA files direct testimony in the SPS/Xcel CCN fight",
+          "summary": "Docket 59818: three witnesses for Intersect, alongside co-intervenors Mule Deer Solar and Valle Verde Solar — the transmission battle that decides whether the campus can deliver.",
+          "asAlias": "Intersect USA, LLC",
+          "triggeredStage": null,
+          "reference": {
+            "label": "Docket 59818 · items 155–159",
+            "url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59818"
+          }
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Developer",
+          "value": "Intersect Power",
+          "note": "via Intersect USA, LLC / IP Roman entities",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "EIA-860M · PUCT 59818",
+            "url": null
+          }
+        },
+        {
+          "label": "Capacity",
+          "value": "500 MW solar + 670.5 MW wind",
+          "note": "plus colocated gas, MW not yet stated",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "EIA-860M plants 68201/68202",
+            "url": "https://www.eia.gov/electricity/data/eia860m/"
+          }
+        },
+        {
+          "label": "Interconnection",
+          "value": "Oncor Electric Delivery",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "PUCT 35077 SGIAs",
+            "url": null
+          }
+        },
+        {
+          "label": "Transmission risk",
+          "value": "SPS/Xcel CCN case in hearings",
+          "note": "docket 59818, intervened Aug 2026",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "PUCT docket 59818",
+            "url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59818"
+          }
+        },
+        {
+          "label": "Colocated gas",
+          "value": "Roman Energy Center",
+          "note": "PSD + GHG permits issued Jun 2026",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "TCEQ PSDTX1712",
+            "url": null
+          }
+        }
+      ],
+      "stageHistory": [
+        {
+          "occurredOn": "2025-11-01",
+          "fromStage": "FEL-2 / pre-FEED",
+          "toStage": "IA signed",
+          "trigger": "SGIA with Oncor (IP Roman, LLC)",
+          "isCurrent": true
+        }
+      ],
+      "coordinate": {
+        "latitude": 35.0075,
+        "longitude": -102.584722
+      }
+    }
+  }
+}

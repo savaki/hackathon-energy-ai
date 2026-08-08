@@ -1,0 +1,388 @@
+{
+ "data": {
+  "meetPage": {
+   "generatedAt": "2026-08-08T14:39:03-05:00",
+   "title": "Who to meet",
+   "subtitle": "People on stage soon whose companies have live projects on the radar",
+   "conferences": [
+    "Gastech 2026",
+    "POWERGEN International",
+    "EGYPES 2026"
+   ],
+   "groups": [
+    {
+     "id": "gastech-2026",
+     "label": "SEP \u2014 GASTECH 2026 \u00b7 MILAN",
+     "conference": "Gastech 2026",
+     "rows": [
+      {
+       "id": "spk_9ec351dd--prj_b405ac7e",
+       "score": 5.3,
+       "highlight": true,
+       "person": {
+        "name": "Brian Essner",
+        "title": "VP - LNG Origination & Commercial",
+        "company": "Chevron",
+        "icpScore": 80
+       },
+       "project": {
+        "id": "prj_b405ac7e",
+        "name": "DELAWARE RANCH SOLAR",
+        "capacityMW": 36.0,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "10:00 AM",
+        "sessionTitle": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption"
+       }
+      },
+      {
+       "id": "spk_9ec351dd--prj_c3079882",
+       "score": 5.2,
+       "highlight": false,
+       "person": {
+        "name": "Brian Essner",
+        "title": "VP - LNG Origination & Commercial",
+        "company": "Chevron",
+        "icpScore": 80
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+       },
+       "moment": {
+        "conference": "Gastech 2026",
+        "city": "Milan",
+        "date": "2026-09-15",
+        "time": "10:00 AM",
+        "sessionTitle": "From molecule to market: Building LNG infrastructure to connect demand centres in an era of energy crisis and supply chain disruption"
+       }
+      }
+     ]
+    },
+    {
+     "id": "powergen",
+     "label": "JAN \u2014 POWERGEN INTERNATIONAL",
+     "conference": "POWERGEN International",
+     "rows": [
+      {
+       "id": "spk_848188f0--prj_e341265f",
+       "score": 4.7,
+       "highlight": true,
+       "person": {
+        "name": "Matt Gardner",
+        "title": "VP, Power Generation System Operations",
+        "company": "Dominion Energy",
+        "icpScore": 80
+       },
+       "project": {
+        "id": "prj_e341265f",
+        "name": "TANGLEWOOD SOLAR U1",
+        "capacityMW": 313.0,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "313 MW \u00b7 COD stage \u00b7 Brazoria Co. \u2014 ferc_ownership 1 hop(s): Dominion Energy -> myrtle solar"
+       },
+       "moment": {
+        "conference": "POWERGEN International",
+        "city": "",
+        "date": "2027-01-17",
+        "time": null,
+        "sessionTitle": "Speaking at this event"
+       }
+      }
+     ]
+    },
+    {
+     "id": "egypes-2026",
+     "label": "APR \u2014 EGYPES 2026 \u00b7 CAIRO",
+     "conference": "EGYPES 2026",
+     "rows": [
+      {
+       "id": "spk_e84974c2--prj_c3079882",
+       "score": 3.6,
+       "highlight": true,
+       "person": {
+        "name": "Kevin McLachlan",
+        "title": "Vice President Exploration",
+        "company": "Chevron",
+        "icpScore": 67
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Positioning East Med gas in the global energy security equation"
+       }
+      },
+      {
+       "id": "spk_e84974c2--prj_b405ac7e",
+       "score": 3.6,
+       "highlight": false,
+       "person": {
+        "name": "Kevin McLachlan",
+        "title": "Vice President Exploration",
+        "company": "Chevron",
+        "icpScore": 67
+       },
+       "project": {
+        "id": "prj_b405ac7e",
+        "name": "DELAWARE RANCH SOLAR",
+        "capacityMW": 36.0,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Positioning East Med gas in the global energy security equation"
+       }
+      },
+      {
+       "id": "spk_9ef4fac0--prj_c3079882",
+       "score": 3.6,
+       "highlight": false,
+       "person": {
+        "name": "Javier La Rosa",
+        "title": "President of Base Assets and Emerging Countries",
+        "company": "Chevron",
+        "icpScore": 67
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Unlocking the Mediterranean Sea offshore potential"
+       }
+      },
+      {
+       "id": "spk_9ef4fac0--prj_b405ac7e",
+       "score": 3.6,
+       "highlight": false,
+       "person": {
+        "name": "Javier La Rosa",
+        "title": "President of Base Assets and Emerging Countries",
+        "company": "Chevron",
+        "icpScore": 67
+       },
+       "project": {
+        "id": "prj_b405ac7e",
+        "name": "DELAWARE RANCH SOLAR",
+        "capacityMW": 36.0,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Unlocking the Mediterranean Sea offshore potential"
+       }
+      },
+      {
+       "id": "spk_8b4afcbe--prj_b405ac7e",
+       "score": 2.8,
+       "highlight": false,
+       "person": {
+        "name": "Channa Kurukulasuriya",
+        "title": "Egypt Country Manager",
+        "company": "Chevron",
+        "icpScore": 50
+       },
+       "project": {
+        "id": "prj_b405ac7e",
+        "name": "DELAWARE RANCH SOLAR",
+        "capacityMW": 36.0,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Mobilising capital into oil and gas exploration and production"
+       }
+      },
+      {
+       "id": "spk_8b4afcbe--prj_c3079882",
+       "score": 2.7,
+       "highlight": false,
+       "person": {
+        "name": "Channa Kurukulasuriya",
+        "title": "Egypt Country Manager",
+        "company": "Chevron",
+        "icpScore": 50
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Mobilising capital into oil and gas exploration and production"
+       }
+      },
+      {
+       "id": "spk_e29eeaa0--prj_c3079882",
+       "score": 2.4,
+       "highlight": false,
+       "person": {
+        "name": "Haitham Al-Attar",
+        "title": "Senior Exploration Advisor",
+        "company": "Chevron",
+        "icpScore": 43
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 1 : Unlocking frontier and exploration potential"
+       }
+      },
+      {
+       "id": "spk_e29eeaa0--prj_b405ac7e",
+       "score": 2.4,
+       "highlight": false,
+       "person": {
+        "name": "Haitham Al-Attar",
+        "title": "Senior Exploration Advisor",
+        "company": "Chevron",
+        "icpScore": 43
+       },
+       "project": {
+        "id": "prj_b405ac7e",
+        "name": "DELAWARE RANCH SOLAR",
+        "capacityMW": 36.0,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": null,
+        "sessionTitle": "Session 1 : Unlocking frontier and exploration potential"
+       }
+      },
+      {
+       "id": "spk_0cb877e1--prj_b405ac7e",
+       "score": 2.3,
+       "highlight": false,
+       "person": {
+        "name": "Heba Rezk",
+        "title": "Regional Manager EMED Gas Marketing",
+        "company": "Chevron",
+        "icpScore": 40
+       },
+       "project": {
+        "id": "prj_b405ac7e",
+        "name": "DELAWARE RANCH SOLAR",
+        "capacityMW": 36.0,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "36 MW \u00b7 COD stage \u00b7 Culberson Co. \u2014 ferc_ownership 1 hop(s): Chevron -> delaware ranch solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "10:00 AM",
+        "sessionTitle": "Propelling Africa\u2019s gas market expansion"
+       }
+      },
+      {
+       "id": "spk_0cb877e1--prj_c3079882",
+       "score": 2.2,
+       "highlight": false,
+       "person": {
+        "name": "Heba Rezk",
+        "title": "Regional Manager EMED Gas Marketing",
+        "company": "Chevron",
+        "icpScore": 40
+       },
+       "project": {
+        "id": "prj_c3079882",
+        "name": "GBG SOLAR",
+        "capacityMW": 22.2,
+        "stageLabel": "COD",
+        "stageColor": "#35835a",
+        "confidence": "HIGH",
+        "whyNow": "22.2 MW \u00b7 COD stage \u00b7 Midland Co. \u2014 ferc_ownership 1 hop(s): Chevron -> greater bryant g solar"
+       },
+       "moment": {
+        "conference": "EGYPES 2026",
+        "city": "Cairo",
+        "date": "2026-04-01",
+        "time": "10:00 AM",
+        "sessionTitle": "Propelling Africa\u2019s gas market expansion"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

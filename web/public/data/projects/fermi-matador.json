@@ -1,0 +1,211 @@
+{
+  "data": {
+    "project": {
+      "id": "fermi-matador",
+      "name": "Fermi America — Project Matador",
+      "stage": {
+        "id": "fel-2",
+        "label": "FEL-2 / pre-FEED",
+        "shortLabel": "FEL-2",
+        "order": 2,
+        "color": "#c4916a"
+      },
+      "stageConfidence": 0.6,
+      "confidenceLabel": "Medium confidence",
+      "county": "Carson",
+      "state": "TX",
+      "capacityMW": 4500,
+      "techLabel": "Gas + nuclear energy campus for AI data centers",
+      "queueId": "EIA plants 69799 · 69798",
+      "sourcesRefreshedAt": "Aug 8, 18:04 CT",
+      "identities": [
+        {
+          "name": "Fermi America",
+          "color": "#47789f",
+          "systems": "EIA-860M (GAS)"
+        },
+        {
+          "name": "Fermi Nuclear",
+          "color": "#7c6b9a",
+          "systems": "EIA-860M (NUCLEAR)"
+        },
+        {
+          "name": "Fermi Equipment Holdco, LLC",
+          "color": "#4a9c6e",
+          "systems": "TCEQ"
+        }
+      ],
+      "matchSignals": [
+        "EIA and TCEQ coordinates 0.7 km apart",
+        "identical site description — 15 mi NE of Amarillo on US 60",
+        "two EIA plant ids, one physical campus"
+      ],
+      "stageEvidence": [
+        {
+          "polarity": "+",
+          "text": "PSD and GHG air-permit applications filed — pre-FEED engineering far enough along to specify emissions.",
+          "occurredOn": "2026-03-27",
+          "reference": {
+            "label": "TCEQ 183462 · PSDTX1704",
+            "url": null
+          }
+        },
+        {
+          "polarity": "+",
+          "text": "100+ generator rows listed as planned in EIA-860M, mostly status P.",
+          "occurredOn": "2026-06-01",
+          "reference": {
+            "label": "EIA-860M plants 69799/69798",
+            "url": "https://www.eia.gov/electricity/data/eia860m/"
+          }
+        },
+        {
+          "polarity": "-",
+          "text": "EIA status text: “regulatory approvals not initiated” — and the campus is absent from crawled ERCOT GIS editions. Rules out FEED and beyond.",
+          "occurredOn": null,
+          "reference": null
+        }
+      ],
+      "events": [
+        {
+          "id": "fm-e1",
+          "occurredOn": "2026-03-27",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "Air-permit application 183462 filed in Carson County",
+          "summary": "Filed by Fermi Equipment Holdco, LLC — a name appearing nowhere else in public project records. Location: 15 miles NE of Amarillo at US 60 & FM 2373.",
+          "asAlias": "Fermi Equipment Holdco, LLC",
+          "triggeredStage": "FEL-2",
+          "reference": {
+            "label": "TCEQ 183462",
+            "url": null
+          }
+        },
+        {
+          "id": "fm-e2",
+          "occurredOn": "2026-03-29",
+          "source": {
+            "id": "TCEQ",
+            "label": "TCEQ",
+            "color": "#4a9c6e"
+          },
+          "title": "PSD + greenhouse-gas permits follow",
+          "summary": "PSDTX1704 and GHGPSDTX271, NAICS Fossil Fuel Electric Power Generation — the gas half of the campus goes into formal air review.",
+          "asAlias": null,
+          "triggeredStage": null,
+          "reference": {
+            "label": "PSDTX1704 · GHGPSDTX271",
+            "url": null
+          }
+        },
+        {
+          "id": "fm-e3",
+          "occurredOn": "2026-06-01",
+          "source": {
+            "id": "EIA",
+            "label": "EIA-860M",
+            "color": "#47789f"
+          },
+          "title": "Project Matador Gas Plant appears: 100+ planned generators",
+          "summary": "Plant 69799, entity Fermi America: combined-cycle blocks at 260 MW, engine and turbine fleets at 18.9–105 MW. Balancing authority ERCOT.",
+          "asAlias": "Fermi America",
+          "triggeredStage": null,
+          "reference": {
+            "label": "EIA-860M plant 69799",
+            "url": "https://www.eia.gov/electricity/data/browser/#/plant/69799"
+          }
+        },
+        {
+          "id": "fm-e4",
+          "occurredOn": "2026-06-01",
+          "source": {
+            "id": "EIA",
+            "label": "EIA-860M",
+            "color": "#47789f"
+          },
+          "title": "Project Matador Nuclear appears: 4 × 1,117 MW",
+          "summary": "Plant 69798, entity Fermi Nuclear, units PMN1–PMN4 at the same coordinates — the same campus filed as a separate plant under a separate name.",
+          "asAlias": "Fermi Nuclear",
+          "triggeredStage": null,
+          "reference": {
+            "label": "EIA-860M plant 69798",
+            "url": "https://www.eia.gov/electricity/data/browser/#/plant/69798"
+          }
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Developer",
+          "value": "Fermi America",
+          "note": "Fermi Nuclear + Fermi Equipment Holdco on the same site",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "EIA-860M · TCEQ",
+            "url": null
+          }
+        },
+        {
+          "label": "Campus capacity",
+          "value": "~4.5 GW gas + 4.5 GW nuclear",
+          "note": "sum of unit-level planned rows",
+          "provenance": "INFERRED",
+          "confidence": "MED",
+          "citation": {
+            "label": "EIA-860M plants 69799/69798",
+            "url": "https://www.eia.gov/electricity/data/eia860m/"
+          }
+        },
+        {
+          "label": "Location",
+          "value": "15 mi NE of Amarillo, US 60 & FM 2373",
+          "note": null,
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "TCEQ 183462",
+            "url": null
+          }
+        },
+        {
+          "label": "Grid",
+          "value": "ERCOT balancing authority",
+          "note": "not yet visible in crawled GIS queue editions",
+          "provenance": "STATED",
+          "confidence": null,
+          "citation": {
+            "label": "EIA-860M",
+            "url": null
+          }
+        },
+        {
+          "label": "Load story",
+          "value": "AI data-center campus",
+          "note": "Crusoe's “Project Llano” permit sits 30 km SE in Armstrong County",
+          "provenance": "INFERRED",
+          "confidence": "MED",
+          "citation": {
+            "label": "TCEQ 182880",
+            "url": null
+          }
+        }
+      ],
+      "stageHistory": [
+        {
+          "occurredOn": "2026-03-01",
+          "fromStage": "Concept",
+          "toStage": "FEL-2 / pre-FEED",
+          "trigger": "PSD/GHG air-permit applications in Carson County",
+          "isCurrent": true
+        }
+      ],
+      "coordinate": {
+        "latitude": 35.2843,
+        "longitude": -101.5776
+      }
+    }
+  }
+}

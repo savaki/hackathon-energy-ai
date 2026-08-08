@@ -1,5 +1,5 @@
 // Package webapp serves the built Svelte frontend, embedded into the binary
-// so pages and API share one origin (session cookies depend on this).
+// so pages and API ship as one application on one origin.
 // scripts/build-lambda.sh copies web/dist into dist/ before compiling and
 // refuses to produce a deployable binary when the frontend has not been built.
 package webapp

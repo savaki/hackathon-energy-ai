@@ -1,0 +1,1361 @@
+{
+  "data": {
+    "radarPage": {
+      "schemaVersion": "1.0",
+      "generatedAt": "2026-08-08T21:00:00Z",
+      "freshnessWindowDays": 14,
+      "page": {
+        "id": "tx-radar",
+        "title": "TX Radar",
+        "subtitle": "PROJECT INTELLIGENCE",
+        "defaultLensId": "all",
+        "scheduleUrl": null
+      },
+      "map": {
+        "center": {
+          "longitude": -98.9,
+          "latitude": 30.9
+        },
+        "zoom": 5.35,
+        "pitch": 0,
+        "styleUrl": "mapbox://styles/mapbox/light-v11"
+      },
+      "stages": [
+        {
+          "id": "concept",
+          "label": "Concept",
+          "shortLabel": "Concept",
+          "color": "#d4a057",
+          "order": 0
+        },
+        {
+          "id": "fel-1",
+          "label": "FEL-1",
+          "shortLabel": "FEL-1",
+          "color": "#cc9a5f",
+          "order": 1
+        },
+        {
+          "id": "fel-2",
+          "label": "FEL-2 / pre-FEED",
+          "shortLabel": "FEL-2",
+          "color": "#c4916a",
+          "order": 2
+        },
+        {
+          "id": "feed",
+          "label": "FEED",
+          "shortLabel": "FEED",
+          "color": "#a87a58",
+          "order": 3
+        },
+        {
+          "id": "ia-signed",
+          "label": "IA signed",
+          "shortLabel": "IA",
+          "color": "#5289a0",
+          "order": 4
+        },
+        {
+          "id": "fid",
+          "label": "FID",
+          "shortLabel": "FID",
+          "color": "#47789f",
+          "order": 5
+        },
+        {
+          "id": "construction",
+          "label": "Construction",
+          "shortLabel": "Constr",
+          "color": "#4a9c6e",
+          "order": 6
+        },
+        {
+          "id": "cod",
+          "label": "COD",
+          "shortLabel": "COD",
+          "color": "#35835a",
+          "order": 7
+        }
+      ],
+      "sources": [
+        {
+          "id": "ERCOT",
+          "label": "ERCOT",
+          "color": "#5289a0",
+          "homepageUrl": "https://www.ercot.com"
+        },
+        {
+          "id": "PUCT",
+          "label": "PUCT",
+          "color": "#a87a58",
+          "homepageUrl": "https://interchange.puc.texas.gov"
+        },
+        {
+          "id": "TCEQ",
+          "label": "TCEQ",
+          "color": "#4a9c6e",
+          "homepageUrl": "https://www.tceq.texas.gov"
+        },
+        {
+          "id": "FERC",
+          "label": "FERC",
+          "color": "#7c6b9a",
+          "homepageUrl": "https://elibrary.ferc.gov"
+        },
+        {
+          "id": "COUNTY",
+          "label": "COUNTY",
+          "color": "#c4916a"
+        },
+        {
+          "id": "PRESS",
+          "label": "PRESS",
+          "color": "#c45a4a"
+        },
+        {
+          "id": "EARNINGS",
+          "label": "EARNINGS",
+          "color": "#d4a057"
+        }
+      ],
+      "projectTypes": [
+        {
+          "id": "gas",
+          "label": "Gas-to-power"
+        },
+        {
+          "id": "btm",
+          "label": "BTM data center"
+        },
+        {
+          "id": "battery",
+          "label": "Storage"
+        },
+        {
+          "id": "solar",
+          "label": "Solar + storage"
+        },
+        {
+          "id": "wind",
+          "label": "Wind"
+        }
+      ],
+      "lenses": [
+        {
+          "id": "all",
+          "label": "All",
+          "projectTypeIds": []
+        },
+        {
+          "id": "gas-to-power",
+          "label": "Gas-to-power",
+          "projectTypeIds": [
+            "gas"
+          ]
+        },
+        {
+          "id": "data-center",
+          "label": "Data center",
+          "projectTypeIds": [
+            "btm"
+          ]
+        },
+        {
+          "id": "storage",
+          "label": "Storage",
+          "projectTypeIds": [
+            "battery"
+          ]
+        },
+        {
+          "id": "renewables",
+          "label": "Renewables",
+          "projectTypeIds": [
+            "solar",
+            "wind"
+          ]
+        }
+      ],
+      "summary": {
+        "projectCount": 17,
+        "totalCapacityMW": 649,
+        "preFeedCount": 2,
+        "newProjectCount": 17,
+        "lastSuccessfulSyncAt": "2026-08-08T21:00:00Z"
+      },
+      "stageBuckets": [
+        {
+          "stage": {
+            "id": "concept",
+            "label": "Concept",
+            "shortLabel": "Concept",
+            "color": "#d4a057",
+            "order": 0
+          },
+          "projectCount": 0,
+          "newProjectCount": 0,
+          "totalCapacityMW": 0,
+          "averageConfidence": 0
+        },
+        {
+          "stage": {
+            "id": "fel-1",
+            "label": "FEL-1",
+            "shortLabel": "FEL-1",
+            "color": "#cc9a5f",
+            "order": 1
+          },
+          "projectCount": 0,
+          "newProjectCount": 0,
+          "totalCapacityMW": 0,
+          "averageConfidence": 0
+        },
+        {
+          "stage": {
+            "id": "fel-2",
+            "label": "FEL-2 / pre-FEED",
+            "shortLabel": "FEL-2",
+            "color": "#c4916a",
+            "order": 2
+          },
+          "projectCount": 2,
+          "newProjectCount": 2,
+          "totalCapacityMW": 0,
+          "averageConfidence": 0.5
+        },
+        {
+          "stage": {
+            "id": "feed",
+            "label": "FEED",
+            "shortLabel": "FEED",
+            "color": "#a87a58",
+            "order": 3
+          },
+          "projectCount": 0,
+          "newProjectCount": 0,
+          "totalCapacityMW": 0,
+          "averageConfidence": 0
+        },
+        {
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "projectCount": 7,
+          "newProjectCount": 7,
+          "totalCapacityMW": 0,
+          "averageConfidence": 0.8471428571428571
+        },
+        {
+          "stage": {
+            "id": "fid",
+            "label": "FID",
+            "shortLabel": "FID",
+            "color": "#47789f",
+            "order": 5
+          },
+          "projectCount": 1,
+          "newProjectCount": 1,
+          "totalCapacityMW": 0,
+          "averageConfidence": 0.6
+        },
+        {
+          "stage": {
+            "id": "construction",
+            "label": "Construction",
+            "shortLabel": "Constr",
+            "color": "#4a9c6e",
+            "order": 6
+          },
+          "projectCount": 3,
+          "newProjectCount": 3,
+          "totalCapacityMW": 0,
+          "averageConfidence": 0.5833333333333334
+        },
+        {
+          "stage": {
+            "id": "cod",
+            "label": "COD",
+            "shortLabel": "COD",
+            "color": "#35835a",
+            "order": 7
+          },
+          "projectCount": 4,
+          "newProjectCount": 4,
+          "totalCapacityMW": 649,
+          "averageConfidence": 0.8375
+        }
+      ],
+      "projects": [
+        {
+          "id": "pattern-gulf-wind",
+          "name": "Gulf Wind",
+          "aliases": [
+            "Pattern Gulf Wind LLC"
+          ],
+          "capacityMW": 283,
+          "stageConfidence": 0.9,
+          "latestActivityAt": "2026-08-03",
+          "isNew": true,
+          "projectType": {
+            "id": "wind",
+            "label": "Wind"
+          },
+          "stage": {
+            "id": "cod",
+            "label": "COD",
+            "shortLabel": "COD",
+            "color": "#35835a",
+            "order": 7
+          },
+          "location": {
+            "county": "Kenedy",
+            "state": "TX",
+            "postalCode": "78385",
+            "coordinate": {
+              "longitude": -97.68,
+              "latitude": 26.94
+            }
+          },
+          "events": [
+            {
+              "id": "puct-59962-10",
+              "occurredOn": "2026-08-03",
+              "title": "ERCOT response to complaint",
+              "summary": "ERCOT responded to the joint Pattern Gulf Wind / Logan’s Gap Wind complaint — operating assets in an active market dispute.",
+              "confidence": 0.8,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 59962-10",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=59962&itemNumber=10",
+                "documentId": "59962-10"
+              }
+            }
+          ]
+        },
+        {
+          "id": "logans-gap-wind",
+          "name": "Logan's Gap Wind",
+          "aliases": [
+            "Logan's Gap Wind LLC"
+          ],
+          "capacityMW": 200,
+          "stageConfidence": 0.9,
+          "latestActivityAt": "2026-08-03",
+          "isNew": true,
+          "projectType": {
+            "id": "wind",
+            "label": "Wind"
+          },
+          "stage": {
+            "id": "cod",
+            "label": "COD",
+            "shortLabel": "COD",
+            "color": "#35835a",
+            "order": 7
+          },
+          "location": {
+            "county": "Comanche",
+            "state": "TX",
+            "postalCode": "76442",
+            "coordinate": {
+              "longitude": -98.46,
+              "latitude": 31.99
+            }
+          },
+          "events": [
+            {
+              "id": "puct-59962-11",
+              "occurredOn": "2026-08-03",
+              "title": "ERCOT response to complaint (confidential)",
+              "summary": "Confidential companion filing in the same complaint docket.",
+              "confidence": 0.8,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 59962-11",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=59962&itemNumber=11",
+                "documentId": "59962-11"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hackberry-wind",
+          "name": "Hackberry Wind",
+          "aliases": [
+            "HACKBERRY WIND LLC"
+          ],
+          "capacityMW": 166,
+          "stageConfidence": 0.9,
+          "latestActivityAt": "2026-08-04",
+          "isNew": true,
+          "projectType": {
+            "id": "wind",
+            "label": "Wind"
+          },
+          "stage": {
+            "id": "cod",
+            "label": "COD",
+            "shortLabel": "COD",
+            "color": "#35835a",
+            "order": 7
+          },
+          "location": {
+            "county": "Shackelford",
+            "state": "TX",
+            "postalCode": "76430",
+            "coordinate": {
+              "longitude": -99.3,
+              "latitude": 32.73
+            }
+          },
+          "events": [
+            {
+              "id": "puct-59871-16",
+              "occurredOn": "2026-08-04",
+              "title": "Reply brief filed",
+              "summary": "Operating wind farm active in a contested PUCT docket — reply brief filed.",
+              "confidence": 0.8,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 59871-16",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=59871&itemNumber=16",
+                "documentId": "59871-16"
+              }
+            }
+          ]
+        },
+        {
+          "id": "star-dairy",
+          "name": "Star Dairy Solar + Storage",
+          "aliases": [
+            "Star Dairy Solar, LLC",
+            "Star Dairy Storage, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.9,
+          "latestActivityAt": "2026-08-04",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "location": {
+            "county": "Lamb",
+            "state": "TX",
+            "postalCode": "79339",
+            "coordinate": {
+              "longitude": -102.35,
+              "latitude": 34.06
+            }
+          },
+          "events": [
+            {
+              "id": "puct-35077-2544",
+              "occurredOn": "2026-08-04",
+              "title": "SGIA executed (storage)",
+              "summary": "Companion SGIA between Oncor and Star Dairy Storage, LLC — co-located storage under a separate LLC, same site.",
+              "confidence": 0.92,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2544",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2544",
+                "documentId": "35077-2544"
+              }
+            },
+            {
+              "id": "puct-35077-2543",
+              "occurredOn": "2026-08-04",
+              "title": "SGIA executed (solar)",
+              "summary": "Standard Generation Interconnection Agreement between Oncor and Star Dairy Solar, LLC filed in the ERCOT SGIA docket.",
+              "confidence": 0.92,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2543",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2543",
+                "documentId": "35077-2543"
+              }
+            }
+          ]
+        },
+        {
+          "id": "aurelius-2",
+          "name": "Aurelius 2 Solar",
+          "aliases": [
+            "IP Roman, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.88,
+          "latestActivityAt": "2026-08-04",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "location": {
+            "county": "Limestone",
+            "state": "TX",
+            "postalCode": "76642",
+            "coordinate": {
+              "longitude": -96.58,
+              "latitude": 31.55
+            }
+          },
+          "events": [
+            {
+              "id": "puct-35077-2541",
+              "occurredOn": "2026-08-04",
+              "title": "SGIA executed",
+              "summary": "SGIA between Oncor and IP Roman, LLC — the filing itself names the project Aurelius 2 Solar. Entity resolved: IP Roman, LLC ↔ Aurelius 2 Solar.",
+              "confidence": 0.9,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2541",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2541",
+                "documentId": "35077-2541"
+              }
+            }
+          ]
+        },
+        {
+          "id": "embergreen",
+          "name": "EmberGreen Energy Center",
+          "aliases": [
+            "EmberGreen Energy Center LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.75,
+          "latestActivityAt": "2026-08-04",
+          "isNew": true,
+          "projectType": {
+            "id": "battery",
+            "label": "Storage"
+          },
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "location": {
+            "county": "Harris",
+            "state": "TX",
+            "postalCode": "77002",
+            "coordinate": {
+              "longitude": -95.4,
+              "latitude": 29.79
+            }
+          },
+          "events": [
+            {
+              "id": "puct-35077-2542",
+              "occurredOn": "2026-08-04",
+              "title": "SGIA executed",
+              "summary": "SGIA between CenterPoint Energy Houston Electric and EmberGreen Energy Center LLC. Technology not stated in the filing; typed storage pending confirmation.",
+              "confidence": 0.85,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2542",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2542",
+                "documentId": "35077-2542"
+              }
+            }
+          ]
+        },
+        {
+          "id": "southern-select",
+          "name": "Southern Select Energy Storage",
+          "aliases": [
+            "Southern Select Energy Storage LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.85,
+          "latestActivityAt": "2026-08-03",
+          "isNew": true,
+          "projectType": {
+            "id": "battery",
+            "label": "Storage"
+          },
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "location": {
+            "county": "Galveston",
+            "state": "TX",
+            "postalCode": "77590",
+            "coordinate": {
+              "longitude": -94.94,
+              "latitude": 29.39
+            }
+          },
+          "events": [
+            {
+              "id": "puct-35077-2540",
+              "occurredOn": "2026-08-03",
+              "title": "SGIA Amendment No. 1",
+              "summary": "Amendment No. 1 to the ERCOT Standard Generation Interconnection Agreement with Texas-New Mexico Power — an executed IA being actively amended.",
+              "confidence": 0.88,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2540",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2540",
+                "documentId": "35077-2540"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bobcat-bluff-storage",
+          "name": "Bobcat Bluff Storage",
+          "aliases": [
+            "Cub Storage, LLC",
+            "Bobcat Bluff Storage SLF"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.85,
+          "latestActivityAt": "2026-08-06",
+          "isNew": true,
+          "projectType": {
+            "id": "battery",
+            "label": "Storage"
+          },
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "location": {
+            "county": "Archer",
+            "state": "TX",
+            "postalCode": "76351",
+            "coordinate": {
+              "longitude": -98.62,
+              "latitude": 33.6
+            }
+          },
+          "events": [
+            {
+              "id": "puct-35077-2545",
+              "occurredOn": "2026-08-06",
+              "title": "SGIA Amendment No. 1",
+              "summary": "Amendment No. 1 to the Oncor SGIA for Cub Storage, LLC — filing names the project Bobcat Bluff Storage SLF, suggesting storage co-located at the Bobcat Bluff wind site.",
+              "confidence": 0.88,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2545",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2545",
+                "documentId": "35077-2545"
+              }
+            }
+          ]
+        },
+        {
+          "id": "greyhound-solar",
+          "name": "Greyhound Solar",
+          "aliases": [
+            "Rockhound Solar 2, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.85,
+          "latestActivityAt": "2026-08-06",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "location": {
+            "county": "Midland",
+            "state": "TX",
+            "postalCode": "79701",
+            "coordinate": {
+              "longitude": -102.03,
+              "latitude": 31.87
+            }
+          },
+          "events": [
+            {
+              "id": "puct-35077-2546",
+              "occurredOn": "2026-08-06",
+              "title": "SGIA Amendment No. 3",
+              "summary": "Third amendment to the Oncor SGIA for Rockhound Solar 2, LLC (project name: Greyhound Solar). Repeated amendments signal an active path to construction.",
+              "confidence": 0.88,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2546",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2546",
+                "documentId": "35077-2546"
+              }
+            }
+          ]
+        },
+        {
+          "id": "comanche-bess",
+          "name": "Comanche BESS",
+          "aliases": [
+            "Energos BESS, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.85,
+          "latestActivityAt": "2026-08-06",
+          "isNew": true,
+          "projectType": {
+            "id": "battery",
+            "label": "Storage"
+          },
+          "stage": {
+            "id": "ia-signed",
+            "label": "IA signed",
+            "shortLabel": "IA",
+            "color": "#5289a0",
+            "order": 4
+          },
+          "location": {
+            "county": "Comanche",
+            "state": "TX",
+            "postalCode": "76442",
+            "coordinate": {
+              "longitude": -98.6,
+              "latitude": 31.9
+            }
+          },
+          "events": [
+            {
+              "id": "puct-35077-2547",
+              "occurredOn": "2026-08-06",
+              "title": "SGIA executed",
+              "summary": "SGIA between Oncor and Energos BESS, LLC — filing names the project Comanche BESS.",
+              "confidence": 0.88,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 35077-2547",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=35077&itemNumber=2547",
+                "documentId": "35077-2547"
+              }
+            }
+          ]
+        },
+        {
+          "id": "eagle-springs",
+          "name": "Eagle Springs Solar + BESS",
+          "aliases": [
+            "Eagle Springs Solar, LLC",
+            "Eagle Springs BESS, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.7,
+          "latestActivityAt": "2026-08-07",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "construction",
+            "label": "Construction",
+            "shortLabel": "Constr",
+            "color": "#4a9c6e",
+            "order": 6
+          },
+          "location": {
+            "county": "Reeves",
+            "state": "TX",
+            "postalCode": "79772",
+            "coordinate": {
+              "longitude": -103.5,
+              "latitude": 31.4
+            }
+          },
+          "events": [
+            {
+              "id": "puct-53385-5280",
+              "occurredOn": "2026-08-07",
+              "title": "Emergency Operations Plan filed (BESS)",
+              "summary": "EOP filed for the BESS arm on the same day.",
+              "confidence": 0.75,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 53385-5280",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=53385&itemNumber=5280",
+                "documentId": "53385-5280"
+              }
+            },
+            {
+              "id": "puct-53385-5281",
+              "occurredOn": "2026-08-07",
+              "title": "Emergency Operations Plan filed (solar)",
+              "summary": "EOP filed in the standing EOP docket — an operational-readiness step.",
+              "confidence": 0.75,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 53385-5281",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=53385&itemNumber=5281",
+                "documentId": "53385-5281"
+              }
+            },
+            {
+              "id": "puct-60090-1",
+              "occurredOn": "2026-08-07",
+              "title": "PGC registration (BESS)",
+              "summary": "Companion PGC registration for Eagle Springs BESS, LLC — solar and storage arms of the same site registering together.",
+              "confidence": 0.8,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 60090-1",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=60090&itemNumber=1",
+                "documentId": "60090-1"
+              }
+            },
+            {
+              "id": "puct-60091-1",
+              "occurredOn": "2026-08-07",
+              "title": "PGC registration (solar)",
+              "summary": "Application of Eagle Springs Solar, LLC for a Power Generation Company registration — required before energization.",
+              "confidence": 0.8,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 60091-1",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=60091&itemNumber=1",
+                "documentId": "60091-1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "misae-3",
+          "name": "Misae Solar III",
+          "aliases": [
+            "Greenalia Solar Power Misae III, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.6,
+          "latestActivityAt": "2026-08-04",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "fid",
+            "label": "FID",
+            "shortLabel": "FID",
+            "color": "#47789f",
+            "order": 5
+          },
+          "location": {
+            "county": "Childress",
+            "state": "TX",
+            "postalCode": "79201",
+            "coordinate": {
+              "longitude": -100.2,
+              "latitude": 34.43
+            }
+          },
+          "events": [
+            {
+              "id": "puct-54974-464",
+              "occurredOn": "2026-08-04",
+              "title": "EWG self-certification notice",
+              "summary": "Greenalia filed notice of self-certification of Exempt Wholesale Generator status — a step typically taken as financing and construction firm up. Sited near Greenalia’s existing Misae projects.",
+              "confidence": 0.7,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 54974-464",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=54974&itemNumber=464",
+                "documentId": "54974-464"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mule-deer-solar",
+          "name": "Mule Deer Solar",
+          "aliases": [
+            "Mule Deer Solar LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.5,
+          "latestActivityAt": "2026-08-05",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "fel-2",
+            "label": "FEL-2 / pre-FEED",
+            "shortLabel": "FEL-2",
+            "color": "#c4916a",
+            "order": 2
+          },
+          "location": {
+            "county": "Deaf Smith",
+            "state": "TX",
+            "postalCode": "79045",
+            "coordinate": {
+              "longitude": -102.4,
+              "latitude": 34.82
+            }
+          },
+          "events": [
+            {
+              "id": "puct-59818-145",
+              "occurredOn": "2026-08-05",
+              "title": "Notice of appearance of counsel",
+              "summary": "Counsel appeared for Mule Deer Solar LLC in the same docket.",
+              "confidence": 0.55,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 59818-145",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=59818&itemNumber=145",
+                "documentId": "59818-145"
+              }
+            },
+            {
+              "id": "puct-59818-166",
+              "occurredOn": "2026-08-05",
+              "title": "Direct testimony in Xcel CCN docket",
+              "summary": "Filed direct testimony and statement of position in the Xcel transmission CCN docket — a pre-construction developer protecting its site and interconnection path.",
+              "confidence": 0.6,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 59818-166",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=59818&itemNumber=166",
+                "documentId": "59818-166"
+              }
+            }
+          ]
+        },
+        {
+          "id": "valle-verde-solar",
+          "name": "Valle Verde Solar",
+          "aliases": [
+            "Valle Verde Solar LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.5,
+          "latestActivityAt": "2026-08-05",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "fel-2",
+            "label": "FEL-2 / pre-FEED",
+            "shortLabel": "FEL-2",
+            "color": "#c4916a",
+            "order": 2
+          },
+          "location": {
+            "county": "Deaf Smith",
+            "state": "TX",
+            "postalCode": "79045",
+            "coordinate": {
+              "longitude": -102.2,
+              "latitude": 34.95
+            }
+          },
+          "events": [
+            {
+              "id": "puct-59818-147",
+              "occurredOn": "2026-08-05",
+              "title": "Notice of appearance of counsel",
+              "summary": "Counsel appeared for Valle Verde Solar LLC.",
+              "confidence": 0.55,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 59818-147",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=59818&itemNumber=147",
+                "documentId": "59818-147"
+              }
+            },
+            {
+              "id": "puct-59818-165",
+              "occurredOn": "2026-08-05",
+              "title": "Statement of position in Xcel CCN docket",
+              "summary": "Valle Verde Solar LLC filed a statement of position in the Xcel transmission CCN docket — early-stage development signal in the Panhandle.",
+              "confidence": 0.6,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 59818-165",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=59818&itemNumber=165",
+                "documentId": "59818-165"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ap-solar-4",
+          "name": "AP Solar 4",
+          "aliases": [
+            "AP SOLAR 4, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.65,
+          "latestActivityAt": "2026-08-05",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "cod",
+            "label": "COD",
+            "shortLabel": "COD",
+            "color": "#35835a",
+            "order": 7
+          },
+          "location": {
+            "county": "Coryell",
+            "state": "TX",
+            "postalCode": "76528",
+            "coordinate": {
+              "longitude": -97.8,
+              "latitude": 31.42
+            }
+          },
+          "events": [
+            {
+              "id": "puct-60078-2",
+              "occurredOn": "2026-08-05",
+              "title": "REC generator certification (updated)",
+              "summary": "Updated certification form for Renewable Energy Credit generator status.",
+              "confidence": 0.7,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 60078-2",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=60078&itemNumber=2",
+                "documentId": "60078-2"
+              }
+            },
+            {
+              "id": "puct-60027-8",
+              "occurredOn": "2026-08-04",
+              "title": "REC generator registration",
+              "summary": "Application for Renewable Energy Credit generator registration — typically filed at or near commercial operation.",
+              "confidence": 0.7,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 60027-8",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=60027&itemNumber=8",
+                "documentId": "60027-8"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bdpu-nightfall",
+          "name": "BDPU Solar Nightfall",
+          "aliases": [
+            "BDPU SOLAR NIGHTFALL, LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.55,
+          "latestActivityAt": "2026-08-05",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "construction",
+            "label": "Construction",
+            "shortLabel": "Constr",
+            "color": "#4a9c6e",
+            "order": 6
+          },
+          "location": {
+            "county": "Pecos",
+            "state": "TX",
+            "postalCode": "79735",
+            "coordinate": {
+              "longitude": -102.9,
+              "latitude": 30.88
+            }
+          },
+          "events": [
+            {
+              "id": "puct-60068-2",
+              "occurredOn": "2026-08-05",
+              "title": "PGC registration",
+              "summary": "Power Generation Company registration filed — pre-energization step.",
+              "confidence": 0.65,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 60068-2",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=60068&itemNumber=2",
+                "documentId": "60068-2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bee-branch",
+          "name": "Bee Branch",
+          "aliases": [
+            "BEE BRANCH IA LLC"
+          ],
+          "capacityMW": 0,
+          "stageConfidence": 0.5,
+          "latestActivityAt": "2026-08-07",
+          "isNew": true,
+          "projectType": {
+            "id": "solar",
+            "label": "Solar + storage"
+          },
+          "stage": {
+            "id": "construction",
+            "label": "Construction",
+            "shortLabel": "Constr",
+            "color": "#4a9c6e",
+            "order": 6
+          },
+          "location": {
+            "county": "Milam",
+            "state": "TX",
+            "postalCode": "76520",
+            "coordinate": {
+              "longitude": -96.98,
+              "latitude": 30.86
+            }
+          },
+          "events": [
+            {
+              "id": "puct-60049-3",
+              "occurredOn": "2026-08-07",
+              "title": "Amended PGC registration",
+              "summary": "Amended application for Power Generation Company registration.",
+              "confidence": 0.6,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 60049-3",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=60049&itemNumber=3",
+                "documentId": "60049-3"
+              }
+            },
+            {
+              "id": "puct-60049-2",
+              "occurredOn": "2026-08-03",
+              "title": "PGC application update letter",
+              "summary": "Letter updating the pending PGC registration application.",
+              "confidence": 0.55,
+              "source": {
+                "id": "PUCT",
+                "label": "PUCT",
+                "color": "#a87a58",
+                "homepageUrl": "https://interchange.puc.texas.gov"
+              },
+              "reference": {
+                "mimeType": null,
+                "publishedAt": null,
+                "label": "PUCT Interchange · 60049-2",
+                "url": "https://interchange.puc.texas.gov/search/documents/?controlNumber=60049&itemNumber=2",
+                "documentId": "60049-2"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+[
+ {
+  "slug": "powergen",
+  "name": "POWERGEN International",
+  "starts_at": "0001-01-01T00:00:00Z",
+  "ends_at": "0001-01-01T00:00:00Z",
+  "organiser": "Clarion Events",
+  "session_count": 0,
+  "speaker_count": 0
+ },
+ {
+  "slug": "distributech",
+  "name": "DISTRIBUTECH International",
+  "starts_at": "0001-01-01T00:00:00Z",
+  "ends_at": "0001-01-01T00:00:00Z",
+  "organiser": "Clarion Events",
+  "session_count": 0,
+  "speaker_count": 0
+ },
+ {
+  "slug": "dtech-data-ai",
+  "name": "DTECH Data & AI",
+  "starts_at": "0001-01-01T00:00:00Z",
+  "ends_at": "0001-01-01T00:00:00Z",
+  "organiser": "Clarion Events",
+  "session_count": 0,
+  "speaker_count": 0
+ },
+ {
+  "slug": "infocast",
+  "name": "Infocast Energy Events",
+  "starts_at": "0001-01-01T00:00:00Z",
+  "ends_at": "0001-01-01T00:00:00Z",
+  "organiser": "Clarion Events",
+  "session_count": 0,
+  "speaker_count": 0
+ },
+ {
+  "slug": "gastech-2025",
+  "name": "Gastech 2025",
+  "starts_at": "2025-09-09T10:00:00Z",
+  "ends_at": "2025-09-12T11:45:00Z",
+  "organiser": "dmg::events",
+  "session_count": 171,
+  "speaker_count": 582
+ },
+ {
+  "slug": "adipec-2025",
+  "name": "ADIPEC 2025",
+  "starts_at": "2025-11-03T14:00:00Z",
+  "ends_at": "2025-11-05T15:30:00Z",
+  "organiser": "dmg::events",
+  "session_count": 7,
+  "speaker_count": 42
+ },
+ {
+  "slug": "egypes-2026",
+  "name": "EGYPES 2026",
+  "starts_at": "2026-03-30T09:00:00Z",
+  "ends_at": "2026-04-01T16:40:00Z",
+  "organiser": "dmg::events",
+  "session_count": 94,
+  "speaker_count": 209
+ },
+ {
+  "slug": "gastech-2026",
+  "name": "Gastech 2026",
+  "starts_at": "2026-09-14T10:00:00Z",
+  "ends_at": "2026-09-17T11:30:00Z",
+  "organiser": "dmg::events",
+  "session_count": 175,
+  "speaker_count": 323
+ },
+ {
+  "slug": "aixenergy-2026",
+  "name": "AixEnergy 2026",
+  "starts_at": "2026-09-14T12:00:00Z",
+  "ends_at": "2026-09-16T15:50:00Z",
+  "organiser": "dmg::events",
+  "session_count": 34,
+  "speaker_count": 81
+ }
+]

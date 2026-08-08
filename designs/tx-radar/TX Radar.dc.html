@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.7.0/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.7.0/mapbox-gl.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',-apple-system,sans-serif;color:#2c2825;background:#f7f5f2;overflow:hidden}
+a{color:#a87a58}a:hover{color:#c4916a}
+@keyframes txping{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.4);opacity:0}}
+@keyframes feedin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes livedot{0%,100%{opacity:1}50%{opacity:.3}}
+.tx-marker{cursor:pointer}
+.tx-marker:hover .tx-dot{transform:scale(1.25)}
+.mapboxgl-ctrl-attrib{font-size:10px;opacity:.7}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:3px}::-webkit-scrollbar-track{background:transparent}
+</style>
+</helmet>
+<div style="position:relative;width:100vw;height:100vh;overflow:hidden;background:#f7f5f2">
+  <div ref="{{ mapRef }}" style="position:absolute;inset:0"></div>
+
+  <div style="position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:10px;z-index:10;width:300px;pointer-events:none">
+    <div style="pointer-events:auto;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid rgba(0,0,0,0.06);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:14px 16px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#c4916a,#a87a58);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 010 8.49"></path><path d="M19.07 4.93a10 10 0 010 14.14"></path></svg>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:700;letter-spacing:-0.01em;line-height:1.1">TX Radar</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#a39e96;margin-top:2px">ERCOT · PUCT · TCEQ · FERC · LIVE</div>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:5px;background:rgba(74,156,110,0.08);border-radius:6px;padding:3px 8px">
+          <span style="width:6px;height:6px;border-radius:50%;background:#4a9c6e;animation:livedot 1.6s ease infinite"></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;color:#4a9c6e">LIVE</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(0,0,0,0.06)">
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600">{{ statProjects }}</div><div style="font-size:10.5px;color:#7a7268">projects</div></div>
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600">{{ statGW }}<span style="font-size:11px;color:#a39e96"> GW</span></div><div style="font-size:10.5px;color:#7a7268">tracked</div></div>
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600">7</div><div style="font-size:10.5px;color:#7a7268">sources</div></div>
+        <div><div style="font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600;color:#c4916a">{{ statEarly }}</div><div style="font-size:10.5px;color:#7a7268">pre-FEED</div></div>
+      </div>
+      <div style="display:flex;gap:5px;margin-top:11px;flex-wrap:wrap">
+        <sc-for list="{{ lensChips }}" as="chip" hint-placeholder-count="4">
+          <button onClick="{{ chip.onClick }}" style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:{{ chip.weight }};padding:4px 10px;border-radius:7px;border:1px solid {{ chip.border }};background:{{ chip.bg }};color:{{ chip.color }};cursor:pointer">{{ chip.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="pointer-events:auto;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid rgba(0,0,0,0.06);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.06);overflow:hidden;display:flex;flex-direction:column;max-height:44vh">
+      <div style="padding:10px 16px 9px;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;gap:8px;background:#faf6f1">
+        <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#7a7268">Live filings</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96;margin-left:auto">{{ feedCount }} today</span>
+      </div>
+      <div style="overflow-y:auto;flex:1">
+        <sc-for list="{{ feed }}" as="f" hint-placeholder-count="5">
+          <div onClick="{{ f.onClick }}" style="padding:9px 16px;border-bottom:1px solid rgba(0,0,0,0.04);animation:feedin 0.3s ease;cursor:pointer" style-hover="background:rgba(196,145,106,0.07)">
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:{{ f.badgeBg }};color:{{ f.badgeColor }}">{{ f.source }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a39e96;margin-left:auto">{{ f.time }}</span>
+            </div>
+            <div style="font-size:12px;line-height:1.4;margin-top:3px;color:#2c2825">{{ f.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:26px;left:16px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid rgba(0,0,0,0.06);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:10px 14px;display:flex;align-items:center;gap:14px">
+    <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#a39e96">Stage</span>
+    <div style="display:flex;gap:10px">
+      <sc-for list="{{ legendStages }}" as="s" hint-placeholder-count="8">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+          <span style="width:10px;height:10px;border-radius:50%;background:{{ s.color }};border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,0.08)"></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:8px;color:#7a7268">{{ s.abbr }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="width:1px;height:22px;background:rgba(0,0,0,0.08)"></div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="width:8px;height:8px;border-radius:50%;background:#a39e96"></span>
+      <span style="width:14px;height:14px;border-radius:50%;background:#a39e96"></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#7a7268">MW</span>
+    </div>
+  </div>
+
+  <div style="position:absolute;top:0;right:0;bottom:0;width:400px;max-width:92vw;z-index:20;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-left:1px solid rgba(0,0,0,0.08);box-shadow:-8px 0 32px rgba(0,0,0,0.08);transform:{{ panelX }};transition:transform 0.32s cubic-bezier(0.32,0.72,0.28,1);display:flex;flex-direction:column">
+    <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 22px 16px;border-bottom:1px solid rgba(0,0,0,0.06)">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="flex:1">
+            <div style="font-size:19px;font-weight:700;letter-spacing:-0.01em;line-height:1.2">{{ selName }}</div>
+            <div style="font-size:12px;color:#7a7268;margin-top:3px">{{ selCounty }} County · {{ selZip }} · {{ selTypeLabel }}</div>
+          </div>
+          <button onClick="{{ closePanel }}" style="width:26px;height:26px;border-radius:7px;border:1px solid rgba(0,0,0,0.08);background:#fff;color:#7a7268;cursor:pointer;font-size:14px;line-height:1;flex-shrink:0" style-hover="background:#faf6f1">×</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;padding:3px 9px;border-radius:5px;background:{{ selStageSoft }};color:{{ selStageColor }}">{{ selStageName }}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:5px;background:rgba(0,0,0,0.04);color:#7a7268">{{ selMW }} MW</span>
+        </div>
+        <div style="margin-top:14px">
+          <div style="display:flex;gap:3px">
+            <sc-for list="{{ selSegs }}" as="seg" hint-placeholder-count="8">
+              <div style="flex:1;height:5px;border-radius:3px;background:{{ seg.color }}"></div>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:4px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:8px;color:#a39e96">CONCEPT</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:8px;color:#a39e96">COD</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+          <span style="font-size:10.5px;color:#7a7268;flex-shrink:0">Stage confidence</span>
+          <div style="flex:1;height:5px;border-radius:3px;background:rgba(0,0,0,0.05);overflow:hidden"><div style="height:100%;border-radius:3px;background:#4a9c6e;width:{{ selConf }}%"></div></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#4a9c6e">{{ selConf }}%</span>
+        </div>
+      </div>
+      <div style="padding:12px 22px;border-bottom:1px solid rgba(0,0,0,0.06);background:#faf6f1">
+        <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;margin-bottom:6px">Resolved entities</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <sc-for list="{{ selAka }}" as="a" hint-placeholder-count="2">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 8px;border-radius:5px;background:rgba(82,137,160,0.08);color:#5289a0">{{ a.name }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:16px 22px 24px">
+        <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#a39e96;margin-bottom:12px">Stitched timeline · {{ selEventCount }} filings</div>
+        <sc-for list="{{ selTimeline }}" as="e" hint-placeholder-count="3">
+          <div style="display:flex;gap:12px;padding-bottom:18px;position:relative">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <span style="width:9px;height:9px;border-radius:50%;background:{{ e.srcColor }};border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,0.1);margin-top:4px"></span>
+              <span style="width:1.5px;flex:1;background:rgba(0,0,0,0.07);margin-top:4px"></span>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:7px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:{{ e.srcSoft }};color:{{ e.srcColor }}">{{ e.source }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#a39e96">{{ e.date }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#a39e96;margin-left:auto">conf {{ e.conf }}</span>
+              </div>
+              <div style="font-size:13px;font-weight:600;margin-top:4px">{{ e.title }}</div>
+              <div style="font-size:12px;color:#7a7268;line-height:1.45;margin-top:2px">{{ e.note }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ showZipHint }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(44,40,37,0.85);color:#faf6f1;font-family:'JetBrains Mono',monospace;font-size:10px;padding:6px 14px;border-radius:8px;pointer-events:none">zoom in for ZIP boundaries</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lens&quot;: {&quot;editor&quot;: null, &quot;default&quot;: null, &quot;tsType&quot;: &quot;string | null&quot;}, &quot;live&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Demo&quot;}, &quot;tilt3d&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Demo&quot;}}">
+class Component extends DCLogic {
+  state = { lens: 'All', selected: null, panelOpen: false, feed: [], zoom: 5.4, dataReady: false };
+  mapRef = React.createRef();
+  markers = {};
+
+  renderVals() {
+    const D = this.data;
+    const lens = this.props.lens ?? this.state.lens;
+    const soft = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0');
+    const lenses = ['All', 'Gas-to-power', 'Data center', 'Storage'];
+    const lensChips = lenses.map(l => {
+      const on = l === this.state.lens;
+      return { label: l, weight: on ? 600 : 400, bg: on ? 'rgba(196,145,106,0.1)' : '#fff', color: on ? '#a87a58' : '#7a7268', border: on ? 'rgba(196,145,106,0.4)' : 'rgba(0,0,0,0.1)', onClick: () => this.setLens(l) };
+    });
+    const vals = {
+      mapRef: this.mapRef, lensChips,
+      feed: this.state.feed, feedCount: this.state.feed.length,
+      panelX: this.state.panelOpen ? 'translateX(0)' : 'translateX(105%)',
+      hasSel: !!this.state.selected, closePanel: () => this.closePanel(),
+      showZipHint: this.state.zoom >= 6.8 && this.state.zoom < 8.2,
+      statProjects: '—', statGW: '—', statEarly: '—', legendStages: [],
+      selName: '', selCounty: '', selZip: '', selTypeLabel: '', selStageName: '', selStageColor: '#a39e96', selStageSoft: 'rgba(0,0,0,0.04)', selMW: '', selConf: 0, selSegs: [], selAka: [], selTimeline: [], selEventCount: 0,
+    };
+    if (D) {
+      const filtered = this.filteredProjects();
+      vals.statProjects = filtered.length;
+      vals.statGW = (filtered.reduce((s, p) => s + p.mw, 0) / 1000).toFixed(1);
+      vals.statEarly = filtered.filter(p => p.stage <= 2).length;
+      const abbrs = ['Concept', 'FEL-1', 'FEL-2', 'FEED', 'IA', 'FID', 'Constr', 'COD'];
+      vals.legendStages = D.STAGES.map((_, i) => ({ color: D.STAGE_COLORS[i], abbr: abbrs[i] }));
+      const p = this.state.selected;
+      if (p) {
+        const sc = D.STAGE_COLORS[p.stage];
+        Object.assign(vals, {
+          selName: p.name, selCounty: p.county, selZip: p.zip, selTypeLabel: D.TYPE_LABELS[p.type],
+          selStageName: D.STAGES[p.stage], selStageColor: sc, selStageSoft: soft(sc, 0.12),
+          selMW: p.mw.toLocaleString(), selConf: Math.round(p.conf * 100),
+          selSegs: D.STAGES.map((_, i) => ({ color: i <= p.stage ? D.STAGE_COLORS[i] : 'rgba(0,0,0,0.06)' })),
+          selAka: p.aka.map(name => ({ name })),
+          selTimeline: p.events.map(e => ({ ...e, conf: e.conf.toFixed(2), srcColor: D.SOURCE_COLORS[e.source], srcSoft: soft(D.SOURCE_COLORS[e.source], 0.1) })),
+          selEventCount: p.events.length,
+        });
+      }
+    }
+    return vals;
+  }
+
+  filteredProjects() {
+    const map = { 'Gas-to-power': ['gas'], 'Data center': ['btm'], 'Storage': ['battery', 'solar'] };
+    const types = map[this.state.lens];
+    return this.data.PROJECTS.filter(p => !types || types.includes(p.type));
+  }
+
+  setLens(l) {
+    this.setState({ lens: l }, () => {
+      const types = { 'Gas-to-power': ['gas'], 'Data center': ['btm'], 'Storage': ['battery', 'solar'] }[l];
+      if (this.map && this.map.getLayer('project-dots'))
+        this.map.setFilter('project-dots', types ? ['in', ['get', 'ptype'], ['literal', types]] : null);
+    });
+  }
+
+  async componentDidMount() {
+    this.data = await import('./projects-data.js');
+    this.setState({ dataReady: true });
+    let tries = 0;
+    while (!window.mapboxgl && tries++ < 100) await new Promise(r => setTimeout(r, 100));
+    if (!window.mapboxgl || !this.mapRef.current) return;
+    mapboxgl.accessToken = 'MAPBOX_TOKEN_PLACEHOLDER';
+    const map = this.map = new mapboxgl.Map({
+      container: this.mapRef.current, style: 'mapbox://styles/mapbox/light-v11',
+      center: [-98.9, 30.9], zoom: 5.35, pitch: (this.props.tilt3d ?? false) ? 45 : 0, attributionControl: false,
+    });
+    map.addControl(new mapboxgl.AttributionControl({ compact: true }));
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'bottom-right');
+    map.on('zoom', () => this.setState({ zoom: map.getZoom() }));
+    map.on('load', () => { this.addBoundaries(); this.addMarkers(); this.startLive(); });
+  }
+
+  async addBoundaries() {
+    try {
+      const res = await fetch('https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json');
+      const gj = await res.json();
+      const tx = { type: 'FeatureCollection', features: gj.features.filter(f => String(f.id).startsWith('48')) };
+      this.map.addSource('tx-counties', { type: 'geojson', data: tx });
+      this.map.addLayer({ id: 'tx-county-lines', type: 'line', source: 'tx-counties', paint: { 'line-color': 'rgba(168,122,88,0.13)', 'line-width': 0.6 } });
+    } catch (e) { console.warn('counties failed', e); }
+    this.map.on('zoomend', () => { if (this.map.getZoom() >= 8.2) this.loadZips(); });
+  }
+
+  async loadZips() {
+    if (this.zipsLoading) return; this.zipsLoading = true;
+    try {
+      const res = await fetch('https://raw.githubusercontent.com/OpenDataDE/State-zip-code-GeoJSON/master/tx_texas_zip_codes_geo.min.json');
+      const gj = await res.json();
+      this.map.addSource('tx-zips', { type: 'geojson', data: gj });
+      this.map.addLayer({ id: 'tx-zip-lines', type: 'line', source: 'tx-zips', minzoom: 8, paint: { 'line-color': 'rgba(82,137,160,0.35)', 'line-width': 0.6, 'line-dasharray': [2, 2] } });
+      this.map.addLayer({ id: 'tx-zip-labels', type: 'symbol', source: 'tx-zips', minzoom: 9, layout: { 'text-field': ['get', 'ZCTA5CE10'], 'text-size': 10, 'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'] }, paint: { 'text-color': 'rgba(82,137,160,0.75)', 'text-halo-color': '#fff', 'text-halo-width': 1 } });
+    } catch (e) { console.warn('zips failed', e); this.zipsLoading = false; }
+  }
+
+  addMarkers() {
+    const D = this.data;
+    this.map.addSource('projects', { type: 'geojson', data: {
+      type: 'FeatureCollection',
+      features: D.PROJECTS.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+        properties: { id: p.id, ptype: p.type, color: D.STAGE_COLORS[p.stage], r: Math.round(5.5 + (p.mw / 1200) * 10) } })),
+    }});
+    this.map.addLayer({ id: 'project-dots', type: 'circle', source: 'projects', paint: {
+      'circle-color': ['get', 'color'], 'circle-radius': ['get', 'r'],
+      'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2,
+      'circle-opacity': 0.95,
+    }});
+    this.map.on('click', 'project-dots', e => {
+      const p = D.PROJECTS.find(x => x.id === e.features[0].properties.id);
+      if (p) this.selectProject(p);
+    });
+    this.map.on('mouseenter', 'project-dots', () => this.map.getCanvas().style.cursor = 'pointer');
+    this.map.on('mouseleave', 'project-dots', () => this.map.getCanvas().style.cursor = '');
+  }
+
+  selectProject(p) {
+    this.setState({ selected: p, panelOpen: true });
+    this.map.flyTo({ center: [p.lng + 0.6, p.lat], zoom: Math.max(this.map.getZoom(), 7), duration: 900 });
+  }
+
+  closePanel() { this.setState({ panelOpen: false }); }
+
+  ping(p) {
+    if (!this.map) return;
+    const size = Math.round(11 + (p.mw / 1200) * 20);
+    const el = document.createElement('div');
+    el.style.cssText = `width:${size}px;height:${size}px;position:relative;pointer-events:none`;
+    const ring = document.createElement('div');
+    ring.style.cssText = `position:absolute;inset:0;border-radius:50%;border:2px solid ${this.data.STAGE_COLORS[p.stage]};animation:txping 1.1s ease-out 2`;
+    el.appendChild(ring);
+    const m = new mapboxgl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(this.map);
+    setTimeout(() => m.remove(), 2400);
+  }
+
+  makeFeedItem(p, source, text, time) {
+    const D = this.data;
+    const soft = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0');
+    return { source, text, time, badgeColor: D.SOURCE_COLORS[source], badgeBg: soft(D.SOURCE_COLORS[source], 0.1), onClick: () => this.selectProject(p) };
+  }
+
+  startLive() {
+    const D = this.data;
+    const seed = D.PROJECTS.flatMap(p => p.events.map(e => ({ p, e }))).sort((a, b) => b.e.date.localeCompare(a.e.date)).slice(0, 7);
+    this.setState({ feed: seed.map(({ p, e }, i) => this.makeFeedItem(p, e.source, `${e.title} — ${p.name}`, i === 0 ? '2m ago' : i < 3 ? `${i * 14 + 9}m ago` : `${i}h ago`)) });
+    if (!(this.props.live ?? true)) return;
+    const templates = [
+      ['ERCOT', p => `GIS report refresh — ${p.name} status re-confirmed`],
+      ['TCEQ', p => `Air permit activity detected — ${p.aka[0]}`],
+      ['PUCT', p => `New interchange filing references ${p.aka[0]}`],
+      ['COUNTY', p => `${p.county} Co. agenda mentions ${p.name}`],
+      ['PRESS', p => `News article matched to ${p.name}`],
+      ['EARNINGS', p => `Transcript mention — ${p.name} timeline`],
+      ['FERC', p => `eLibrary filing resolved to ${p.name}`],
+    ];
+    this.liveTimer = setInterval(() => {
+      const pool = this.filteredProjects();
+      if (!pool.length) return;
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      const [src, fn] = templates[Math.floor(Math.random() * templates.length)];
+      this.ping(p);
+      this.setState(s => ({ feed: [this.makeFeedItem(p, src, fn(p), 'just now'), ...s.feed].slice(0, 30) }));
+    }, 6500);
+  }
+
+  componentWillUnmount() { clearInterval(this.liveTimer); if (this.map) this.map.remove(); }
+}
+</script>
+</body>
+</html>

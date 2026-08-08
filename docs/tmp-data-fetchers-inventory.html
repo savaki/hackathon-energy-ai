@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tmp/ Data Fetcher Inventory</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #091017;
+      --panel: #101a24;
+      --panel-2: #152331;
+      --line: #26394a;
+      --text: #e9f1f7;
+      --muted: #9fb1c1;
+      --cyan: #55d6d0;
+      --green: #76d7a5;
+      --amber: #f4c26b;
+      --red: #ff8585;
+      --blue: #8dc6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(85,214,208,.11), transparent 28rem),
+        radial-gradient(circle at 95% 10%, rgba(141,198,255,.08), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1800px; margin: 0 auto; padding: 34px 28px 60px; }
+    h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.035em; }
+    h2 { margin: 34px 0 12px; font-size: 20px; }
+    p { margin: 7px 0; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    code { color: #cceeff; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lede { max-width: 1050px; color: var(--muted); font-size: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 12px; margin: 24px 0; }
+    .stat { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16,26,36,.86); }
+    .stat strong { display: block; color: var(--cyan); font-size: 26px; line-height: 1; margin-bottom: 7px; }
+    .stat span { color: var(--muted); }
+    .notice { margin: 16px 0; padding: 13px 15px; border: 1px solid #765d32; border-left: 4px solid var(--amber); border-radius: 9px; background: rgba(89,65,29,.26); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 12px; }
+    input, select {
+      min-height: 40px; padding: 8px 11px; color: var(--text); background: var(--panel);
+      border: 1px solid var(--line); border-radius: 8px; font: inherit;
+    }
+    input { min-width: min(440px, 100%); flex: 1; }
+    .table-wrap { overflow: auto; max-height: 72vh; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
+    table { width: 100%; min-width: 1540px; border-collapse: separate; border-spacing: 0; }
+    th, td { padding: 12px 13px; text-align: left; vertical-align: top; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    th:last-child, td:last-child { border-right: 0; }
+    tbody tr:last-child td { border-bottom: 0; }
+    th {
+      position: sticky; top: 0; z-index: 3; background: #172635; color: #cce2f2;
+      font-size: 11px; letter-spacing: .075em; text-transform: uppercase;
+    }
+    th:first-child, td:first-child { position: sticky; left: 0; z-index: 2; background: #12202c; }
+    th:first-child { z-index: 4; background: #192c3c; }
+    tbody tr:hover td { background-color: rgba(55,88,112,.25); }
+    tbody tr:hover td:first-child { background-color: #1a3040; }
+    td:nth-child(1) { width: 190px; }
+    td:nth-child(2) { width: 270px; }
+    td:nth-child(3) { width: 390px; }
+    td:nth-child(4) { width: 340px; }
+    td:nth-child(5) { width: 280px; }
+    td:nth-child(6) { width: 260px; }
+    .source { font-weight: 750; color: #fff; }
+    .path { display: block; margin-top: 4px; font-size: 12px; overflow-wrap: anywhere; }
+    .endpoint { display: block; margin: 3px 0; color: #cceeff; overflow-wrap: anywhere; }
+    .tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); font-size: 11px; white-space: nowrap; }
+    .ok { color: var(--green); border-color: #315e49; background: rgba(44,103,73,.18); }
+    .warn { color: var(--amber); border-color: #705d35; background: rgba(112,91,48,.18); }
+    .blocked { color: var(--red); border-color: #703e43; background: rgba(112,45,53,.2); }
+    .local { color: var(--cyan); border-color: #2a6465; background: rgba(36,98,98,.2); }
+    .small { color: var(--muted); font-size: 12px; }
+    .support-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card { padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .card ul { margin: 8px 0 0; padding-left: 20px; }
+    .card li { margin: 5px 0; }
+    footer { margin-top: 26px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 900px) {
+      main { padding: 24px 14px 42px; }
+      .stats, .support-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .stats, .support-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1><code>tmp/</code> data fetcher inventory</h1>
+  <p class="lede">Concrete inventory of network-facing and operator-fed data acquisition code under <code>tmp/energy-hackathon</code>. The main table is sourced from the <em>current Go registry</em> (<code>go run ./cmd/crawlctl --json sources</code>), then traced to the implementation, endpoints, outputs, and compliance behavior.</p>
+
+  <div class="stats">
+    <div class="stat"><strong>18</strong><span>registered source adapters</span></div>
+    <div class="stat"><strong>16</strong><span>included in a default run</span></div>
+    <div class="stat"><strong>2</strong><span>registered but policy-excluded</span></div>
+    <div class="stat"><strong>1 + 4</strong><span>standalone harvester + probe programs</span></div>
+  </div>
+
+  <div class="notice"><strong>Build drift:</strong> the checked-in <code>crawler/bin/crawlctl</code> reports only 11 sources, while the current source registry reports 18. Treat the binary and the “All eleven crawlers” section of <code>crawler/STATUS.md</code> as stale; <a href="../tmp/energy-hackathon/crawler/internal/sources/all/all.go#L224">internal/sources/all/all.go</a> is the authoritative wiring.</div>
+
+  <div class="controls">
+    <input id="filter" type="search" placeholder="Filter by source, endpoint, dataset, file, or note…" aria-label="Filter inventory">
+    <select id="status" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="enabled">Default enabled</option>
+      <option value="local">Local/operator-fed</option>
+      <option value="excluded">Policy excluded</option>
+      <option value="key">Requires key for part</option>
+    </select>
+    <span id="shown" class="small">18 shown</span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="inventory">
+      <thead>
+        <tr>
+          <th>Registry source</th>
+          <th>Where the fetcher lives</th>
+          <th>Acquisition target</th>
+          <th>What it captures / emits</th>
+          <th>Fetch shape &amp; incrementality</th>
+          <th>Default / compliance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-status="enabled">
+          <td><span class="source mono">conferences.clarion</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>Clarion sitemap/page crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/conferences/clarion.go#L20">crawler/internal/sources/conferences/clarion.go:20,220–264</a></td>
+          <td>Reads sitemap indexes for POWERGEN, DISTRIBUTECH, DTECH Data &amp; AI, and Infocast:<span class="endpoint mono">powergen.com/sitemap.xml</span><span class="endpoint mono">distributech.com/sitemap.xml</span><span class="endpoint mono">dtech-events.com/sitemap.xml</span><span class="endpoint mono">infocastinc.com/sitemap.xml</span></td>
+          <td>Stores sitemap and selected page HTML; parses JSON-LD <code>Person</code>/<code>Event</code> into <code>event</code>, <code>session</code>, and <code>speaker</code> records.</td>
+          <td><code>discover → fetch sitemap → parse → fetch pages → parse</code>. Selects child sitemaps containing <code>speaker</code>, <code>session</code>, or <code>agenda</code>; cap 1,000 pages/sitemap.</td>
+          <td><span class="tag ok">robots allowed</span> All four are enabled. POWERGEN and DISTRIBUTECH were live-verified; DTECH/Infocast rely on the shared CMS layout.</td>
+        </tr>
+
+        <tr data-status="excluded">
+          <td><span class="source mono">conferences.dcw</span><br><span class="tag blocked">excluded</span><span class="tag">1 refusal seed</span></td>
+          <td>Registered policy-refusal adapter.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/conferences/dcw.go#L12">crawler/internal/sources/conferences/dcw.go:12–144</a></td>
+          <td>Declines the public full-schedule export at:<span class="endpoint mono">https://schedule.dcwpower.com/</span></td>
+          <td><strong>No bytes fetched and no records emitted.</strong> It exists so the refusal is visible in the registry instead of looking like an overlooked source.</td>
+          <td>Every job kind fails before a request is constructed. There is deliberately no override field.</td>
+          <td><span class="tag blocked">robots names AI crawlers</span> Excluded from default runs; ClaudeBot/GPTBot and others are individually disallowed.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">conferences.gastech</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>dmg::events agenda API crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/conferences/gastech.go#L18">crawler/internal/sources/conferences/gastech.go:18–234</a></td>
+          <td><span class="endpoint mono">https://conferenceapiagenda.s.cmshelp.dk/AgendaList/GetAllAgendaDataAllGastech?eventName={slug}</span>Default slugs: <code>gastech-2026</code>, <code>gastech-2025</code>, <code>egypes-2026</code>, <code>aixenergy-2026</code>, <code>adipec-2025</code>.</td>
+          <td>One JSON response contains the whole agenda, sessions, and nested speakers; emits <code>event</code>, <code>session</code>, <code>speaker</code>.</td>
+          <td>One request per configured event; hidden sessions omitted. ADIPEC coverage is known partial (7 sessions).</td>
+          <td><span class="tag ok">robots 404 → allowed</span> Public, anonymous, enabled.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">counties.legistar</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>Granicus Legistar crawler and jurisdiction catalog.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/counties/legistar.go#L16">crawler/internal/sources/counties/legistar.go:16,139–210</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/counties/catalog.go#L59">crawler/internal/sources/counties/catalog.go:59</a></td>
+          <td><span class="endpoint mono">https://webapi.legistar.com/v1/{client}/Events</span><span class="endpoint mono">…/Events/{id}/EventItems</span>Clients: Harris County, City of Dallas, City of San Antonio.</td>
+          <td>Meeting/event and agenda-item JSON; emits <code>agenda_event</code> and <code>agenda_item</code>, including energy-keyword classifications.</td>
+          <td>First run 30-day lookback; cursor-based OData paging up to a 365-day clamp. San Antonio is live but historical (latest 2021-09-30).</td>
+          <td><span class="tag ok">public vendor API</span><span class="tag ok">robots 404 → allowed</span></td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">eia.860m</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>EIA-860M workbook crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/eia/crawler.go#L21">crawler/internal/sources/eia/crawler.go:21–253</a></td>
+          <td><span class="endpoint mono">https://www.eia.gov/electricity/data/eia860m/xls/{monthly workbook}.xlsx</span>Probes the last four candidate release months because publication lags.</td>
+          <td>Stores XLSX; parses the <code>Planned</code> sheet by default, filtered to balancing authority <code>ERCO</code>; emits <code>generators_planned</code>.</td>
+          <td>Conditional requests; rejects HTML redirects masquerading as XLSX. Config can include Operating and non-ERCOT records.</td>
+          <td><span class="tag ok">robots allowed</span><span class="tag ok">anonymous</span></td>
+        </tr>
+
+        <tr data-status="enabled local">
+          <td><span class="source mono">ercot.gis</span><br><span class="tag local">default: local drop</span><span class="tag">1 seed</span></td>
+          <td>GIS acquisition, workbook parser, and month-over-month diff engine.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/ercot/ercot.go#L13">crawler/internal/sources/ercot/ercot.go:13–135</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/ercot/fetch.go#L55">crawler/internal/sources/ercot/fetch.go:55</a></td>
+          <td>Default scans <code>./drop/ercot</code> for manually downloaded GIS workbooks. Network mode (authorization required) uses:<span class="endpoint mono">/misapp/servlets/IceDocListJsonWS?reportTypeId=15933</span><span class="endpoint mono">/misdownload/servlets/mirDownload?…&amp;doclookupId={id}</span></td>
+          <td>Emits <code>gis_large_gen</code>, <code>gis_small_gen</code>, <code>gis_inactive</code>, <code>gis_cancellation</code>, <code>gis_commissioning</code>, and <code>gis_change</code>.</td>
+          <td>Enumerates all monthly editions, collapses corrections, parses stored XLSX, and diffs consecutive periods by INR.</td>
+          <td><span class="tag local">enabled without network</span><span class="tag blocked">network paths robots-blocked</span> Network mode cannot be constructed without explicit reviewed authorization.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">ercot.mora</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>Monthly Outlook for Resource Adequacy crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/ercot/mora.go#L86">crawler/internal/sources/ercot/mora.go:86–199</a></td>
+          <td><span class="endpoint mono">https://www.ercot.com/gridinfo/resource</span>Discovers <code>/files/docs/{date}/MORA_{Month}{Year}.xlsx</code>; records but does not fetch companion PDF URLs.</td>
+          <td>Workbook produces <code>mora_outlook</code>, <code>mora_capacity</code>, <code>mora_resources</code>, and <code>mora_prrm</code>.</td>
+          <td>Fetches every not-yet-stored edition by default; identity separates outlook month from publication date.</td>
+          <td><span class="tag ok">robots allowed paths</span> Same host as GIS, but these specific paths are permitted.</td>
+        </tr>
+
+        <tr data-status="enabled key">
+          <td><span class="source mono">ferc</span><br><span class="tag ok">enabled</span><span class="tag warn">bulk key needed</span><span class="tag">2 seeds</span></td>
+          <td>FERC catalog/bulk-data and eLibrary crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/ferc/crawler.go#L157">crawler/internal/sources/ferc/crawler.go:157–302</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/ferc/catalog.go#L15">crawler/internal/sources/ferc/catalog.go:15,173–213</a></td>
+          <td><span class="endpoint mono">https://data.ferc.gov/datacatalog/</span><span class="endpoint mono">https://api.data.ferc.gov/v1/dataset/{id}/download?api_key=…</span><span class="endpoint mono">https://elibrary.ferc.gov/eLibraryWebAPI/api/Search/AdvancedSearch</span></td>
+          <td>Six bulk tables: Form 556 main/direct/upstream ownership, MBR entity edges/assets, CID listing; plus current-year <code>QFyy</code>/<code>ERyy</code> filings. Emits <code>ownership_edge</code>, <code>company</code>, <code>form556_facility</code>, <code>elibrary_document</code>.</td>
+          <td>Two independent discovery seeds. Dataset IDs resolved by live catalog name; eLibrary uses a 7-day window.</td>
+          <td><span class="tag ok">robots allowed</span><span class="tag warn">FERC_API_KEY for bulk</span> eLibrary path is separate; missing bulk key fails loudly.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">municipal.socrata</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>Socrata/SODA municipal permit crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/municipal/crawler.go#L28">crawler/internal/sources/municipal/crawler.go:28,179–255</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/municipal/catalog.go#L102">crawler/internal/sources/municipal/catalog.go:102</a></td>
+          <td><span class="endpoint mono">https://data.austintexas.gov/resource/3syk-w9eu.json</span>Server-side filter: <code>permit_class_mapped='Commercial'</code>.</td>
+          <td>Austin Issued Construction Permits, including valuations, coordinates, contractor/applicant fields, and source link; emits <code>permits_commercial</code>.</td>
+          <td>1,000-row pages; initial backfill from 2024-01-01; checkpoint on application date with ordered pagination.</td>
+          <td><span class="tag ok">robots allows API</span><span class="tag ok">token optional</span> <code>SOCRATA_APP_TOKEN</code> only raises throttling limits.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">oempress</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>Multi-publisher press-office crawler with publisher adapters.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/oempress/crawler.go#L66">crawler/internal/sources/oempress/crawler.go:66–201</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/oempress/gevernova.go#L17">gevernova.go:17</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/oempress/siemens.go#L17">siemens.go:17</a></td>
+          <td><span class="endpoint mono">GE Vernova: /news/subscribe/all/rss.xml</span><span class="endpoint mono">Siemens Energy: /global/en.sitemap.xml</span>Then fetches matching press-release article pages.</td>
+          <td>Stores RSS/sitemap and HTML; extracts JSON-LD plus body text into <code>press_release</code>.</td>
+          <td>Two fetch generations; 100 new articles/run cap; URL dedupe TTL 30 days. Current adapters: GE Vernova and Siemens Energy.</td>
+          <td><span class="tag ok">robots allowed</span> Mitsubishi Power, Bechtel, and Kiewit are documented as crawlable but not implemented.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">puct.daily</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>PUCT Interchange daily-filings crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/puct/daily.go#L16">crawler/internal/sources/puct/daily.go:16,114–167</a></td>
+          <td><span class="endpoint mono">https://interchange.puc.texas.gov/search/dailyfilings/</span>Defaults to electric utility type <code>E</code>.</td>
+          <td>Captures results-table HTML; emits <code>daily_filing</code> with control/item number, filing party, description, date, and documents URL.</td>
+          <td>Checkpointed by filing date; first run 7 days, resumed run clamped to 90 days; inclusive overlap avoids missing late same-day filings.</td>
+          <td><span class="tag ok">robots unrestricted</span><span class="tag ok">anonymous</span></td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">puct.docket</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>PUCT docket-filings crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/puct/docket.go#L16">crawler/internal/sources/puct/docket.go:16–182</a></td>
+          <td><span class="endpoint mono">https://interchange.puc.texas.gov/search/filings/</span>Default dockets: <code>35077</code> interconnection agreements, <code>58482</code> large-load demand management, <code>55999</code> ERCOT reports.</td>
+          <td>Captures paged HTML; emits <code>docket_filing</code> and structured <code>interconnection_agreement</code> records parsed from filing descriptions.</td>
+          <td>2,000 rows/page, 50-page guard. Discovery fans out page 1 per docket; fetch detects and queues further pages.</td>
+          <td><span class="tag ok">robots unrestricted</span><span class="tag ok">anonymous</span></td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">rrc.permits</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>Railroad Commission daily drilling-permit bulk-file crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/rrc/permits.go#L15">crawler/internal/sources/rrc/permits.go:15–193</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/rrc/catalog.go#L13">crawler/internal/sources/rrc/catalog.go:13</a></td>
+          <td>Resolves the current GoAnywhere UUID from the RRC datasets index, then reads <code>daf420.dat</code> from:<span class="endpoint mono">https://mft.rrc.texas.gov/link/{uuid}</span></td>
+          <td>Fixed-width W-1 drilling-permit master/trailer ASCII, including operator, gas-well flag, lifecycle dates, and coordinates; emits <code>drilling_permits</code>.</td>
+          <td>Checks GoDrive listing modification time and SHA-256; downloads only when the daily file changes. Hard-coded verified UUID is fallback only.</td>
+          <td><span class="tag ok">bulk host allowed</span> Explicitly avoids the robots-blocked interactive query host.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">rrc.pipelines</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>RRC TPMS ArcGIS feature-layer crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/rrc/pipelines.go#L16">crawler/internal/sources/rrc/pipelines.go:16–158</a></td>
+          <td><span class="endpoint mono">https://gis.rrc.texas.gov/server/rest/services/rrc_public/tpms/MapServer/0/query</span></td>
+          <td>Pipeline segment attributes (T-4 permit, operator/P-5, commodity, diameter, status, county, miles, modification date); emits <code>pipelines</code>. Geometry intentionally excluded.</td>
+          <td>1,000 features/page; 25 pages/job with queue continuations. First run full backfill (~492k segments observed); later runs checkpoint on <code>MODDATE</code> with one-day overlap.</td>
+          <td><span class="tag ok">robots unavailable → allowed</span><span class="tag ok">public ArcGIS REST</span></td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">sec.fts</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>SEC EDGAR full-text search crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/sec/crawler.go#L156">crawler/internal/sources/sec/crawler.go:156–383</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/sec/catalog.go#L8">crawler/internal/sources/sec/catalog.go:8–89</a></td>
+          <td><span class="endpoint mono">https://efts.sec.gov/LATEST/search-index</span>Optional filing-document fetches under <code>https://www.sec.gov/Archives/edgar/data/…</code>.</td>
+          <td>Five exact-phrase query families: interconnection agreement, power purchase agreement, combined-cycle, behind-the-meter, data center campus; emits <code>fts_hits</code>. Full filing documents are opt-in.</td>
+          <td>100 hits/page, 10,000-result window; 90-day first lookback, 3-day overlap; optional document fan-out capped at 25 per parse.</td>
+          <td><span class="tag ok">SEC fair-access path</span> Requires a declared contact User-Agent in deployed use; no API key.</td>
+        </tr>
+
+        <tr data-status="excluded">
+          <td><span class="source mono">tceq.nsr</span><br><span class="tag blocked">excluded</span><span class="tag">1 refusal seed</span></td>
+          <td>TCEQ NSR ColdFusion form-post crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/tceq/nsr.go#L15">crawler/internal/sources/tceq/nsr.go:15–349</a></td>
+          <td><span class="endpoint mono">POST https://www2.tceq.texas.gov/airperm/index.cfm</span>Would filter pending power projects using <code>unit_id=8340</code> and a date window.</td>
+          <td>Pipe-delimited NSR application export; emits <code>nsr_application</code> when an authorized override is configured.</td>
+          <td>Default lookback 400 days. The shipped default refuses before sending any request; implementation remains replay/testable.</td>
+          <td><span class="tag blocked">blanket robots block</span> Excluded; override exists only for documented authorization and is not a CLI flag.</td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">tceq.permitsearch</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>TCEQ Permit Search bearer-token API crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/tceq/permitsearch.go#L18">crawler/internal/sources/tceq/permitsearch.go:18,433–472</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/tceq/token.go#L16">crawler/internal/sources/tceq/token.go:16–117</a></td>
+          <td><span class="endpoint mono">GET …/v1/token?appName=psp-frontend</span><span class="endpoint mono">POST …/v1/search/permitsWithPages</span>Default filters: <code>NEW APPLICATION</code>, media <code>AIR</code>, program <code>Air New Source</code>.</td>
+          <td>Permit/registration rows with RN, coordinates, entity, NAICS, status, county, location, and permit identifiers; emits <code>permit_search</code>.</td>
+          <td>Anonymous bearer token is cached/reused; queue-chained pagination at 200 rows/page.</td>
+          <td><span class="tag ok">robots allowed</span><span class="tag ok">anonymous token</span></td>
+        </tr>
+
+        <tr data-status="enabled">
+          <td><span class="source mono">txcomptroller</span><br><span class="tag ok">enabled</span><span class="tag">1 seed</span></td>
+          <td>Texas Comptroller open-data crawler.<a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/txcomptroller/crawler.go#L111">crawler/internal/sources/txcomptroller/crawler.go:111–224</a><a class="path" href="../tmp/energy-hackathon/crawler/internal/sources/txcomptroller/tables.go#L10">crawler/internal/sources/txcomptroller/tables.go:10–108</a></td>
+          <td><span class="endpoint mono">https://assets.comptroller.texas.gov/open-data-files/{table}.csv</span><span class="endpoint mono">https://api.comptroller.texas.gov/open-data/v1/tables/{table}</span>Tables: Chapter 380, Chapter 312 zones/abatements/post-valuations, and JETI.</td>
+          <td>Emits <code>ch380_agreements</code>, <code>ch312_reinvestment_zones</code>, <code>ch312_abatements</code>, <code>ch312_post_abatement_valuations</code>, <code>jeti_agreements</code>.</td>
+          <td>Prefers conditional-fetch CSV mirrors; JETI is API-only; automatically falls back to paged JSON API (1,000 rows/page) when a CSV mirror fails.</td>
+          <td><span class="tag ok">public open-data API</span><span class="tag ok">no key</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Fetch-capable code outside the registered source table</h2>
+  <div class="support-grid">
+    <section class="card">
+      <h3>Standalone Infocast harvester</h3>
+      <p><a class="mono" href="../tmp/energy-hackathon/extract/harvest_infocast.py#L1">extract/harvest_infocast.py</a></p>
+      <p>Serial <code>urllib</code> crawler for <code>infocastinc.com</code>. Walks the sitemap, fetches agenda pages at a one-second delay, parses <code>EducationEvent</code> JSON-LD, and writes <code>extract/harvested/infocast_sessions.json</code> plus <code>infocast_speakers.json</code>.</p>
+      <p class="small">This bypasses the Go queue/object-store pipeline and is not registered with <code>crawlctl</code>.</p>
+    </section>
+    <section class="card">
+      <h3>Diagnostic probe programs</h3>
+      <ul>
+        <li><a href="../tmp/energy-hackathon/crawler/internal/sources/conferences/probe/main.go">conferences/probe/main.go</a></li>
+        <li><a href="../tmp/energy-hackathon/crawler/internal/sources/eia/probe/main.go">eia/probe/main.go</a></li>
+        <li><a href="../tmp/energy-hackathon/crawler/internal/sources/puct/probe/main.go">puct/probe/main.go</a></li>
+        <li><a href="../tmp/energy-hackathon/crawler/internal/sources/tceq/probe/main.go">tceq/probe/main.go</a></li>
+      </ul>
+      <p class="small">Reconnaissance/debug executables, not production registry entries. They can make live requests and should not be mistaken for scheduled fetchers.</p>
+    </section>
+    <section class="card">
+      <h3>Shared fetch plumbing and wiring</h3>
+      <ul>
+        <li><a href="../tmp/energy-hackathon/crawler/internal/fetch/client.go#L120">internal/fetch/client.go:120</a> — the common polite HTTP client (rate limits, retry, conditionals).</li>
+        <li><a href="../tmp/energy-hackathon/crawler/internal/fetch/robots.go">internal/fetch/robots.go</a> — robots enforcement.</li>
+        <li><a href="../tmp/energy-hackathon/crawler/internal/sources/all/all.go#L224">internal/sources/all/all.go:224</a> — constructs and registers all 18 adapters.</li>
+        <li><a href="../tmp/energy-hackathon/crawler/cmd/crawlctl/sources.go#L18">cmd/crawlctl/sources.go:18</a> — emits the runtime registry report.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>Inventory generated from the workspace on 2026-08-08. Scope: files under <code>tmp/energy-hackathon</code> that acquire external source data or deliberately refuse such acquisition. Parsers/enrichers such as <code>extract/geocode.py</code> are excluded because they read local corpus data only.</footer>
+</main>
+<script>
+  const rows = [...document.querySelectorAll('#inventory tbody tr')];
+  const filter = document.querySelector('#filter');
+  const status = document.querySelector('#status');
+  const shown = document.querySelector('#shown');
+  function applyFilters() {
+    const q = filter.value.trim().toLowerCase();
+    const s = status.value;
+    let n = 0;
+    for (const row of rows) {
+      const matchText = !q || row.textContent.toLowerCase().includes(q);
+      const matchStatus = !s || row.dataset.status.split(/\s+/).includes(s);
+      row.hidden = !(matchText && matchStatus);
+      if (!row.hidden) n++;
+    }
+    shown.textContent = `${n} shown`;
+  }
+  filter.addEventListener('input', applyFilters);
+  status.addEventListener('change', applyFilters);
+</script>
+</body>
+</html>

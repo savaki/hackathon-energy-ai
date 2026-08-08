@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#f7f5f2; font-family:'DM Sans',-apple-system,sans-serif; color:#2c2825; -webkit-font-smoothing:antialiased; }
+  a { color:#a87a58; text-decoration:none; }
+  a:hover { color:#c4916a; text-decoration:underline; }
+</style>
+</helmet>
+<div style="display:flex; min-height:100vh; align-items:flex-start">
+  <div style="flex:1; padding:36px 32px 80px 40px; min-width:0">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px">
+      <div style="width:24px; height:24px; border-radius:6px; background:linear-gradient(135deg,#c4916a,#a87a58)"></div>
+      <span style="font-size:13px; font-family:'JetBrains Mono',monospace; color:#a39e96; letter-spacing:0.05em; text-transform:uppercase">Candid Hackathon &middot; Origination Engine</span>
+    </div>
+    <h1 style="font-size:26px; font-weight:600; letter-spacing:-0.02em; margin:0 0 4px">Demo sitemap</h1>
+    <p style="font-size:14px; color:#7a7268; margin:0 0 28px; max-width:640px">Both tracks plus the combined join, as one application. Numbered pins mark where each demo step lands &mdash; the flow itself is enumerated on the right.</p>
+
+    <!-- TRACK 1 -->
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#c4916a; background:rgba(196,145,106,0.1); padding:3px 10px; border-radius:5px; letter-spacing:0.05em">TRACK 1</span>
+      <span style="font-size:16px; font-weight:600">Project Radar</span>
+      <span style="font-size:13px; color:#a39e96">the projects</span>
+    </div>
+    <div style="display:flex; gap:14px; align-items:stretch; margin-bottom:36px; flex-wrap:wrap">
+      <!-- Radar home -->
+      <div style="flex:1.4; min-width:300px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-top:3px solid #c4916a; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px">
+          <span style="width:20px; height:20px; border-radius:50%; background:#c4916a; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600">/radar</span>
+          <span style="font-size:12px; color:#a39e96">home &mdash; live map</span>
+        </div>
+        <div style="font-size:12.5px; color:#7a7268; margin:4px 0 12px">Texas map, every tracked project plotted and colored by stage. Ambient motion: the map breathes as filings land.</div>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px">
+            <span style="width:18px; height:18px; border-radius:50%; background:#c4916a; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+            <div><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Lens &amp; filters</span><span style="font-size:12px; color:#7a7268"> &mdash; stage, fuel, region; presets for gas-to-power &amp; BTM data-center power</span></div>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px">
+            <span style="width:18px; height:18px; border-radius:50%; background:#c4916a; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">6</span>
+            <div><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Live activity feed</span><span style="font-size:12px; color:#7a7268"> &mdash; new filings &amp; stage-change alerts ticking in, newest first</span></div>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Pipeline table</span><span style="font-size:12px; color:#7a7268"> &mdash; sortable list view of the same dataset; stage funnel strip on top</span>
+          </div>
+        </div>
+      </div>
+      <!-- Project detail -->
+      <div style="flex:1.4; min-width:300px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-top:3px solid #c4916a; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px">
+          <span style="width:20px; height:20px; border-radius:50%; background:#c4916a; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600">/radar/project/:id</span>
+          <span style="font-size:12px; color:#a39e96">the stitched story</span>
+        </div>
+        <div style="font-size:12.5px; color:#7a7268; margin:4px 0 12px">One project&rsquo;s entire history across every source, on a single screen.</div>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Source timeline</span><span style="font-size:12px; color:#7a7268"> &mdash; ERCOT queue, PUCT dockets, TCEQ permits, county agendas, press &amp; earnings mentions in one chronology</span>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px">
+            <span style="width:18px; height:18px; border-radius:50%; background:#c4916a; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">4</span>
+            <div><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Entity resolution panel</span><span style="font-size:12px; color:#7a7268"> &mdash; the aliases: project name, holding-co LLC, queue ID &mdash; and why we think they&rsquo;re one project</span></div>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px">
+            <span style="width:18px; height:18px; border-radius:50%; background:#c4916a; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">5</span>
+            <div><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Stage inference card</span><span style="font-size:12px; color:#7a7268"> &mdash; concept &rarr; FEL &rarr; FEED &rarr; IA &rarr; FID &rarr; COD, with confidence % and the filings that justify the call</span></div>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Linked news &amp; people</span><span style="font-size:12px; color:#7a7268"> &mdash; articles + cross-link to the developer&rsquo;s speakers (the join)</span>
+          </div>
+        </div>
+      </div>
+      <!-- Ops -->
+      <div style="flex:0.9; min-width:220px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-top:3px solid #c4916a; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px">
+          <span style="width:20px; height:20px; border-radius:50%; background:#c4916a; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">12</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600">/radar/system</span>
+          <span style="font-size:12px; color:#a39e96">liveness proof</span>
+        </div>
+        <div style="font-size:12.5px; color:#7a7268; margin:4px 0 12px">The judging criterion made visible: it runs itself.</div>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Ingestion status</span><span style="font-size:12px; color:#7a7268"> &mdash; per-source last-run, next-run, records pulled</span>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Alert rules</span><span style="font-size:12px; color:#7a7268"> &mdash; subscribe to stage changes on a lens</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRACK 2 -->
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#5289a0; background:rgba(82,137,160,0.1); padding:3px 10px; border-radius:5px; letter-spacing:0.05em">TRACK 2</span>
+      <span style="font-size:16px; font-weight:600">Speaker Signal</span>
+      <span style="font-size:13px; color:#a39e96">the people, and the motion</span>
+    </div>
+    <div style="display:flex; gap:14px; align-items:stretch; margin-bottom:36px; flex-wrap:wrap">
+      <!-- Calendar -->
+      <div style="flex:1; min-width:260px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-top:3px solid #5289a0; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px">
+          <span style="width:20px; height:20px; border-radius:50%; background:#5289a0; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">7</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600">/signal</span>
+          <span style="font-size:12px; color:#a39e96">home &mdash; conference calendar</span>
+        </div>
+        <div style="font-size:12.5px; color:#7a7268; margin:4px 0 12px">Self-maintaining calendar of energy conferences; new events appear without a human adding them.</div>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Timeline of events</span><span style="font-size:12px; color:#7a7268"> &mdash; ranked by ICP-fit density; &ldquo;new agenda detected&rdquo; badges</span>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px">
+            <span style="width:18px; height:18px; border-radius:50%; background:#5289a0; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">8</span>
+            <div><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Add by URL</span><span style="font-size:12px; color:#7a7268"> &mdash; paste any conference URL &rarr; parsed agenda, scored speakers</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Event detail -->
+      <div style="flex:1.2; min-width:280px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-top:3px solid #5289a0; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px">
+          <span style="width:20px; height:20px; border-radius:50%; background:#5289a0; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">9</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600">/signal/event/:id</span>
+          <span style="font-size:12px; color:#a39e96">event &amp; speakers</span>
+        </div>
+        <div style="font-size:12.5px; color:#7a7268; margin:4px 0 12px">Every ICP-fit person on the agenda, ranked, with the reason each one matters.</div>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Ranked speaker list</span><span style="font-size:12px; color:#7a7268"> &mdash; name, title, company, ICP score, session-topic heat</span>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Speaker profile</span><span style="font-size:12px; color:#7a7268"> &mdash; why they score: talk topic, role, company&rsquo;s live projects; &ldquo;Add to sequence&rdquo; action</span>
+          </div>
+        </div>
+      </div>
+      <!-- Sequences -->
+      <div style="flex:1.2; min-width:280px; background:#fff; border:1px solid rgba(0,0,0,0.06); border-top:3px solid #5289a0; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04)">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px">
+          <span style="width:20px; height:20px; border-radius:50%; background:#5289a0; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">10</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600">/signal/sequences</span>
+          <span style="font-size:12px; color:#a39e96">the GTM motion</span>
+        </div>
+        <div style="font-size:12.5px; color:#7a7268; margin:4px 0 12px">Event-anchored outreach: T&minus;2w &rarr; T&minus;1w &rarr; T&minus;2d &rarr; at-event &rarr; post-event.</div>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Sequence detail</span><span style="font-size:12px; color:#7a7268"> &mdash; drafted, personalized emails per step, anchored to the conference date</span>
+          </div>
+          <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px">
+            <span style="width:18px; height:18px; border-radius:50%; background:#5289a0; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">11</span>
+            <div><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500">Funnel view</span><span style="font-size:12px; color:#7a7268"> &mdash; identified &rarr; contacted &rarr; replied &rarr; meeting &rarr; met &rarr; follow-up &rarr; booked, with drop-off at every stage</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBINED -->
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#4a9c6e; background:rgba(74,156,110,0.1); padding:3px 10px; border-radius:5px; letter-spacing:0.05em">BONUS</span>
+      <span style="font-size:16px; font-weight:600">The Join</span>
+      <span style="font-size:13px; color:#a39e96">projects &times; people, one database</span>
+    </div>
+    <div style="background:#fff; border:1px solid rgba(0,0,0,0.06); border-top:3px solid #4a9c6e; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); display:flex; gap:14px; flex-wrap:wrap">
+      <div style="flex:1; min-width:240px; background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:10px 14px; display:flex; align-items:flex-start; gap:8px">
+        <span style="width:18px; height:18px; border-radius:50%; background:#4a9c6e; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px">13</span>
+        <div><span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600">/meet &mdash; Who to meet</span><div style="font-size:12px; color:#7a7268; margin-top:2px">For any upcoming conference: speakers whose companies have live early-stage projects, ranked by how good a conversation they&rsquo;d be right now.</div></div>
+      </div>
+      <div style="flex:1; min-width:240px; background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:10px 14px">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600">Reverse lookup</span><div style="font-size:12px; color:#7a7268; margin-top:2px">From any hot project: which people at that company are speaking somewhere soon. Linked from every project detail page.</div>
+      </div>
+      <div style="flex:1; min-width:240px; background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:10px 14px">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600">Shared entities</span><div style="font-size:12px; color:#7a7268; margin-top:2px">Company is the join key: person &rarr; company &rarr; projects &amp; stages. One entity store feeds both apps.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO FLOW RAIL -->
+  <aside style="width:340px; flex-shrink:0; background:#fff; border-left:1px solid rgba(0,0,0,0.06); padding:36px 24px 80px; position:sticky; top:0; max-height:100vh; overflow-y:auto">
+    <div style="font-size:11px; font-weight:600; color:#a39e96; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px">Proposed demo flow</div>
+    <div style="font-size:13px; color:#7a7268; margin-bottom:18px">~6 minutes. {{ stepCount }} beats, hook first, join last.</div>
+    <div style="display:flex; flex-direction:column; gap:0">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="13">
+        <div style="display:flex; gap:12px; position:relative; padding-bottom:16px">
+          <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0">
+            <span style="width:22px; height:22px; border-radius:50%; background: {{ s.color }}; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center">{{ s.n }}</span>
+            <sc-if value="{{ s.notLast }}" hint-placeholder-val="{{ true }}"><span style="flex:1; width:2px; background:rgba(0,0,0,0.07); margin-top:4px"></span></sc-if>
+          </div>
+          <div style="min-width:0; padding-top:1px">
+            <div style="font-size:13.5px; font-weight:600; letter-spacing:-0.01em">{{ s.title }}</div>
+            <div style="font-size:12.5px; color:#7a7268; margin-top:2px; text-wrap:pretty">{{ s.what }}</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a39e96; margin-top:4px">{{ s.screen }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:#faf6f1; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:10px 14px; margin-top:8px">
+      <div style="font-size:11px; font-weight:600; color:#a39e96; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px">The line to land</div>
+      <div style="font-size:13px; color:#2c2825; font-style:italic">&ldquo;The right person, the right project, the right moment &mdash; on one screen.&rdquo;</div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() {
+    const t = '#c4916a', b = '#5289a0', g = '#4a9c6e';
+    const raw = [
+      { color:t, title:'Open the live map', what:'Cold open on Project Radar: Texas map alive, filings ticking in. No talking for 5 seconds — let it be addictive.', screen:'/radar' },
+      { color:t, title:'Apply the Candid lens', what:'One click: early-stage gas-to-power + BTM data-center power. The map narrows to what matters.', screen:'/radar → lens' },
+      { color:t, title:'Click one project', what:'The stitched story: one screen, every source, one chronology.', screen:'/radar/project/:id' },
+      { color:t, title:'Show the hard part: entity resolution', what:'Three names — a project name, a holding-co LLC, a queue ID — resolved to one project, with the evidence.', screen:'project detail → entity panel' },
+      { color:t, title:'Stage inference + confidence', what:'Where it sits in concept→FID→COD, the confidence %, and the filings that justify the call.', screen:'project detail → stage card' },
+      { color:t, title:'A stage change lands live', what:'An alert arrives in the feed mid-demo (staged if needed): the project just moved to FEED. Liveness, proven.', screen:'/radar → activity feed' },
+      { color:b, title:'Cut to Speaker Signal', what:'The other half: the calendar of energy conferences, maintaining itself.', screen:'/signal' },
+      { color:b, title:'Paste a conference URL', what:'Live parse: agenda in, scored + deduplicated speaker list out, in seconds.', screen:'/signal → add by URL' },
+      { color:b, title:'Open the top speaker', what:'ICP score with the reason: “BTM power for AI data centers” panel beats a generic sustainability slot.', screen:'/signal/event/:id → profile' },
+      { color:b, title:'One click → sequence', what:'Event-anchored cadence with drafted, personalized emails: T−2w, T−1w, T−2d, at-event, post-event.', screen:'/signal/sequences' },
+      { color:b, title:'The funnel', what:'Identified → contacted → replied → meeting → met → booked. Show where the motion leaks.', screen:'/signal/sequences → funnel' },
+      { color:t, title:'Proof it runs itself', what:'10 seconds on ingestion status: per-source last-run and next-run. Not a one-time scrape.', screen:'/radar/system' },
+      { color:g, title:'The join — close', what:'Back to the hot project from step 3: its developer has a VP speaking at DTECH in 3 weeks, already sequenced. Land the line.', screen:'/meet' },
+    ];
+    const steps = raw.map((s, i) => ({ ...s, n: i + 1, notLast: i < raw.length - 1 }));
+    return { steps, stepCount: steps.length };
+  }
+}
+</script>
+</body>
+</html>

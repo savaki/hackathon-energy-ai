@@ -1,0 +1,78 @@
+# Contract for /data/projects/<id>.json — the static file is exactly the
+# response of this query ({"data": {"project": {...}}}). When the real
+# GraphQL API lands, the frontend swap is fetch-URL only.
+query ProjectDetail($id: ID!) {
+  project(id: $id) {
+    id
+    name
+    stage {
+      id
+      label
+      shortLabel
+      order
+      color
+    }
+    stageConfidence
+    confidenceLabel
+    county
+    state
+    coordinate {
+      latitude
+      longitude
+    }
+    capacityMW
+    techLabel
+    queueId
+    sourcesRefreshedAt
+    identities {
+      name
+      color
+      systems
+    }
+    matchSignals
+    stageEvidence {
+      polarity
+      text
+      occurredOn
+      reference {
+        label
+        url
+      }
+    }
+    events {
+      id
+      occurredOn
+      source {
+        id
+        label
+        color
+      }
+      title
+      summary
+      asAlias
+      triggeredStage
+      reference {
+        label
+        url
+      }
+    }
+    keyFacts {
+      label
+      value
+      note
+      provenance
+      confidence
+      citation {
+        label
+        url
+      }
+    }
+    stageHistory {
+      occurredOn
+      fromStage
+      toStage
+      trigger
+      isCurrent
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "step": "census.json",
+ "done": [
+  "observations.jsonl",
+  "events.json",
+  "sessions.json",
+  "speakers.json",
+  "company_edges.jsonl",
+  "merge_pairs.jsonl",
+  "projects.json",
+  "opportunities.json",
+  "companies.json",
+  "census.json"
+ ],
+ "updated_at": "2026-08-08T15:00:59-0500"
+}

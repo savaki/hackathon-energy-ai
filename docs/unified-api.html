@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candid Origination Engine — Unified GraphQL + WebSocket API</title>
+<style>
+  :root {
+    --paper: #f5f5f1;
+    --surface: #fcfcfa;
+    --surface-2: #ecece6;
+    --ink: #23282c;
+    --ink-soft: #545c61;
+    --ink-faint: #878f94;
+    --rule: #d9d9d0;
+    --copper: #a06a40;
+    --copper-ink: #8a5730;
+    --copper-wash: #f1e6da;
+    --steel: #3f7f9e;
+    --steel-ink: #2f6a86;
+    --steel-wash: #dfeaf0;
+    --moss: #3e8a60;
+    --moss-ink: #2f7350;
+    --moss-wash: #ddece3;
+    --code-bg: #22272b;
+    --code-ink: #d9dde0;
+    --code-comment: #7d868c;
+    --code-keyword: #c78f5e;
+    --code-type: #7fb3cc;
+    --code-field: #d9dde0;
+    --code-arg: #a3c9a8;
+    --code-enum: #cbb078;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #191d20;
+      --surface: #21262a;
+      --surface-2: #2a3035;
+      --ink: #e6e4de;
+      --ink-soft: #aab1b6;
+      --ink-faint: #7d858b;
+      --rule: #363d42;
+      --copper: #c98f5e;
+      --copper-ink: #d6a375;
+      --copper-wash: #33291f;
+      --steel: #6ba7c4;
+      --steel-ink: #85b8d1;
+      --steel-wash: #1f2b33;
+      --moss: #63a983;
+      --moss-ink: #7cba97;
+      --moss-wash: #1f2e26;
+      --code-bg: #14181b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #191d20;
+    --surface: #21262a;
+    --surface-2: #2a3035;
+    --ink: #e6e4de;
+    --ink-soft: #aab1b6;
+    --ink-faint: #7d858b;
+    --rule: #363d42;
+    --copper: #c98f5e;
+    --copper-ink: #d6a375;
+    --copper-wash: #33291f;
+    --steel: #6ba7c4;
+    --steel-ink: #85b8d1;
+    --steel-wash: #1f2b33;
+    --moss: #63a983;
+    --moss-ink: #7cba97;
+    --moss-wash: #1f2e26;
+    --code-bg: #14181b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px 96px; }
+  .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+
+  header.masthead { padding: 56px 0 8px; border-bottom: 3px solid var(--ink); }
+  .eyebrow {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  h1 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: clamp(26px, 4.5vw, 40px);
+    line-height: 1.12; margin: 10px 0 14px; letter-spacing: -0.01em;
+    text-wrap: balance; font-weight: 700;
+  }
+  .lede { max-width: 62ch; font-size: 17px; color: var(--ink-soft); margin: 0 0 28px; }
+  .tracks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .track-chip {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px; letter-spacing: 0.06em;
+    padding: 5px 12px; border-radius: 3px;
+  }
+  .track-radar  { background: var(--copper-wash); color: var(--copper-ink); }
+  .track-signal { background: var(--steel-wash);  color: var(--steel-ink); }
+  .track-join   { background: var(--moss-wash);   color: var(--moss-ink); }
+
+  section { margin-top: 64px; }
+  h2 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 21px; font-weight: 700; letter-spacing: -0.005em;
+    margin: 0 0 6px; padding-top: 14px; border-top: 2px solid var(--ink);
+    text-wrap: balance;
+  }
+  .sec-note { color: var(--ink-soft); max-width: 68ch; margin: 4px 0 22px; }
+  h3 {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+    margin: 34px 0 10px; color: var(--ink);
+  }
+  h3 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+
+  .endpoints { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 22px 0; }
+  .endpoint {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .endpoint .kind {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint);
+  }
+  .endpoint .url {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 15px; font-weight: 700; margin: 6px 0 8px; word-break: break-all;
+  }
+  .endpoint p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  .tierkey { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 20px 0; }
+  .tierdef { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; font-size: 14px; color: var(--ink-soft); }
+  .tierdef p { margin: 6px 0 0; }
+
+  .tier {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    display: inline-block; font-size: 11px; letter-spacing: 0.08em;
+    padding: 2px 8px; border-radius: 3px; white-space: nowrap;
+  }
+  .tier-1 { background: var(--ink); color: var(--paper); }
+  .tier-2 { border: 1px solid var(--ink-soft); color: var(--ink); }
+  .tier-3 { border: 1px dashed var(--ink-faint); color: var(--ink-faint); }
+  .tier-ws { background: var(--moss-wash); color: var(--moss-ink); border: 1px solid var(--moss); }
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  thead th {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-align: left; color: var(--ink-faint);
+    padding: 10px 14px; border-bottom: 2px solid var(--rule);
+    background: var(--surface-2);
+  }
+  tbody td { padding: 11px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.op, .opname {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 13px; white-space: nowrap; font-weight: 600;
+  }
+  td .sig { font-weight: 400; color: var(--ink-faint); }
+  td.desc { color: var(--ink-soft); min-width: 260px; }
+  td.pages { font-size: 13px; color: var(--ink-faint); min-width: 150px; }
+  .m {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 10px; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 3px;
+    background: var(--copper-wash); color: var(--copper-ink); margin-right: 5px;
+  }
+  .matrix td { font-size: 13.5px; }
+  .matrix td.page { font-weight: 700; white-space: nowrap; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px; }
+  .matrix td code, td.desc code, .sec-note code, li code, p code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.86em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px;
+  }
+
+  pre.sdl {
+    background: var(--code-bg); color: var(--code-ink);
+    border-radius: 8px; padding: 20px 22px; overflow-x: auto;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.5; margin: 14px 0;
+  }
+  .k { color: var(--code-keyword); }
+  .t { color: var(--code-type); }
+  .a { color: var(--code-arg); }
+  .e { color: var(--code-enum); }
+  .c { color: var(--code-comment); font-style: italic; }
+
+  ul.conv { padding-left: 20px; max-width: 72ch; }
+  ul.conv li { margin-bottom: 10px; color: var(--ink-soft); }
+  ul.conv li strong { color: var(--ink); }
+
+  nav.toc {
+    margin: 26px 0 0; padding: 14px 18px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px;
+  }
+  nav.toc a { color: var(--ink-soft); text-decoration: none; margin-right: 18px; display: inline-block; padding: 2px 0; }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
+  td, th { font-variant-numeric: tabular-nums; }
+</style>
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow">Candid Hackathon · API Specification · Aug 2026</div>
+  <h1>Candid Origination Engine<br>Unified GraphQL + WebSocket API</h1>
+  <p class="lede">One GraphQL schema serving all eleven designed screens, strictly request/response: queries and mutations over HTTPS, with polling for slow-changing live elements. A separate, minimal WebSocket notification channel exists only for the few things that must land on screen the moment they happen — and it carries pointers, never data. Derived from a page-by-page analysis of the Claude Design files.</p>
+  <div class="tracks">
+    <span class="track-chip track-radar">TRACK 1 · PROJECT RADAR — TX energy projects, stage inference, filings</span>
+    <span class="track-chip track-signal">TRACK 2 · SPEAKER SIGNAL — conferences, ICP scoring, sequences</span>
+    <span class="track-chip track-join">THE JOIN — company ⇄ person ⇄ project opportunities</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#transport">1 · Transport</a>
+  <a href="#tiers">2 · Tiers</a>
+  <a href="#matrix">3 · Page matrix</a>
+  <a href="#queries">4 · Queries</a>
+  <a href="#mutations">5 · Mutations</a>
+  <a href="#subscriptions">6 · Live updates</a>
+  <a href="#sdl">7 · Schema (SDL)</a>
+  <a href="#conventions">8 · Conventions</a>
+</nav>
+
+<section id="transport">
+  <h2>1 · Transport: GraphQL first, one small socket</h2>
+  <p class="sec-note">GraphQL is strictly request/response and is the <em>only</em> data plane — there is no <code>Subscription</code> root type. Most "live" elements in the designs (synced-2m-ago badges, enrichment flips, parse progress, sequence activity) refresh by polling GraphQL at a cadence matched to how fast the data actually changes. The WebSocket exists solely for the demo-critical radar moments that must appear the instant they happen (a filing lands, a stage changes). Its messages are thin notifications — topic + ids — and the client answers every one with a scoped GraphQL refetch, so canonical state always comes from GraphQL. GraphQL is also the sole entry point to the socket itself: the WSS URL is never hardcoded — it is minted, pre-filtered and short-lived, by a GraphQL mutation.</p>
+  <div class="endpoints">
+    <div class="endpoint">
+      <div class="kind">All data · Queries + Mutations</div>
+      <div class="url">POST https://api.candid.energy/graphql</div>
+      <p>JSON over HTTPS. Request/response only. Polled queries take <code>after</code>/<code>since</code> args so refreshes are cheap deltas. Persisted queries recommended for the fat page-level primaries.</p>
+    </div>
+    <div class="endpoint">
+      <div class="kind">Notifications only · Radar event bus</div>
+      <div class="url">WSS · URL issued by GraphQL</div>
+      <p>There is no fixed socket endpoint. The client calls <code>createEventStream(filter)</code> on GraphQL and receives a short-lived signed <code>wss://</code> URL with the filter bound at issuance. The socket is receive-only: plain JSON, five topics, no authoritative data — each message tells the client which GraphQL query to refetch. Expiry, disconnect, or a filter change → mint a new URL. Socket unavailable → the page degrades to polling.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tiers">
+  <h2>2 · Call tiers</h2>
+  <p class="sec-note">Every operation is classified by when a page needs it. This is the loading contract between the web app and the API.</p>
+  <div class="tierkey">
+    <div class="tierdef"><span class="tier tier-1">P1 · PRIMARY</span><p>Blocking for first render. Issued in parallel on route entry; the page skeleton resolves when these return.</p></div>
+    <div class="tierdef"><span class="tier tier-2">P2 · SECONDARY</span><p>Fired on interaction — drill-downs, filter refetches, pickers, and all mutations behind buttons.</p></div>
+    <div class="tierdef"><span class="tier tier-3">P3 · TERTIARY</span><p>Optional: prefetches, hover cards, expansions, off-graph candidates. Ship later without blocking the demo.</p></div>
+    <div class="tierdef"><span class="tier tier-ws">LIVE</span><p>Live element strategy: GraphQL polling by default, at the slowest cadence that still feels alive. The event socket only where sub-second push is essential.</p></div>
+  </div>
+</section>
+<section id="matrix">
+  <h2>3 · Page × operation matrix</h2>
+  <p class="sec-note">All eleven design files, mapped to the unified operations. Screens that are visual treatments of the same data (the two project-detail files; the roster and speaker-screen files) intentionally collapse onto identical calls — one API serves every treatment.</p>
+  <div class="tablewrap">
+  <table class="matrix">
+    <thead><tr><th>Page</th><th>Primary (P1)</th><th>Secondary (P2)</th><th>Tertiary (P3)</th><th>Live updates</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="page">Home Screen Treatments</td>
+        <td><code>portfolioStats</code> <code>projects(mapVisible)</code> <code>feedEvents</code> <code>stageDistribution</code></td>
+        <td><code>search</code> <code>project</code> <code>moversThisWeek</code> + filter refetches</td>
+        <td><code>ingestionStatus</code>, feed pagination, detail prefetch</td>
+        <td>socket: <code>feed.event</code> <code>project.stage_changed</code> <code>project.detected</code> · poll <code>ingestionStatus</code> 30s</td>
+      </tr>
+      <tr>
+        <td class="page">TX Radar</td>
+        <td><code>projects</code> <code>feedEvents(first: 7)</code></td>
+        <td><code>project</code> (slide-in panel), lens refetch</td>
+        <td><code>countyBoundaries</code>, panel prefetch</td>
+        <td>socket: <code>feed.event</code> <code>project.stage_changed</code></td>
+      </tr>
+      <tr>
+        <td class="page">Project Detail — Ranger Creek</td>
+        <td><code>project</code> <code>ingestionStatus</code></td>
+        <td><code>projectEvents</code> <code>entityMatchEvidence</code> <code>search</code></td>
+        <td><code>sourceDocument</code> <code>relatedProjects</code></td>
+        <td>socket: <code>project.updated</code> → refetch <code>project</code> · poll <code>ingestionStatus</code> 30s</td>
+      </tr>
+      <tr>
+        <td class="page">Candid Origination — Project Detail</td>
+        <td><code>project</code></td>
+        <td><span class="m">MUT</span><code>watchProject</code> <span class="m">MUT</span><code>exportProjectBrief</code> <code>projectEvents</code> <code>entityMatchEvidence</code></td>
+        <td><span class="m">MUT</span><code>confirmEntityMatch</code> <code>sourceDocument</code></td>
+        <td>socket: <code>project.updated</code> → refetch <code>project</code></td>
+      </tr>
+      <tr>
+        <td class="page">Conference Calendar</td>
+        <td><code>conferenceCalendar</code> <code>watcherStatus</code> <code>agentActivity</code></td>
+        <td>filter refetches, <code>conference</code>, <span class="m">MUT</span><code>requestAgendaRecheck</code> <span class="m">MUT</span><code>watchConference</code></td>
+        <td><code>priorYearRoster</code> <code>heatBreakdown</code></td>
+        <td>poll: <code>conference.parseJob</code> 3s while parsing · <code>agentActivity(since)</code> 30s · <code>conferenceCalendar</code> 60s</td>
+      </tr>
+      <tr>
+        <td class="page">Conference Roster</td>
+        <td><code>conference</code> <code>conferenceRoster</code></td>
+        <td><span class="m">MUT</span><code>addToSequence</code> <span class="m">MUT</span><code>removeFromSequence</code>, filter refetches</td>
+        <td><code>speaker</code> <code>conferences</code></td>
+        <td>poll: <code>conferenceRoster</code> 10s while rows enriching · <code>conference</code> 60s for crawl status</td>
+      </tr>
+      <tr>
+        <td class="page">Candid Origination — Speaker Screen</td>
+        <td><code>conference</code> <code>conferenceRoster</code></td>
+        <td><span class="m">MUT</span><code>addToSequence</code> <span class="m">MUT</span><code>requestEnrichment</code>, filter refetches</td>
+        <td><code>speaker</code> <code>conferenceTracks</code> <code>companyTypes</code></td>
+        <td>poll: <code>conferenceRoster</code> 10s while rows enriching · <code>conference</code> 60s for crawl status</td>
+      </tr>
+      <tr>
+        <td class="page">Sequence Screen</td>
+        <td><code>sequence</code> <code>sequenceDrafts</code></td>
+        <td><span class="m">MUT</span>draft approve/edit/skip, <span class="m">MUT</span><code>pauseSequence</code>/<code>resumeSequence</code>, <span class="m">MUT</span><code>enrollPeople</code>, <span class="m">MUT</span><code>updatePersonEmail</code>, <code>identifiedSpeakers</code></td>
+        <td><code>enrollmentActivity</code> <code>draftProvenance</code> <code>walkUpTargets</code></td>
+        <td>poll: <code>sequence</code> + <code>sequenceDrafts</code> 30s</td>
+      </tr>
+      <tr>
+        <td class="page">Funnel Screen</td>
+        <td><code>funnelReport</code> <code>funnelStagePeople</code></td>
+        <td>stage / conference / date-range refetches</td>
+        <td>all-stage prefetch, <code>person</code> hover card</td>
+        <td>poll: <code>funnelReport</code> 60s</td>
+      </tr>
+      <tr>
+        <td class="page">Candid Origination (join view)</td>
+        <td><code>opportunities</code> <code>upcomingConferences</code> <code>hotProjects</code></td>
+        <td><code>project</code> <code>companyContacts</code> <code>search</code> <span class="m">MUT</span><code>addToSequence</code> <span class="m">MUT</span><code>watchProject</code></td>
+        <td><code>person</code> <code>opportunityFacetCounts</code> <code>savedViews</code></td>
+        <td>poll: <code>opportunities</code> 60s · socket <code>project.stage_changed</code> may trigger early refetch</td>
+      </tr>
+      <tr>
+        <td class="page">Demo Sitemap &amp; Flow</td>
+        <td>— static page</td>
+        <td>— navigation only</td>
+        <td>prefetch of Home + Calendar primaries on hover</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="queries">
+  <h2>4 · Query catalog</h2>
+  <p class="sec-note">Deduplicated across pages: <code>event/eventSpeakers</code> vs <code>conference/conferenceRoster</code>, <code>recentFilings</code> vs <code>feedEvents</code>, and <code>matchEvidence</code> vs <code>entityResolutionDetail</code> each collapse into one operation.</p>
+
+  <h3><span class="dot" style="background: var(--copper)"></span>Track 1 · Project Radar</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Tier</th><th>Operation</th><th>Serves</th><th>Pages</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">portfolioStats<span class="sig">(lens)</span></td><td class="desc">Stat tiles: 142 tracked, 68.2 GW, 9 moves/wk, core-focus matches.</td><td class="pages">Home</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">projects<span class="sig">(filter, mapVisible, first, after)</span></td><td class="desc">Map pins + pipeline lists. <code>mapVisible: true</code> applies the server display rule (≥200 MW or activity &lt;90d) and returns <code>visibleCount</code>/<code>totalCount</code>.</td><td class="pages">Home, TX Radar</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">project<span class="sig">(id)</span></td><td class="desc">The fat dossier query: header, key facts with provenance, stage assessment + evidence, stage history, resolved identities, source-event timeline. One call renders every detail treatment.</td><td class="pages">Both project details; panel/popover on Home, Radar, Origination</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">feedEvents<span class="sig">(first, filter)</span></td><td class="desc">Multi-source live feed seed (TCEQ, PUCT, ERCOT, FERC, county, system events).</td><td class="pages">Home, TX Radar</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">stageDistribution<span class="sig">(filter)</span></td><td class="desc">Per-stage counts + GW for legend, stacked bar, pre-FEED callout.</td><td class="pages">Home</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">moversThisWeek<span class="sig">(limit)</span></td><td class="desc">Recent stage changes (FEED→IA, IA→FID…).</td><td class="pages">Home</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">projectEvents<span class="sig">(projectId, filter, after)</span></td><td class="desc">Timeline filter chips (All / Filings / Stage triggers) + full-timeline pagination.</td><td class="pages">Project details</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">entityMatchEvidence<span class="sig">(projectId, identityId)</span></td><td class="desc">"Review match ↗": pairwise signals behind the 0.99/0.96/0.87 identity scores.</td><td class="pages">Project details</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">search<span class="sig">(query)</span></td><td class="desc">⌘K omnibox across projects, people, counties, queue #s.</td><td class="pages">Global</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">ingestionStatus</td><td class="desc">"LIVE · 214 sources · synced 4 min ago" chip + per-source run times.</td><td class="pages">Home, details, /radar/system</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">countyBoundaries<span class="sig">(state)</span></td><td class="desc">GeoJSON county/ZIP polygons — may stay off-GraphQL as static files.</td><td class="pages">Home, TX Radar</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">sourceDocument<span class="sig">(eventId)</span></td><td class="desc">In-product view of the filing/article behind each ↗ link.</td><td class="pages">Project details</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">relatedProjects<span class="sig">(projectId)</span></td><td class="desc">Breadcrumb/back-nav prefetch.</td><td class="pages">Project details</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3><span class="dot" style="background: var(--steel)"></span>Track 2 · Speaker Signal</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Tier</th><th>Operation</th><th>Serves</th><th>Pages</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">conferenceCalendar<span class="sig">(window, filter)</span></td><td class="desc">Summary stats + events with heat score/basis, agenda status, embedded parse job and prior-year roster. One call powers all three calendar treatments.</td><td class="pages">Calendar</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">conference<span class="sig">(id)</span></td><td class="desc">Event header: dates, venue, days-out, crawl status, agenda version, stats (parsed / ICP fits / enriched).</td><td class="pages">Roster, Speaker Screen</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">conferenceRoster<span class="sig">(conferenceId, filter, sort)</span></td><td class="desc">ICP-ranked speaker rows: score, fit band, topic heat, structured fit reasons, enrichment state, in-sequence flag. Filter: minScore, companyType, track, enrichedOnly.</td><td class="pages">Roster, Speaker Screen</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">watcherStatus</td><td class="desc">"Watching 84 sources · last sweep 12m ago" pill.</td><td class="pages">Calendar</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">agentActivity<span class="sig">(limit)</span></td><td class="desc">Agent feed: parse started, agenda rechecked, event detected.</td><td class="pages">Calendar</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">sequence<span class="sig">(id)</span></td><td class="desc">The fat sequence query: anchor event, steps with per-step stats, enrolled roster with per-step activity, meetings, aggregate stats.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">sequenceDrafts<span class="sig">(sequenceId, stepNumber)</span></td><td class="desc">Draft review panel: subject, body with personalization spans, provenance citations, needs-review flags.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">funnelReport<span class="sig">(dateRange, conferenceId)</span></td><td class="desc">7-stage counts, conversions, MoM deltas, drop-offs with worst-leak flag, per-conference splits, trend sparkline.</td><td class="pages">Funnel</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">funnelStagePeople<span class="sig">(stage, dateRange, conferenceId, first)</span></td><td class="desc">Drill-down panel: people at a stage sorted by days-at-stage, with totalCount.</td><td class="pages">Funnel</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">identifiedSpeakers<span class="sig">(conferenceId, notEnrolledIn)</span></td><td class="desc">"+ Enroll people" picker over the identified pool (7 of 31).</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">speaker<span class="sig">(id)</span></td><td class="desc">Speaker profile drill-down.</td><td class="pages">Roster, Speaker Screen, Funnel</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">priorYearRoster<span class="sig">(conferenceId, year)</span></td><td class="desc">Hover detail behind projected heat ("2025: 240 speakers · 23 fits").</td><td class="pages">Calendar</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">heatBreakdown<span class="sig">(conferenceId)</span></td><td class="desc">Explains heat = count × quality of ICP-fit speakers.</td><td class="pages">Calendar</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">conferenceTracks<span class="sig">(conferenceId)</span> · companyTypes</td><td class="desc">Filter dropdown options.</td><td class="pages">Roster, Speaker Screen</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">enrollmentActivity<span class="sig">(enrollmentId)</span></td><td class="desc">Full open/reply history behind "Opened Mar 3 · 2×".</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">draftProvenance<span class="sig">(draftId)</span></td><td class="desc">Expandable "Personalized from:" citations.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">walkUpTargets<span class="sig">(sequenceId)</span></td><td class="desc">Event-day view: everyone who opened the pre-event step.</td><td class="pages">Sequence</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3><span class="dot" style="background: var(--moss)"></span>The Join · Origination</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Tier</th><th>Operation</th><th>Serves</th><th>Pages</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">opportunities<span class="sig">(filter, sort, first, after)</span></td><td class="desc">The join rows: person × project × speaking moment, with matchScore (0–10), daysUntil, whyNow. Sorts: BEST_NOW, STAGE_MOMENTUM, MATCH_SCORE.</td><td class="pages">Candid Origination</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">upcomingConferences<span class="sig">(filter)</span></td><td class="desc">Rail: conferences with speaker + warm counts.</td><td class="pages">Candid Origination</td></tr>
+      <tr><td><span class="tier tier-1">P1</span></td><td class="op">hotProjects<span class="sig">(filter, sort)</span></td><td class="desc">Rail: early-stage projects with speakers-soon counts ("31 live · 9 with speakers soon").</td><td class="pages">Candid Origination</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">companyContacts<span class="sig">(companyId, speakingOnly)</span></td><td class="desc">"3 more contacts at Lonestar aren't speaking."</td><td class="pages">Candid Origination</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">person<span class="sig">(id)</span></td><td class="desc">Profile prefetch on hover.</td><td class="pages">Origination, Funnel</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">opportunityFacetCounts<span class="sig">(filter)</span></td><td class="desc">Counts for filter chips.</td><td class="pages">Candid Origination</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">savedViews</td><td class="desc">Persisted default filters (Stage FEL-1→FEED · TX · 120 days).</td><td class="pages">Candid Origination</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="mutations">
+  <h2>5 · Mutation catalog</h2>
+  <p class="sec-note">Mutations are secondary by definition (behind buttons); the last three are tertiary. Each returns the mutated row so optimistic updates ("+ Sequence" flips instantly in the designs) can be reconciled from the response.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Tier</th><th>Mutation</th><th>Trigger</th><th>Pages</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">addToSequence<span class="sig">(personIds, sequenceId?, projectId?)</span></td><td class="desc">"+ Sequence" / "Add team to sequence". Omitted <code>sequenceId</code> targets the conference's default sequence.</td><td class="pages">Roster, Speaker Screen, Origination</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">removeFromSequence<span class="sig">(personId, sequenceId)</span></td><td class="desc">"✓ In sequence" toggle back.</td><td class="pages">Roster, Speaker Screen</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">requestEnrichment<span class="sig">(speakerId)</span></td><td class="desc">Queues contact enrichment; row enters "Enriching…" until the subscription flips it.</td><td class="pages">Speaker Screen</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">enrollPeople<span class="sig">(sequenceId, personIds)</span></td><td class="desc">"+ Enroll people" from the identified pool.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">approveDraft<span class="sig">(draftId)</span> · approveStepDrafts<span class="sig">(sequenceId, step)</span></td><td class="desc">"Approve" / "Approve all 4" in the draft panel.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">updateDraft<span class="sig">(draftId, subject, bodyHtml)</span></td><td class="desc">"Edit" a personalized draft.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">skipStepForPerson<span class="sig">(enrollmentId, step)</span></td><td class="desc">"Skip Dana" / skip step.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">pauseSequence<span class="sig">(id)</span> · resumeSequence<span class="sig">(id)</span></td><td class="desc">Header pause/resume control.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">updatePersonEmail<span class="sig">(personId, email)</span></td><td class="desc">"BOUNCED — fix email"; resumes the halted enrollment.</td><td class="pages">Sequence</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">watchProject<span class="sig">(projectId, watch)</span></td><td class="desc">"☆ Watch" toggle.</td><td class="pages">Project details, Origination</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">exportProjectBrief<span class="sig">(projectId)</span></td><td class="desc">"Export brief" → returns a download URL.</td><td class="pages">Project details</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">requestAgendaRecheck<span class="sig">(conferenceId)</span></td><td class="desc">Manual agenda re-crawl; returns the new parse job.</td><td class="pages">Calendar</td></tr>
+      <tr><td><span class="tier tier-2">P2</span></td><td class="op">watchConference<span class="sig">(conferenceId, cadence)</span></td><td class="desc">"Watching daily" on newly detected events.</td><td class="pages">Calendar</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">confirmEntityMatch<span class="sig">(projectId, identityId, verdict)</span></td><td class="desc">Analyst confirm/reject on the entity-resolution review.</td><td class="pages">Project details</td></tr>
+      <tr><td><span class="tier tier-3">P3</span></td><td class="op">saveView<span class="sig">(input)</span> · deleteView<span class="sig">(id)</span></td><td class="desc">Persisted filter presets.</td><td class="pages">Origination</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="subscriptions">
+  <h2>6 · Live updates: poll first, socket last</h2>
+  <p class="sec-note">The designs show fourteen live elements. Ten of them change on human timescales (minutes) and are served by <strong>polling GraphQL</strong> — the "LIVE · synced 2m ago" badges literally describe a poll cadence. Only the radar event bus — where the demo story is "a filing lands and the map pings <em>now</em>" — justifies the WebSocket, and even there the socket only tells the client what to refetch.</p>
+
+  <h3>Polled via GraphQL</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Live element</th><th>Query to re-issue</th><th>Cadence</th><th>Pages</th></tr></thead>
+    <tbody>
+      <tr><td class="desc">Agenda parse progress bar (203/331 · 61% · fits ticking)</td><td class="op">conference<span class="sig">(id) { parseJob }</span></td><td class="pages">3s while <code>PARSING</code></td><td class="pages">Calendar</td></tr>
+      <tr><td class="desc">"Enriching…" rows flip to Email · LinkedIn; enriched count</td><td class="op">conferenceRoster<span class="sig">(…)</span></td><td class="pages">10s while any row <code>ENRICHING</code></td><td class="pages">Roster, Speaker Screen</td></tr>
+      <tr><td class="desc">Agent activity feed + "last sweep" pill</td><td class="op">agentActivity<span class="sig">(since)</span> · watcherStatus</td><td class="pages">30s</td><td class="pages">Calendar</td></tr>
+      <tr><td class="desc">Calendar rows: NEW detections, agenda flips, heat changes</td><td class="op">conferenceCalendar<span class="sig">(window, filter)</span></td><td class="pages">60s</td><td class="pages">Calendar</td></tr>
+      <tr><td class="desc">Crawl status pulse + agenda version + header stats</td><td class="op">conference<span class="sig">(id)</span></td><td class="pages">60s</td><td class="pages">Roster, Speaker Screen</td></tr>
+      <tr><td class="desc">Sequence roster chips, step counters, draft queue</td><td class="op">sequence<span class="sig">(id)</span> · sequenceDrafts<span class="sig">(…)</span></td><td class="pages">30s</td><td class="pages">Sequence</td></tr>
+      <tr><td class="desc">Funnel counts, deltas, "synced 2m ago" badge</td><td class="op">funnelReport<span class="sig">(dateRange, conferenceId)</span></td><td class="pages">60s</td><td class="pages">Funnel</td></tr>
+      <tr><td class="desc">Opportunity re-ranking, warm counts</td><td class="op">opportunities<span class="sig">(filter, sort)</span></td><td class="pages">60s, or early on socket stage-change</td><td class="pages">Candid Origination</td></tr>
+      <tr><td class="desc">LIVE chip · "214 sources · synced 4 min ago" · parse banner</td><td class="op">ingestionStatus</td><td class="pages">30s</td><td class="pages">Home, project details</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The one WebSocket: radar event bus</h3>
+  <p class="sec-note">Access flow: <strong>(1)</strong> call the GraphQL mutation <code>createEventStream(filter)</code> → receive <code>{ url, expiresAt }</code>, a short-lived signed WSS URL with the filter baked in; <strong>(2)</strong> connect and listen — the socket is receive-only, thin JSON notifications on five topics carrying only identity + geometry (enough to animate the ping and prepend a ticker stub); <strong>(3)</strong> on every message, refetch the scoped GraphQL query for canonical data; <strong>(4)</strong> on expiry, disconnect, or filter change, mint a fresh URL via GraphQL. Socket unavailable → fall back to polling <code>feedEvents</code> at 15s.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Topic</th><th>Fires when</th><th>Client reaction</th><th>Pages</th></tr></thead>
+    <tbody>
+      <tr><td class="op">feed.event</td><td class="desc">A filing / permit / press / county item lands for a project matching the filter.</td><td class="desc">Prepend ticker stub, ping the map at <code>geo</code>; refetch <code>feedEvents(first: 1)</code> for the full row.</td><td class="pages">Home, TX Radar</td></tr>
+      <tr><td class="op">project.stage_changed</td><td class="desc">Stage inference moves a project (e.g. FEED→IA).</td><td class="desc">Recolor dot, update Movers; refetch <code>stageDistribution</code> + <code>portfolioStats</code>; Origination refetches <code>opportunities</code>.</td><td class="pages">Home, TX Radar, Origination</td></tr>
+      <tr><td class="op">project.detected</td><td class="desc">Cross-source matching births a new project.</td><td class="desc">New pin + ring animation; refetch <code>projects</code> if it matches the current filter.</td><td class="pages">Home</td></tr>
+      <tr><td class="op">project.updated</td><td class="desc">Anything about a specific project changes (new source event, stage call, key fact).</td><td class="desc">If that dossier is open, refetch <code>project(id)</code>.</td><td class="pages">Project details</td></tr>
+      <tr><td class="op">heartbeat</td><td class="desc">Every 20s.</td><td class="desc">Keeps the LIVE dot honest; missed beats → degrade to polling.</td><td class="pages">All radar screens</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Socket access &amp; message shapes</h3>
+  <pre class="sdl"># step 1 — mint the stream over GraphQL (the only way in)
+mutation {
+  createEventStream(filter: {
+    region: "TX",
+    projectTypes: [GAS_TO_POWER, BTM_DATA_CENTER],
+    projectIds: ["tx-bosque-0389"]
+  }) { url expiresAt }
+}
+# → { "url": "wss://events.candid.energy/s/3f9c…?sig=…", "expiresAt": "…T16:04Z" }
+
+# step 2 — connect to that URL. Receive-only from here:
+# server → client, one JSON object per message — pointers, not data
+{ "topic": "feed.event",
+  "at": "2026-08-08T15:04:11Z",
+  "projectId": "tx-bosque-0389",
+  "source": "TCEQ",
+  "headline": "Air permit application filed",
+  "geo": { "lat": 31.93, "lng": -97.63 } }
+
+{ "topic": "project.stage_changed",
+  "at": "2026-08-08T15:06:40Z",
+  "projectId": "tx-webb-0114",
+  "from": "FEL_2_PRE_FEED", "to": "FEED", "confidence": "MED" }
+
+{ "topic": "project.updated", "at": "…", "projectId": "tx-bosque-0389" }
+
+{ "topic": "heartbeat", "at": "…", "sourceCount": 214 }</pre>
+</section>
+<section id="sdl">
+  <h2>7 · Unified schema (SDL)</h2>
+  <p class="sec-note">The collated schema. Stage vocabulary is unified on the 8-step ladder (the sitemap's 6-step CONCEPT→FEL→FEED→IA→FID→COD is a collapsed presentation of the same enum). Confidence, provenance, and source-system enums are shared across both tracks.</p>
+
+  <h3>Scalars &amp; shared enums</h3>
+  <pre class="sdl">scalar DateTime   # ISO-8601; clients derive all relative times ("2m ago", "T–5d")
+scalar Date
+scalar Cursor
+scalar GeoJSON
+
+enum ProjectStage { CONCEPT  FEL_1  FEL_2_PRE_FEED  FEED  IA  FID  CONSTRUCTION  COD }
+enum Confidence   { HIGH  MED  LOW }
+enum ProjectType  { GAS_TO_POWER  BTM_DATA_CENTER  STORAGE  SOLAR }
+enum SourceSystem { ERCOT  PUCT  TCEQ  FERC  COUNTY  PRESS  EARNINGS  SYS }
+enum Provenance   { STATED  INFERRED }
+enum EvidencePolarity { SUPPORTS  RULES_OUT }</pre>
+
+  <h3><span class="dot" style="background: var(--copper)"></span>Track 1 · Project Radar types</h3>
+  <pre class="sdl">type Project {
+  id: ID!
+  slug: String!                      # candid:proj/tx-bosque-0389
+  name: String!
+  county: String
+  state: String
+  region: String                     # ERCOT
+  location: GeoPoint
+  projectType: ProjectType!
+  capacityMw: Float
+  capacityIsEstimated: Boolean!
+  technology: String                 # "Natural gas 2×1 combined cycle"
+  queueId: String                    # ERCOT 25INR0482
+  stage: ProjectStage!
+  stageConfidence: Confidence!
+  targetCod: Date
+  estFid: String                     # "Q1 2028"
+  isCoreFocus: Boolean!              # matches the saved thesis lens
+  watched: Boolean!
+  sourcesRefreshedAt: DateTime
+  lastActivity: FeedEvent
+  keyFacts: [KeyFact!]!
+  stageAssessment: StageAssessment!
+  stageHistory: [StageHistoryEntry!]!  # full ladder, future stages null-dated
+  nextExpectedStage: NextStage
+  identities: [ResolvedIdentity!]!
+  sourceEvents(filter: EventFilter, first: Int, after: Cursor): SourceEventConnection!
+  company: Company
+  peopleToReach: [Opportunity!]!     # the join, surfaced on the dossier
+}
+
+type GeoPoint { lat: Float!, lng: Float! }
+
+type KeyFact {
+  label: String!                     # Developer, Capacity, Interconnection point…
+  value: String!
+  provenance: Provenance!
+  confidence: Confidence             # only when INFERRED
+  note: String                       # "queue states Jun 2028; FEED timing implies slip"
+  citations: [SourceEvent!]!
+}
+
+type StageAssessment {
+  stage: ProjectStage!
+  confidence: Confidence!
+  rationale: String!                 # "Medium because the FEED trigger is press-sourced"
+  evidence: [StageEvidence!]!
+}
+
+type StageEvidence {
+  polarity: EvidencePolarity!        # supports the call, or caps/rules out a later stage
+  title: String!
+  detail: String
+  date: Date
+  sourceEvent: SourceEvent
+  isPrimaryTrigger: Boolean!
+}
+
+type StageHistoryEntry {
+  stage: ProjectStage!
+  effectiveDate: Date                # null for future stages
+  trigger: String                    # "ERCOT queue entry 25INR0389"
+  triggerEvent: SourceEvent
+  isCurrent: Boolean!
+}
+
+type NextStage {
+  stage: ProjectStage!
+  watchNote: String!                 # "watching queue 25INR0482 for a signed IA"
+  typicalLagMonths: String           # "6–14 months"
+}
+
+type ResolvedIdentity {
+  id: ID!
+  name: String!                      # "RC Energy Holdings LLC"
+  sourceSystems: [SourceSystem!]!
+  matchBasis: String!                # "registered agent + site coords"
+  matchScore: Float!                 # 0.99
+  mergedAutomatically: Boolean!
+}
+
+type SourceEvent {
+  id: ID!
+  occurredAt: Date!
+  sourceSystem: SourceSystem!
+  docRef: String                     # "Docket 57214", "Permit 176482"
+  title: String!
+  summary: String
+  externalUrl: String
+  filedAsIdentity: ResolvedIdentity  # which alias filed it
+  stageTrigger: ProjectStage         # set when this event triggered a stage call
+  confidence: Confidence
+}
+
+type FeedEvent {
+  id: ID!
+  source: SourceSystem!              # SYS = system-derived (stage change, detection)
+  headline: String!
+  project: Project
+  county: String
+  stageFrom: ProjectStage
+  stageTo: ProjectStage
+  confidence: Confidence!
+  occurredAt: DateTime!
+  docRef: String
+  isNew: Boolean!
+}
+
+type PortfolioStats {
+  trackedProjects: Int!
+  newThisWeek: Int!
+  pipelineCapacityGw: Float!
+  stageChangesThisWeek: Int!
+  intoFeedPlusThisWeek: Int!
+  coreFocusMatches: Int!
+  coreFocusOnMap: Int!
+  preFeedCapacityGw: Float!
+  preFeedProjectCount: Int!
+}
+
+type StageCount { stage: ProjectStage!, count: Int!, capacityGw: Float! }
+
+type StageChange {
+  project: Project!
+  fromStage: ProjectStage!
+  toStage: ProjectStage!
+  confidence: Confidence!
+  occurredAt: DateTime!
+}
+
+type IngestionStatus {
+  live: Boolean!
+  sourceCount: Int!
+  lastSyncedAt: DateTime!
+  currentJob: String                 # "Parsing PUCT docket 57231 — 3 new filings"
+  sources: [IngestionSource!]!
+}
+
+type IngestionSource {
+  name: SourceSystem!
+  lastRunAt: DateTime!
+  nextRunAt: DateTime
+  recordsPulled: Int!
+}
+
+input ProjectFilter {
+  stages: [ProjectStage!]
+  projectTypes: [ProjectType!]
+  capacityMwMin: Float
+  capacityMwMax: Float
+  counties: [String!]
+  region: String
+  coreFocusOnly: Boolean
+}
+
+input EventFilter { sourceSystems: [SourceSystem!], stageTriggersOnly: Boolean }
+
+type ProjectConnection {
+  edges: [Project!]!
+  totalCount: Int!
+  visibleCount: Int                  # when mapVisible display rule applied
+  pageInfo: PageInfo!
+}
+type SourceEventConnection { edges: [SourceEvent!]!, totalCount: Int!, pageInfo: PageInfo! }
+type FeedEventConnection   { edges: [FeedEvent!]!,  totalCount: Int!, pageInfo: PageInfo! }
+type PageInfo { endCursor: Cursor, hasNextPage: Boolean! }</pre>
+  <h3><span class="dot" style="background: var(--steel)"></span>Track 2 · Speaker Signal types</h3>
+  <pre class="sdl">enum AgendaStatus     { AGENDA_LIVE  PARSING  NOT_PUBLISHED }
+enum HeatBasis        { CONFIRMED  PROJECTED  BUILDING  NONE }
+enum EnrichmentStatus { ENRICHED  ENRICHING  NOT_ENRICHED }
+enum FitBand          { STRONG_FIT  GOOD_FIT  WEAK_FIT }   # thresholds server-config (≥80/85)
+enum TopicHeat        { HOT  WARM  GENERIC }
+enum CompanyType      { OWNER_OPERATOR  DEVELOPER  UTILITY  VENDOR  END_USER }
+enum WatchCadence     { DAILY  WEEKLY }
+enum SpeakerSort      { ICP_SCORE  SESSION_TIME }
+
+type Conference {
+  id: ID!
+  name: String!
+  venue: String
+  city: String
+  region: String
+  startDate: Date!
+  endDate: Date!
+  daysUntil: Int!
+  isNew: Boolean!                    # NEW badge
+  detectedAt: DateTime
+  detectionSource: String            # "detected 3 days ago from announcement"
+  firstEdition: Boolean!             # no roster history
+  agendaStatus: AgendaStatus!
+  agendaVersion: Int
+  lastCrawlAt: DateTime
+  expectedAgendaMonth: String
+  watchCadence: WatchCadence
+  stats: ConferenceStats!
+  heat: Heat!
+  parseJob: AgendaParseJob           # present while PARSING
+  priorYearRoster: PriorYearRoster
+}
+
+type ConferenceStats {
+  speakersParsed: Int!
+  icpFitCount: Int!                  # score at or above the strong-fit threshold
+  execLevelFitCount: Int!
+  enrichedCount: Int!
+  inSequenceCount: Int!
+}
+
+type Heat { score: Int!, basis: HeatBasis!, isProjected: Boolean! }
+
+type AgendaParseJob {
+  startedAt: DateTime!
+  speakersFound: Int!
+  scoredCount: Int!
+  fitsSoFar: Int!
+  percentComplete: Int!
+}
+
+type PriorYearRoster { year: Int!, speakerCount: Int!, icpFitCount: Int! }
+
+type SpeakerFit {                    # one speaker at one conference, scored
+  id: ID!
+  person: Person!
+  session: Session!
+  icpScore: Int!                     # 0–100
+  fitBand: FitBand!
+  topicHeat: TopicHeat!
+  signalTag: String                  # "BTM POWER", "SPEED-TO-POWER"; null for generic
+  reasons: FitReasons!
+  enrichment: Enrichment!
+  inSequence: Boolean!
+}
+
+type FitReasons {                    # explainable scoring, three facets
+  titleSignal: FitSignal!
+  sessionSignal: String!             # "BTM power for AI campuses — hot topic"
+  companySignal: String!             # "lean owner-operator, ~40 FTE"
+}
+type FitSignal { matched: Boolean!, value: String! }
+
+type Session { title: String!, startsAt: DateTime, track: String, room: String }
+
+type Enrichment {
+  status: EnrichmentStatus!
+  hasEmail: Boolean!
+  hasLinkedin: Boolean!
+}
+
+type Sequence {
+  id: ID!
+  name: String!                      # "DTECH 2027 — Speaker Outreach"
+  status: SequenceStatus!
+  anchorConference: Conference!
+  lastSyncedAt: DateTime!
+  daysToEvent: Int!
+  identifiedPoolCount: Int!          # "7 of 31 identified"
+  stats: SequenceStats!
+  steps: [SequenceStep!]!
+  enrollments: [Enrollment!]!        # sorted by heat
+  meetings: [Meeting!]!
+}
+enum SequenceStatus { LIVE  PAUSED }
+type SequenceStats { enrolled: Int!, replied: Int!, meetingsBooked: Int!, bounced: Int! }
+
+type SequenceStep {
+  number: Int!
+  name: String!                      # Intro, Follow-up, Meet at DTECH, On site, Debrief
+  kind: StepKind!
+  offsetLabel: String!               # "T–14d" … "T+2d"
+  scheduledAt: DateTime
+  status: StepStatus!
+  stats: StepStats!
+  draftsGenerateAt: DateTime
+}
+enum StepKind   { EMAIL  EVENT  DEBRIEF }
+enum StepStatus { DONE  NEXT  QUEUED  EVENT  SCHEDULED }
+type StepStats  { sent: Int!, opened: Int!, replied: Int!, bounced: Int!, draftsQueued: Int!, needsReview: Int! }
+
+type Enrollment {
+  id: ID!
+  person: Person!
+  currentStep: Int!
+  stateLabel: String!                # "3 · QUEUED T–2D", "BOUNCED — FIX EMAIL"
+  perStepActivity: [StepActivity!]!
+  lastActivity: StepActivity
+  heatScore: Float!
+  exitReason: String                 # "exited — replied at step 1"
+}
+type StepActivity {
+  step: Int!
+  status: StepActivityStatus!
+  openCount: Int
+  at: DateTime
+}
+enum StepActivityStatus { SENT  OPENED  REPLIED  BOUNCED  MEETING_BOOKED  QUEUED  NOT_REACHED }
+
+type Meeting { person: Person!, at: DateTime!, location: String! }
+
+type EmailDraft {
+  id: ID!
+  step: Int!
+  recipient: Person!
+  subject: String!
+  bodyHtml: String!                  # personalization spans marked up inline
+  personalizations: [PersonalizationSpan!]!
+  provenance: [DraftSource!]!        # "DTECH program listing", "Vantage press release"
+  status: DraftStatus!
+  sendAt: DateTime
+  needsReview: Boolean!
+}
+type PersonalizationSpan { text: String!, source: DraftSource! }
+type DraftSource { label: String!, url: String }
+enum DraftStatus { QUEUED  APPROVED  SENT  SKIPPED }
+
+enum FunnelStage {
+  IDENTIFIED  CONTACTED  REPLIED  MEETING_SCHEDULED
+  MET_AT_EVENT  FOLLOW_UP_SENT  CONVERSATION_BOOKED
+}
+
+type FunnelReport {
+  dateRange: DateRange!
+  totalPeople: Int!
+  endToEndPct: Float!                # 4.7
+  endToEndDeltaPt: Float!            # +2.0 vs prior month
+  monthlyTrend: [TrendPoint!]!
+  stages: [FunnelStageMetrics!]!
+  conferences: [FunnelConference!]!
+  lastSyncedAt: DateTime!
+}
+type FunnelStageMetrics {
+  stage: FunnelStage!
+  count: Int!
+  conversionFromPrevPct: Int
+  conversionDeltaPt: Float
+  countDeltaVsPrevMonth: Int
+  dropOff: DropOff
+  byConference: [ConferenceCount!]!
+}
+type DropOff { lost: Int!, pct: Int!, isWorstLeak: Boolean! }
+type FunnelConference {
+  conference: Conference!
+  totalTracked: Int!
+  worstLeak: Leak
+}
+type Leak { fromStage: FunnelStage!, toStage: FunnelStage!, pct: Int! }
+type ConferenceCount { conferenceId: ID!, count: Int! }
+type TrendPoint { month: String!, pct: Float! }
+type PersonAtStage {
+  person: Person!
+  conference: Conference!
+  daysAtStage: Int!
+  stageEnteredAt: DateTime!
+}
+input DateRange { from: Date!, to: Date! }
+
+type WatcherStatus { sourcesWatched: Int!, lastSweepAt: DateTime! }
+
+type AgentActivityEvent {
+  at: DateTime!
+  type: AgentActivityType!
+  conference: Conference
+  detail: String!                    # "331 speakers found", "+2 ICP fits"
+}
+enum AgentActivityType {
+  PARSE_STARTED  AGENDA_RECHECKED  AGENDA_CHECKED_UNPUBLISHED
+  EVENT_DETECTED  REPARSED_NO_CHANGES
+}
+
+input RosterFilter {
+  minScore: Int
+  companyType: CompanyType
+  track: String
+  enrichedOnly: Boolean
+}
+input CalendarFilter { heat: HeatBasis, agendaStatus: AgendaStatus, inSequence: Boolean }</pre>
+  <h3><span class="dot" style="background: var(--moss)"></span>The Join · shared people &amp; opportunities</h3>
+  <pre class="sdl">type Company {
+  id: ID!
+  name: String!
+  companyType: CompanyType!
+  projects: [Project!]!              # the join key: person → company → projects
+  people: [Person!]!
+}
+
+type Person {
+  id: ID!
+  fullName: String!
+  title: String
+  company: Company
+  icpScore: Int                      # 0–100
+  isWarm: Boolean!
+  email: String
+  linkedinUrl: String
+  funnelStage: FunnelStage
+  stageEnteredAt: DateTime
+}
+
+type Opportunity {                   # person × project × speaking moment
+  id: ID!
+  matchScore: Float!                 # 0–10; blends ICP fit, stage momentum, days until
+  daysUntil: Int!
+  whyNow: String!                    # "entered FEED 12 days ago · EPC not yet awarded"
+  person: Person!
+  project: Project!
+  speakingSlot: SpeakingSlot
+}
+
+type SpeakingSlot {
+  conference: Conference!
+  startsAt: DateTime!
+  talkTitle: String!
+}
+
+input OpportunityFilter {
+  conferenceId: ID
+  projectId: ID
+  stageIn: [ProjectStage!]
+  eventWithinDays: Int
+  icpMin: Int
+}
+enum OpportunitySort { BEST_NOW  STAGE_MOMENTUM  MATCH_SCORE }
+
+type OpportunityConnection {
+  edges: [Opportunity!]!
+  totalCount: Int!
+  aggregates: OpportunityAggregates!
+  pageInfo: PageInfo!
+}
+type OpportunityAggregates { openMatches: Int!, next30DayCount: Int! }</pre>
+
+  <h3>Root types</h3>
+  <pre class="sdl">type Query {
+  # ── Track 1 · Project Radar ─────────────────────────────
+  portfolioStats(lens: ProjectFilter): PortfolioStats!
+  projects(filter: ProjectFilter, mapVisible: Boolean = false,
+           first: Int, after: Cursor): ProjectConnection!
+  project(id: ID!): Project
+  feedEvents(first: Int = 30, after: Cursor,
+             filter: ProjectFilter): FeedEventConnection!  # cursor makes polling a delta
+  stageDistribution(filter: ProjectFilter): [StageCount!]!
+  moversThisWeek(limit: Int = 5): [StageChange!]!
+  projectEvents(projectId: ID!, filter: EventFilter,
+                first: Int, after: Cursor): SourceEventConnection!
+  entityMatchEvidence(projectId: ID!, identityId: ID!): MatchEvidence!
+  ingestionStatus: IngestionStatus!
+  countyBoundaries(state: String!): GeoJSON!
+  sourceDocument(eventId: ID!): SourceDocument
+  relatedProjects(projectId: ID!): [Project!]!
+
+  # ── Track 2 · Speaker Signal ────────────────────────────
+  conferenceCalendar(window: DateRange!, filter: CalendarFilter): CalendarResult!
+  conference(id: ID!): Conference
+  conferences: [Conference!]!
+  conferenceRoster(conferenceId: ID!, filter: RosterFilter,
+                   sort: SpeakerSort = ICP_SCORE): [SpeakerFit!]!
+  conferenceTracks(conferenceId: ID!): [String!]!
+  priorYearRoster(conferenceId: ID!, year: Int): PriorYearRoster
+  heatBreakdown(conferenceId: ID!): HeatBreakdown!
+  watcherStatus: WatcherStatus!
+  agentActivity(limit: Int = 10, since: DateTime): [AgentActivityEvent!]!  # since = poll delta
+  sequence(id: ID!): Sequence
+  sequenceDrafts(sequenceId: ID!, stepNumber: Int): [EmailDraft!]!
+  identifiedSpeakers(conferenceId: ID!, notEnrolledIn: ID): [Person!]!
+  enrollmentActivity(enrollmentId: ID!): [StepActivity!]!
+  walkUpTargets(sequenceId: ID!): [Enrollment!]!
+  funnelReport(dateRange: DateRange!, conferenceId: ID): FunnelReport!
+  funnelStagePeople(stage: FunnelStage!, dateRange: DateRange!,
+                    conferenceId: ID, first: Int = 5): PersonAtStageConnection!
+  speaker(id: ID!): Person
+
+  # ── The Join · Origination ──────────────────────────────
+  opportunities(filter: OpportunityFilter,
+                sort: OpportunitySort = BEST_NOW,
+                first: Int, after: Cursor): OpportunityConnection!
+  upcomingConferences(filter: ConferenceWindowFilter): [Conference!]!
+  hotProjects(filter: ProjectFilter, sort: OpportunitySort): [Project!]!
+  companyContacts(companyId: ID!, speakingOnly: Boolean): [Person!]!
+  person(id: ID!): Person
+  opportunityFacetCounts(filter: OpportunityFilter): FacetCounts!
+  savedViews: [SavedView!]!
+
+  # ── Global ──────────────────────────────────────────────
+  search(query: String!): SearchResult!    # projects, people, counties, queue #s
+  companyTypes: [CompanyType!]!
+}
+
+type Mutation {
+  # sequences and outreach
+  addToSequence(personIds: [ID!]!, sequenceId: ID, projectId: ID): Sequence!
+  removeFromSequence(personId: ID!, sequenceId: ID!): SpeakerFit!
+  enrollPeople(sequenceId: ID!, personIds: [ID!]!): Sequence!
+  approveDraft(draftId: ID!): EmailDraft!
+  approveStepDrafts(sequenceId: ID!, stepNumber: Int!): [EmailDraft!]!
+  updateDraft(draftId: ID!, subject: String, bodyHtml: String): EmailDraft!
+  skipStepForPerson(enrollmentId: ID!, stepNumber: Int!): Enrollment!
+  pauseSequence(id: ID!): Sequence!
+  resumeSequence(id: ID!): Sequence!
+  updatePersonEmail(personId: ID!, email: String!): Person!
+  requestEnrichment(speakerId: ID!): SpeakerFit!
+
+  # projects
+  watchProject(projectId: ID!, watch: Boolean!): Project!
+  exportProjectBrief(projectId: ID!): ExportResult!      # { url }
+  confirmEntityMatch(projectId: ID!, identityId: ID!,
+                     verdict: MatchVerdict!): ResolvedIdentity!
+
+  # conferences
+  requestAgendaRecheck(conferenceId: ID!): AgendaParseJob!
+  watchConference(conferenceId: ID!, cadence: WatchCadence!): Conference!
+
+  # live events — the only door to the WebSocket
+  createEventStream(filter: ProjectFilter): EventStream!
+
+  # views
+  saveView(input: SavedViewInput!): SavedView!
+  deleteView(id: ID!): Boolean!
+}
+
+type EventStream {
+  url: String!                       # short-lived signed wss URL, filter bound at issuance
+  expiresAt: DateTime!               # re-mint via createEventStream on expiry or filter change
+}
+
+# No Subscription root type. GraphQL is request/response only, and
+# is the sole access point: even the WebSocket URL must be requested
+# from GraphQL via createEventStream. Live elements poll the queries
+# above (see §6); the radar event bus is a separate plain-JSON socket
+# that only signals which query to refetch — never schema data.</pre>
+<!-- SDL-END -->
+</section>
+<section id="conventions">
+  <h2>8 · Conventions &amp; reconciliation notes</h2>
+  <ul class="conv">
+    <li><strong>One stage ladder.</strong> Designs showed both a 6-step (sitemap) and 8-step (all detail screens) stage track. The schema commits to the 8-step <code>ProjectStage</code>; the 6-step view is a client-side collapse (FEL_1 + FEL_2_PRE_FEED → "FEL", CONSTRUCTION folded into post-FID).</li>
+    <li><strong>One fit-band vocabulary.</strong> The Speaker Screen banded at ≥80/60–79/&lt;60 and the Roster at ≥85/70–84/&lt;70. <code>fitBand</code> is computed server-side from configured thresholds so every screen agrees; <code>icpFitCount</code> means "at or above the strong-fit threshold".</li>
+    <li><strong>Provenance is a pattern, not a one-off.</strong> Key facts, stage calls, and feed events all carry <code>Provenance</code> (STATED / INFERRED) plus optional <code>Confidence</code> and citations to <code>SourceEvent</code>s — the product's core "show your work" mechanic.</li>
+    <li><strong>Absolute times only.</strong> Every relative label in the designs ("2m ago", "T–5d", "32d out") is derived client-side from <code>DateTime</code>/<code>Date</code> fields plus the anchor (conference date, now). The API never returns pre-formatted relative strings.</li>
+    <li><strong>Fat primaries, thin follow-ups.</strong> Each page has one or two page-level queries (<code>project</code>, <code>sequence</code>, <code>conferenceCalendar</code>, <code>funnelReport</code>, <code>opportunities</code>) that render every visual treatment of that page; drill-downs paginate separately. Persisted queries keep these cacheable.</li>
+    <li><strong>Mutations return the row.</strong> All toggles ("+ Sequence", "☆ Watch", approve) are optimistic in the designs; returning the mutated object lets the client reconcile its cache without refetching.</li>
+    <li><strong>GraphQL is the primary access point — for everything, including the socket.</strong> Clients never hardcode a WSS URL: <code>createEventStream(filter)</code> mints a short-lived signed URL with the filter bound server-side. The socket never carries authoritative state — a message is a pointer (topic + projectId + geo) and the client answers it with a scoped GraphQL refetch. Any screen works with the socket disconnected; it just polls.</li>
+    <li><strong>Poll at the slowest cadence that still feels alive.</strong> The designs' own badges set the bar: "synced 2m ago" is a 60s poll, not a push. Delta args (<code>feedEvents(after)</code>, <code>agentActivity(since)</code>) keep polls cheap; tighten cadence only while something is visibly in flight (parse job 3s, enrichment 10s).</li>
+    <li><strong>Denormalized counts are deliberate.</strong> <code>inSequenceCount</code>, <code>warmCount</code>, <code>speakingSoonCount</code>, core-focus match counts are server-computed on the parent so list screens need no N+1 fan-out.</li>
+    <li><strong>Deferred candidates.</strong> <code>countyBoundaries</code> GeoJSON and <code>sourceDocument</code> bodies can live off-GraphQL as static/proxied assets if payload size becomes an issue during the hackathon.</li>
+  </ul>
+</section>
+<script>
+  document.querySelectorAll('pre.sdl').forEach(function (pre) {
+    var esc = function (s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    };
+    var hl = function (line) {
+      var m = line.match(/^(\s*)(#.*)$/);
+      if (m) return esc(m[1]) + '<span class="c">' + esc(m[2]) + '</span>';
+      var code = line, comment = '';
+      var i = line.indexOf(' #');
+      if (i >= 0) { code = line.slice(0, i); comment = line.slice(i); }
+      var h = esc(code)
+        .replace(/\b(type|enum|input|union|scalar|interface|implements)\b/g, '<span class="k">$1</span>')
+        .replace(/\b([A-Z][A-Z0-9_]{2,})\b/g, '<span class="e">$1</span>')
+        .replace(/\b([A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*)\b/g, '<span class="t">$1</span>');
+      if (comment) h += '<span class="c">' + esc(comment) + '</span>';
+      return h;
+    };
+    pre.innerHTML = pre.textContent.split('\n').map(hl).join('\n');
+  });
+</script>
+<!-- BODY -->
+</div>
+</html>
