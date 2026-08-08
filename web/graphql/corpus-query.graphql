@@ -1,0 +1,43 @@
+# Contract for /data/corpus.json — the static file is exactly the response of
+# this query ({"data": {"corpus": {...}}}), written by pipeline/build_corpus.py.
+# Everything here is measured off the crawl inputs and pipeline/out.
+query Corpus {
+  corpus {
+    generatedAt
+    raw {
+      # null when the pipeline ran without the crawler input tree mounted
+      bytes
+      fileCount
+      roots {
+        label
+        bytes
+        fileCount
+      }
+    }
+    records {
+      observationCount
+      sourceCount
+      datasetCount
+      earliestActivityOn
+      latestActivityOn
+    }
+    graph {
+      edgeCount
+      ownershipEdgeCount
+      crossSourceMerges
+      projectCount
+      companyCount
+      speakerCount
+      sessionCount
+      eventCount
+    }
+    sources {
+      id
+      label
+      color
+      homepageUrl
+      recordCount
+      datasetCount
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+ "data": {
+  "corpus": {
+   "generatedAt": "2026-08-08T20:40:22Z",
+   "raw": {
+    "bytes": 966020882,
+    "fileCount": 7868,
+    "roots": [
+     {
+      "label": "Fetched source documents",
+      "bytes": 189476327,
+      "fileCount": 1446
+     },
+     {
+      "label": "Normalized record shards",
+      "bytes": 16278141,
+      "fileCount": 1392
+     },
+     {
+      "label": "FERC + bulk data records",
+      "bytes": 755338589,
+      "fileCount": 5008
+     },
+     {
+      "label": "Active-project index",
+      "bytes": 4638356,
+      "fileCount": 4
+     },
+     {
+      "label": "LLM extraction results",
+      "bytes": 289469,
+      "fileCount": 18
+     }
+    ]
+   },
+   "records": {
+    "observationCount": 8423,
+    "sourceCount": 10,
+    "datasetCount": 17,
+    "earliestActivityOn": "2002-10-26",
+    "latestActivityOn": "2031-01-01"
+   },
+   "graph": {
+    "edgeCount": 137577,
+    "ownershipEdgeCount": 119517,
+    "crossSourceMerges": 553,
+    "projectCount": 5567,
+    "companyCount": 4644,
+    "speakerCount": 1313,
+    "sessionCount": 708,
+    "eventCount": 9
+   },
+   "sources": [
+    {
+     "id": "FERC",
+     "label": "FERC",
+     "color": "#7c6b9a",
+     "homepageUrl": "https://www.ferc.gov",
+     "recordCount": 5367,
+     "datasetCount": 1
+    },
+    {
+     "id": "PUCT",
+     "label": "PUCT",
+     "color": "#a87a58",
+     "homepageUrl": "https://interchange.puc.texas.gov",
+     "recordCount": 785,
+     "datasetCount": 2
+    },
+    {
+     "id": "TXCPA",
+     "label": "COMPTROLLER",
+     "color": "#9c6e4a",
+     "homepageUrl": "https://comptroller.texas.gov",
+     "recordCount": 553,
+     "datasetCount": 3
+    },
+    {
+     "id": "ERCOT",
+     "label": "ERCOT",
+     "color": "#5289a0",
+     "homepageUrl": "https://www.ercot.com",
+     "recordCount": 551,
+     "datasetCount": 5
+    },
+    {
+     "id": "EIA",
+     "label": "EIA 860M",
+     "color": "#47789f",
+     "homepageUrl": "https://www.eia.gov/electricity/data/eia860m/",
+     "recordCount": 539,
+     "datasetCount": 1
+    },
+    {
+     "id": "RRC",
+     "label": "RRC",
+     "color": "#8a8a5a",
+     "homepageUrl": "https://www.rrc.texas.gov",
+     "recordCount": 243,
+     "datasetCount": 1
+    },
+    {
+     "id": "MUNI",
+     "label": "MUNI",
+     "color": "#b0793d",
+     "homepageUrl": null,
+     "recordCount": 240,
+     "datasetCount": 1
+    },
+    {
+     "id": "TCEQ",
+     "label": "TCEQ",
+     "color": "#4a9c6e",
+     "homepageUrl": "https://www.tceq.texas.gov",
+     "recordCount": 128,
+     "datasetCount": 1
+    },
+    {
+     "id": "PRESS",
+     "label": "PRESS",
+     "color": "#c45a4a",
+     "homepageUrl": null,
+     "recordCount": 9,
+     "datasetCount": 1
+    },
+    {
+     "id": "COUNTY",
+     "label": "COUNTY",
+     "color": "#c4916a",
+     "homepageUrl": null,
+     "recordCount": 8,
+     "datasetCount": 1
+    }
+   ]
+  }
+ }
+}

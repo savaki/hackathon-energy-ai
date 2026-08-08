@@ -1,0 +1,231 @@
+{
+ "data": {
+  "calendarPage": {
+   "generatedAt": "2026-08-08T15:44:08-05:00",
+   "title": "Conferences",
+   "subtitle": "Self-maintaining calendar \u2014 recurring events re-crawled on schedule, agendas parsed and scored as they publish.",
+   "watchingLabel": "watching 9 events \u00b7 4 agendas parsed \u00b7 last sweep 2026-08-08",
+   "groups": [
+    {
+     "id": "2026-09",
+     "label": "SEP 2026",
+     "events": [
+      {
+       "id": "gastech-2026",
+       "name": "Gastech 2026",
+       "organiser": "dmg::events",
+       "startsOn": "2026-09-14",
+       "endsOn": "2026-09-17",
+       "city": "Milan",
+       "status": "AGENDA_LIVE",
+       "statusNote": "175 sessions \u00b7 296 speakers linked to sessions",
+       "sessionCount": 175,
+       "speakerCount": 296,
+       "icpFits": 9,
+       "heat": {
+        "kind": "live",
+        "score": 100,
+        "label": "HIGH HEAT"
+       },
+       "priorEdition": "Gastech 2025 \u2014 487 speakers parsed",
+       "note": null,
+       "meetLink": true
+      },
+      {
+       "id": "aixenergy-2026",
+       "name": "AixEnergy 2026",
+       "organiser": "dmg::events",
+       "startsOn": "2026-09-14",
+       "endsOn": "2026-09-16",
+       "city": "",
+       "status": "AGENDA_LIVE",
+       "statusNote": "34 sessions \u00b7 74 speakers linked to sessions",
+       "sessionCount": 34,
+       "speakerCount": 74,
+       "icpFits": 2,
+       "heat": {
+        "kind": "live",
+        "score": 23,
+        "label": "EARLY SIGNAL"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": true
+      }
+     ]
+    },
+    {
+     "id": "2027-01",
+     "label": "JAN 2027",
+     "events": [
+      {
+       "id": "powergen",
+       "name": "POWERGEN International",
+       "organiser": "Clarion Events",
+       "startsOn": "2027-01-17",
+       "endsOn": "2027-01-21",
+       "city": "",
+       "status": "PARTIAL_PARSE",
+       "statusNote": "187 sessions \u00b7 speaker\u2194session link missing in source",
+       "sessionCount": 187,
+       "speakerCount": 85,
+       "icpFits": 10,
+       "heat": {
+        "kind": "projected",
+        "score": 88,
+        "label": "PROJECTED"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": true
+      }
+     ]
+    },
+    {
+     "id": "2027-02",
+     "label": "FEB 2027",
+     "events": [
+      {
+       "id": "distributech",
+       "name": "DISTRIBUTECH International",
+       "organiser": "Clarion Events",
+       "startsOn": "2027-02-28",
+       "endsOn": "2027-03-04",
+       "city": "",
+       "status": "PARTIAL_PARSE",
+       "statusNote": "40 sessions \u00b7 speaker\u2194session link missing in source",
+       "sessionCount": 40,
+       "speakerCount": 127,
+       "icpFits": 2,
+       "heat": {
+        "kind": "projected",
+        "score": 28,
+        "label": "PROJECTED"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": true
+      }
+     ]
+    },
+    {
+     "id": "watching",
+     "label": "WATCHING \u2014 AGENDA NOT YET PUBLISHED",
+     "events": [
+      {
+       "id": "dtech-data-ai",
+       "name": "DTECH Data & AI",
+       "organiser": "Clarion Events",
+       "startsOn": null,
+       "endsOn": null,
+       "city": "",
+       "status": "NOT_PUBLISHED",
+       "statusNote": "event detected \u00b7 no agenda yet \u2014 recrawls on schedule",
+       "sessionCount": 0,
+       "speakerCount": 0,
+       "icpFits": 0,
+       "heat": {
+        "kind": "none",
+        "score": 0,
+        "label": "NO SIGNAL YET"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": false
+      },
+      {
+       "id": "infocast",
+       "name": "Infocast Energy Events",
+       "organiser": "Clarion Events",
+       "startsOn": null,
+       "endsOn": null,
+       "city": "",
+       "status": "NOT_PUBLISHED",
+       "statusNote": "event detected \u00b7 no agenda yet \u2014 recrawls on schedule",
+       "sessionCount": 0,
+       "speakerCount": 0,
+       "icpFits": 0,
+       "heat": {
+        "kind": "none",
+        "score": 0,
+        "label": "NO SIGNAL YET"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": false
+      }
+     ]
+    },
+    {
+     "id": "archived",
+     "label": "PRIOR EDITIONS \u2014 SEEDING RECURRENCE",
+     "events": [
+      {
+       "id": "egypes-2026",
+       "name": "EGYPES 2026",
+       "organiser": "dmg::events",
+       "startsOn": "2026-03-30",
+       "endsOn": "2026-04-01",
+       "city": "Cairo",
+       "status": "PAST",
+       "statusNote": "94 sessions \u00b7 202 speakers parsed",
+       "sessionCount": 94,
+       "speakerCount": 202,
+       "icpFits": 16,
+       "heat": {
+        "kind": "none",
+        "score": 0,
+        "label": "ARCHIVED"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": true
+      },
+      {
+       "id": "adipec-2025",
+       "name": "ADIPEC 2025",
+       "organiser": "dmg::events",
+       "startsOn": "2025-11-03",
+       "endsOn": "2025-11-05",
+       "city": "Abu Dhabi",
+       "status": "PAST",
+       "statusNote": "7 sessions \u00b7 42 speakers parsed",
+       "sessionCount": 7,
+       "speakerCount": 42,
+       "icpFits": 5,
+       "heat": {
+        "kind": "none",
+        "score": 0,
+        "label": "ARCHIVED"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": true
+      },
+      {
+       "id": "gastech-2025",
+       "name": "Gastech 2025",
+       "organiser": "dmg::events",
+       "startsOn": "2025-09-09",
+       "endsOn": "2025-09-12",
+       "city": "Milan",
+       "status": "PAST",
+       "statusNote": "171 sessions \u00b7 487 speakers parsed",
+       "sessionCount": 171,
+       "speakerCount": 487,
+       "icpFits": 14,
+       "heat": {
+        "kind": "none",
+        "score": 0,
+        "label": "ARCHIVED"
+       },
+       "priorEdition": null,
+       "note": null,
+       "meetLink": true
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

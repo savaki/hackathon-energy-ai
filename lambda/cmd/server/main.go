@@ -8,11 +8,14 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"slices"
+	"sync"
 	"time"
 
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/app"
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/gql"
 	"github.com/savaki/hackathon-energy-ai/lambda/internal/store"
+	"github.com/savaki/hackathon-energy-ai/lambda/internal/watchstore"
 )
 
 type memoryStore struct {
@@ -21,6 +24,43 @@ type memoryStore struct {
 
 func (m *memoryStore) List(context.Context) ([]store.Project, error) {
 	return m.projects, nil
+}
+
+// memoryWatches stands in for the DynamoDB watches table so the watch UI works
+// against `make dev` without AWS credentials. State lives for the process only.
+type memoryWatches struct {
+	mu      sync.Mutex
+	watches map[string][]watchstore.Watch
+}
+
+func (m *memoryWatches) Add(_ context.Context, w watchstore.Watch) (watchstore.Watch, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for _, existing := range m.watches[w.UserID] {
+		if existing.ProjectID == w.ProjectID {
+			return existing, nil
+		}
+	}
+	w.CreatedAt = time.Now().UTC().Truncate(time.Second)
+	m.watches[w.UserID] = append(m.watches[w.UserID], w)
+	return w, nil
+}
+
+func (m *memoryWatches) Remove(_ context.Context, userID, projectID string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.watches[userID] = slices.DeleteFunc(m.watches[userID], func(w watchstore.Watch) bool {
+		return w.ProjectID == projectID
+	})
+	return nil
+}
+
+func (m *memoryWatches) List(_ context.Context, userID string) ([]watchstore.Watch, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	out := slices.Clone(m.watches[userID])
+	slices.Reverse(out) // most recently added first, as DynamoDB List orders
+	return out, nil
 }
 
 func seededStore() *memoryStore {
@@ -76,7 +116,20 @@ func main() {
 		log.Printf("TABLE_NAME not set; using in-memory store with sample data")
 	}
 
-	h, err := app.New(app.Options{Store: st, GraphiQL: true})
+	var watches gql.Watches
+	if os.Getenv("WATCH_TABLE_NAME") != "" {
+		w, err := watchstore.New(ctx)
+		if err != nil {
+			log.Fatalf("init watch store: %v", err)
+		}
+		watches = w
+		log.Printf("using DynamoDB watches table %s", os.Getenv("WATCH_TABLE_NAME"))
+	} else {
+		watches = &memoryWatches{watches: map[string][]watchstore.Watch{}}
+		log.Printf("WATCH_TABLE_NAME not set; watch list is in-memory for this process")
+	}
+
+	h, err := app.New(app.Options{Store: st, Watches: watches, GraphiQL: true})
 	if err != nil {
 		log.Fatalf("build handler: %v", err)
 	}

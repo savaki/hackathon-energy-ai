@@ -19,7 +19,12 @@ from datetime import date, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 WEB_PUBLIC = os.path.join(HERE, "..", "web", "public")
-TODAY = date(2026, 8, 8)
+# Freeze via PIPELINE_TODAY=YYYY-MM-DD for reproducible builds; live runs use today.
+TODAY = (
+    date.fromisoformat(os.environ["PIPELINE_TODAY"])
+    if os.environ.get("PIPELINE_TODAY")
+    else date.today()
+)
 
 STAGES = {
     "concept": ("Concept", "#d4a057", 2.5),
@@ -72,6 +77,26 @@ def icp_score(title: str, company_key: str, owner_keys: set) -> int:
     return max(0, min(100, score))
 
 
+CO_STOP = {"llc", "inc", "corp", "corporation", "company", "co", "lp", "ltd", "limited", "holdings", "the"}
+
+
+def _norm_co(s: str) -> str:
+    s = re.sub(r"[.,()&/]", " ", (s or "").lower())
+    return " ".join(w for w in s.split() if w not in CO_STOP)
+
+
+def is_noise_row(o) -> bool:
+    """Rows that are technically valid joins but carry no origination signal:
+    a company matched to itself as a 'project', or a PUCT filing title that
+    leaked through as a project name."""
+    name = o.get("project_name") or ""
+    if _norm_co(name) == (o.get("company_key") or ""):
+        return True
+    if len(name) > 40 and re.search(r"\b(amendment|agreement)\b", name.lower()):
+        return True
+    return False
+
+
 def confidence_band(path: list[str]) -> str:
     joined = " ".join(path).lower()
     if "ferc_ownership" in joined or "ferc" in joined:
@@ -79,6 +104,21 @@ def confidence_band(path: list[str]) -> str:
     if "speaker.company == project.company" in joined:
         return "MED"
     return "LOW"
+
+
+def humanize_path(path: list[str], company: str) -> str:
+    """Turn the join-path provenance string into a sentence fragment."""
+    raw = path[0] if path else ""
+    if raw == "speaker.company == project.company":
+        return "their company is the named developer"
+    m = re.match(r"company alias \((?P<basis>.*)\): .* -> .*$", raw)
+    if m:
+        return m.group("basis")
+    m = re.match(r"ferc_ownership (?P<hops>\d+) hop\(s\): (?P<frm>.*) -> (?P<to>.*)$", raw)
+    if m:
+        via = "" if m.group("hops") == "1" else f" ({m.group('hops')} hops)"
+        return f"FERC ownership links {m.group('frm')} to {m.group('to').title()}{via}"
+    return raw or "company match"
 
 
 def why_now(o, band):
@@ -90,8 +130,7 @@ def why_now(o, band):
     if o.get("county"):
         bits.append(f"{o['county'].title()} Co.")
     facts = " · ".join(bits)
-    link = o["path"][0] if o.get("path") else "company match"
-    return f"{facts} — {link}"
+    return f"{facts} — {humanize_path(o.get('path') or [], o.get('company') or '')}"
 
 
 def main():
@@ -106,6 +145,14 @@ def main():
         k for k, c in companies.items()
         if c.get("project_obs_count", 0) > 0 or c.get("cids")
     }
+    # A company whose adjudicated alias owns projects owns projects itself
+    # (e.g. BKV Corporation via founding entity Kalnin Ventures LLC).
+    alias_file = os.path.join(OUT, "alias_pairs.json")
+    if os.path.exists(alias_file):
+        with open(alias_file) as f:
+            for a in json.load(f):
+                if float(a.get("confidence") or 0) >= 0.8 and a["project_key"] in owner_keys:
+                    owner_keys.add(a["speaker_key"])
 
     # Session title -> (date, time) and event -> sorted session dates.
     by_title = {}
@@ -129,6 +176,8 @@ def main():
 
     rows_by_event = defaultdict(list)
     for o in opportunities:
+        if is_noise_row(o):
+            continue
         slug = o["event_slug"]
         sess = o.get("session")
         d = t = None
@@ -201,6 +250,8 @@ def main():
         label = f"{MONTHS[int(gdate[5:7]) - 1]} — {name.upper()}"
         if CITIES.get(slug):
             label += f" · {CITIES[slug].upper()}"
+        if gdate < TODAY.isoformat():
+            label += " · ARCHIVED"
         groups.append({
             "id": slug,
             "label": label,
@@ -224,7 +275,9 @@ def main():
                 "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
                 "title": "Who to meet",
                 "subtitle": "People on stage soon whose companies have live projects on the radar",
-                "conferences": [g["conference"] for g in groups],
+                # Facet chips list upcoming events only; archived groups stay
+                # in the payload (sorted last) but aren't offered as filters.
+                "conferences": [g["conference"] for g in future],
                 "groups": groups,
             }
         }

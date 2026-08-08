@@ -1,0 +1,10 @@
+# The pipeline image needs only pipeline/*.py — without this the build context
+# would include the ~1GB local crawler snapshot under tmp/.
+tmp/
+**/node_modules/
+.git/
+pipeline/out/
+web/dist/
+lambda/build/
+designs/
+*.env
