@@ -1,0 +1,13 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Placeholder no-op stack for hackathon-energy-ai. Establishes the
+  aws-deployer pipeline; real resources land here later.
+
+Parameters:
+  Env:
+    Type: String
+    Default: dev
+
+Resources:
+  Placeholder:
+    Type: AWS::CloudFormation::WaitConditionHandle

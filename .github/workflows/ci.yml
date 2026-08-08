@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   build:
@@ -29,3 +30,17 @@ jobs:
         run: scripts/release-web.sh
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Configure AWS credentials
+        if: github.ref == 'refs/heads/main'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-west-2
+
+      - name: Deploy
+        if: github.ref == 'refs/heads/main'
+        run: scripts/deploy-web.sh
+        env:
+          BUCKET: ${{ secrets.S3_ARTIFACT_BUCKET }}
+          REPO: hackathon-energy-ai
